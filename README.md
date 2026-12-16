@@ -1,0 +1,24 @@
+# 我做的五个产品实验
+
+我关心 AI 参与工作后，人怎么发现错误，又怎么把决定改回来。
+
+[**在浏览器里试用全部作品 →**](https://shizhen-yi.github.io/shizhen-yi/)　无需注册。所有例子都用虚构或合成数据。
+
+### 改完稿，还能找到原来的那句话吗？
+
+[公众号 Creator](https://github.com/shizhen-yi/wechat-official-account-creator) 支持逐字核对原话、检查配图、预览手机稿。试着删掉故事里的“他的”，看看审稿栏会怎么提示。
+
+[![公众号 Creator 的本地审稿与手机预览](docs/creator/studio.png)](https://shizhen-yi.github.io/shizhen-yi/creator/)
+
+[试改一篇样稿](https://shizhen-yi.github.io/shizhen-yi/creator/) · [下载离线版](https://github.com/shizhen-yi/wechat-official-account-creator/archive/refs/heads/main.zip)
+
+### 接下来，选一个问题
+
+| 项目 | 可以试什么 |
+| --- | --- |
+| [帧笺 FrameLog](https://github.com/shizhen-yi/framelog) | [第二镜换了，片尾该删掉谁？](https://shizhen-yi.github.io/shizhen-yi/framelog/) |
+| [AI PM 产品总监](https://github.com/shizhen-yi/ai-pm-skill) | [散会了，AI 能直接在 Jira 建单吗？](https://shizhen-yi.github.io/shizhen-yi/ai-pm/) |
+| [智记 Zhiji](https://github.com/shizhen-yi/zhiji-public) | [“明早发，改周三下午。”留哪条？](https://shizhen-yi.github.io/shizhen-yi/zhiji/) |
+| [纸上见 Paper Receipts](https://github.com/shizhen-yi/paper-receipts) | [第一张纸只打了一半，第二封还发吗？](https://shizhen-yi.github.io/shizhen-yi/receipts/) |
+
+欢迎在对应仓库的 Issues 留下你卡住的那一步。请使用虚构例子，避免贴出个人信息或工作材料。

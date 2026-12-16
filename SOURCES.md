@@ -1,0 +1,9 @@
+# 演示来源
+
+这里保存公开版本的静态副本。演示与原仓库分别更新。各项目沿用原仓库的许可条件。
+
+- [公众号 Creator · 37f88204](https://github.com/shizhen-yi/wechat-official-account-creator/tree/37f88204cd541d27833c160a8ef7db73414391f6)。[MIT](docs/creator/LICENSE.txt) · [样例与素材说明](docs/creator/ASSETS.md)。
+- [帧笺 FrameLog · b4556824](https://github.com/shizhen-yi/framelog/tree/b45568241e11401db52555fe2f1317a356fb2b12)。仅作作品展示。
+- [AI PM 产品总监 · f668468d](https://github.com/shizhen-yi/ai-pm-skill/tree/f668468db9458cfc3f675e48630fcca7eb826fe9)。仅作作品展示。
+- [智记 Zhiji · e97e50f0](https://github.com/shizhen-yi/zhiji-public/tree/e97e50f08002d69dc3bf5a394a04c06a364b71b5)。[MIT](docs/zhiji/LICENSE.txt)。此副本固定为演示模式，关闭外部连接，隐藏模型配置。
+- [纸上见 Paper Receipts · 240b743a](https://github.com/shizhen-yi/paper-receipts/tree/240b743a7bbb410f3d5837a260375700e5731702)。仅作作品展示。
