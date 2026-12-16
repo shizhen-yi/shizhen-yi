@@ -24,3 +24,7 @@
 | [纸上见 Paper Receipts](https://github.com/shizhen-yi/paper-receipts) | [第一张纸只打了一半，第二封还发吗？](https://shizhen-yi.github.io/shizhen-yi/receipts/) |
 
 欢迎在对应仓库的 Issues 留下你卡住的那一步。请使用虚构例子，避免贴出个人信息或工作材料。
+
+### 实验笔记 · Field notes
+
+[回执重试了，纸会再打一张吗？](https://shizhen-yi.github.io/shizhen-yi/receipts/retry/) · [If a receipt times out, should you print again?](https://shizhen-yi.github.io/shizhen-yi/receipts/retry/en.html)
