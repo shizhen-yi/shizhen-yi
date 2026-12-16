@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Paper Receipts · Two-letter paper-check experiment</title>
+<style>
+:root{color-scheme:light;--bg:#f7f4eb;--ink:#203c35;--dim:#506760;--red:#a23827;--mint:#dfefe3;--line:#d6dcd0;--paper:#fffef9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(1120px,92%);margin:0 auto;padding-bottom:32px}
+header,.spread,.number,.status,.stats,.nav,.brand,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:23px 0 21px;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:23px;letter-spacing:2px;gap:10px}
+small,.kicker,.sub,.notes{color:var(--dim);font-size:14px}
+.kicker{font:600 12px/1.7 ui-monospace,monospace;letter-spacing:1.4px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--mint);border-radius:20px;font-size:13px;font-weight:600;padding:5px 13px}
+.badge:before{content:"";width:7px;height:7px;background:#367a59;border-radius:100%}
+.intro{margin:24px 0 22px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,4.4vw,44px);line-height:1.35;font-weight:650;letter-spacing:-1px}
+h2{font-size:clamp(22px,2.5vw,29px);line-height:1.4;margin:7px 0 9px;outline:none}
+h3{font-size:17px}
+.sub{margin-top:5px}
+.grid{display:grid;grid-template-columns:1.08fr 1fr;gap:20px;align-items:stretch}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px 28px;box-shadow:0 6px 15px #2d3c2505;min-width:0}
+.flow{display:flex;flex-direction:column}
+.story{flex:1}
+.story p{color:var(--dim);min-height:78px}
+button{background:transparent;font:inherit;font-size:15px;color:var(--ink);padding:11px 13px;cursor:pointer;border-radius:11px;border:1px solid #c6d3c9;font-weight:550;line-height:1.45;min-height:44px}
+button:hover:not(:disabled){background:var(--mint)}
+button:focus-visible{outline:3px solid #c96430;outline-offset:3px}
+button:disabled{opacity:.48;cursor:default}
+#actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:21px 0}
+#actions button:first-child{background:var(--ink);color:white;border-color:var(--ink)}
+#actions button:first-child:hover{background:#31574c}
+#actions button:first-child:last-child,#actions button:first-child:nth-last-child(odd){grid-column:1/-1}
+.nav{padding-top:12px;border-top:1px dashed var(--line);flex-wrap:wrap;gap:2px}
+.nav button{font-size:14px;padding:6px 5px;border:0;color:var(--dim)}
+.panel{background:#e6ede3;border-color:#d3dfd4;display:flex;flex-direction:column}
+.status{align-items:center;padding:0 0 15px}
+.status svg{width:117px;height:98px;flex-shrink:0}
+#gate{font-size:21px;font-weight:650}
+.warn{color:var(--red)}
+#devices{font-size:14px;color:var(--dim)}
+.letters{display:grid;gap:10px}
+.letter{background:#fffef9;border-radius:12px;padding:14px 17px}
+.number{gap:7px;flex-wrap:wrap}
+.number b{font-size:17px;display:inline-flex;align-items:center;gap:8px}
+.number i{font:700 16px/28px ui-monospace,monospace;font-style:normal;text-align:center;border:1px dashed #839d91;border-radius:4px;width:29px}
+.count{font-variant-numeric:tabular-nums;font-size:14px;font-weight:600;white-space:nowrap}
+.details{font-size:13px;margin-top:9px;color:var(--dim);display:flex;gap:12px;flex-wrap:wrap}
+.details span{white-space:nowrap}
+.details .lit{color:#17623e;font-weight:650}
+#old{font-size:13px;color:var(--dim);margin:11px 0 15px}
+.stats{flex-wrap:wrap;border-top:1px solid #c7d6c8;margin-top:auto;padding-top:14px;gap:10px}
+.stats div{font-size:13px;color:var(--dim)}
+.stats b{display:block;font:600 20px/1.4 ui-monospace,monospace;color:var(--ink)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding:20px 4px 0}
+.notes strong{display:block;color:var(--ink);margin-bottom:3px}
+.foot{font-size:12px;color:var(--dim);padding:16px 0;margin-top:23px;border-top:1px solid var(--line)}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:13px}.card{padding:20px}.intro{margin:17px 0}.story p{min-height:0}.notes{grid-template-columns:1fr;gap:14px}.status svg{width:88px;height:74px}header{padding:16px 0}.brand{font-size:20px}.nav button{font-size:13px}#actions{margin:15px 0}.foot{flex-wrap:wrap}.number b{font-size:15px}}
+@media(max-width:375px){.card{padding:15px}.details{gap:7px}.letter{padding:12px}.badge{font-size:12px}.nav button{padding:5px 2px}button{font-size:14px;padding:9px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand">
+ <svg viewBox="0 0 42 36" width="37" height="34" aria-hidden="true"><g fill="none" stroke="#a23827" stroke-width="2.4" stroke-linejoin="round"><rect x="2" y="5" width="37" height="26" rx="4"/><path d="m4 7 16 13L37 7M4 29l12-12m21 12L25 17"/></g></svg>
+ Paper Receipts</div>
+ <span class="badge">Offline simulation · no printing</span>
+</header>
+<div class="intro">
+ <h1>The first sheet failed. What happens to the next one?</h1>
+ <p class="sub">Try two synthetic letters. Choose a device, then interrupt delivery, lose a receipt, or act as the recipient checking the paper.</p>
+</div>
+<noscript>Allow JavaScript locally to browse the offline steps. You can also use the terminal demo in the README.</noscript>
+<div class="grid">
+ <section class="card flow" aria-label="Run the steps">
+  <div class="story">
+   <span class="kicker" id="step"></span>
+   <h2 id="heading" tabindex="-1"></h2>
+   <p id="hint"></p>
+   <div id="actions"></div>
+  </div>
+  <nav class="nav" aria-label="Change experiment progress">
+   <button id="prev">← Previous step</button>
+   <button id="branch">Choose another scenario</button>
+   <button id="reset">Start over ↺</button>
+  </nav>
+ </section>
+ <section class="card panel" aria-label="Simulated mailbox" aria-live="polite" aria-atomic="true">
+  <div class="status">
+   <div><h3 id="gate"></h3><div id="devices"></div></div>
+   <svg viewBox="0 0 146 118" aria-hidden="true">
+    <ellipse cx="73" cy="103" rx="60" ry="9" fill="#cddbcc"/>
+    <g stroke="#25463c" stroke-linejoin="round" stroke-width="2.5">
+    <path d="M26 41 35 23h77l10 18" fill="#7eae9a"/>
+    <path d="M47 45V6l6 3 7-3 7 3 7-3 7 3 7-3 7 3 6-3v39z" fill="#fffef9"/>
+    <path d="M55 17h20m-20 6h34" stroke="#b6c7b8"/>
+    <rect x="18" y="35" width="111" height="59" rx="15" fill="#b6d6be"/>
+    <rect x="18" y="43" width="111" height="52" rx="13" fill="#f8f4e8"/>
+    <circle id="lamp" cx="113" cy="55" r="4" fill="#c65839"/>
+    <path d="M39 72h71" stroke-width="7" stroke-linecap="round"/>
+    <path d="M47 72h54l8 37H38z" fill="#fffef9"/>
+    <path d="m73 87-4-4c-6-5-11 3-6 7l10 9 10-9c5-4 0-12-6-7z" fill="#bf5344" stroke="none"/>
+    </g>
+   </svg>
+  </div>
+  <div class="letters" id="letters"></div>
+  <p id="old"></p>
+  <div class="stats">
+   <div>Simulated time<b id="clock"></b></div>
+   <div>Receipt calls<b id="calls"></b></div>
+   <div>Pending sync<b id="pending"></b></div>
+  </div>
+ </section>
+</div>
+<aside class="notes">
+ <div><strong>This is a simulator trace</strong>Each choice moves to the next step calculated by the Python model. Send counts cover simulated calls only, and paper confirmation is chosen by the recipient. Going back only changes the demo view.</div>
+ <div><strong>No letter body or device access</strong>This page does not connect to the network or persist choices. Expiry and retention are marker-only demos. Real cloud services, Bluetooth, printing, and backend recovery are outside this demonstration.</div>
+</aside>
+<footer class="foot"><span>PAPER RECEIPTS &nbsp; / &nbsp; Offline paper-check experiment</span><span id="coverage"></span></footer>
+</main>
+<script type="application/json" id="traces">{"steps":{"home":["Choose the right receiving device","Both simulated devices are named “Birch”. K1 is currently connected. After binding, receiving is paused by default and only newly created, due letters are enabled.",[["Authorize K1 and receive new letters","start"],["Try same-name K2","wrong"],["Do not authorize yet","paused"]]],"wrong":["Same name, wrong identifier","K2 was selected, but K1 is connected. Authorization is rejected and the other device is not selected.",[]],"paused":["Stay paused","Without explicit authorization, the old letter stays in the mailbox. The simulator downloads nothing.",[]],"start":["A and B just arrived","The old letter is excluded from automatic delivery. A arrived one second before B. Send normally once, or add a fault to this flow.",[["Send A normally","ok"],["Simulate a printing interruption","partial"],["Simulate a lost receipt","lost"],["Simulate a crash after sending","crash"],["Simulate a download failure","delay"],["Revoke authorization","revoke"],["Recall A first","cancel"],["View retention period","save"]]],"ok":["Data sent, paper needs checking","The device returned normally. The sender has not seen an open or paper confirmation. These three facts are independent.",[["Recipient opens it","read"],["Paper is complete, confirm","confirm"],["Try to recall A","late_cancel"]]],"late_cancel":["Cannot recall after pickup","A was picked up, so the system rejects the recall. The next letter still needs checking.",[["Paper is complete, confirm","confirm"]]],"read":["Mark only as opened","The recipient opened the letter, but the paper result still needs checking. Check the paper beside the printer.",[["Paper is complete, confirm","confirm"],["No paper or incomplete","check"]]],"partial":["A is unknown, B is paused","The simulated send was interrupted. Nothing may have printed, or only part may have printed. There is no automatic retry. Decide after the paper stops moving.",[["Check later","wait"],["No paper or incomplete","check"],["Paper is complete, confirm","confirm"],["Advance 91 days","aged"]]],"wait":["Poll again, B is still 0","The paper has not been checked. Waiting does not clear the pause, and A remains a single send.",[["No paper or incomplete","check"],["Paper is complete, confirm","confirm"]]],"crash":["Restart the executor, keep unknown","Interrupt after the send call returns and before writing the result. Rebuild the executor from the same ledger. Recovery does not send A again.",[["Try the next letter again","wait"],["No paper or incomplete","check"],["Paper is complete, confirm","confirm"]]],"check":["Checked, not confirmed complete","This choice does not mark confirmation or reprint A. Sync the paper-check result before continuing.",[["Sync the result","release"]]],"confirm":["Recipient confirmed the paper","Completeness is recorded locally. The paper-check result is still queued, so the sender must wait for receipt sync to see confirmation.",[["Sync the result","release"]]],"release":["A processed, B can continue","The next letter can now be processed. Receipt sync does not print paper. Check whether A’s counters changed.",[["Process the next letter B","next"]]],"next":["B also needs a paper check","B was sent once. Check B before releasing its output lock.",[["B complete, confirm and sync","finish"]]],"finish":["Check complete","The output lock is released. A confirmed sheet does not count as opened if the letter was never opened.",[]],"lost":["Receipt response lost","A was sent once. The simulated mailbox received the receipt, but the executor did not. Take the printer offline and backfill the receipt.",[["Backfill receipt offline","sync"]]],"sync":["Receipt restored, A still sent once","The printer is still offline. Syncing the transfer result does not need the device online and cannot replace the paper check.",[["Bring it online and confirm paper","confirm"]]],"delay":["Download failed, wait 30 seconds","A has not been picked up. No duplicate download occurs during backoff, and B cannot pass A.",[["Try again after 29 seconds","early"]]],"early":["One second left","A’s download count stays at 1 and both send counts remain 0.",[["Wait one more second","retry"]]],"retry":["Time reached, retry download only","The second download succeeds and A enters sending for the first time. Continue after the recipient checks it.",[["Paper is complete, confirm","confirm"]]],"revoke":["Device revoked","The simulated revocation happens before pickup, so neither letter is downloaded. Revocation cannot recall data already sent to the device.",[["Try the original binding again","retired"]]],"retired":["Old binding rejected","Even with the original device, revocation takes priority over restoring the binding.",[]],"cancel":["A recalled","The sender recalled A before pickup. A will never download again, and B can continue.",[["Process B","next"]]],"save":["Retain only B","Lifetime starts at delivery. This only marks whether content is retained and contains no letter body.",[["Advance 91 days and clean up","expired"]]],"expired":["Unretained content expired","Only B’s retention marker remains. Re-delivering the same A identifier still returns the original record and cannot generate new content.",[]],"aged":["Content expired, lock remains","Paper status and content are separate. A’s content marker is cleared, but expiry cannot clear the pending state.",[["Mark incomplete and sync","closed"]]],"closed":["Expired letters are not delivered","Only the paper-check result is submitted. B is also expired, so neither identifier triggers a new send.",[]]},"nodes":{"home":0,"home/start":1,"home/start/ok":2,"home/start/ok/read":3,"home/start/ok/read/confirm":4,"home/start/ok/read/confirm/release":5,"home/start/ok/read/confirm/release/next":6,"home/start/ok/read/confirm/release/next/finish":7,"home/start/ok/read/check":8,"home/start/ok/read/check/release":9,"home/start/ok/read/check/release/next":10,"home/start/ok/read/check/release/next/finish":11,"home/start/ok/confirm":12,"home/start/ok/confirm/release":13,"home/start/ok/confirm/release/next":14,"home/start/ok/confirm/release/next/finish":15,"home/start/ok/late_cancel":2,"home/start/ok/late_cancel/confirm":12,"home/start/ok/late_cancel/confirm/release":13,"home/start/ok/late_cancel/confirm/release/next":14,"home/start/ok/late_cancel/confirm/release/next/finish":15,"home/start/partial":16,"home/start/partial/wait":16,"home/start/partial/wait/check":17,"home/start/partial/wait/check/release":18,"home/start/partial/wait/check/release/next":19,"home/start/partial/wait/check/release/next/finish":20,"home/start/partial/wait/confirm":12,"home/start/partial/wait/confirm/release":13,"home/start/partial/wait/confirm/release/next":14,"home/start/partial/wait/confirm/release/next/finish":15,"home/start/partial/check":17,"home/start/partial/check/release":18,"home/start/partial/check/release/next":19,"home/start/partial/check/release/next/finish":20,"home/start/partial/confirm":12,"home/start/partial/confirm/release":13,"home/start/partial/confirm/release/next":14,"home/start/partial/confirm/release/next/finish":15,"home/start/partial/aged":21,"home/start/partial/aged/closed":22,"home/start/lost":23,"home/start/lost/sync":24,"home/start/lost/sync/confirm":25,"home/start/lost/sync/confirm/release":26,"home/start/lost/sync/confirm/release/next":27,"home/start/lost/sync/confirm/release/next/finish":28,"home/start/crash":16,"home/start/crash/wait":16,"home/start/crash/wait/check":17,"home/start/crash/wait/check/release":18,"home/start/crash/wait/check/release/next":19,"home/start/crash/wait/check/release/next/finish":20,"home/start/crash/wait/confirm":12,"home/start/crash/wait/confirm/release":13,"home/start/crash/wait/confirm/release/next":14,"home/start/crash/wait/confirm/release/next/finish":15,"home/start/crash/check":17,"home/start/crash/check/release":18,"home/start/crash/check/release/next":19,"home/start/crash/check/release/next/finish":20,"home/start/crash/confirm":12,"home/start/crash/confirm/release":13,"home/start/crash/confirm/release/next":14,"home/start/crash/confirm/release/next/finish":15,"home/start/delay":29,"home/start/delay/early":30,"home/start/delay/early/retry":31,"home/start/delay/early/retry/confirm":32,"home/start/delay/early/retry/confirm/release":33,"home/start/delay/early/retry/confirm/release/next":34,"home/start/delay/early/retry/confirm/release/next/finish":35,"home/start/revoke":36,"home/start/revoke/retired":36,"home/start/cancel":37,"home/start/cancel/next":38,"home/start/cancel/next/finish":39,"home/start/save":1,"home/start/save/expired":40,"home/wrong":0,"home/paused":0},"frames":[{"rows":[{"name":"Old","phase":"paused","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"absent","opened":false,"retained":false,"confirmed":false,"sends":0,"downloads":0},{"name":"B","phase":"absent","opened":false,"retained":false,"confirmed":false,"sends":0,"downloads":0}],"elapsed":0,"enabled":false,"connected":"K1","target":"","online":true,"revoked":false,"pending":0,"lock":"","receipts":0},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"ready","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"B","phase":"ready","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":0},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"sent_unconfirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"held","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"A","receipts":1},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"sent_unconfirmed","opened":true,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"held","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"A","receipts":1},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":true,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"held","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":1,"lock":"A","receipts":1},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":true,"retained":true,"confirmed":true,"sends":1,"downloads":1},{"name":"B","phase":"ready","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":2},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":true,"retained":true,"confirmed":true,"sends":1,"downloads":1},{"name":"B","phase":"sent_unconfirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"B","receipts":3},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":true,"retained":true,"confirmed":true,"sends":1,"downloads":1},{"name":"B","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":4},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"checked","opened":true,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"held","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":1,"lock":"A","receipts":1},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"checked","opened":true,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"ready","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":2},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"checked","opened":true,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"sent_unconfirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"B","receipts":3},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"checked","opened":true,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":4},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"held","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":1,"lock":"A","receipts":1},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1},{"name":"B","phase":"ready","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":2},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1},{"name":"B","phase":"sent_unconfirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"B","receipts":3},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1},{"name":"B","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":4},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"output_unknown","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"held","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"A","receipts":1},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"checked","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"held","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":1,"lock":"A","receipts":1},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"checked","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"ready","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":2},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"checked","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"sent_unconfirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"B","receipts":3},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"checked","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":4},{"rows":[{"name":"Old","phase":"expired","opened":false,"retained":false,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"output_unknown","opened":false,"retained":false,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"expired","opened":false,"retained":false,"confirmed":false,"sends":0,"downloads":0}],"elapsed":7862402,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"A","receipts":1},{"rows":[{"name":"Old","phase":"expired","opened":false,"retained":false,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"checked","opened":false,"retained":false,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"expired","opened":false,"retained":false,"confirmed":false,"sends":0,"downloads":0}],"elapsed":7862402,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":2},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"sent_unconfirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"held","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":false,"revoked":false,"pending":1,"lock":"A","receipts":1},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"sent_unconfirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"held","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":false,"revoked":false,"pending":0,"lock":"A","receipts":2},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"held","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":1,"lock":"A","receipts":2},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1},{"name":"B","phase":"ready","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":3},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1},{"name":"B","phase":"sent_unconfirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"B","receipts":4},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1},{"name":"B","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":5},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"backoff","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":1},{"name":"B","phase":"ready","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":0},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"backoff","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":1},{"name":"B","phase":"ready","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":31,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":0},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"sent_unconfirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":2},{"name":"B","phase":"held","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":32,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"A","receipts":1},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":2},{"name":"B","phase":"held","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":32,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":1,"lock":"A","receipts":1},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":2},{"name":"B","phase":"ready","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":32,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":2},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":2},{"name":"B","phase":"sent_unconfirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1}],"elapsed":32,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"B","receipts":3},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":2},{"name":"B","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1}],"elapsed":32,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":4},{"rows":[{"name":"Old","phase":"paused","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"paused","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"B","phase":"paused","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":false,"connected":"K1","target":"K1","online":true,"revoked":true,"pending":0,"lock":"","receipts":0},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"cancelled","opened":false,"retained":false,"confirmed":false,"sends":0,"downloads":0},{"name":"B","phase":"ready","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":0},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"cancelled","opened":false,"retained":false,"confirmed":false,"sends":0,"downloads":0},{"name":"B","phase":"sent_unconfirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"B","receipts":1},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"cancelled","opened":false,"retained":false,"confirmed":false,"sends":0,"downloads":0},{"name":"B","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":2},{"rows":[{"name":"Old","phase":"expired","opened":false,"retained":false,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"expired","opened":false,"retained":false,"confirmed":false,"sends":0,"downloads":0},{"name":"B","phase":"ready","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":7862402,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":0}]}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {nodes,frames,steps}=JSON.parse($("traces").textContent);
+const labels={absent:"not arrived",paused:"paused",held:"waiting for previous",ready:"ready",excluded:"not auto-sent",
+  output_unknown:"result unknown",sent_unconfirmed:"sent, paper pending",checked:"checked, not confirmed complete",
+  confirmed:"recipient confirmed complete",cancelled:"recalled",backoff:"backoff",expired:"content expired"};
+let path="home";
+function add(parent,tag,text,style=""){
+  const e=document.createElement(tag);
+  e.className=style; e.textContent=text; parent.append(e);
+  return e;
+}
+function render(next,focus=true) {
+  path=next;
+  const trail=path.split("/");
+  const name=trail[trail.length-1], data=frames[nodes[path]];
+  const [title,description,choices]=steps[name];
+  $("step").textContent="Experiment step  /  "+String(trail.length).padStart(2,"0");
+  $("heading").textContent=title;
+  $("hint").textContent=description;
+  $("actions").replaceChildren();
+  for(const [label,dest] of choices){
+    add($("actions"),"button",label).onclick=()=>render(next+"/"+dest);
+  }
+  if(!choices.length) {
+    const again=trail.includes("start");
+    add($("actions"),"button",again?"Try another scenario":"Back to authorization").onclick=()=>render(again?"home/start":"home");
+  }
+  $("prev").disabled=trail.length===1;
+  $("branch").disabled=!trail.includes("start")||name==="start";
+  $("reset").disabled=trail.length===1;
+  const current=data.rows.find(row=>row.name===data.lock);
+  const checked=current&&["confirmed","checked"].includes(current.phase);
+  $("gate").textContent=checked?"Waiting to sync "+data.lock:data.lock?"Waiting to check "+data.lock+(data.pending?" · items pending sync":""):
+    data.revoked?"Authorization revoked":data.enabled?"New letters enabled":"Automatic receiving paused";
+  $("gate").className=data.lock||data.revoked?"warn":"";
+  $("devices").textContent="Birch · "+data.connected+"  /  "+(data.online?"online":"offline")+"  ·  "+(data.target?"selected "+data.target:"not selected");
+  $("lamp").setAttribute("fill",data.enabled&&data.online&&!data.lock?"#429067":"#c65839");
+  $("letters").replaceChildren();
+  for(const row of data.rows.slice(1)){
+    const card=add($("letters"),"div","","letter");
+    const line=add(card,"div","","number");
+    const b=add(line,"b","",row.phase==="output_unknown"?"warn":"");
+    add(b,"i",row.name);
+    add(b,"span",labels[row.phase]);
+    add(line,"span","sends ×"+row.sends,"count");
+    const facts=add(card,"div","","details");
+    add(facts,"span","downloads "+row.downloads+" times");
+    add(facts,"span",row.opened?"● opened":"○ unopened",row.opened?"lit":"");
+    add(facts,"span",row.confirmed?"● paper confirmed":"○ paper not confirmed",row.confirmed?"lit":"");
+    if(row.phase!=="absent"&&!row.retained)add(facts,"span","Content cleared");
+  }
+  const old=data.rows[0];
+  $("old").textContent="Old letter  ·  "+labels[old.phase]+"  ·  downloads "+old.downloads+" times  ·  sends "+old.sends+" times";
+  $("clock").textContent=data.elapsed>=86400?"+"+Math.floor(data.elapsed/86400)+" days":"+"+data.elapsed+" s";
+  $("calls").textContent=data.receipts+" times";
+  $("pending").textContent=data.pending+" items";
+  $("coverage").textContent=Object.keys(steps).length+" nodes · "+frames.length+" state snapshots";
+  if(focus)$("heading").focus();
+}
+$("prev").onclick=()=>render(path.slice(0,path.lastIndexOf("/")));
+$("branch").onclick=()=>render("home/start");
+$("reset").onclick=()=>render("home");
+render(path,false);
+</script>
+</body>
+</html>

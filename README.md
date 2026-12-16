@@ -1,5 +1,7 @@
 # 我做的五个产品实验
 
+[**English · Explore the five projects →**](https://shizhen-yi.github.io/shizhen-yi/en/)
+
 我关心 AI 参与工作后，人怎么发现错误，又怎么把决定改回来。
 
 [**在浏览器里试用全部作品 →**](https://shizhen-yi.github.io/shizhen-yi/)　无需注册。所有例子都用虚构或合成数据。
