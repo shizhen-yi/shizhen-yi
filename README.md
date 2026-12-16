@@ -18,7 +18,7 @@
 
 | 项目 | 可以试什么 |
 | --- | --- |
-| [帧笺 FrameLog](https://github.com/shizhen-yi/framelog) | [第二镜换了，片尾该删掉谁？](https://shizhen-yi.github.io/shizhen-yi/framelog/) |
+| [帧笺 FrameLog](https://github.com/shizhen-yi/framelog) | [Watch the 22s demo · 双语短片](https://shizhen-yi.github.io/shizhen-yi/framelog/watch.html) · [第二镜换了，片尾该删掉谁？](https://shizhen-yi.github.io/shizhen-yi/framelog/) |
 | [AI PM 产品总监](https://github.com/shizhen-yi/ai-pm-skill) | [散会了，AI 能直接在 Jira 建单吗？](https://shizhen-yi.github.io/shizhen-yi/ai-pm/) |
 | [智记 Zhiji](https://github.com/shizhen-yi/zhiji-public) | [“明早发，改周三下午。”留哪条？](https://shizhen-yi.github.io/shizhen-yi/zhiji/) |
 | [纸上见 Paper Receipts](https://github.com/shizhen-yi/paper-receipts) | [第一张纸只打了一半，第二封还发吗？](https://shizhen-yi.github.io/shizhen-yi/receipts/) |

@@ -9,3 +9,6 @@
 - [纸上见 Paper Receipts · 240b743a](https://github.com/shizhen-yi/paper-receipts/tree/240b743a7bbb410f3d5837a260375700e5731702)。仅作作品展示。
 
 [English gallery](docs/en/index.html) · The two captioned walkthroughs use synthetic examples from Creator and FrameLog. The English handoff and receipt simulator are translations of the examples listed above. The underlying editor and command-line interfaces retain their original languages.
+
+
+[FrameLog S02](docs/framelog/watch.html) uses synthetic scenes, fictional credits, an original soundtrack and bilingual captions. The handoff example contains no private footage.
