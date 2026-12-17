@@ -2,7 +2,9 @@
 
 The AI draft and the spec sheet both say a power adapter is included. Page 2 of the packing list says it’s sold separately. What happens when two checks pass for the same wrong reason?
 
-[**Make the call in Decision Lab →**](https://shizhen-yi.github.io/shizhen-yi/lab/) · [Explore all eight in English](https://shizhen-yi.github.io/shizhen-yi/en/) · [中文版](https://shizhen-yi.github.io/shizhen-yi/)
+[**Make the call in Decision Lab →**](https://shizhen-yi.github.io/shizhen-yi/lab/) · [Try it on Hugging Face](https://huggingface.co/spaces/zackshizhenyi/decision-lab) · [Explore all eight in English](https://shizhen-yi.github.io/shizhen-yi/en/) · [中文版](https://shizhen-yi.github.io/shizhen-yi/)
+
+[Code review exercise](workshop/README.md) · Give a coding assistant a passing test. Find the bad output it still accepts. Try all eight cases with one dependency-free Node.js file.
 
 I’m Zack Shi. I build tools for reviewing AI output, correcting it and recovering when a handoff goes wrong. Try a case in your browser with fictional records or simulated readings. No login or model key needed.
 
@@ -17,7 +19,7 @@ I’m Zack Shi. I build tools for reviewing AI output, correcting it and recover
 | [Zhiji](https://shizhen-yi.github.io/shizhen-yi/zhiji/en.html) | Did rescheduling a task lose the attachment? |
 | [Paper Receipts](https://shizhen-yi.github.io/shizhen-yi/receipts/en.html) | Can you resume a print queue without duplicating a letter? |
 
-[Where did you hesitate?](https://shizhen-yi.github.io/shizhen-yi/feedback/?lang=en) A case number and one sentence about what you expected would help. Please leave out private data.
+[Where did you hesitate?](https://shizhen-yi.github.io/shizhen-yi/feedback/?lang=en) A case number and one sentence about what you expected would help. You can also [challenge a decision on Hugging Face](https://huggingface.co/spaces/zackshizhenyi/decision-lab/discussions/1). Please leave out private data.
 
 ## 八个产品实验
 

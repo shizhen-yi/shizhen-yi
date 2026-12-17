@@ -43,3 +43,4 @@ html,body{background:#0b0e11;color:var(--readout)}body{font-family:'Helvetica Ne
 .pin-card button{min-height:36px}
 @media(max-width:620px){.pin-card{font-size:11px}}
 .catalogue{display:flex;justify-content:center;align-items:center;gap:20px;flex-wrap:wrap;padding:18px;margin:auto}.catalogue a{color:inherit;font-size:14px;text-underline-offset:4px}
+html:lang(en) .catalogue a[lang="zh-CN"],html:lang(zh) .catalogue a[lang="en"]{display:none}

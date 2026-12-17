@@ -133,6 +133,7 @@ function button(parent,label,index,go,color){
 }
 function setup(){
  document.documentElement.lang=en?'en':'zh-CN';
+ document.title=en?'Signal Cube · Simulated signal replay':'信号小方 · Signal Cube';
  document.querySelectorAll('[data-text]').forEach(el=>el.textContent=local(el.dataset.text));
  put('lang',en?'中文':'English');
  for(const k of ['cat','pilot'])$(k).setAttribute('aria-pressed',String(k===key));

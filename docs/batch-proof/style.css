@@ -49,3 +49,4 @@ h1{font-size:36px;letter-spacing:-.03em}#lead{font-size:15px}
 }
 @media(prefers-reduced-motion:no-preference){button{transition:background .15s,color .15s}.line.ok{animation:ink .35s ease-out}@keyframes ink{from{background-color:#e4ebdc}}}
 .catalogue{display:flex;justify-content:center;align-items:center;gap:20px;flex-wrap:wrap;padding:18px;margin:auto}.catalogue a{color:inherit;font-size:14px;text-underline-offset:4px}
+html:lang(en) .catalogue a[lang="zh-CN"],html:lang(zh) .catalogue a[lang="en"]{display:none}
