@@ -149,9 +149,13 @@ Open question: where does the host confirm the owner?</textarea
         <div class="kicker">03 / bring your own scenario</div>
         <h2 id="own-title">Write an automation decision memo</h2>
         <p class="own-intro">
-          Describe one workflow in your own words. Blank fields stay unknown. The memo is built in this tab,
-          without a model. Leave out private details.
+          Describe one workflow. A blank, “TBD” or “待定” still counts as missing evidence.
+          The check runs in this tab without a model. Leave out private details.
         </p>
+        <div class="own-actions sample-actions">
+          <button id="use-sample" type="button" aria-describedby="sample-help">Try the meeting example</button>
+          <span id="sample-help" role="status">A name came up in the meeting. Did anyone agree to own the ticket?</span>
+        </div>
         <div class="own-grid">
           <label
             >What would you automate? (required)<textarea

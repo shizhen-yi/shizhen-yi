@@ -74,10 +74,43 @@ document.querySelector("#copy-note").addEventListener("click", async () => {
 update();
 
 const ownValue = (id) => document.querySelector("#own-" + id).value.trim();
+// Match whole-field placeholders only. Preserve the user's wording in the export.
+const isUnresolved = (value) =>
+  !value || /^(?:tbd|tbc|unknown|unassigned|to be (?:decided|determined|confirmed)|pending|待定|未知|待确认|尚未确定|未指定|未确定|未分配|待补充|[?？—-])[.。]?$/iu.test(value);
+const draftInputs = Array.from(document.querySelectorAll(".own-grid textarea"));
+const sampleButton = document.getElementById("use-sample");
+const sampleHelp = document.getElementById("sample-help");
+const samplePrompt = sampleHelp.textContent;
+const meetingExample = {
+  scenario: "Sample meeting — turn the notes into proposed Jira tickets for the host to review.",
+  failure: "The assistant assigned a ticket to a person who was mentioned but never accepted it.",
+  owner: "",
+  rollback: "Keep Jira writes off. Pause drafting and return to manual follow-up if an owner is guessed.",
+  success: "Compare ten meetings with manual follow-up. Track review time and any unconfirmed assignments.",
+};
+function updateExampleButton() {
+  sampleButton.disabled = draftInputs.some((input) => input.value.length > 0);
+  sampleHelp.textContent = sampleButton.disabled
+    ? "Clear inputs to try the example. Your draft stays in this tab."
+    : samplePrompt;
+}
+sampleButton.addEventListener("click", () => {
+  updateExampleButton();
+  if (sampleButton.disabled) return;
+  for (const [name, value] of Object.entries(meetingExample)) {
+    document.getElementById("own-" + name).value = value;
+  }
+  updateExampleButton();
+  sampleHelp.textContent =
+    "Memo ready. The accountable role is unknown. Fill it only if confirmed, then rebuild the memo.";
+  buildOwnMemo();
+  document.getElementById("own-owner").focus();
+});
+window.addEventListener("pageshow", updateExampleButton);
 let ownMarkdown = "";
 function buildOwnMemo() {
   const scenario = document.querySelector("#own-scenario");
-  if (!scenario.value.trim()) {
+  if (isUnresolved(scenario.value.trim())) {
     document.querySelector("#own-status").textContent = "Add a workflow before building a memo.";
     scenario.focus();
     return;
@@ -89,7 +122,7 @@ function buildOwnMemo() {
     ["rollback", "Stop or rollback plan"],
     ["success", "Success measure"],
   ];
-  const missing = fields.filter(([name]) => !ownValue(name)).map(([, label]) => label.toLowerCase());
+  const missing = fields.filter(([name]) => isUnresolved(ownValue(name))).map(([, label]) => label.toLowerCase());
   const memo = [
     "# AI automation decision memo",
     "",
@@ -126,8 +159,9 @@ function buildOwnMemo() {
   document.querySelector("#own-export").value = ownMarkdown;
   document.querySelector("#copy-own").disabled = false;
   document.querySelector("#download-own").disabled = false;
-  document.querySelector("#own-status").textContent =
-    "Memo built locally. Blank fields remain explicitly unknown.";
+  document.querySelector("#own-status").textContent = missing.length
+    ? "Hold automatic writes. Missing evidence for " + missing.join(", ") + "."
+    : "Draft ready for human review. Completing the form grants no permissions.";
 }
 document.querySelector("#build-own").addEventListener("click", buildOwnMemo);
 document.querySelector("#copy-own").addEventListener("click", async () => {
@@ -151,8 +185,9 @@ document.querySelector("#download-own").addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   document.querySelector("#own-status").textContent = "Markdown download requested.";
 });
-document.querySelectorAll(".own-grid textarea").forEach((field) =>
+draftInputs.forEach((field) =>
   field.addEventListener("input", () => {
+    updateExampleButton();
     if (!ownMarkdown && document.querySelector("#own-export").value === "") return;
     ownMarkdown = "";
     document.querySelector("#own-export").value = "";
@@ -165,11 +200,12 @@ document.querySelectorAll(".own-grid textarea").forEach((field) =>
 
 document.querySelector("#clear-own").addEventListener("click", () => {
   if (
-    Array.from(document.querySelectorAll(".own-grid textarea")).some((x) => x.value) &&
+    draftInputs.some((x) => x.value) &&
     !confirm("Clear all inputs and the memo from this tab?")
   )
     return;
-  document.querySelectorAll(".own-grid textarea").forEach((field) => (field.value = ""));
+  draftInputs.forEach((field) => (field.value = ""));
+  updateExampleButton();
   ownMarkdown = "";
   document.querySelector("#own-export").value = "";
   document.querySelector("#copy-own").disabled = true;
