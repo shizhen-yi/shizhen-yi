@@ -2,6 +2,10 @@
 
 The AI draft and the spec sheet both say a power adapter is included. Page 2 of the packing list says it’s sold separately. What happens when two checks pass for the same wrong reason?
 
+**[Review the claim and export the record →](https://shizhen-yi.github.io/shizhen-yi/manual-studio/)**
+
+Working on your own project? [Compare a draft with the original](https://shizhen-yi.github.io/shizhen-yi/creator/en.html) or [turn an automation idea into a review memo](https://shizhen-yi.github.io/shizhen-yi/ai-pm/en.html#own-title). Both run in your browser. [Save the tools for offline use](docs/offline/README.md).
+
 [**Make the call in Decision Lab →**](https://shizhen-yi.github.io/shizhen-yi/lab/) · [Try it on Hugging Face](https://huggingface.co/spaces/zackshizhenyi/decision-lab) · [Explore all eight in English](https://shizhen-yi.github.io/shizhen-yi/en/) · [中文版](https://shizhen-yi.github.io/shizhen-yi/)
 
 [Code review exercise](workshop/README.md) · Give a coding assistant a passing test. Find the bad output it still accepts. Try all eight cases with one dependency-free Node.js file.
@@ -14,8 +18,8 @@ I’m Zack Shi. I build tools for reviewing AI output, correcting it and recover
 | [Batch Proof](https://shizhen-yi.github.io/shizhen-yi/batch-proof/) | Did the clock borrow the lamp’s date? |
 | [Signal Cube](https://shizhen-yi.github.io/shizhen-yi/signal-cube/?lang=en) | Can two identical arc counts hide a 22-point drop? |
 | [FrameLog](https://shizhen-yi.github.io/shizhen-yi/framelog/en.html) | Which credit should disappear when a shot changes? |
-| [Creator](https://shizhen-yi.github.io/shizhen-yi/creator/en.html) | Can a quotation lose one word and pass review? |
-| [AI PM Skill](https://shizhen-yi.github.io/shizhen-yi/ai-pm/en.html) | Is the team ready to let AI write tickets? |
+| [Creator](https://shizhen-yi.github.io/shizhen-yi/creator/en.html) | Where did the wording first change? |
+| [AI PM Skill](https://shizhen-yi.github.io/shizhen-yi/ai-pm/en.html) | Who owns a wrong assignment, and how could you undo it? |
 | [Zhiji](https://shizhen-yi.github.io/shizhen-yi/zhiji/en.html) | Did rescheduling a task lose the attachment? |
 | [Paper Receipts](https://shizhen-yi.github.io/shizhen-yi/receipts/en.html) | Can you resume a print queue without duplicating a letter? |
 

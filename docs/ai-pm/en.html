@@ -8,10 +8,10 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
     />
-    <title>AI PM · Who gets the ticket?</title>
+    <title>AI PM · Automation decision memo</title>
     <meta
       name="description"
-      content="A short, offline product judgement exercise: decide how a meeting action should become a ticket, then inspect the evidence."
+      content="Review a meeting-to-ticket pilot or turn an automation idea into a Markdown decision memo in your browser."
     />
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="en.css" />
@@ -28,13 +28,11 @@
       <p class="eyebrow">AI PM / Product judgement · Case 01</p>
       <h1>The meeting ended.<br /><span>Who gets the ticket?</span></h1>
       <p class="lede">
-        A team wants AI to turn meeting actions into Jira tickets. Make one product call before you see the
-        full record. Then challenge it, revise it, and leave with a decision you can paste into a review.
+        A team wants AI to assign Jira tickets from meeting notes. Pick a pilot, check the evidence, then
+        decide who needs to approve a write.
       </p>
-      <p class="notice">
-        <b>Start with a pilot.</b> Your first choice reveals the meeting records. This fictional exercise runs
-        locally without a model or Jira.
-      </p>
+      <p class="notice">Your first choice reveals the fictional meeting records. Nothing connects to Jira.</p>
+      <a class="own-jump" href="#own-title">Write a memo for my own project ↓</a>
       <section class="exercise" aria-labelledby="decision-title">
         <div class="kicker">01 / blind decision</div>
         <h2 class="question" id="decision-title">What should the team test next?</h2>
@@ -54,7 +52,7 @@
         </div>
         <div class="schematic" aria-label="Three-gate interlock schematic">
           <div class="schematic-head">
-            <span>03-GATE INTERLOCK</span><b id="lock-status">CREATE TICKET · LOCKED</b>
+            <span>CHECKS / SIMULATION</span><b id="lock-status">CHOOSE A PILOT · 0/3</b>
           </div>
           <div class="wires">
             <button class="switch" type="button" data-gate="failure" aria-pressed="false">
@@ -66,10 +64,10 @@
             ><button class="switch" type="button" data-gate="rollback" aria-pressed="false">
               <i></i><span>Rollback path?</span><small>permission review</small></button
             ><span class="wire"></span
-            ><span class="ticket-lock" id="ticket-lock" aria-live="polite">FILE<br />TICKET</span>
+            ><span class="ticket-lock" id="ticket-lock" aria-live="polite">PILOT?</span>
           </div>
           <p class="schematic-help">
-            Tap an evidence switch to close its circuit. Every switch changes the export note below.
+            Select the checks you want to model. These checks simulate a review. They grant no permissions.
           </p>
         </div>
         <article class="evidence" aria-live="polite">
@@ -130,16 +128,89 @@
           Export a review note <button id="copy-note" type="button">Copy note</button>
         </h3>
         <p id="copy-status">
-          Evidence switches and your follow-up choice update this plain-text artifact. Copy it into a doc or
-          issue without a connection.
+          This sample note updates from the choices above. Anything not selected remains marked
+          <b>unknown</b>; nothing is saved or added to a URL.
         </p>
-        <textarea id="export-note" readonly aria-label="Copyable English review note">
+        <textarea
+          spellcheck="false"
+          autocomplete="off"
+          id="export-note"
+          readonly
+          aria-label="Copyable English review note"
+        >
 Decision: test end-of-meeting ownership before ticket creation.
 Scope: offline, read-only prompt for unresolved actions; keep assignment manual.
 Evidence: J01–J06 show 4/6 meetings needed follow-up; J07–J08 show wrong assignment and no faster review.
 Stop condition: if ownership is still absent, pause extraction work; if ownership is clear and follow-up remains costly, revisit a reviewed draft.
 Open question: where does the host confirm the owner?</textarea
         >
+      </section>
+      <section class="own-case" aria-labelledby="own-title">
+        <div class="kicker">03 / bring your own scenario</div>
+        <h2 id="own-title">Write an automation decision memo</h2>
+        <p class="own-intro">
+          Describe one workflow in your own words. Blank fields stay unknown. The memo is built in this tab,
+          without a model. Leave out private details.
+        </p>
+        <div class="own-grid">
+          <label
+            >What would you automate? (required)<textarea
+              spellcheck="false"
+              autocomplete="off"
+              required
+              id="own-scenario"
+              placeholder="e.g. Summarise support calls into a suggested CRM follow-up"
+            ></textarea>
+          </label>
+          <label
+            >Known failure or counterexample<textarea
+              spellcheck="false"
+              autocomplete="off"
+              id="own-failure"
+              placeholder="Unknown if none is known"
+            ></textarea>
+          </label>
+          <label
+            >Which role is accountable?<textarea
+              spellcheck="false"
+              autocomplete="off"
+              id="own-owner"
+              placeholder="Name a role, or leave unknown"
+            ></textarea>
+          </label>
+          <label
+            >How could you stop, undo, or roll back?<textarea
+              spellcheck="false"
+              autocomplete="off"
+              id="own-rollback"
+              placeholder="Unknown if not designed yet"
+            ></textarea>
+          </label>
+          <label
+            >What would success look like?<textarea
+              spellcheck="false"
+              autocomplete="off"
+              id="own-success"
+              placeholder="A measurable outcome and comparison"
+            ></textarea>
+          </label>
+        </div>
+        <div class="own-actions">
+          <button id="build-own" type="button">Build my memo</button>
+          <button id="copy-own" type="button" disabled>Copy Markdown</button>
+          <button id="download-own" type="button" disabled>Download .md</button>
+          <button id="clear-own" type="button">Clear inputs</button
+          ><span id="own-status" role="status">Nothing generated yet.</span>
+        </div>
+        <textarea
+          spellcheck="false"
+          autocomplete="off"
+          id="own-export"
+          class="own-export"
+          readonly
+          aria-label="Your local Markdown decision memo"
+          placeholder="Your memo will appear here."
+        ></textarea>
       </section>
       <footer class="foot">
         <span>Synthetic case · no third-party resources</span><span class="spacer"></span

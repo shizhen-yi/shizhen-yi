@@ -8,16 +8,20 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'"
     />
-    <title>Creator · can a quote survive one edit?</title>
+    <title>Quote Check · Creator</title>
+    <meta
+      name="description"
+      content="Compare an original with an AI-edited draft. Find the first changed character and check a required quote locally."
+    />
     <link rel="stylesheet" href="en.css" />
   </head>
   <body>
     <header class="mast">
       <nav class="nav">
-        <span class="mark"><i aria-hidden="true"></i> Creator</span
-        ><span class="edition">LOCAL NEWS DESK · GUIDED SAMPLE</span>
+        <a class="mark" href="../en/"><i aria-hidden="true"></i> Creator</a
+        ><span class="edition">COPY DESK · QUOTE CHECK</span>
         <div class="links">
-          <a href="../en/">All projects</a><a href="app.html" lang="zh-CN">中文原版</a
+          <a href="../en/">All projects</a><a href="app.html" lang="zh-CN">中文</a
           ><a
             href="https://github.com/shizhen-yi/wechat-official-account-creator"
             target="_blank"
@@ -28,63 +32,126 @@
       </nav>
     </header>
     <main class="page">
-      <div class="kicker">P03 / COPY CHECK / EDITION 01</div>
       <section class="headline">
-        <h1>Can a quote<br />survive one edit?</h1>
-        <p>Delete one word in a fictional story. Does the quote still pass review?</p>
+        <div>
+          <div class="kicker">CREATOR　/　PROOF DESK</div>
+          <h1>Did the edit<br />change the quote?</h1>
+        </div>
+        <p>
+          Compare two versions and see the first changed character. You can also check whether a quote still
+          appears in the draft.
+        </p>
       </section>
       <div class="tools">
-        <strong>Guided sample</strong> · The checks run in your browser. No uploads or model calls.
+        <strong id="mode">Fictional sample</strong
+        ><span>Text is compared in this tab. No uploads or model calls.</span
+        ><button id="useOwn" class="primary">Use my own text</button
+        ><button id="clearAll" hidden>Clear all</button><button id="loadSample" hidden>Reload sample</button>
       </div>
-      <section class="sample">
-        <article class="panel">
-          <h2>Riverbank, 12 minutes</h2>
-          <div class="meta">By Robin Lake · draft 04 · fictional copy</div>
-          <div id="article" class="article">
-            When the little train rang, I was kneeling beside a river only as wide as a finger. He had drawn
-            it in the sand with a twig.\n\nWe were meant to ride the train. I bought two tickets and chose the
-            window seat. He noticed a white stone by the path.\n\nI wanted to wait for his stone to cross the
-            river.\n\nThe last stone was large. He asked me to lift the leaf with him, from both sides.
-          </div>
-          <div class="actions">
-            <button id="deleteHis">Delete “his”</button
-            ><button id="restoreHis" class="primary" disabled>Restore exact words</button
-            ><button id="runAudit">Run copy audit</button>
-          </div>
-          <div id="articleStatus" class="status" role="status">
-            The sample passes its original-quote rule.
-          </div>
-        </article>
-        <aside class="panel">
-          <h2>Proof desk</h2>
-          <div class="meta">Three checks for this draft</div>
-          <div class="rule">
-            <span class="dot">✓</span>
+      <section class="desk">
+        <article class="panel editor">
+          <div class="panelhead">
             <div>
-              <b>Original quote</b>
-              <div class="quote">I wanted to wait for his stone to cross the river.</div>
-              <span id="quoteResult">Exact phrase present</span>
+              <span class="label">SOURCE / original words</span>
+              <h2>Original</h2>
             </div>
           </div>
-          <div class="rule">
-            <span class="dot">✓</span>
-            <div>Required details · little train · two tickets · window seat</div>
+          <textarea
+            id="source"
+            aria-label="Original source text"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+          ></textarea>
+          <div class="count">
+            <span id="sourceCount">0 characters</span><button id="clearSource" class="textbtn">Clear</button>
           </div>
-          <div class="rule">
-            <span class="dot">✓</span>
-            <div>Prohibited conclusion · “All parents should abandon their plans”</div>
+        </article>
+        <article class="panel editor">
+          <div class="panelhead">
+            <div>
+              <span class="label">DRAFT / edited words</span>
+              <h2>Draft</h2>
+            </div>
+            <div class="mini-actions">
+              <button id="deleteHis" class="subtle">Remove “his”</button
+              ><button id="restoreHis" class="subtle" disabled>Restore “his”</button>
+            </div>
           </div>
-          <div id="auditMessage" class="question">
-            <b>Try the failure</b> Delete “his”, then run the audit. The check should point to the missing
-            word.
+          <textarea
+            id="article"
+            aria-label="Edited draft text"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+          ></textarea>
+          <div class="count">
+            <span id="draftCount">0 characters</span><button id="clearDraft" class="textbtn">Clear</button>
+          </div>
+        </article>
+      </section>
+      <section class="lower">
+        <article class="panel rules">
+          <div class="panelhead">
+            <div>
+              <span class="label">OPTIONAL RULE</span>
+              <h2>Must-keep quote</h2>
+            </div>
+            <span id="policy" class="tag">Exact text</span>
+          </div>
+          <textarea
+            id="quote"
+            aria-label="Required exact quote"
+            placeholder="Paste a sentence that must remain exactly…"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+          ></textarea>
+          <p class="hint">
+            Enter the exact wording to locate in the draft. A preserved phrase can still be misleading in
+            context.
+          </p>
+          <label class="toggle"
+            ><input id="ignoreWhitespace" type="checkbox" /> Treat runs of whitespace as one space
+            <span>(use only when layout changed)</span></label
+          >
+          <div class="actions">
+            <button id="runAudit" class="primary">Compare texts</button
+            ><button id="copyResult">Copy result</button>
+          </div>
+        </article>
+        <aside class="panel result" aria-live="polite">
+          <div class="panelhead">
+            <div>
+              <span class="label">PROOF DESK</span>
+              <h2 id="resultTitle">Ready to compare</h2>
+            </div>
+            <span id="resultBadge" class="badge neutral">NOT RUN</span>
+          </div>
+          <p id="resultSummary" class="summary">Paste or load a sample, then run the check.</p>
+          <p id="quoteStatus" hidden></p>
+          <div id="diff" class="diff">
+            <span class="placeholder">The first difference will appear here.</span>
+          </div>
+          <div class="rulebox">
+            <strong>Rules</strong>
+            <ul>
+              <li>CRLF and LF line endings count as the same.</li>
+              <li>All other characters, including spaces and punctuation, count by default.</li>
+              <li>
+                The optional whitespace rule treats each run of spaces, tabs or line breaks as one space.
+              </li>
+              <li>Review meaning and attribution separately. Positions count Unicode code points.</li>
+            </ul>
           </div>
         </aside>
       </section>
       <footer class="footer">
-        <span>Finished the trial? What should the proof desk flag next?</span
-        ><a href="../feedback/?project=P03&amp;lang=en">Share feedback →</a>
+        <span>What did the checker miss? Share a made-up example.</span
+        ><a href="../feedback/?project=P03&amp;lang=en">Send feedback →</a>
       </footer>
     </main>
+    <div id="toast" role="status" aria-live="polite"></div>
     <script src="en.js" defer></script>
   </body>
 </html>

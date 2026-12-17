@@ -61,6 +61,7 @@ footer{margin-top:46px;border-top:1px solid var(--rule);padding:22px 0 42px;colo
  .intro{padding:27px 0}.kicker,.ref,.stamp{font-size:11px}.intro h1{margin:13px 0 16px;font-size:clamp(39px,10.5vw,54px)}.intro p{font-size:17px}
  .btn{font-size:15px;padding:11px 13px}.buttons{gap:14px;margin-top:20px}.panel{padding:16px;border-radius:16px}
  .sheet{padding:5px 13px 13px}.line{font-size:14px;flex-wrap:wrap;gap:4px}.line span{font-size:13px}.sheet .row{font-size:13px}.device img{width:37%}.device strong{font-size:25px}
+ .panel{display:flex;flex-direction:column}.panel .stamp{order:1}.panel .choice-label{order:2}.panel .choice{order:3}.panel .device{order:4}.panel .sheet{order:5}.panel .answer{order:6}
  .choice{gap:8px;margin-top:14px}.choice button{font-size:14px;padding:10px 6px}.paired{grid-template-columns:1fr}
  .callout{display:block;padding:21px}.callout .btn{margin-top:14px}.grid{gap:12px}.stat{display:block}.big{display:block;font-size:42px}.story p{font-size:19px}
 }
@@ -84,5 +85,24 @@ h1{font-size:clamp(42px,4.9vw,73px)}.intro h1:lang(zh-CN){line-height:1.24}
 .btn:not(.outline):hover{background:#ab3408}.outline{border-color:#7f817b}
 .paired article{background:#f9f9f7;border-top:3px solid #202323}.callout{background:#d6d5ce;border-left:5px solid #d9480f}
 .story p,.story blockquote{font-family:Georgia,'Songti SC',serif;color:#282b2b}.story .by{color:#505352}
+.task-slip{margin-top:22px;border-left:5px solid #d9480f;background:#d6d5ce;padding:14px 16px;display:grid;gap:4px;max-width:570px}.task-slip b,.choice-label,.review-head{font:600 12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:1px}.task-slip span{font:700 18px/1.3 Georgia,serif}.task-slip small,.choice-label small{color:var(--secondary)}.choice-label{display:grid;gap:4px;margin-top:22px;color:#3e4142}.choice-label small{font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:0}.review{margin-top:18px;padding-top:16px;border-top:1px solid #777875}.review-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#d6ef9d}.review-head small{color:#c4dbd3}.review pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f3ec;color:#202322;padding:12px;margin:11px 0;font:12px/1.55 ui-monospace,Menlo,monospace}.review-actions{display:flex;gap:8px;flex-wrap:wrap}.review-actions button{border:1px solid #95b0a7;background:transparent;color:#fff;padding:8px 11px}.review-actions button:hover{background:#ffad81;color:#181818}.review-status{display:block;color:#d6ef9d;margin-top:8px}
 
 h1 em:lang(zh-CN){white-space:nowrap!important}.intro h1:lang(zh-CN){font-size:clamp(32px,4.24vw,66px);text-wrap:pretty}
+
+.panel .choice-label,.panel .choice-label small{color:#edeae3}
+.panel .choice-label small{color:#cecfcf}.choice-label,.answer{scroll-margin-top:18px}
+.stop-sign{display:inline-block;color:#271709;background:#ffad81;padding:6px 10px;font:700 12px/1.4 ui-monospace,monospace;margin-bottom:8px}
+.panel .choice button.btn:hover{background:#ffd0b6;color:#1c1d1d}
+.panel .choice button.btn[aria-pressed=true]{background:#ffae7c;border-color:#ffae7c;color:#171818}
+#review-record{max-height:275px;overflow:auto;overscroll-behavior:contain;white-space:pre-wrap;overflow-wrap:anywhere}
+.review{min-width:0}.panel{min-width:0}.review-actions button{min-height:44px}.review-actions button:hover{color:#252728;background:#fff}
+@media(min-width:901px){.intro:has(.review) {align-items:start}.intro:has(.review)>div:first-child{padding-top:28px}}
+@media(max-width:600px){.intro:has(.review) .task-slip{display:none}.intro:has(.review) .panel .answer{order:4}.intro:has(.review) .panel .device{order:1}.intro:has(.review) .panel .sheet{order:1}.intro:has(.review) .device img{max-height:76px}.intro:has(.review) .device{margin:12px 0}.intro:has(.review) .panel .choice-label{margin:11px 0 0}.intro:has(.review) .buttons{margin-top:13px}}
+@media(max-width:620px){
+.intro:has(.review){padding-top:18px;gap:14px}
+.intro:has(.review) .quiet{display:none}
+.intro:has(.review) .choice-label small{display:none}
+.intro:has(.review) .buttons{margin-top:10px}
+.intro:has(.review) .device{margin:5px 0}
+.intro:has(.review) .panel{padding:14px}
+}

@@ -1,48 +1,218 @@
-const article = document.querySelector("#article");
-article.textContent = article.textContent.trim().replace(/\s+/g, " ").replaceAll("\\n", "\n");
-const del = document.querySelector("#deleteHis"),
-  restore = document.querySelector("#restoreHis"),
-  status = document.querySelector("#articleStatus"),
-  result = document.querySelector("#quoteResult"),
-  message = document.querySelector("#auditMessage");
-const marker = document.querySelector(".rule .dot");
-const source = document.querySelector(".quote").textContent.trim().replace(/\s+/g, " ");
-del.onclick = () => {
-  if (!article.textContent.includes(source)) return;
-  article.textContent = article.textContent.replace("his stone", "stone");
-  article.classList.add("changed");
-  marker.textContent = "?";
-  del.disabled = true;
-  restore.disabled = false;
-  status.textContent = "Local edit made: one possessive word was removed.";
-  status.className = "status bad";
-  result.textContent = "Not checked yet · run the audit";
-  message.innerHTML =
-    "<b>Now run the audit.</b> The quote is no longer exact, even though the story still reads smoothly.";
+"use strict";
+const SAMPLE = `When the little train rang, I was kneeling beside a river only as wide as a finger. He had drawn it in the sand with a twig.
+
+We were meant to ride the train. I bought two tickets and chose the window seat. He noticed a white stone by the path.
+
+I wanted to wait for his stone to cross the river.
+
+The last stone was large. He asked me to lift the leaf with him, from both sides.`;
+const QUOTE = "I wanted to wait for his stone to cross the river.";
+const $ = (id) => document.getElementById(id);
+const source = $("source"),
+  draft = $("article"),
+  quote = $("quote");
+const fold = $("ignoreWhitespace"),
+  fields = [source, draft, quote];
+let sample = true,
+  lastResult = "";
+function count() {
+  for (const [id, field] of [
+    ["sourceCount", source],
+    ["draftCount", draft],
+  ]) {
+    const n = Array.from(field.value).length;
+    $(id).textContent = n.toLocaleString() + (n === 1 ? " character" : " characters");
+  }
+}
+function normalize(s) {
+  return fold.checked ? s.replace(/\s+/gu, " ") : s;
+}
+// Return the physical line and Unicode code-point column, including after collapsed whitespace.
+function position(raw, wanted) {
+  let line = 1,
+    column = 1,
+    priorSpace = false,
+    offset = 0;
+  for (const ch of raw) {
+    const space = fold.checked && /\s/u.test(ch);
+    if (!space || !priorSpace) {
+      if (offset === wanted) break;
+      offset++;
+    }
+    if (ch === "\n") {
+      line++;
+      column = 1;
+    } else column++;
+    priorSpace = space;
+  }
+  return "line " + line + ", column " + column;
+}
+function shown(ch) {
+  if (ch === undefined) return "∅ end";
+  return { " ": "␣", "\n": "↵", "\t": "⇥" }[ch] || ch;
+}
+function excerpt(label, raw, chars, i, cls) {
+  const row = document.createElement("div"),
+    heading = document.createElement("strong"),
+    m = document.createElement("mark");
+  heading.textContent = label + " · " + position(raw, i);
+  m.className = cls;
+  m.textContent = shown(chars[i]);
+  row.append(
+    heading,
+    document.createElement("br"),
+    chars.slice(Math.max(0, i - 23), i).join(""),
+    m,
+    chars.slice(i + 1, i + 25).join(""),
+  );
+  return row;
+}
+function display(state, title, summary) {
+  $("resultBadge").className = "badge " + (state === "PASS" ? "ok" : state === "NOT RUN" ? "neutral" : "bad");
+  $("resultBadge").textContent = state;
+  $("resultTitle").textContent = title;
+  $("resultSummary").textContent = summary;
+  $("copyResult").disabled = state === "NOT RUN";
+  lastResult =
+    state === "NOT RUN"
+      ? ""
+      : [state + " · " + title, summary, $("quoteStatus").hidden ? "" : $("quoteStatus").textContent]
+          .filter(Boolean)
+          .join("\n");
+}
+function invalidate() {
+  $("diff").replaceChildren();
+  $("quoteStatus").hidden = true;
+  $("quoteStatus").textContent = "";
+  display("NOT RUN", "Ready to compare", "Check both versions to locate the first change.");
+  $("copyResult").textContent = "Copy result";
+  $("toast").classList.remove("show");
+}
+function check() {
+  invalidate();
+  const s = source.value,
+    d = draft.value;
+  if (!s.trim() || !d.trim()) {
+    const label = s.trim() ? "Draft" : "Original";
+    display("BLOCKED", label + " is empty", "Enter text in both fields before comparing.");
+    return;
+  }
+  const a = normalize(s),
+    b = normalize(d),
+    q = normalize(quote.value);
+  const required = !!q.trim(),
+    found = !required || b.includes(q);
+  const rule = fold.checked ? "Whitespace runs count as one space." : "Spaces and punctuation count.";
+  if (required) {
+    $("quoteStatus").hidden = false;
+    $("quoteStatus").classList.toggle("missing", !found);
+    $("quoteStatus").textContent = found
+      ? "Required quote found in draft."
+      : "Required quote missing from draft.";
+  }
+  if (a === b) {
+    if (!found) display("REVIEW", "Required quote missing", "Both versions match each other. " + rule);
+    else
+      display(
+        "PASS",
+        fold.checked ? "Match after whitespace normalization" : "Exact match",
+        "The two versions match. " + rule,
+      );
+    return;
+  }
+  const left = Array.from(a),
+    right = Array.from(b);
+  let i = 0;
+  while (i < left.length && i < right.length && left[i] === right[i]) i++;
+  $("diff").replaceChildren(excerpt("Original", s, left, i, ""), excerpt("Draft", d, right, i, "found"));
+  display(
+    "REVIEW",
+    "First difference found",
+    "Original at " + position(s, i) + ". Draft at " + position(d, i) + ". " + rule,
+  );
+}
+function personal() {
+  if (sample) {
+    if (quote.value === QUOTE) quote.value = "";
+  }
+  sample = false;
+  $("mode").textContent = "Your text";
+  $("deleteHis").disabled = $("restoreHis").disabled = true;
+  $("useOwn").hidden = true;
+  $("loadSample").hidden = $("clearAll").hidden = false;
+  invalidate();
+  count();
+}
+function restoreSample() {
+  if (!sample && fields.some((el) => el.value) && !confirm("Replace your text with the fictional sample?"))
+    return;
+  sample = true;
+  source.value = draft.value = SAMPLE;
+  quote.value = QUOTE;
+  $("mode").textContent = "Fictional sample";
+  $("deleteHis").disabled = false;
+  $("restoreHis").disabled = true;
+  $("useOwn").hidden = false;
+  $("loadSample").hidden = $("clearAll").hidden = true;
+  fold.checked = false;
+  if ($("policy")) $("policy").textContent = "Exact text";
+  count();
+  check();
+}
+function clearAll() {
+  if (!sample && fields.some((el) => el.value) && !confirm("Clear both versions, the quote and the result?"))
+    return;
+  for (const el of fields) el.value = "";
+  fold.checked = false;
+  if ($("policy")) $("policy").textContent = "Exact text";
+  personal();
+  source.focus();
+}
+$("useOwn").onclick = $("clearAll").onclick = clearAll;
+$("loadSample").onclick = restoreSample;
+if ($("reset")) $("reset").onclick = restoreSample;
+$("clearSource").onclick = () => {
+  source.value = "";
+  personal();
+  source.focus();
 };
-restore.onclick = () => {
-  article.textContent = article.textContent.replace("stone to cross", "his stone to cross");
-  article.classList.remove("changed");
-  marker.textContent = "✓";
-  del.disabled = false;
-  restore.disabled = true;
-  status.textContent = "Restored at the original sentence. The exact quote is back.";
-  status.className = "status";
-  result.textContent = "Exact phrase present";
-  message.innerHTML = "<b>Proof restored.</b> The original sentence is present again.";
+$("clearDraft").onclick = () => {
+  draft.value = "";
+  personal();
+  draft.focus();
 };
-document.querySelector("#runAudit").onclick = () => {
-  if (!article.textContent.includes(source)) {
-    marker.textContent = "×";
-    result.textContent = "Missing · “his” is absent from the article";
-    status.textContent = "Audit failed: restore the exact quote before publishing.";
-    status.className = "status bad";
-    message.innerHTML =
-      "<b>Flag raised:</b> the required quote is missing one word. Use “Restore exact words” to repair it.";
-  } else {
-    result.textContent = "Exact phrase present";
-    status.textContent = "Audit passed: the original quote is intact.";
-    status.className = "status";
-    message.innerHTML = "<b>Ready for a human decision.</b> The quote matches the source again.";
+fields.forEach((el) => el.addEventListener("input", personal));
+$("deleteHis").onclick = () => {
+  if (!sample) return;
+  draft.value = SAMPLE.replace("his stone", "stone");
+  $("deleteHis").disabled = true;
+  $("restoreHis").disabled = false;
+  count();
+  check();
+};
+$("restoreHis").onclick = () => {
+  if (sample) restoreSample();
+};
+$("runAudit").onclick = () => {
+  check();
+  if (innerWidth < 820) document.querySelector(".result").scrollIntoView({ block: "nearest" });
+};
+fold.onchange = () => {
+  if ($("policy")) $("policy").textContent = fold.checked ? "Spaces folded" : "Exact text";
+  if (lastResult) check();
+};
+$("copyResult").onclick = async () => {
+  if (!lastResult) return;
+  try {
+    await navigator.clipboard.writeText(lastResult);
+    $("copyResult").textContent = "Copied";
+  } catch {
+    const text = document.createElement("textarea");
+    text.readOnly = true;
+    text.value = lastResult;
+    text.setAttribute("aria-label", "Result to copy manually");
+    $("diff").append(text);
+    text.select();
   }
 };
+restoreSample();

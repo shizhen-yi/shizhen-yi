@@ -27,4 +27,10 @@ The catalogue uses captures of the interactive demos. The hosted editions have t
 
 [Decision Lab](docs/lab/index.html) contains eight short fictional decisions. Answers are checked against the stated scenario and the prototype’s rules. It does not run a model, assess a real system or record visitors’ choices.
 
-The hosted [Creator](docs/creator/en.html), [AI PM Skill](docs/ai-pm/en.html) and [Zhiji](docs/zhiji/en.html) trials are focused English exercises with local controls. The original interfaces remain available in Chinese. Feedback drafts stay in the browser until the visitor explicitly opens GitHub and submits an issue there.
+The hosted [Creator](docs/creator/en.html), [AI PM Skill](docs/ai-pm/en.html) and [Zhiji](docs/zhiji/en.html) trials are focused English exercises with local controls. The original interfaces remain available in Chinese. After confirmation, the browser sends the draft to the GitHub issue composer. Posting it publicly is a separate action.
+
+## Local tools
+
+[Three single-file editions](docs/offline/README.md) are built from this repository’s hosted examples. The hosted Creator comparison and AI PM memo accept user-supplied text. Their inputs are used locally, never passed to the feedback form. The comparison checks code points after browser newline normalization. Its optional whitespace rule collapses each run to one space. Neither tool validates the truth of a statement or calls a model.
+
+The English Manual Studio exercise records a fictional choice. Its review notes and updated layout belong to the hosted edition. The full editor and historical releases remain separate.

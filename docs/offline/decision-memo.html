@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'sha256-5yJPZX8Jf23++LyiGlb7TMFP+rAHOju0oKp140+pLx0='; script-src 'sha256-2mjcIo5PLGwa20o9QyiFJ2MLQlL/ToBcG3j30Hg7sRQ='; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'"
+    />
+    <title>AI PM · Automation decision memo</title>
+    <meta
+      name="description"
+      content="Review a meeting-to-ticket pilot or turn an automation idea into a Markdown decision memo in your browser."
+    />
+    <link rel="icon" href="data:," />
+    <style>:root {
+  color-scheme: dark;
+  --navy: #0d253f;
+  --ink: #132f4a;
+  --paper: #f5f7f8;
+  --cyan: #48bfe3;
+  --amber: #dda15e;
+  --muted: #9fc8dd;
+  --line: #2e5877;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--navy);
+  color: #f4f7f8;
+  font:
+    16px/1.65 "Helvetica Neue",
+    Arial,
+    sans-serif;
+  background-image:
+    linear-gradient(#173957 1px, transparent 1px), linear-gradient(90deg, #173957 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+a {
+  color: var(--amber);
+}
+.shell {
+  max-width: 1120px;
+  margin: auto;
+  padding: 18px 5vw 64px;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--cyan);
+  padding: 5px 0 15px;
+  font-size: 13px;
+}
+.topbar .spacer {
+  flex: 1;
+}
+.topbar small {
+  color: var(--muted);
+  font:
+    12px ui-monospace,
+    monospace;
+}
+.topbar a {
+  text-decoration: none;
+}
+.eyebrow {
+  margin-top: 54px;
+  color: var(--cyan);
+  font:
+    600 12px ui-monospace,
+    monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+h1 {
+  max-width: 780px;
+  margin: 12px 0 14px;
+  font:
+    500 clamp(38px, 7vw, 78px) / 1.02 Georgia,
+    serif;
+  letter-spacing: -0.02em;
+}
+h1 span {
+  color: var(--amber);
+}
+.lede {
+  max-width: 690px;
+  color: #d4e3ee;
+  font-size: 19px;
+  margin: 0;
+}
+.notice {
+  margin: 28px 0 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--amber);
+  background: #102e4c;
+  color: #d4e3ee;
+  max-width: 760px;
+}
+.notice b {
+  color: #fff;
+}
+.own-jump {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--cyan);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+.exercise {
+  margin-top: 50px;
+}
+.kicker {
+  color: var(--muted);
+  font:
+    12px ui-monospace,
+    monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.question {
+  max-width: 800px;
+  margin: 9px 0 20px;
+  font:
+    500 clamp(25px, 4vw, 42px) / 1.17 Georgia,
+    serif;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-width: 900px;
+}
+.choices input,
+.followup input {
+  position: absolute;
+  opacity: 0;
+}
+.choices label {
+  display: block;
+  min-height: 108px;
+  padding: 17px 18px;
+  background: #102e4c;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--cyan);
+  cursor: pointer;
+  transition: 0.15s;
+}
+.choices label:hover,
+.choices input:focus-visible + label {
+  background: #1b3b5e;
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+.choices input:checked + label {
+  background: var(--amber);
+  color: var(--navy);
+  border-color: var(--amber);
+}
+.choice-title {
+  display: block;
+  font-weight: 700;
+  font-size: 18px;
+}
+.choice-sub {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  color: #b8d3e2;
+}
+.choices input:checked + label .choice-sub {
+  color: #29445b;
+}
+.evidence {
+  display: none;
+  margin-top: 20px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid #b9cfdd;
+  box-shadow: 8px 8px 0 #071a2d;
+  max-width: 1000px;
+}
+.choices:has(#draft:checked) ~ .evidence,
+.choices:has(#auto:checked) ~ .evidence {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+}
+.evidence .case {
+  padding: 26px 28px;
+}
+.evidence .verdict {
+  padding: 26px 28px;
+  background: #123a5d;
+  color: #f4f7f8;
+}
+.evidence h2 {
+  margin: 4px 0 11px;
+  font:
+    500 clamp(24px, 3vw, 34px) / 1.2 Georgia,
+    serif;
+}
+.evidence p {
+  margin: 8px 0 16px;
+}
+.tag {
+  display: inline-block;
+  background: #f5e7c9;
+  color: #865018;
+  padding: 3px 8px;
+  font:
+    700 11px ui-monospace,
+    monospace;
+  letter-spacing: 0.06em;
+}
+.evidence .verdict .tag {
+  background: transparent;
+  color: var(--cyan);
+  padding: 0;
+}
+.evidence ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.evidence li + li {
+  margin-top: 7px;
+}
+.change {
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.change a {
+  font-weight: 700;
+}
+.details {
+  max-width: 1000px;
+  margin-top: 25px;
+}
+.details summary {
+  display: inline-block;
+  color: var(--amber);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.details[open] {
+  background: #102e4c;
+  padding: 18px 20px;
+}
+.details p {
+  color: #d4e3ee;
+  max-width: 780px;
+}
+.next {
+  margin-top: 52px;
+  border-top: 1px solid var(--cyan);
+  padding-top: 26px;
+  max-width: 1000px;
+}
+.next h2 {
+  margin: 5px 0 12px;
+  font:
+    500 31px/1.2 Georgia,
+    serif;
+}
+.followup {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.followup label {
+  display: block;
+  padding: 14px;
+  background: #102e4c;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  font-size: 14px;
+}
+.followup label:hover,
+.followup input:focus-visible + label {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+.followup input:checked + label {
+  background: #d6e9f2;
+  color: var(--ink);
+  border-color: #d6e9f2;
+}
+.artifact {
+  margin-top: 32px;
+  background: #102e4c;
+  padding: 20px;
+  border: 1px solid var(--line);
+}
+.artifact h3 {
+  margin: 0 0 4px;
+  font:
+    600 18px Georgia,
+    serif;
+}
+.artifact p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+.artifact textarea {
+  width: 100%;
+  min-height: 124px;
+  resize: vertical;
+  background: #071a2d;
+  color: #d6e9f2;
+  border: 1px solid #42718e;
+  padding: 13px;
+  font:
+    13px/1.55 ui-monospace,
+    monospace;
+}
+.foot {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--cyan);
+  color: var(--muted);
+  font-size: 13px;
+}
+.foot .spacer {
+  flex: 1;
+}
+@media (max-width: 700px) {
+  .shell {
+    padding: 14px 5vw 48px;
+  }
+  .eyebrow {
+    margin-top: 38px;
+  }
+  .choices,
+  .followup {
+    grid-template-columns: 1fr;
+  }
+  .evidence {
+    box-shadow: 4px 4px 0 #071a2d;
+  }
+  .choices:has(#draft:checked) ~ .evidence,
+  .choices:has(#auto:checked) ~ .evidence {
+    grid-template-columns: 1fr;
+  }
+  .evidence .verdict {
+    border-top: 1px solid var(--cyan);
+  }
+  .notice {
+    font-size: 14px;
+  }
+}
+.schematic {
+  margin-top: 22px;
+  max-width: 1000px;
+  padding: 18px 20px;
+  background: #0e233a;
+  border: 1px solid #6ec1e4;
+  color: #d6e9f2;
+}
+.schematic-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: #6ec1e4;
+  font:
+    12px ui-monospace,
+    monospace;
+  letter-spacing: 0.09em;
+}
+.schematic-head b {
+  color: #e0a43b;
+}
+.wires {
+  display: flex;
+  align-items: center;
+  margin-top: 18px;
+}
+.switch {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 8px;
+  min-width: 145px;
+  padding: 10px;
+  background: #102e4c;
+  border: 1px dashed #e0a43b;
+  color: #d6e9f2;
+  text-align: left;
+  cursor: pointer;
+}
+.switch i {
+  grid-row: span 2;
+  width: 12px;
+  height: 12px;
+  margin-top: 4px;
+  border: 2px solid #e0a43b;
+  border-radius: 50%;
+}
+.switch span {
+  font-weight: 700;
+  font-size: 13px;
+}
+.switch small {
+  color: #9fc8dd;
+  font:
+    11px ui-monospace,
+    monospace;
+}
+.switch[aria-pressed="true"] {
+  border-style: solid;
+  border-color: #6ec1e4;
+  background: #174865;
+}
+.switch[aria-pressed="true"] i {
+  background: #6ec1e4;
+  border-color: #6ec1e4;
+  box-shadow: 0 0 9px #6ec1e4;
+}
+.wire {
+  height: 2px;
+  flex: 1;
+  background: #e0a43b;
+}
+.switch[aria-pressed="true"] + .wire {
+  background: #6ec1e4;
+}
+.ticket-lock {
+  flex: none;
+  width: 66px;
+  height: 66px;
+  border: 1px dashed #e0a43b;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: #e0a43b;
+  font:
+    700 10px/1.2 ui-monospace,
+    monospace;
+}
+.ticket-lock[data-open="true"] {
+  border-color: #6ec1e4;
+}
+.schematic-help {
+  margin: 14px 0 0;
+  color: #9fc8dd;
+  font-size: 13px;
+}
+.artifact h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.artifact button {
+  border: 1px solid #6ec1e4;
+  background: #6ec1e4;
+  color: #0e233a;
+  padding: 7px 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.artifact button:focus-visible {
+  outline: 2px solid #e0a43b;
+  outline-offset: 2px;
+}
+.own-case {
+  margin-top: 52px;
+  border-top: 1px solid var(--cyan);
+  padding-top: 26px;
+  max-width: 1000px;
+}
+.own-case h2 {
+  margin: 5px 0 9px;
+  font:
+    500 31px/1.2 Georgia,
+    serif;
+}
+.own-intro {
+  max-width: 760px;
+  color: #d4e3ee;
+}
+.own-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 22px;
+}
+.own-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #d6e9f2;
+  font-weight: 700;
+  font-size: 14px;
+}
+.own-grid label:first-child {
+  grid-column: 1/-1;
+}
+.own-grid textarea {
+  min-height: 82px;
+  resize: vertical;
+  background: #102e4c;
+  color: #f4f7f8;
+  border: 1px solid var(--line);
+  padding: 11px;
+  font:
+    14px/1.45 "Helvetica Neue",
+    Arial,
+    sans-serif;
+}
+.own-grid textarea:focus-visible,
+.own-export:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+  border-color: var(--cyan);
+}
+.own-grid textarea::placeholder {
+  color: #87aabd;
+}
+.own-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.own-actions button {
+  border: 1px solid var(--cyan);
+  background: #6ec1e4;
+  color: #0e233a;
+  padding: 9px 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.own-actions button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.own-actions button:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+.own-actions #download-own {
+  background: transparent;
+  color: var(--cyan);
+}
+#own-status {
+  color: var(--muted);
+  font-size: 13px;
+}
+.own-export {
+  width: 100%;
+  min-height: 300px;
+  margin-top: 15px;
+  resize: vertical;
+  background: #071a2d;
+  color: #d6e9f2;
+  border: 1px solid #42718e;
+  padding: 13px;
+  font:
+    13px/1.55 ui-monospace,
+    monospace;
+}
+.own-export::placeholder {
+  color: #6f91a5;
+}
+@media (max-width: 700px) {
+  .own-grid {
+    grid-template-columns: 1fr;
+  }
+  .own-grid label:first-child {
+    grid-column: auto;
+  }
+  .own-case h2 {
+    font-size: 27px;
+  }
+}
+@media (max-width: 700px) {
+  .wires {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .wire {
+    width: 2px;
+    height: 16px;
+    margin-left: 15px;
+  }
+  .ticket-lock {
+    margin-top: 5px;
+  }
+  .artifact h3 {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+#own-title {
+  scroll-margin-top: 20px;
+}
+#own-export:placeholder-shown {
+  min-height: 94px;
+}
+#clear-own {
+  background: transparent;
+  color: #c5e0f3;
+  border-color: #4b7498;
+}
+#copy-note:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.own-grid textarea:focus {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+.own-grid textarea {
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.schematic-head {
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.ticket-lock[data-open="true"] {
+  border-style: solid;
+  color: #9ce5ff;
+}
+</style>
+
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="topbar" aria-label="Site navigation">
+        <a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/en/">← All projects</a><span class="spacer"></span
+        ><small>OFFLINE CASE · NO JIRA CONNECTION</small><a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/ai-pm/index.html">中文原版</a
+        ><a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/feedback/?project=P02&amp;lang=en">Feedback ↗</a
+        ><a href="https://github.com/shizhen-yi/ai-pm-skill" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+      <p class="eyebrow">AI PM / Product judgement · Case 01</p>
+      <h1>The meeting ended.<br /><span>Who gets the ticket?</span></h1>
+      <p class="lede">
+        A team wants AI to assign Jira tickets from meeting notes. Pick a pilot, check the evidence, then
+        decide who needs to approve a write.
+      </p>
+      <p class="notice">Your first choice reveals the fictional meeting records. Nothing connects to Jira.</p>
+      <a class="own-jump" href="#own-title">Write a memo for my own project ↓</a>
+      <section class="exercise" aria-labelledby="decision-title">
+        <div class="kicker">01 / blind decision</div>
+        <h2 class="question" id="decision-title">What should the team test next?</h2>
+        <div class="choices" role="radiogroup" aria-label="Choose a product direction">
+          <input id="draft" type="radio" name="direction" /><label for="draft"
+            ><span class="choice-title">Test a read-only draft</span
+            ><span class="choice-sub"
+              >Suggest the action and owner. A person confirms before anything is written.</span
+            ></label
+          >
+          <input id="auto" type="radio" name="direction" /><label for="auto"
+            ><span class="choice-title">Automate ticket creation</span
+            ><span class="choice-sub"
+              >Let AI write the action and assign the owner after the meeting.</span
+            ></label
+          >
+        </div>
+        <div class="schematic" aria-label="Three-gate interlock schematic">
+          <div class="schematic-head">
+            <span>CHECKS / SIMULATION</span><b id="lock-status">CHOOSE A PILOT · 0/3</b>
+          </div>
+          <div class="wires">
+            <button class="switch" type="button" data-gate="failure" aria-pressed="false">
+              <i></i><span>Last failure?</span><small>J07–J08</small></button
+            ><span class="wire"></span
+            ><button class="switch" type="button" data-gate="owner" aria-pressed="false">
+              <i></i><span>Named owner?</span><small>meeting record</small></button
+            ><span class="wire"></span
+            ><button class="switch" type="button" data-gate="rollback" aria-pressed="false">
+              <i></i><span>Rollback path?</span><small>permission review</small></button
+            ><span class="wire"></span
+            ><span class="ticket-lock" id="ticket-lock" aria-live="polite">PILOT?</span>
+          </div>
+          <p class="schematic-help">
+            Select the checks you want to model. These checks simulate a review. They grant no permissions.
+          </p>
+        </div>
+        <article class="evidence" aria-live="polite">
+          <div class="case">
+            <span class="tag">EVIDENCE REVEALED · J01–J08</span>
+            <h2>The missing owner is the problem.</h2>
+            <p>
+              Across six meetings, four needed manual follow-up and two had an unassigned action. The host is
+              willing to try a read-only draft — but two later examples show the host never chose an owner in
+              the meeting.
+            </p>
+            <ul>
+              <li><b>J01–J06:</b> four manual follow-ups and two missed assignments.</li>
+              <li>
+                <b>J07–J08:</b> review was not faster than manual work, and one draft assigned the wrong
+                person.
+              </li>
+            </ul>
+          </div>
+          <div class="verdict">
+            <span class="tag">RECOMMENDED REFRAME</span>
+            <h2>Test end-of-meeting ownership first.</h2>
+            <p>
+              Ask the host to mark unresolved actions, compare misses and review time, and keep assignment
+              manual. Pause autonomous ticket creation.
+            </p>
+            <p><b>Why:</b> better extraction cannot solve a decision that never happened.</p>
+            <p class="change">
+              Changed your mind? Select the other direction above. Your choice stays editable.
+            </p>
+          </div>
+        </article>
+        <details class="details">
+          <summary>Show the judgement rule</summary>
+          <p>
+            Move from “build” to “test” only when a repeated problem is visible, the user can safely review
+            the output, and a clear stop condition exists. Cross-system writes require separate permission,
+            audit, deduplication, and rollback review.
+          </p>
+        </details>
+      </section>
+      <section class="next" aria-labelledby="next-title">
+        <div class="kicker">02 / make it useful</div>
+        <h2 id="next-title">After this judgement, what would you measure?</h2>
+        <p>There is no correct button here. Pick the question you would bring to the next review.</p>
+        <div class="followup" role="radiogroup" aria-label="Choose a follow-up question">
+          <input id="m1" type="radio" name="measure" /><label for="m1"
+            >Did the host name an owner before the meeting ended?</label
+          ><input id="m2" type="radio" name="measure" /><label for="m2"
+            >Did extraction accuracy improve?</label
+          ><input id="m3" type="radio" name="measure" /><label for="m3"
+            >How many tickets did AI create?</label
+          >
+        </div>
+      </section>
+      <section class="artifact" aria-labelledby="artifact-title">
+        <h3 id="artifact-title">
+          Export a review note <button id="copy-note" type="button">Copy note</button>
+        </h3>
+        <p id="copy-status">
+          This sample note updates from the choices above. Anything not selected remains marked
+          <b>unknown</b>; nothing is saved or added to a URL.
+        </p>
+        <textarea
+          spellcheck="false"
+          autocomplete="off"
+          id="export-note"
+          readonly
+          aria-label="Copyable English review note"
+        >
+Decision: test end-of-meeting ownership before ticket creation.
+Scope: offline, read-only prompt for unresolved actions; keep assignment manual.
+Evidence: J01–J06 show 4/6 meetings needed follow-up; J07–J08 show wrong assignment and no faster review.
+Stop condition: if ownership is still absent, pause extraction work; if ownership is clear and follow-up remains costly, revisit a reviewed draft.
+Open question: where does the host confirm the owner?</textarea
+        >
+      </section>
+      <section class="own-case" aria-labelledby="own-title">
+        <div class="kicker">03 / bring your own scenario</div>
+        <h2 id="own-title">Write an automation decision memo</h2>
+        <p class="own-intro">
+          Describe one workflow in your own words. Blank fields stay unknown. The memo is built in this tab,
+          without a model. Leave out private details.
+        </p>
+        <div class="own-grid">
+          <label
+            >What would you automate? (required)<textarea
+              spellcheck="false"
+              autocomplete="off"
+              required
+              id="own-scenario"
+              placeholder="e.g. Summarise support calls into a suggested CRM follow-up"
+            ></textarea>
+          </label>
+          <label
+            >Known failure or counterexample<textarea
+              spellcheck="false"
+              autocomplete="off"
+              id="own-failure"
+              placeholder="Unknown if none is known"
+            ></textarea>
+          </label>
+          <label
+            >Which role is accountable?<textarea
+              spellcheck="false"
+              autocomplete="off"
+              id="own-owner"
+              placeholder="Name a role, or leave unknown"
+            ></textarea>
+          </label>
+          <label
+            >How could you stop, undo, or roll back?<textarea
+              spellcheck="false"
+              autocomplete="off"
+              id="own-rollback"
+              placeholder="Unknown if not designed yet"
+            ></textarea>
+          </label>
+          <label
+            >What would success look like?<textarea
+              spellcheck="false"
+              autocomplete="off"
+              id="own-success"
+              placeholder="A measurable outcome and comparison"
+            ></textarea>
+          </label>
+        </div>
+        <div class="own-actions">
+          <button id="build-own" type="button">Build my memo</button>
+          <button id="copy-own" type="button" disabled>Copy Markdown</button>
+          <button id="download-own" type="button" disabled>Download .md</button>
+          <button id="clear-own" type="button">Clear inputs</button
+          ><span id="own-status" role="status">Nothing generated yet.</span>
+        </div>
+        <textarea
+          spellcheck="false"
+          autocomplete="off"
+          id="own-export"
+          class="own-export"
+          readonly
+          aria-label="Your local Markdown decision memo"
+          placeholder="Your memo will appear here."
+        ></textarea>
+      </section>
+      <footer class="foot">
+        <span>Synthetic case · no third-party resources</span><span class="spacer"></span
+        ><a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/ai-pm/index.html">Read the Chinese original</a
+        ><a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/feedback/?project=P02&amp;lang=en">Tell us where you got stuck ↗</a>
+      </footer>
+    </main>
+  <script>const gates = { failure: false, owner: false, rollback: false };
+const labels = {
+  failure: "known failure reviewed",
+  owner: "named owner identified",
+  rollback: "rollback path described",
+};
+const note = document.querySelector("#export-note");
+const status = document.querySelector("#copy-status");
+function update() {
+  const picked = document.querySelector('input[name="direction"]:checked');
+  const measure = document.querySelector('input[name="measure"]:checked');
+  const open = Object.keys(gates)
+    .filter((k) => gates[k])
+    .map((k) => labels[k]);
+  const writeReview = picked?.id === "auto";
+  const ready = writeReview && open.length === 3;
+  const message = !picked
+    ? "CHOOSE A PILOT"
+    : !writeReview
+      ? "READ ONLY"
+      : ready
+        ? "REVIEW REQUIRED"
+        : "ON HOLD";
+  document.querySelector("#lock-status").textContent = message + " · " + open.length + "/3";
+  const badge = document.querySelector("#ticket-lock");
+  badge.setAttribute("data-open", String(ready));
+  badge.textContent = !picked ? "PILOT?" : !writeReview ? "DRAFT" : ready ? "REVIEW" : "HOLD";
+  document.querySelector("#copy-note").disabled = !picked;
+  status.textContent = "";
+  if (!picked) {
+    note.value = "Choose a pilot above to generate a review note.";
+    return;
+  }
+  let decision = picked?.id === "auto" ? "review autonomous ticket creation" : "test a read-only draft";
+  let follow = measure
+    ? measure.parentElement.querySelector('label[for="' + measure.id + '"]')?.textContent.trim()
+    : "not selected";
+  note.value =
+    "Decision: " +
+    decision +
+    ".\nSimulated checks: " +
+    (open.length ? open.join(", ") : "unknown") +
+    ".\nGate status: " +
+    (!writeReview
+      ? "read-only draft. Writing is out of scope regardless of the selected checks."
+      : ready
+        ? "all sample checks selected. A separate permission review is required. No write is authorized."
+        : "hold automatic writes. Unselected checks remain unknown.") +
+    "\nEvidence: J01–J06 show 4/6 meetings needed follow-up. J07–J08 show no owner assigned during the meeting and no faster review.\nFollow-up question: " +
+    follow +
+    "\nBoundary: synthetic, offline case; no Jira write, model call, or tracking.";
+}
+document.querySelectorAll(".switch").forEach((b) =>
+  b.addEventListener("click", () => {
+    const k = b.dataset.gate;
+    gates[k] = !gates[k];
+    b.setAttribute("aria-pressed", String(gates[k]));
+    update();
+  }),
+);
+document
+  .querySelectorAll('input[name="direction"],input[name="measure"]')
+  .forEach((i) => i.addEventListener("change", update));
+document.querySelector("#copy-note").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(note.value);
+    status.textContent = "Copied. The note includes the current gates and decision.";
+  } catch (e) {
+    note.focus();
+    note.select();
+    status.textContent = "Clipboard is unavailable here; the note is selected for manual copy.";
+  }
+});
+update();
+
+const ownValue = (id) => document.querySelector("#own-" + id).value.trim();
+let ownMarkdown = "";
+function buildOwnMemo() {
+  const scenario = document.querySelector("#own-scenario");
+  if (!scenario.value.trim()) {
+    document.querySelector("#own-status").textContent = "Add a workflow before building a memo.";
+    scenario.focus();
+    return;
+  }
+  const fields = [
+    ["scenario", "Scenario"],
+    ["failure", "Known failure or counterexample"],
+    ["owner", "Accountable role"],
+    ["rollback", "Stop or rollback plan"],
+    ["success", "Success measure"],
+  ];
+  const missing = fields.filter(([name]) => !ownValue(name)).map(([, label]) => label.toLowerCase());
+  const memo = [
+    "# AI automation decision memo",
+    "",
+    "Draft for human review. Entries below are unverified.",
+    "",
+  ];
+  for (const [field, label] of fields) {
+    const value = ownValue(field);
+    // Indented blocks keep Markdown links, embedded HTML and headings inert.
+    memo.push(
+      "## " + label,
+      "",
+      value
+        ? value
+            .split(/\r?\n/)
+            .map((line) => "    " + line)
+            .join("\n")
+        : "Unknown — collect evidence before making this claim.",
+      "",
+    );
+  }
+  memo.push(
+    "## Review recommendation",
+    "",
+    missing.length
+      ? "Hold automatic writes. Open questions — " + missing.join(", ") + "."
+      : "Verify each entry with the accountable team before considering a supervised pilot.",
+    "",
+    "Suggested next step — compare read-only drafts against a human baseline and rehearse a rollback.",
+    "",
+    "No permissions or approvals are granted by this memo.",
+  );
+  ownMarkdown = memo.join("\n");
+  document.querySelector("#own-export").value = ownMarkdown;
+  document.querySelector("#copy-own").disabled = false;
+  document.querySelector("#download-own").disabled = false;
+  document.querySelector("#own-status").textContent =
+    "Memo built locally. Blank fields remain explicitly unknown.";
+}
+document.querySelector("#build-own").addEventListener("click", buildOwnMemo);
+document.querySelector("#copy-own").addEventListener("click", async () => {
+  const target = document.querySelector("#own-export");
+  try {
+    await navigator.clipboard.writeText(target.value);
+    document.querySelector("#own-status").textContent = "Copied locally. Nothing was sent anywhere.";
+  } catch {
+    target.focus();
+    target.select();
+    document.querySelector("#own-status").textContent = "Markdown selected. Copy it manually.";
+  }
+});
+document.querySelector("#download-own").addEventListener("click", () => {
+  if (!ownMarkdown) return;
+  const blob = new Blob([ownMarkdown + "\n"], { type: "text/markdown" });
+  const a = document.createElement("a");
+  a.download = "ai-automation-decision-memo.md";
+  a.href = URL.createObjectURL(blob);
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  document.querySelector("#own-status").textContent = "Markdown download requested.";
+});
+document.querySelectorAll(".own-grid textarea").forEach((field) =>
+  field.addEventListener("input", () => {
+    if (!ownMarkdown && document.querySelector("#own-export").value === "") return;
+    ownMarkdown = "";
+    document.querySelector("#own-export").value = "";
+    document.querySelector("#copy-own").disabled = true;
+    document.querySelector("#download-own").disabled = true;
+    document.querySelector("#own-status").textContent =
+      "Inputs changed. Build the memo again to refresh the export.";
+  }),
+);
+
+document.querySelector("#clear-own").addEventListener("click", () => {
+  if (
+    Array.from(document.querySelectorAll(".own-grid textarea")).some((x) => x.value) &&
+    !confirm("Clear all inputs and the memo from this tab?")
+  )
+    return;
+  document.querySelectorAll(".own-grid textarea").forEach((field) => (field.value = ""));
+  ownMarkdown = "";
+  document.querySelector("#own-export").value = "";
+  document.querySelector("#copy-own").disabled = true;
+  document.querySelector("#download-own").disabled = true;
+  document.querySelector("#own-status").textContent = "Inputs cleared.";
+  document.querySelector("#own-scenario").focus();
+});
+</script></body>
+</html>

@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'sha256-dgy5qi/6jW3nNlTwjvPxKq6V6f5NXnnOqJDFDz9ENNU='; script-src 'sha256-UiN7N4yrCTKgd7Aqehx8zDXWve9zJcE0xB4+Z3sV2yU='; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'"
+    />
+    <title>Quote Check · Creator</title>
+    <meta
+      name="description"
+      content="Compare an original with an AI-edited draft. Find the first changed character and check a required quote locally."
+    />
+    <style>:root {
+  --paper: #f7f3ea;
+  --ink: #151515;
+  --blue: #1d4f80;
+  --dim: #686259;
+  --yellow: #efd95f;
+  --line: #d5cdbc;
+  --white: #fffdf8;
+  --ok: #236647;
+  --bad: #a63c2c;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font:
+    15px/1.55 Georgia,
+    serif;
+  background: var(--paper);
+}
+button,
+a,
+textarea,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  border: 1px solid #b9c6d2;
+  background: #eef2f4;
+  border-radius: 2px;
+  padding: 9px 13px;
+  font:
+    13px -apple-system,
+    sans-serif;
+}
+button:hover {
+  background: #e3e9ee;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:focus-visible,
+a:focus-visible,
+textarea:focus-visible,
+input:focus-visible {
+  outline: 3px solid #c43b2f88;
+  outline-offset: 2px;
+}
+.mast {
+  border-bottom: 1px solid var(--line);
+  background: #fbf8f1;
+}
+.nav {
+  max-width: 1220px;
+  margin: auto;
+  min-height: 62px;
+  padding: 11px 22px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-family: -apple-system, sans-serif;
+}
+.mark {
+  font:
+    700 20px Georgia,
+    serif;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+}
+.mark i {
+  width: 30px;
+  height: 30px;
+  background: var(--blue);
+  display: inline-block;
+  position: relative;
+}
+.mark i:after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 7px;
+  width: 14px;
+  height: 15px;
+  border: 2px solid var(--yellow);
+  border-radius: 50%;
+}
+.edition {
+  font:
+    11px ui-monospace,
+    monospace;
+  color: var(--dim);
+  letter-spacing: 0.14em;
+}
+.links {
+  margin-left: auto;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.links a {
+  color: var(--blue);
+  text-decoration: none;
+}
+.page {
+  max-width: 1220px;
+  margin: auto;
+  padding: 30px 22px 72px;
+}
+.headline {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  align-items: end;
+  border-bottom: 4px double var(--ink);
+  padding: 6px 0 18px;
+}
+.kicker,
+.label {
+  font:
+    11px ui-monospace,
+    monospace;
+  letter-spacing: 0.15em;
+  color: var(--blue);
+}
+.headline h1 {
+  font-size: clamp(37px, 5.4vw, 68px);
+  line-height: 0.98;
+  margin: 10px 0 0;
+  font-weight: normal;
+}
+.headline p {
+  max-width: 410px;
+  color: var(--dim);
+  margin: 0;
+}
+.tools {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  background: #f0eadc;
+  border-left: 3px solid var(--yellow);
+  padding: 13px 15px;
+  margin: 17px 0;
+  font:
+    13px/1.5 -apple-system,
+    sans-serif;
+}
+.tools strong {
+  color: var(--blue);
+  white-space: nowrap;
+}
+.desk,
+.lower {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.lower {
+  margin-top: 16px;
+  grid-template-columns: 1.08fr 0.92fr;
+}
+.panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 20px;
+  box-shadow: 0 8px 20px #251d1010;
+}
+.panelhead {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: start;
+  margin-bottom: 11px;
+}
+.panel h2 {
+  font-size: 22px;
+  font-weight: normal;
+  margin: 4px 0 0;
+}
+.subtle {
+  font-size: 12px;
+  padding: 7px 9px;
+}
+.mini-actions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: end;
+}
+.editor textarea {
+  display: block;
+  width: 100%;
+  height: 205px;
+  resize: vertical;
+  border: 1px solid #c8d3dc;
+  background: #fffefa;
+  padding: 13px 14px;
+  font:
+    16px/1.7 Georgia,
+    serif;
+}
+.editor textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #1d4f8018;
+}
+.count {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--dim);
+  font:
+    12px ui-monospace,
+    monospace;
+  margin-top: 8px;
+}
+.textbtn {
+  border: 0;
+  padding: 3px;
+  color: var(--blue);
+  background: transparent;
+  font-size: 12px;
+}
+.textbtn:hover {
+  background: #edf2f6;
+}
+.tag,
+.badge {
+  font:
+    11px ui-monospace,
+    monospace;
+  padding: 4px 7px;
+  border: 1px solid #b7c8d6;
+  color: var(--blue);
+  background: #edf2f6;
+}
+.rules textarea {
+  display: block;
+  width: 100%;
+  min-height: 88px;
+  resize: vertical;
+  border: 1px solid #c8d3dc;
+  background: #fffefa;
+  padding: 12px;
+  font:
+    15px/1.6 Georgia,
+    serif;
+}
+.hint {
+  font:
+    13px/1.5 -apple-system,
+    sans-serif;
+  color: var(--dim);
+  margin: 8px 0 13px;
+}
+.toggle {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font:
+    13px/1.5 -apple-system,
+    sans-serif;
+  color: var(--ink);
+  cursor: pointer;
+}
+.toggle input {
+  margin-top: 4px;
+  accent-color: var(--blue);
+}
+.toggle span {
+  color: var(--dim);
+}
+.actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.primary {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+.result {
+  min-height: 260px;
+}
+.badge {
+  border-radius: 2px;
+}
+.badge.ok {
+  color: var(--ok);
+  border-color: #a9cbb8;
+  background: #e9f3eb;
+}
+.badge.bad {
+  color: var(--bad);
+  border-color: #e4b9ae;
+  background: #fff0eb;
+}
+.summary {
+  font:
+    14px/1.55 -apple-system,
+    sans-serif;
+  margin: 5px 0 13px;
+  color: var(--dim);
+}
+.diff {
+  border: 1px solid var(--line);
+  background: #f5f1e8;
+  padding: 13px;
+  min-height: 78px;
+  font:
+    13px/1.6 ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.diff .placeholder {
+  color: #8d877c;
+}
+.diff strong {
+  font-family: -apple-system, sans-serif;
+  color: var(--blue);
+}
+.diff mark {
+  background: var(--yellow);
+  color: var(--ink);
+  padding: 1px 3px;
+}
+.diff .found {
+  background: #f4d5ca;
+}
+.rulebox {
+  margin-top: 14px;
+  background: #eef2f4;
+  padding: 11px 13px;
+  font:
+    12px/1.55 -apple-system,
+    sans-serif;
+}
+.rulebox ul {
+  margin: 5px 0 0;
+  padding-left: 18px;
+  color: var(--dim);
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: 26px;
+  font:
+    13px -apple-system,
+    sans-serif;
+  color: var(--dim);
+}
+.footer a {
+  color: var(--blue);
+  font-weight: 650;
+  text-decoration: none;
+}
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  background: #203e55;
+  color: #fff;
+  padding: 10px 15px;
+  border-radius: 2px;
+  font:
+    13px -apple-system,
+    sans-serif;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+#toast.show {
+  opacity: 1;
+}
+@media (max-width: 780px) {
+  .nav {
+    padding-inline: 15px;
+  }
+  .edition {
+    display: none;
+  }
+  .page {
+    padding: 22px 14px 55px;
+  }
+  .headline {
+    display: block;
+  }
+  .headline p {
+    margin-top: 16px;
+  }
+  .tools {
+    display: block;
+  }
+  .tools span {
+    display: block;
+    margin-top: 4px;
+  }
+  .desk,
+  .lower {
+    grid-template-columns: 1fr;
+  }
+  .lower {
+    margin-top: 12px;
+  }
+  .panel {
+    padding: 16px;
+  }
+  .editor textarea {
+    height: 185px;
+  }
+  .mini-actions {
+    justify-content: start;
+  }
+  .footer {
+    display: block;
+  }
+  .footer a {
+    display: inline-block;
+    margin-top: 9px;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+.tools {
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.tools span {
+  flex: 1;
+  min-width: 190px;
+}
+.tools button,
+.actions button {
+  font-size: 14px;
+  padding: 11px 16px;
+  font-weight: 550;
+}
+.tools button.primary {
+  background: #1d4f80;
+  color: #fff;
+}
+.tools button.primary:hover {
+  background: #123758;
+}
+#quoteStatus {
+  line-height: 1.45;
+  color: #255477;
+  font: 600 14px/1.5 system-ui;
+}
+#quoteStatus.missing {
+  color: #a63c2c;
+}
+.panel textarea {
+  font-size: 16px;
+}
+.panel textarea:focus {
+  outline: 2px solid #1d4f80;
+  outline-offset: 2px;
+}
+.diff mark {
+  border-bottom: 2px solid #b97c09;
+}
+.diff mark.found {
+  border-bottom: 2px solid #9d311e;
+}
+.diff div {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.diff div + div {
+  margin-top: 8px;
+}
+#runAudit {
+  background: #1d4f80;
+  color: white;
+}
+#runAudit:hover {
+  background: #143965;
+}
+#copyResult:disabled {
+  opacity: 0.53;
+}
+.panel {
+  min-width: 0;
+}
+.result {
+  scroll-margin-top: 15px;
+}
+@media (max-width: 700px) {
+  .tools {
+    display: flex;
+    gap: 7px 12px;
+  }
+  .tools span {
+    flex-basis: 100%;
+    margin: 0;
+  }
+  .tools button {
+    padding: 10px 13px;
+  }
+  .headline h1 {
+    font-size: clamp(35px, 10.7vw, 48px);
+  }
+  .panelhead {
+    flex-wrap: wrap;
+  }
+  .panel {
+    padding: 15px;
+  }
+  .subtle {
+    min-height: 40px;
+  }
+  .editor textarea {
+    height: 155px;
+  }
+  .count {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 540px) {
+  .nav {
+    padding: 10px 14px;
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .nav .links {
+    gap: 11px;
+  }
+  .nav .links a:first-child {
+    display: none;
+  }
+  .page {
+    padding-top: 16px;
+  }
+  .headline p {
+    margin-top: 10px;
+  }
+  .tools {
+    padding: 10px 12px;
+  }
+  .tools span {
+    margin-top: 0;
+  }
+}
+</style>
+  </head>
+  <body>
+    <header class="mast">
+      <nav class="nav">
+        <a target="_blank" rel="noopener noreferrer" class="mark" href="https://shizhen-yi.github.io/shizhen-yi/en/"><i aria-hidden="true"></i> Creator</a
+        ><span class="edition">COPY DESK · QUOTE CHECK</span>
+        <div class="links">
+          <a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/en/">All projects</a><a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/creator/app.html" lang="zh-CN">中文</a
+          ><a
+            href="https://github.com/shizhen-yi/wechat-official-account-creator"
+            target="_blank"
+            rel="noopener"
+            >GitHub ↗</a
+          ><a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/feedback/?project=P03&amp;lang=en">Feedback</a>
+        </div>
+      </nav>
+    </header>
+    <main class="page">
+      <section class="headline">
+        <div>
+          <div class="kicker">CREATOR　/　PROOF DESK</div>
+          <h1>Did the edit<br />change the quote?</h1>
+        </div>
+        <p>
+          Compare two versions and see the first changed character. You can also check whether a quote still
+          appears in the draft.
+        </p>
+      </section>
+      <div class="tools">
+        <strong id="mode">Fictional sample</strong
+        ><span>Text is compared in this tab. No uploads or model calls.</span
+        ><button id="useOwn" class="primary">Use my own text</button
+        ><button id="clearAll" hidden>Clear all</button><button id="loadSample" hidden>Reload sample</button>
+      </div>
+      <section class="desk">
+        <article class="panel editor">
+          <div class="panelhead">
+            <div>
+              <span class="label">SOURCE / original words</span>
+              <h2>Original</h2>
+            </div>
+          </div>
+          <textarea
+            id="source"
+            aria-label="Original source text"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+          ></textarea>
+          <div class="count">
+            <span id="sourceCount">0 characters</span><button id="clearSource" class="textbtn">Clear</button>
+          </div>
+        </article>
+        <article class="panel editor">
+          <div class="panelhead">
+            <div>
+              <span class="label">DRAFT / edited words</span>
+              <h2>Draft</h2>
+            </div>
+            <div class="mini-actions">
+              <button id="deleteHis" class="subtle">Remove “his”</button
+              ><button id="restoreHis" class="subtle" disabled>Restore “his”</button>
+            </div>
+          </div>
+          <textarea
+            id="article"
+            aria-label="Edited draft text"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+          ></textarea>
+          <div class="count">
+            <span id="draftCount">0 characters</span><button id="clearDraft" class="textbtn">Clear</button>
+          </div>
+        </article>
+      </section>
+      <section class="lower">
+        <article class="panel rules">
+          <div class="panelhead">
+            <div>
+              <span class="label">OPTIONAL RULE</span>
+              <h2>Must-keep quote</h2>
+            </div>
+            <span id="policy" class="tag">Exact text</span>
+          </div>
+          <textarea
+            id="quote"
+            aria-label="Required exact quote"
+            placeholder="Paste a sentence that must remain exactly…"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+          ></textarea>
+          <p class="hint">
+            Enter the exact wording to locate in the draft. A preserved phrase can still be misleading in
+            context.
+          </p>
+          <label class="toggle"
+            ><input id="ignoreWhitespace" type="checkbox" /> Treat runs of whitespace as one space
+            <span>(use only when layout changed)</span></label
+          >
+          <div class="actions">
+            <button id="runAudit" class="primary">Compare texts</button
+            ><button id="copyResult">Copy result</button>
+          </div>
+        </article>
+        <aside class="panel result" aria-live="polite">
+          <div class="panelhead">
+            <div>
+              <span class="label">PROOF DESK</span>
+              <h2 id="resultTitle">Ready to compare</h2>
+            </div>
+            <span id="resultBadge" class="badge neutral">NOT RUN</span>
+          </div>
+          <p id="resultSummary" class="summary">Paste or load a sample, then run the check.</p>
+          <p id="quoteStatus" hidden></p>
+          <div id="diff" class="diff">
+            <span class="placeholder">The first difference will appear here.</span>
+          </div>
+          <div class="rulebox">
+            <strong>Rules</strong>
+            <ul>
+              <li>CRLF and LF line endings count as the same.</li>
+              <li>All other characters, including spaces and punctuation, count by default.</li>
+              <li>
+                The optional whitespace rule treats each run of spaces, tabs or line breaks as one space.
+              </li>
+              <li>Review meaning and attribution separately. Positions count Unicode code points.</li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+      <footer class="footer">
+        <span>What did the checker miss? Share a made-up example.</span
+        ><a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/feedback/?project=P03&amp;lang=en">Send feedback →</a>
+      </footer>
+    </main>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>"use strict";
+const SAMPLE = `When the little train rang, I was kneeling beside a river only as wide as a finger. He had drawn it in the sand with a twig.
+
+We were meant to ride the train. I bought two tickets and chose the window seat. He noticed a white stone by the path.
+
+I wanted to wait for his stone to cross the river.
+
+The last stone was large. He asked me to lift the leaf with him, from both sides.`;
+const QUOTE = "I wanted to wait for his stone to cross the river.";
+const $ = (id) => document.getElementById(id);
+const source = $("source"),
+  draft = $("article"),
+  quote = $("quote");
+const fold = $("ignoreWhitespace"),
+  fields = [source, draft, quote];
+let sample = true,
+  lastResult = "";
+function count() {
+  for (const [id, field] of [
+    ["sourceCount", source],
+    ["draftCount", draft],
+  ]) {
+    const n = Array.from(field.value).length;
+    $(id).textContent = n.toLocaleString() + (n === 1 ? " character" : " characters");
+  }
+}
+function normalize(s) {
+  return fold.checked ? s.replace(/\s+/gu, " ") : s;
+}
+// Return the physical line and Unicode code-point column, including after collapsed whitespace.
+function position(raw, wanted) {
+  let line = 1,
+    column = 1,
+    priorSpace = false,
+    offset = 0;
+  for (const ch of raw) {
+    const space = fold.checked && /\s/u.test(ch);
+    if (!space || !priorSpace) {
+      if (offset === wanted) break;
+      offset++;
+    }
+    if (ch === "\n") {
+      line++;
+      column = 1;
+    } else column++;
+    priorSpace = space;
+  }
+  return "line " + line + ", column " + column;
+}
+function shown(ch) {
+  if (ch === undefined) return "∅ end";
+  return { " ": "␣", "\n": "↵", "\t": "⇥" }[ch] || ch;
+}
+function excerpt(label, raw, chars, i, cls) {
+  const row = document.createElement("div"),
+    heading = document.createElement("strong"),
+    m = document.createElement("mark");
+  heading.textContent = label + " · " + position(raw, i);
+  m.className = cls;
+  m.textContent = shown(chars[i]);
+  row.append(
+    heading,
+    document.createElement("br"),
+    chars.slice(Math.max(0, i - 23), i).join(""),
+    m,
+    chars.slice(i + 1, i + 25).join(""),
+  );
+  return row;
+}
+function display(state, title, summary) {
+  $("resultBadge").className = "badge " + (state === "PASS" ? "ok" : state === "NOT RUN" ? "neutral" : "bad");
+  $("resultBadge").textContent = state;
+  $("resultTitle").textContent = title;
+  $("resultSummary").textContent = summary;
+  $("copyResult").disabled = state === "NOT RUN";
+  lastResult =
+    state === "NOT RUN"
+      ? ""
+      : [state + " · " + title, summary, $("quoteStatus").hidden ? "" : $("quoteStatus").textContent]
+          .filter(Boolean)
+          .join("\n");
+}
+function invalidate() {
+  $("diff").replaceChildren();
+  $("quoteStatus").hidden = true;
+  $("quoteStatus").textContent = "";
+  display("NOT RUN", "Ready to compare", "Check both versions to locate the first change.");
+  $("copyResult").textContent = "Copy result";
+  $("toast").classList.remove("show");
+}
+function check() {
+  invalidate();
+  const s = source.value,
+    d = draft.value;
+  if (!s.trim() || !d.trim()) {
+    const label = s.trim() ? "Draft" : "Original";
+    display("BLOCKED", label + " is empty", "Enter text in both fields before comparing.");
+    return;
+  }
+  const a = normalize(s),
+    b = normalize(d),
+    q = normalize(quote.value);
+  const required = !!q.trim(),
+    found = !required || b.includes(q);
+  const rule = fold.checked ? "Whitespace runs count as one space." : "Spaces and punctuation count.";
+  if (required) {
+    $("quoteStatus").hidden = false;
+    $("quoteStatus").classList.toggle("missing", !found);
+    $("quoteStatus").textContent = found
+      ? "Required quote found in draft."
+      : "Required quote missing from draft.";
+  }
+  if (a === b) {
+    if (!found) display("REVIEW", "Required quote missing", "Both versions match each other. " + rule);
+    else
+      display(
+        "PASS",
+        fold.checked ? "Match after whitespace normalization" : "Exact match",
+        "The two versions match. " + rule,
+      );
+    return;
+  }
+  const left = Array.from(a),
+    right = Array.from(b);
+  let i = 0;
+  while (i < left.length && i < right.length && left[i] === right[i]) i++;
+  $("diff").replaceChildren(excerpt("Original", s, left, i, ""), excerpt("Draft", d, right, i, "found"));
+  display(
+    "REVIEW",
+    "First difference found",
+    "Original at " + position(s, i) + ". Draft at " + position(d, i) + ". " + rule,
+  );
+}
+function personal() {
+  if (sample) {
+    if (quote.value === QUOTE) quote.value = "";
+  }
+  sample = false;
+  $("mode").textContent = "Your text";
+  $("deleteHis").disabled = $("restoreHis").disabled = true;
+  $("useOwn").hidden = true;
+  $("loadSample").hidden = $("clearAll").hidden = false;
+  invalidate();
+  count();
+}
+function restoreSample() {
+  if (!sample && fields.some((el) => el.value) && !confirm("Replace your text with the fictional sample?"))
+    return;
+  sample = true;
+  source.value = draft.value = SAMPLE;
+  quote.value = QUOTE;
+  $("mode").textContent = "Fictional sample";
+  $("deleteHis").disabled = false;
+  $("restoreHis").disabled = true;
+  $("useOwn").hidden = false;
+  $("loadSample").hidden = $("clearAll").hidden = true;
+  fold.checked = false;
+  if ($("policy")) $("policy").textContent = "Exact text";
+  count();
+  check();
+}
+function clearAll() {
+  if (!sample && fields.some((el) => el.value) && !confirm("Clear both versions, the quote and the result?"))
+    return;
+  for (const el of fields) el.value = "";
+  fold.checked = false;
+  if ($("policy")) $("policy").textContent = "Exact text";
+  personal();
+  source.focus();
+}
+$("useOwn").onclick = $("clearAll").onclick = clearAll;
+$("loadSample").onclick = restoreSample;
+if ($("reset")) $("reset").onclick = restoreSample;
+$("clearSource").onclick = () => {
+  source.value = "";
+  personal();
+  source.focus();
+};
+$("clearDraft").onclick = () => {
+  draft.value = "";
+  personal();
+  draft.focus();
+};
+fields.forEach((el) => el.addEventListener("input", personal));
+$("deleteHis").onclick = () => {
+  if (!sample) return;
+  draft.value = SAMPLE.replace("his stone", "stone");
+  $("deleteHis").disabled = true;
+  $("restoreHis").disabled = false;
+  count();
+  check();
+};
+$("restoreHis").onclick = () => {
+  if (sample) restoreSample();
+};
+$("runAudit").onclick = () => {
+  check();
+  if (innerWidth < 820) document.querySelector(".result").scrollIntoView({ block: "nearest" });
+};
+fold.onchange = () => {
+  if ($("policy")) $("policy").textContent = fold.checked ? "Spaces folded" : "Exact text";
+  if (lastResult) check();
+};
+$("copyResult").onclick = async () => {
+  if (!lastResult) return;
+  try {
+    await navigator.clipboard.writeText(lastResult);
+    $("copyResult").textContent = "Copied";
+  } catch {
+    const text = document.createElement("textarea");
+    text.readOnly = true;
+    text.value = lastResult;
+    text.setAttribute("aria-label", "Result to copy manually");
+    $("diff").append(text);
+    text.select();
+  }
+};
+restoreSample();
+</script></body>
+<!--
+MIT License
+
+Copyright (c) 2026 WeChat Official Account Creator contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+</html>

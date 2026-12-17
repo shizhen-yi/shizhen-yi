@@ -15,7 +15,7 @@
   <body>
     <header class="rail">
       <a class="back" href="../">← <span data-i18n="back">Back to gallery</span></a
-      ><span class="wordmark">ZACK SHI / FIELD NOTES 08</span
+      ><span class="wordmark">ZACK SHI / FIELD NOTES</span
       ><button id="lang" class="text-button" type="button">中文</button>
     </header>
     <main>
@@ -42,19 +42,24 @@
         </section>
         <label class="question"
           ><span data-i18n="question">What were you trying to do?</span
-          ><input id="task" maxlength="160" required /></label
-        ><label class="question"
+          ><input id="task" maxlength="160" required
+        /></label>
+        <div id="suggestions" role="group" aria-label="Suggested tasks"></div>
+        <label class="question"
           ><span data-i18n="result">In one sentence, what did you do and what happened?</span
           ><textarea id="result" maxlength="600" rows="4" required></textarea>
         </label>
-        <fieldset>
-          <legend data-i18n="statusLegend">OPTIONAL SIGNAL</legend>
-          <div class="chips" id="status-chips"></div>
-        </fieldset>
-        <fieldset>
-          <legend data-i18n="reuseLegend">WOULD YOU TRY IT AGAIN?</legend>
-          <div class="chips" id="reuse-chips"></div>
-        </fieldset>
+        <details class="optional">
+          <summary data-i18n="optional">Add an outcome or a reason to return (optional)</summary>
+          <fieldset>
+            <legend data-i18n="statusLegend">OPTIONAL SIGNAL</legend>
+            <div class="chips" id="status-chips"></div>
+          </fieldset>
+          <fieldset>
+            <legend data-i18n="reuseLegend">WOULD YOU TRY IT AGAIN?</legend>
+            <div class="chips" id="reuse-chips"></div>
+          </fieldset>
+        </details>
         <aside class="notice">
           <strong data-i18n="privacyTitle">Leave out private details.</strong>
           <p data-i18n="privacy">
@@ -79,6 +84,7 @@
             <button id="copy" class="secondary" type="button" data-i18n="copy">Copy note</button
             ><button id="github" class="primary" type="button" data-i18n="github">Open GitHub draft</button>
           </div>
+          <p id="copy-result" role="status"></p>
           <p class="micro" data-i18n="githubNote">
             After confirmation the text is sent to GitHub as a draft. Review it there before posting.
           </p>

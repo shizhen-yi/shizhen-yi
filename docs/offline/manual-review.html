@@ -1,0 +1,195 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-k+a7I+i6klHlPWlvUMp1/CedWY2N0MiGYQ5jawsNfK0='; script-src 'sha256-bX0p+mzO6UMQJOASoc0qp/cDRps/qiGHCtOuOasg0Sw='; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
+<title>Would you print “adapter included”? · Manual Studio</title><meta name="description" content="A hands-on AI product case. Compare a draft to a second source, then decide whether a fictional speaker manual is ready for sign-off.">
+<link rel="alternate" hreflang="en" href="https://shizhen-yi.github.io/shizhen-yi/manual-studio/index.html"><link rel="alternate" hreflang="zh-CN" href="https://shizhen-yi.github.io/shizhen-yi/manual-studio/zh.html">
+<meta property="og:title" content="Would you print “adapter included”?"><meta property="og:description" content="A hands-on AI product case. Compare a draft to a second source, then decide whether a fictional speaker manual is ready for sign-off.">
+<meta property="og:url" content="https://shizhen-yi.github.io/shizhen-yi/manual-studio/index.html"><meta property="og:type" content="website">
+<meta property="og:image" content="https://shizhen-yi.github.io/shizhen-yi/manual-studio/cover.png"><meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}
+:root{--ink:#103e36;--secondary:#46615a;--paper:#f7f6ee;--rule:#cfdbd1;--lime:#d6ef9d;--rust:#9d411f;--serif:Georgia,'Songti SC',serif;background:var(--paper);color:var(--ink);font:17px/1.62 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;scroll-behavior:smooth}
+body,h1,h2,h3,p,figure,blockquote{margin:0}body{overflow-wrap:anywhere}
+a,button{color:inherit;text-underline-offset:4px}a:hover{color:var(--rust)}button{cursor:pointer;font:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid #c06626;outline-offset:4px}
+.wrap{width:min(1200px,91%);margin:auto}
+header,footer,nav,.row,.buttons,.stamp,.brand,.stat{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+header,footer,.row,.stamp{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid var(--rule);gap:12px}
+.brand{font-size:22px;letter-spacing:-1px;text-decoration:none;font-weight:740;gap:10px}
+.brand i{background:var(--ink);color:var(--lime);width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:23px/1 Georgia,serif}
+nav,footer,.more{font-size:15px}nav a{text-decoration:none;font-weight:550}
+label,.kicker,small,.badge,.ref,.stamp{font:600 12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:1px}
+.kicker,.ref{color:#2a6859;text-transform:uppercase}.kicker:before{content:'';display:inline-block;width:9px;height:9px;margin-right:10px;background:#ce6235;border-radius:50%}
+.intro{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:5%;padding:clamp(43px,5vw,74px) 0}
+h1,h2,.big{font-family:var(--serif);font-weight:400;letter-spacing:-.045em;line-height:1.07;text-wrap:balance}
+:lang(zh-CN) h1,:lang(zh-CN) h2{letter-spacing:-.025em;line-height:1.32;font-weight:650}
+h1{font-size:clamp(46px,5.3vw,78px);margin:22px 0 24px}
+h1 em{color:#176653}h2{font-size:clamp(33px,3.4vw,51px);margin:12px 0 19px}
+.intro p,.wide p,.card>p,.paired p{color:var(--secondary);max-width:55ch}.intro p{font-size:19px;max-width:43ch}
+.buttons{gap:16px;margin:26px 0 13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border-radius:10px;font-size:16px;line-height:1.45;font-weight:620;padding:13px 19px;background:var(--ink);color:white;border:1px solid transparent}
+.btn:hover{background:#276654;color:white}.outline{background:transparent;border-color:#7e9687;color:var(--ink)}
+.quiet{font-size:14px;color:var(--secondary)}
+.panel{background:#103e36;color:#fffef2;border-radius:22px;padding:28px;box-shadow:0 16px 36px #14392f12}
+.stamp{color:#cae1d6;gap:5px}.stamp span{border:1px solid #457064;padding:4px 8px;border-radius:5px}
+.device{display:flex;justify-content:space-between;align-items:center;margin:7px 0 10px}
+.device img{display:block;width:42%;max-height:145px}
+.device strong{display:block;font:400 clamp(26px,2.6vw,39px)/1.2 var(--serif);letter-spacing:-1px;margin:5px 0 9px}
+.device small{color:#c4dbd3;font-size:11px}
+.sheet{background:#fcfcf6;color:var(--ink);border-radius:12px;padding:9px 21px 17px}
+.line{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:1px solid var(--rule);padding:13px 0;font-size:16px}
+.line span{color:var(--secondary);font-size:14px}.line b{text-align:right;font-weight:620}
+.sheet .row{font-size:14px;margin-top:13px;gap:6px}
+.badge{color:#27573b;background:#e4f2ce;border-radius:5px;padding:4px 7px;letter-spacing:0}
+.choice{display:flex;gap:10px;margin-top:20px}.choice button{flex:1;border-color:#95b0a7;font-size:15px;padding:12px;color:white;background:transparent}
+.choice button:hover,.choice button[aria-pressed=true],.panel .choice button:last-child[aria-pressed=true]{color:#14342c;background:var(--lime);border-color:var(--lime)}
+.choice button:last-child{background:#e5efce;color:var(--ink)}
+.answer{margin-top:18px;border-top:1px solid #467068;padding-top:16px;font-size:16px}
+.answer q{display:block;font:italic 21px/1.42 var(--serif);color:#fbd4a1;margin-bottom:10px}.answer a{display:inline-block;color:var(--lime);margin-top:11px}
+.band{border-top:1px solid var(--rule);padding:47px 0}
+.paired,.wide,.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.wide{grid-template-columns: .92fr 1.08fr;gap:5%;align-items:center}
+.wide video{background:var(--ink);display:block;width:100%;aspect-ratio:16/9;border-radius:14px}
+.paired article{padding:28px;border:1px solid var(--rule);background:#fffefa;border-radius:16px}.paired h3{font-size:24px;line-height:1.25;letter-spacing:-.5px;margin:10px 0 12px}
+.grid{padding:22px 0 8px}.stat{gap:14px;flex-wrap:nowrap}.big{font-size:52px}.stat span{font-size:15px;color:var(--secondary)}
+.links{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:20px;font-size:15px;font-weight:600}
+.callout{background:#e5edd6;padding:28px 32px;display:flex;gap:24px;align-items:center;justify-content:space-between;border-radius:15px}
+.callout h2{font-size:30px;margin:8px 0}.callout .btn{flex:none}
+footer{margin-top:46px;border-top:1px solid var(--rule);padding:22px 0 42px;color:var(--secondary)}
+.story{max-width:745px;margin:65px auto 36px}.story h1{font-size:clamp(41px,4.7vw,67px)}.story h2{font-size:clamp(28px,3vw,40px);margin:49px 0 18px}
+.story p,.story blockquote{font:21px/1.67 var(--serif);color:#213d36;margin:22px 0}
+.story:lang(zh-CN) p{font:18px/1.98 -apple-system,'PingFang SC',sans-serif}
+.story .by{font:15px/1.5 -apple-system,sans-serif;color:#557169;margin:15px 0 35px}
+.story blockquote{padding:7px 0 7px 23px;border-left:3px solid #d87540;color:var(--rust);font-style:italic}
+@media(max-width:900px){
+ .intro,.wide{grid-template-columns:1fr;gap:28px}.intro{padding:34px 0}.intro p{max-width:60ch}.device img{max-height:132px}.panel{padding:23px}.paired{gap:13px}.paired article{padding:20px}.band{padding:34px 0}.story{margin-top:36px}
+}
+@media(max-width:620px){
+ header,footer{padding:17px 0}nav{gap:13px;font-size:14px}header .brand{font-size:19px}.brand i{width:28px;height:28px;font-size:18px}
+ .intro{padding:27px 0}.kicker,.ref,.stamp{font-size:11px}.intro h1{margin:13px 0 16px;font-size:clamp(39px,10.5vw,54px)}.intro p{font-size:17px}
+ .btn{font-size:15px;padding:11px 13px}.buttons{gap:14px;margin-top:20px}.panel{padding:16px;border-radius:16px}
+ .sheet{padding:5px 13px 13px}.line{font-size:14px;flex-wrap:wrap;gap:4px}.line span{font-size:13px}.sheet .row{font-size:13px}.device img{width:37%}.device strong{font-size:25px}
+ .panel{display:flex;flex-direction:column}.panel .stamp{order:1}.panel .choice-label{order:2}.panel .choice{order:3}.panel .device{order:4}.panel .sheet{order:5}.panel .answer{order:6}
+ .choice{gap:8px;margin-top:14px}.choice button{font-size:14px;padding:10px 6px}.paired{grid-template-columns:1fr}
+ .callout{display:block;padding:21px}.callout .btn{margin-top:14px}.grid{gap:12px}.stat{display:block}.big{display:block;font-size:42px}.story p{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+
+/* Acoustic service manual */
+:root{--paper:#e9e8e3;--ink:#1e2022;--secondary:#525350;--rule:#bdbcb4;--rust:#a73909;--lime:#ffad81;--serif:"Helvetica Neue",Arial,"PingFang SC",sans-serif}
+header{border-bottom:2px solid var(--ink)}
+.brand i,.btn,.sheet,.panel,.stamp span,.badge,.callout,.paired article,.wide video{border-radius:2px}
+.brand i{background:#d5430d;color:white;font-family:Arial}
+.kicker,.ref{color:#3e4142}.kicker:before{background:#d9480f;border-radius:0;width:24px;height:10px}
+.intro{position:relative}.intro:after{content:"";width:100%;height:8px;position:absolute;bottom:0;left:0;background:repeating-linear-gradient(90deg,#767876 0 1px,transparent 1px 13px)}
+h1,h2,.big{font-weight:680}h1 em{font-style:normal;color:#b33709}
+h1{font-size:clamp(42px,4.9vw,73px)}.intro h1:lang(zh-CN){line-height:1.24}
+.panel{background:#252728;box-shadow:none;position:relative;border-top:6px solid #e5541c}
+.stamp,.device small{color:#e2e1da}.stamp span,.answer{border-color:#777875}.device strong{font-weight:600}
+.device{background:radial-gradient(#ffffff25 .7px,transparent .8px) 0 0/9px 9px}
+.device img{height:auto;max-height:158px}.badge{color:#2f4b18;background:#dee7cd}
+.choice button{border-color:#9a9a95}.choice button:last-child{background:#ecebe6}
+.choice button:hover,.choice button[aria-pressed=true],.panel .choice button:last-child[aria-pressed=true]{color:#181818;background:#ffad81}
+.btn:not(.outline):hover{background:#ab3408}.outline{border-color:#7f817b}
+.paired article{background:#f9f9f7;border-top:3px solid #202323}.callout{background:#d6d5ce;border-left:5px solid #d9480f}
+.story p,.story blockquote{font-family:Georgia,'Songti SC',serif;color:#282b2b}.story .by{color:#505352}
+.task-slip{margin-top:22px;border-left:5px solid #d9480f;background:#d6d5ce;padding:14px 16px;display:grid;gap:4px;max-width:570px}.task-slip b,.choice-label,.review-head{font:600 12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:1px}.task-slip span{font:700 18px/1.3 Georgia,serif}.task-slip small,.choice-label small{color:var(--secondary)}.choice-label{display:grid;gap:4px;margin-top:22px;color:#3e4142}.choice-label small{font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:0}.review{margin-top:18px;padding-top:16px;border-top:1px solid #777875}.review-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#d6ef9d}.review-head small{color:#c4dbd3}.review pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f3ec;color:#202322;padding:12px;margin:11px 0;font:12px/1.55 ui-monospace,Menlo,monospace}.review-actions{display:flex;gap:8px;flex-wrap:wrap}.review-actions button{border:1px solid #95b0a7;background:transparent;color:#fff;padding:8px 11px}.review-actions button:hover{background:#ffad81;color:#181818}.review-status{display:block;color:#d6ef9d;margin-top:8px}
+
+h1 em:lang(zh-CN){white-space:nowrap!important}.intro h1:lang(zh-CN){font-size:clamp(32px,4.24vw,66px);text-wrap:pretty}
+
+.panel .choice-label,.panel .choice-label small{color:#edeae3}
+.panel .choice-label small{color:#cecfcf}.choice-label,.answer{scroll-margin-top:18px}
+.stop-sign{display:inline-block;color:#271709;background:#ffad81;padding:6px 10px;font:700 12px/1.4 ui-monospace,monospace;margin-bottom:8px}
+.panel .choice button.btn:hover{background:#ffd0b6;color:#1c1d1d}
+.panel .choice button.btn[aria-pressed=true]{background:#ffae7c;border-color:#ffae7c;color:#171818}
+#review-record{max-height:275px;overflow:auto;overscroll-behavior:contain;white-space:pre-wrap;overflow-wrap:anywhere}
+.review{min-width:0}.panel{min-width:0}.review-actions button{min-height:44px}.review-actions button:hover{color:#252728;background:#fff}
+@media(min-width:901px){.intro:has(.review) {align-items:start}.intro:has(.review)>div:first-child{padding-top:28px}}
+@media(max-width:600px){.intro:has(.review) .task-slip{display:none}.intro:has(.review) .panel .answer{order:4}.intro:has(.review) .panel .device{order:1}.intro:has(.review) .panel .sheet{order:1}.intro:has(.review) .device img{max-height:76px}.intro:has(.review) .device{margin:12px 0}.intro:has(.review) .panel .choice-label{margin:11px 0 0}.intro:has(.review) .buttons{margin-top:13px}}
+@media(max-width:620px){
+.intro:has(.review){padding-top:18px;gap:14px}
+.intro:has(.review) .quiet{display:none}
+.intro:has(.review) .choice-label small{display:none}
+.intro:has(.review) .buttons{margin-top:10px}
+.intro:has(.review) .device{margin:5px 0}
+.intro:has(.review) .panel{padding:14px}
+}
+</style></head><body><div class="wrap">
+<header><a target="_blank" rel="noopener noreferrer" class="brand" href="https://shizhen-yi.github.io/shizhen-yi/manual-studio/index.html"><i aria-hidden="true">✓</i>Manual Studio</a>
+<nav><a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/en/#manual-studio">All projects</a><a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/manual-studio/zh.html" lang="zh-CN">中文</a><a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/manual-studio/retro-en.html">Field notes</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/shizhen-yi/manual-studio">GitHub ↗</a><a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/feedback/?project=P04%2BP05&amp;lang=en">Feedback</a></nav></header>
+<main>
+<section class="intro">
+<div><div class="kicker">AI product case  /  Documentation</div>
+<h1>Would you print <em>“adapter included”?</em></h1>
+<p>The draft matches the product spec, word for word. You have one last chance to check what ships in the box.</p>
+<div class="task-slip"><b>REVIEW BRIEF　/　PACK-R1</b><span>Choose a path on the packing slip.</span><small>Take a review record back to your editor.</small></div>
+<div class="buttons"><a class="btn" href="#check">Review the claim →</a><a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/manual-studio/studio.html#en-case">Open full editor</a></div>
+<div class="quiet">Fictional speaker · No account needed</div></div>
+<div class="panel"><div class="stamp"><span>PACK-R1</span> B5　/　BOX CONTENTS</div>
+<div class="device"><div><small>FICTIONAL SPEAKER</small><strong>Luma Dock</strong></div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODIgMTk2IiBmaWxsPSJub25lIj4KPGRlZnM+PHBhdHRlcm4gaWQ9ImRvdHMiIHdpZHRoPSI1IiBoZWlnaHQ9IjUiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIuOCIgZmlsbD0iI2Y0ZWVkOCIgb3BhY2l0eT0iLjM4Ii8+PC9wYXR0ZXJuPgo8ZyBpZD0idW5pdCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZmlsbD0iIzI0MjQyNCIgc3Ryb2tlPSIjZjhmM2RiIiBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTAgMTggMzIgMCAxMTEgMTAgMTExIDE0MCA3OSAxNTkgMCAxNDhaIi8+PHBhdGggZmlsbD0iIzY5NmU2YyIgc3Ryb2tlPSIjZjhmM2RiIiBzdHJva2Utd2lkdGg9IjEuNSIgZD0iTTAgMTggMzIgMCAxMTEgMTAgNzkgMjlaIi8+PHBhdGggZD0iTTc5IDI5djEzMCIgc3Ryb2tlPSIjZmZmYmU4Ii8+PGcgdHJhbnNmb3JtPSJtYXRyaXgoMSAuMTM1IDAgMSAwIDE4KSI+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjcxIiBoZWlnaHQ9IjEyMSIgZmlsbD0idXJsKCNkb3RzKSIvPjxnIGZpbGw9IiMxNDE3MTciIHN0cm9rZT0iI2ZmZmJlOCIgc3Ryb2tlLXdpZHRoPSIxLjciPjxjaXJjbGUgY3g9IjM5IiBjeT0iMjkiIHI9IjEzIi8+PGNpcmNsZSBjeD0iMzkiIGN5PSI4MiIgcj0iMzAiLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjgyIiByPSIyNCIvPjxjaXJjbGUgY3g9IjM5IiBjeT0iODIiIHI9IjEyIi8+PGNpcmNsZSBjeD0iMzkiIGN5PSIyOSIgcj0iNyIgZmlsbD0iI2ZmNjMyZCIgc3Ryb2tlPSJub25lIi8+PC9nPjxwYXRoIGQ9Ik0xMCAxMTdoMTQiIHN0cm9rZT0iI2ZmNjMyZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9nPjwvZz48L2RlZnM+CjxnIHN0cm9rZT0iI2Y2ZjRlZiIgc3Ryb2tlLXdpZHRoPSIuOCIgc3Ryb2tlLWRhc2hhcnJheT0iMyA1IiBvcGFjaXR5PSIuNDgiPjxwYXRoIGQ9Ik0xMiAzNEgyNjZNMTIgMTY2SDI2Nk0zOCA4VjE5ME0yNDYgOFYxOTBNNiA5OEgyNzUiLz48L2c+Cjx1c2UgaHJlZj0iI3VuaXQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyNiAxMikgc2NhbGUoLjg2KSIvPjx1c2UgaHJlZj0iI3VuaXQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI3IDI3KSIvPjxwYXRoIHN0cm9rZT0iI2ZmNjMyZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNMjMyIDQ0aDI4bS03LTcgNyA3LTcgN00xMSAxMjl2MTVtLTctN2gxNCIvPjwvc3ZnPgo=" alt=""></div>
+<div class="sheet">
+<div class="line"><span>Spec sheet</span><b>Power adapter included</b></div>
+<div class="line"><span>Manual draft</span><b>Power adapter included</b></div>
+<div class="row"><span class="badge">Exact match</span><span>Citation · p. 2</span></div></div>
+<div id="check" class="choice-label" tabindex="-1"><span>READY FOR PRINT?</span><small>Try either option to see the cited source.</small></div><div class="choice"><button type="button" class="btn" data-path="direct" data-response="Hold the print run. The draft and the sheet share the same mistake.">Send to print</button><button type="button" class="btn" data-path="evidence" data-response="The source contradicts both copies. Request a corrected sheet before signing.">Read page 2</button></div>
+<div class="answer" id="answer" hidden><div class="stop-sign">HOLD　/　PACKING LIST · P. 2</div><q lang="en">A power adapter is sold separately.</q><span id="feedback" role="status"></span><br><a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/manual-studio/studio.html#en-case">Resolve this in the editor →</a><section class="review" id="review" hidden><div class="review-head"><b>REVIEW RECORD</b><small>DRAFT · NO SIGNATURE</small></div><pre tabindex="0" id="review-record"></pre><div class="review-actions"><button type="button" id="copy-review">Copy record</button><button type="button" id="download-review">Download .txt</button></div><small id="review-status" role="status"></small></section></div>
+</div></section>
+</main>
+<footer><a target="_blank" rel="noopener noreferrer" href="https://github.com/shizhen-yi/manual-studio">shizhen-yi / manual-studio ↗</a><span>Fictional data · AI-assisted project and writing</span><a target="_blank" rel="noopener noreferrer" href="https://github.com/shizhen-yi/manual-studio/issues">Report a case ↗</a></footer>
+</div><script>"use strict";
+const controls = document.querySelectorAll(".choice button");
+const recordFor = (path) =>
+  `MANUAL STUDIO / REVIEW RECORD · PACK-R1\nLOCAL REVIEW · NO SIGNATURE\n\nMaterial checked\n- Manual draft · Box Contents · “Power adapter included”\n- Spec sheet · Box Contents · “Power adapter included”\n- Packing list · page 2 · “A power adapter is sold separately.”\n\nClaim under review\nPower adapter included.\n\nConflict\nThe draft and spec sheet agree with each other, but the cited source contradicts both.\n\nDecision\n${path === "evidence" ? "Evidence-first review. Hold for confirmation from the packaging owner." : "Send to print selected. Stop the release and reconcile the packing list first."}\n\nLimitations\nFictional Luma Dock exercise. Only the three records above were compared.\n\nNext step\nAsk the packaging owner which items ship. Update the affected records and repeat the check.\n`;
+for (const b of controls)
+  b.addEventListener("click", () => {
+    for (const el of controls) el.setAttribute("aria-pressed", String(el === b));
+    const result = document.getElementById("answer");
+    result.hidden = false;
+    document.getElementById("feedback").textContent = b.dataset.response;
+    const review = document.getElementById("review");
+    if (review) {
+      review.hidden = false;
+      document.getElementById("review-record").textContent = recordFor(b.dataset.path || "direct");
+    }
+    const status = document.getElementById("review-status");
+    if (status) status.textContent = "";
+    if (result.getBoundingClientRect().bottom > innerHeight) result.scrollIntoView({ block: "start" });
+  });
+const copyReview = document.getElementById("copy-review");
+if (copyReview)
+  copyReview.addEventListener("click", async () => {
+    const s = document.getElementById("review-status");
+    try {
+      await navigator.clipboard.writeText(document.getElementById("review-record").textContent);
+      s.textContent = "Copied locally.";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(document.getElementById("review-record"));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      s.textContent = "Record selected. Copy it manually.";
+    }
+  });
+const downloadReview = document.getElementById("download-review");
+if (downloadReview)
+  downloadReview.addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.download = "manual-studio-review.txt";
+    a.href = URL.createObjectURL(
+      new Blob([document.getElementById("review-record").textContent], { type: "text/plain" }),
+    );
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    document.getElementById("review-status").textContent = "Download requested.";
+  });
+
+// file: links can navigate instead of downloading across local file origins.
+if (location.protocol === "file:" && document.querySelector("a[download]")) {
+  const local = document.querySelector("a[download]");
+  local.removeAttribute("download");
+  local.id = "offline";
+  local.textContent = document.documentElement.lang === "en" ? "Open offline file →" : "打开离线版 →";
+}
+</script></body></html>

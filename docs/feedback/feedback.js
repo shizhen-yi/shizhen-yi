@@ -10,8 +10,44 @@
     P09: ["Paper Receipts / 纸上见", "paper-receipts"],
     P16: ["FrameLog / 帧笺", "framelog"],
   };
+  // Shortcuts describe tasks only. The visitor supplies the outcome.
+  const examples = {
+    "P04+P05": [
+      ["Check the packing list", "核对装箱单"],
+      ["Export a review record", "导出审查记录"],
+    ],
+    P01: [
+      ["Change the date", "修改日期"],
+      ["Check the attachment", "核对附件"],
+    ],
+    P02: [
+      ["Review a pilot", "评估试点"],
+      ["Write a decision memo", "写决策备忘"],
+    ],
+    P03: [
+      ["Check a quote", "核对原话"],
+      ["Find the changed word", "找出改动的词"],
+    ],
+    P07: [
+      ["Find the wrong year", "查出错误年份"],
+      ["Retry one label", "重试一张展签"],
+    ],
+    P08: [
+      ["Compare two frames", "对比两帧"],
+      ["Replay a signal", "回放信号"],
+    ],
+    P09: [
+      ["Check a receipt", "查看回执"],
+      ["Resume the queue", "恢复队列"],
+    ],
+    P16: [
+      ["Find the new shot", "定位替换镜头"],
+      ["Check the credits", "核对署名"],
+    ],
+  };
   const c = {
     en: {
+      optional: "Outcome and future use (optional)",
       back: "Back to gallery",
       eyebrow: "FEEDBACK · LOCAL DRAFT",
       title: "Where did you hesitate?",
@@ -43,6 +79,7 @@
       reuse: ["Yes", "Maybe", "No"],
     },
     zh: {
+      optional: "完成情况与复用意愿（选填）",
       back: "返回作品索引",
       eyebrow: "产品反馈 · 本地草稿",
       title: "哪一步让你犹豫了？",
@@ -96,15 +133,43 @@
     l.append(i, document.createTextNode(title));
     return l;
   }
+  function suggest() {
+    const area = $("suggestions");
+    area.setAttribute("aria-label", lang === "en" ? "Suggested tasks" : "可选任务");
+    area.replaceChildren(
+      ...examples[selected].map((labels) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = labels[lang === "en" ? 0 : 1];
+        b.addEventListener("click", () => {
+          const task = $("task");
+          if (task.value.trim() && !examples[selected].flat().includes(task.value)) {
+            if (!confirm(lang === "en" ? "Replace the task you wrote?" : "替换已填写的任务？")) return;
+          }
+          task.value = b.textContent;
+          task.setCustomValidity("");
+          reset();
+          $("result").focus();
+        });
+        return b;
+      }),
+    );
+  }
   function render() {
+    suggest();
+    const signals = [chosen("status"), chosen("reuse")];
     text();
     $("project-name").textContent = projects[selected][0];
     $("project-value").value = selected;
     $("project").replaceChildren(
       ...Object.entries(projects).map(([id, p]) => radio("project-choice", id, p[0], id === selected)),
     );
-    $("status-chips").replaceChildren(...tr().status.map((x, i) => radio("status", String(i), x)));
-    $("reuse-chips").replaceChildren(...tr().reuse.map((x, i) => radio("reuse", String(i), x)));
+    $("status-chips").replaceChildren(
+      ...tr().status.map((x, i) => radio("status", String(i), x, signals[0] === String(i))),
+    );
+    $("reuse-chips").replaceChildren(
+      ...tr().reuse.map((x, i) => radio("reuse", String(i), x, signals[1] === String(i))),
+    );
   }
   function value(id) {
     return $(id).value.trim();
@@ -116,7 +181,7 @@
     $("preview").hidden = true;
     $("draft").textContent = "";
     $("status").textContent = "";
-    delete $("github").dataset.confirmed;
+    $("copy-result").textContent = "";
   }
   function makeDraft() {
     let p = projects[selected],
@@ -138,18 +203,31 @@
     if (!$("project-picker").hidden) $("project").querySelector("input")?.focus();
   };
   $("project").onchange = (e) => {
+    const wasSuggested = examples[selected].flat().includes(value("task"));
     selected = e.target.value;
+    if (wasSuggested) $("task").value = "";
+    $("publicOnly").checked = false;
+    suggest();
     $("project-name").textContent = projects[selected][0];
     $("project-value").value = selected;
     $("project-picker").hidden = true;
+    $("change-project").focus();
     reset();
   };
-  $("feedback-form").addEventListener("input", reset);
+  $("feedback-form").addEventListener("input", (e) => {
+    if (["task", "result"].includes(e.target.id)) {
+      $("publicOnly").checked = false;
+      e.target.setCustomValidity("");
+    }
+    reset();
+  });
   $("feedback-form").addEventListener("change", (e) => {
     if (e.target.name !== "project-choice") reset();
   });
   $("lang").onclick = () => {
+    const picked = examples[selected].find((labels) => labels.includes(value("task")));
     lang = lang === "en" ? "zh" : "en";
+    if (picked) $("task").value = picked[lang === "en" ? 0 : 1];
     reset();
     render();
   };
@@ -169,9 +247,14 @@
   $("copy").onclick = async () => {
     try {
       await navigator.clipboard.writeText($("draft").textContent);
-      $("status").textContent = tr().copied;
+      $("copy-result").textContent = tr().copied;
     } catch {
-      $("status").textContent = tr().copyManual;
+      const r = document.createRange();
+      r.selectNodeContents($("draft"));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(r);
+      $("copy-result").textContent = tr().copyManual;
     }
   };
   $("github").onclick = () => {
@@ -184,8 +267,7 @@
         )
       )
         return;
-      $("github").dataset.confirmed = "yes";
-      $("status").textContent = tr().open;
+      $("copy-result").textContent = tr().open;
       window.open(makeDraft().url, "_blank", "noopener,noreferrer");
     }
   };
