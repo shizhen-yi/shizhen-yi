@@ -1,6 +1,25 @@
-# 我做的八个产品实验
+# Would you ship it?
 
-[**English · Explore the eight projects →**](https://shizhen-yi.github.io/shizhen-yi/en/)
+The AI draft and the spec sheet both say a power adapter is included. Page 2 of the packing list says it’s sold separately. What happens when two checks pass for the same wrong reason?
+
+[**Make the call in Decision Lab →**](https://shizhen-yi.github.io/shizhen-yi/lab/) · [Explore all eight in English](https://shizhen-yi.github.io/shizhen-yi/en/) · [中文版](https://shizhen-yi.github.io/shizhen-yi/)
+
+I’m Zack Shi. I build tools for reviewing AI output, correcting it and recovering when a handoff goes wrong. Try a case in your browser with fictional records or simulated readings. No login or model key needed.
+
+| Try a prototype | What would you check? |
+| --- | --- |
+| [Manual Studio](https://shizhen-yi.github.io/shizhen-yi/manual-studio/) | Does the packing list support the claim? |
+| [Batch Proof](https://shizhen-yi.github.io/shizhen-yi/batch-proof/) | Did the clock borrow the lamp’s date? |
+| [Signal Cube](https://shizhen-yi.github.io/shizhen-yi/signal-cube/?lang=en) | Can two identical arc counts hide a 22-point drop? |
+| [FrameLog](https://shizhen-yi.github.io/shizhen-yi/framelog/en.html) | Which credit should disappear when a shot changes? |
+| [Creator](https://shizhen-yi.github.io/shizhen-yi/creator/en.html) | Can a quotation lose one word and pass review? |
+| [AI PM Skill](https://shizhen-yi.github.io/shizhen-yi/ai-pm/en.html) | Is the team ready to let AI write tickets? |
+| [Zhiji](https://shizhen-yi.github.io/shizhen-yi/zhiji/en.html) | Did rescheduling a task lose the attachment? |
+| [Paper Receipts](https://shizhen-yi.github.io/shizhen-yi/receipts/en.html) | Can you resume a print queue without duplicating a letter? |
+
+[Where did you hesitate?](https://shizhen-yi.github.io/shizhen-yi/feedback/?lang=en) A case number and one sentence about what you expected would help. Please leave out private data.
+
+## 八个产品实验
 
 我关心 AI 参与工作后，人怎么发现错误，又怎么把决定改回来。
 

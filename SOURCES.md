@@ -22,3 +22,9 @@ The catalogue uses captures of the interactive demos. The hosted editions have t
 - [batch-proof · e146b5bc](https://github.com/shizhen-yi/batch-proof/tree/e146b5bc41133717247745e6e6ce14452a3cf836) A fictional exhibition and synthetic packets.
 
 - [signal-cube · 417ff605](https://github.com/shizhen-yi/signal-cube/tree/417ff6059c4a94d7016fd65e2634541b58ed1d89) Host-rendered frames and simulated readings. No live Wi-Fi data.
+
+## English trials
+
+[Decision Lab](docs/lab/index.html) contains eight short fictional decisions. Answers are checked against the stated scenario and the prototype’s rules. It does not run a model, assess a real system or record visitors’ choices.
+
+The hosted [Creator](docs/creator/en.html), [AI PM Skill](docs/ai-pm/en.html) and [Zhiji](docs/zhiji/en.html) trials are focused English exercises with local controls. The original interfaces remain available in Chinese. Feedback drafts stay in the browser until the visitor explicitly opens GitHub and submits an issue there.

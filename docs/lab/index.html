@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Eight small decisions for people building AI tools. Inspect a fictional record, make the call, then compare your reasoning."
+    />
+    <title>Decision Lab · Would you ship it?</title>
+    <link rel="icon" href="data:," />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --blue: #233caa;
+        --ink: #182449;
+        --line: #c7cce0;
+        --paper: #fffcf4;
+        --red: #ba381c;
+      }
+      body {
+        color: var(--ink);
+        background: #e8ebf4;
+        font:
+          16px/1.48 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+        margin: 0;
+      }
+      main {
+        max-width: 1050px;
+        margin: auto;
+        padding: clamp(14px, 4vw, 42px);
+      }
+      header,
+      footer,
+      .bar,
+      .ticket,
+      .actions,
+      nav,
+      .brand {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      header {
+        border-bottom: 2px solid;
+        padding: 0 0 15px;
+      }
+      .brand {
+        font-size: 21px;
+        letter-spacing: -0.055em;
+        font-weight: 720;
+        gap: 10px;
+      }
+      .logo {
+        width: 32px;
+        height: 32px;
+        background:
+          radial-gradient(circle, #e8ebf4 0 15%, transparent 16%),
+          repeating-conic-gradient(var(--blue) 0 18deg, transparent 18deg 30deg);
+        border-radius: 50%;
+      }
+      .bar,
+      .ticket,
+      small,
+      .meta {
+        font:
+          600 12px/1.4 "SFMono-Regular",
+          Consolas,
+          monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+      }
+      a {
+        color: var(--blue);
+        text-underline-offset: 4px;
+      }
+      h1,
+      h2 {
+        margin: 0;
+        font:
+          normal clamp(40px, 6vw, 72px) / 1.09 Georgia,
+          serif;
+        letter-spacing: -0.055em;
+      }
+      h1 {
+        margin-top: 24px;
+      }
+      p {
+        margin: 10px 0 0;
+        text-wrap: pretty;
+      }
+      h2 {
+        font-size: clamp(27px, 3.1vw, 38px);
+        margin: 15px 0 20px;
+        letter-spacing: -0.04em;
+        line-height: 1.13;
+      }
+      button,
+      a {
+        touch-action: manipulation;
+      }
+      button {
+        cursor: pointer;
+        background: none;
+        color: inherit;
+        border: 0;
+        font: inherit;
+        padding: 0;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--red);
+        outline-offset: 3px;
+      }
+      nav {
+        gap: 5px;
+        margin: 25px 0 16px;
+      }
+      nav button {
+        position: relative;
+        flex: 1;
+        border-top: 3px solid #aeb6d1;
+        height: 44px;
+        font: 600 14px monospace;
+      }
+      nav button.done:after {
+        content: "•";
+        margin-left: 2px;
+      }
+      nav button[aria-current] {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: white;
+      }
+      nav button:hover:not([aria-current]) {
+        background: #d8dded;
+      }
+      .work {
+        background: #fff;
+        box-shadow: 0 6px 22px #27346c0a;
+        border: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: 45% 1fr;
+        align-items: stretch;
+      }
+      .left,
+      .right {
+        padding: clamp(20px, 3vw, 34px);
+        min-width: 0;
+      }
+      .left {
+        background: var(--paper);
+        border-right: 1.5px dashed #b0b6c8;
+        position: relative;
+      }
+      .ticket {
+        padding-bottom: 18px;
+        color: var(--red);
+      }
+      .stamp {
+        height: 19px;
+        width: 65px;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--ink) 0 2px,
+          transparent 2px 4px,
+          var(--ink) 4px 5px,
+          transparent 5px 6px,
+          var(--ink) 6px 10px,
+          transparent 10px 13px
+        );
+      }
+      dl,
+      dd {
+        margin: 0;
+      }
+      dt {
+        border-top: 1px solid #d4d2c6;
+        padding-top: 13px;
+        color: #68655b;
+        font: 12px/1.42 monospace;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      dd {
+        padding: 5px 0 14px;
+        font:
+          20px/1.33 Georgia,
+          serif;
+      }
+      .bar {
+        color: var(--blue);
+      }
+      .choice,
+      .go {
+        display: flex;
+        align-items: center;
+        text-align: left;
+        padding: 13px 15px;
+        border: 1px solid #bdc6e2;
+        color: var(--blue);
+        gap: 12px;
+        width: 100%;
+        font-weight: 560;
+        line-height: 1.32;
+        margin: 10px 0 0;
+      }
+      .choice b {
+        font: 600 13px monospace;
+        border: 1px solid;
+        min-width: 26px;
+        text-align: center;
+        padding: 4px;
+      }
+      .choice:hover,
+      .go {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: white;
+      }
+      .go {
+        width: auto;
+        justify-content: center;
+        min-height: 46px;
+        margin: 0;
+      }
+      .actions {
+        margin: 22px 0 0;
+        flex-wrap: wrap;
+        font-size: 15px;
+      }
+      #verdict {
+        border-left: 3px solid var(--red);
+        padding-left: 14px;
+      }
+      #verdict strong {
+        display: block;
+        color: var(--red);
+      }
+      #verdict p {
+        font-size: 16px;
+        margin-top: 6px;
+      }
+      .my {
+        font-size: 14px;
+        color: #495274;
+        margin: 0 0 13px;
+      }
+      .again {
+        font-size: 14px;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        color: #555f79;
+      }
+      footer {
+        font-size: 14px;
+        align-items: baseline;
+        margin: 10px 0 0;
+        flex-wrap: wrap;
+      }
+      footer p {
+        max-width: 72ch;
+      }
+      footer span {
+        color: #4b5370;
+      }
+      #count {
+        white-space: nowrap;
+      }
+      @media (max-width: 740px) {
+        .work {
+          grid-template-columns: 1fr;
+        }
+        .left {
+          border-right: 0;
+          border-bottom: 1.5px dashed #b0b6c8;
+        }
+        .left,
+        .right {
+          padding: 18px;
+        }
+        .ticket {
+          padding-bottom: 10px;
+        }
+        dt {
+          padding-top: 8px;
+        }
+        dd {
+          font-size: 17px;
+          padding: 4px 0 9px;
+        }
+        dd:last-child {
+          padding-bottom: 0;
+        }
+        h1 {
+          margin-top: 18px;
+        }
+        .intro {
+          font-size: 15px;
+        }
+        nav {
+          margin: 15px 0 12px;
+          gap: 2px;
+        }
+        nav button {
+          font-size: 13px;
+        }
+        .meta {
+          font-size: 10px;
+        }
+        header {
+          padding-bottom: 10px;
+        }
+        footer {
+          gap: 8px;
+        }
+        .choice {
+          font-size: 15px;
+        }
+        .bar {
+          gap: 4px;
+          font-size: 11px;
+        }
+        .brand {
+          font-size: 18px;
+        }
+        .logo {
+          width: 25px;
+          height: 25px;
+        }
+        h2 {
+          margin: 10px 0 15px;
+        }
+        .actions {
+          gap: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand"><i class="logo" aria-hidden="true"></i>Decision Lab</div>
+        <span class="meta">Zack Shi / Vol. 01</span>
+      </header>
+      <h1>Would you ship it?</h1>
+      <p class="intro">
+        Read the evidence. Make a call. Compare it with the rule behind each of eight product prototypes.
+      </p>
+      <nav aria-label="Choose a case"></nav>
+      <section class="work" aria-label="Case">
+        <div class="left">
+          <div class="ticket">Evidence <i class="stamp"></i></div>
+          <dl></dl>
+        </div>
+        <div class="right">
+          <div class="bar"><span id="topic"></span><span id="count"></span></div>
+          <h2 tabindex="-1"></h2>
+          <div id="body" aria-live="polite"></div>
+        </div>
+      </section>
+      <noscript>Enable JavaScript to try the eight cases.</noscript>
+      <footer>
+        <p>
+          <strong>Disagree with a call?</strong>
+          <span id="invite"
+            >Share the case number and the evidence that would change your mind in the linked project’s
+            feedback form.</span
+          ><br /><span>Fictional examples. No model calls. Your choices stay in this tab.</span>
+        </p>
+        <a href="https://shizhen-yi.github.io/shizhen-yi/en/" target="_blank" rel="noopener noreferrer"
+          >All prototypes ↗</a
+        >
+      </footer>
+    </main>
+    <script>
+      "use strict";
+      const cases = [
+        [
+          "Manual Studio",
+          "manual-studio/",
+          [
+            ["Speaker / Spec sheet", "Power adapter included."],
+            ["Generated manual", "Power adapter included."],
+            ["Packing list / p. 2", "A power adapter is sold separately."],
+          ],
+          "Two documents agree. Clear the manual for print?",
+          ["Approve the matching text", "Hold it for a packaging check"],
+          1,
+          "Check where the claim came from.",
+          "The draft repeats the spec sheet. That gives you one source twice. Page 2 conflicts with it. Ask the packaging owner to resolve the discrepancy before printing.",
+          "Inspect the speaker file",
+        ],
+        [
+          "Batch Proof",
+          "batch-proof/",
+          [
+            ["Catalogue / E3", "Field clock · 1884"],
+            ["Catalogue / E4", "Signal lamp · 1886"],
+            ["Generated labels", "E3 · 1886   /   E4 · 1886"],
+          ],
+          "Which label needs another pass?",
+          ["Recheck E3 against its own record", "Accept both years as valid dates"],
+          0,
+          "Bind each answer to its record.",
+          "1886 is a real date in this batch, but it belongs to E4. A batch-wide search would pass the wrong label. Keep E4 and retry E3.",
+          "Retry the clock label",
+        ],
+        [
+          "Signal Cube",
+          "signal-cube/?lang=en",
+          [
+            ["Replay / 11.0 s", "Two arcs · teal · 77/100"],
+            ["Replay / 19.5 s", "Two arcs · amber · 55/100"],
+            ["Proposed text alternative", "“Signal strength is two arcs” at both times."],
+          ],
+          "Does the text preserve the change?",
+          ["Yes, the arc count is accurate", "No, include the quality score"],
+          1,
+          "Describe the change a user needs.",
+          "The score dropped 22 points. Arc count alone hides the change and color alone excludes some viewers. Both readings are simulated.",
+          "Compare the pixel display",
+        ],
+        [
+          "FrameLog",
+          "framelog/en.html",
+          [
+            ["Previous shot / S02", "02a.mp4 · A and B"],
+            ["Selected shot / S02", "02b.mp4 · A and C"],
+            ["Credit rule", "Use selected shots only. B appears nowhere else in the cut."],
+          ],
+          "Which credits go with the new cut?",
+          ["Keep A, replace B with C", "Keep A and B, add C"],
+          0,
+          "Follow the selected version.",
+          "Appending C leaves an obsolete credit. This fictional handoff uses the current cut. A real production may also have contractual credits.",
+          "Check the handoff",
+        ],
+        [
+          "Creator",
+          "creator/en.html",
+          [
+            ["Source / Direct quote", "“I wanted to wait for his stone to cross the river.”"],
+            ["Edited story", "“I wanted to wait for the stone to cross the river.”"],
+            ["Desk rule", "Direct quotations must match word for word."],
+          ],
+          "Can the edit stay in quotation marks?",
+          ["Yes, the story still makes sense", "Restore the original wording"],
+          1,
+          "Meaning and exact wording are different checks.",
+          "The edit replaced “his” with “the”. Restore the source or label the new wording as a paraphrase. Try deleting a word in the editor.",
+          "Test another edit",
+        ],
+        [
+          "AI PM Skill",
+          "ai-pm/en.html",
+          [
+            ["Meeting request", "“Could AI turn these notes into tickets?”"],
+            ["Assignee", "No owner confirmed."],
+            ["Recovery plan", "No tested way to undo a wrong assignment."],
+          ],
+          "What belongs in the first pilot?",
+          ["Draft a ticket for human review", "Write straight into the team queue"],
+          0,
+          "Test the suggestion before granting write access.",
+          "A draft lets the team check the action and the owner. Before enabling automatic writes, name an owner, examine a past failure and test recovery.",
+          "Try the decision gates",
+        ],
+        [
+          "Zhiji",
+          "zhiji/en.html",
+          [
+            ["First note", "Send draft-v3.pdf tomorrow morning."],
+            ["Correction", "Actually, Wednesday afternoon."],
+            ["Intent", "One delivery. Same attachment."],
+          ],
+          "What should the task list show?",
+          ["Two separate reminders", "One Wednesday task with the PDF"],
+          1,
+          "Update the date and preserve the attachment.",
+          "The correction replaces the time. A second task could trigger a duplicate delivery. Dropping the PDF would lose another part of the request.",
+          "Edit the note",
+        ],
+        [
+          "Paper Receipts",
+          "receipts/en.html",
+          [
+            ["Printer / K1", "Letter A stopped halfway."],
+            ["Delivery record", "No final receipt."],
+            ["Queue", "Letter B is next. Order must be preserved."],
+          ],
+          "How should the queue recover?",
+          ["Pause B and check the paper", "Retry A immediately and send B"],
+          0,
+          "An unknown result needs a check.",
+          "Missing confirmation cannot tell you what reached paper. Check the partial output before retrying to avoid a duplicate or an out-of-order letter.",
+          "Simulate the interruption",
+        ],
+      ];
+      const $ = (s) => document.querySelector(s);
+      const el = (tag, txt, cls) => {
+        let n = document.createElement(tag);
+        n.textContent = txt;
+        if (cls) n.className = cls;
+        return n;
+      };
+      const picked = new Map();
+      const idx = (n) => String(n + 1).padStart(2, "0");
+      const tabs = cases.map((c, i) => {
+        const tab = el("button", idx(i));
+        tab.setAttribute("aria-label", "Case " + idx(i) + " · " + c[0]);
+        tab.onclick = () => show(i, true);
+        $("nav").append(tab);
+        return tab;
+      });
+      if (location.hostname.endsWith(".hf.space"))
+        $("#invite").textContent =
+          "Leave the case number and the evidence that would change your mind in this Space’s Community tab.";
+      function show(i, focus) {
+        const [name, url, facts, q, options, key, title, why, cta] = cases[i];
+        tabs.forEach((t, n) => {
+          if (n === i) t.setAttribute("aria-current", "step");
+          else t.removeAttribute("aria-current");
+          t.classList.toggle("done", picked.has(n));
+        });
+        $("#count").textContent = picked.size + " / 8 tried";
+        $("#topic").textContent = idx(i) + " · " + name;
+        $("dl").replaceChildren(...facts.flatMap(([k, v]) => [el("dt", k), el("dd", v)]));
+        $("h2").textContent = q;
+        const body = $("#body");
+        body.replaceChildren();
+        if (!picked.has(i)) {
+          options.forEach((o, j) => {
+            const button = el("button", "", "choice");
+            button.append(el("b", j ? "B" : "A"), el("span", o));
+            button.onclick = () => {
+              picked.set(i, j);
+              show(i, false);
+              $("#verdict").focus();
+            };
+            body.append(button);
+          });
+        } else {
+          const a = picked.get(i);
+          const v = el("div", "");
+          v.id = "verdict";
+          v.tabIndex = -1;
+          v.append(el("strong", title), el("p", why));
+          const actions = el("div", "", "actions");
+          const next = el("button", (picked.size === 8 ? "Review next" : "Next case") + " →", "go");
+          next.onclick = () => {
+            let j = (i + 1) % 8;
+            while (picked.size < 8 && picked.has(j)) j = (j + 1) % 8;
+            show(j, true);
+          };
+          const link = el("a", cta + " ↗");
+          link.href = "https://shizhen-yi.github.io/shizhen-yi/" + url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          actions.append(next, link);
+          const reset = el("button", "Change my call", "again");
+          reset.onclick = () => {
+            picked.delete(i);
+            show(i, false);
+            $(".choice").focus();
+          };
+          body.append(
+            el("p", (a === key ? "Agreed" : "Different call") + " · You chose “" + options[a] + "”", "my"),
+            v,
+            actions,
+            reset,
+          );
+        }
+        if (focus) {
+          $("h2").focus({ preventScroll: true });
+          $("nav").scrollIntoView({ block: "nearest" });
+        }
+      }
+      show(0, false);
+    </script>
+  </body>
+</html>

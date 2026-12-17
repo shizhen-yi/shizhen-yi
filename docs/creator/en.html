@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'"
+    />
+    <title>Creator · can a quote survive one edit?</title>
+    <link rel="stylesheet" href="en.css" />
+  </head>
+  <body>
+    <header class="mast">
+      <nav class="nav">
+        <span class="mark"><i aria-hidden="true"></i> Creator</span
+        ><span class="edition">LOCAL NEWS DESK · GUIDED SAMPLE</span>
+        <div class="links">
+          <a href="../en/">All projects</a><a href="app.html" lang="zh-CN">中文原版</a
+          ><a
+            href="https://github.com/shizhen-yi/wechat-official-account-creator"
+            target="_blank"
+            rel="noopener"
+            >GitHub ↗</a
+          ><a href="../feedback/?project=P03&amp;lang=en">Feedback</a>
+        </div>
+      </nav>
+    </header>
+    <main class="page">
+      <div class="kicker">P03 / COPY CHECK / EDITION 01</div>
+      <section class="headline">
+        <h1>Can a quote<br />survive one edit?</h1>
+        <p>Delete one word in a fictional story. Does the quote still pass review?</p>
+      </section>
+      <div class="tools">
+        <strong>Guided sample</strong> · The checks run in your browser. No uploads or model calls.
+      </div>
+      <section class="sample">
+        <article class="panel">
+          <h2>Riverbank, 12 minutes</h2>
+          <div class="meta">By Robin Lake · draft 04 · fictional copy</div>
+          <div id="article" class="article">
+            When the little train rang, I was kneeling beside a river only as wide as a finger. He had drawn
+            it in the sand with a twig.\n\nWe were meant to ride the train. I bought two tickets and chose the
+            window seat. He noticed a white stone by the path.\n\nI wanted to wait for his stone to cross the
+            river.\n\nThe last stone was large. He asked me to lift the leaf with him, from both sides.
+          </div>
+          <div class="actions">
+            <button id="deleteHis">Delete “his”</button
+            ><button id="restoreHis" class="primary" disabled>Restore exact words</button
+            ><button id="runAudit">Run copy audit</button>
+          </div>
+          <div id="articleStatus" class="status" role="status">
+            The sample passes its original-quote rule.
+          </div>
+        </article>
+        <aside class="panel">
+          <h2>Proof desk</h2>
+          <div class="meta">Three checks for this draft</div>
+          <div class="rule">
+            <span class="dot">✓</span>
+            <div>
+              <b>Original quote</b>
+              <div class="quote">I wanted to wait for his stone to cross the river.</div>
+              <span id="quoteResult">Exact phrase present</span>
+            </div>
+          </div>
+          <div class="rule">
+            <span class="dot">✓</span>
+            <div>Required details · little train · two tickets · window seat</div>
+          </div>
+          <div class="rule">
+            <span class="dot">✓</span>
+            <div>Prohibited conclusion · “All parents should abandon their plans”</div>
+          </div>
+          <div id="auditMessage" class="question">
+            <b>Try the failure</b> Delete “his”, then run the audit. The check should point to the missing
+            word.
+          </div>
+        </aside>
+      </section>
+      <footer class="footer">
+        <span>Finished the trial? What should the proof desk flag next?</span
+        ><a href="../feedback/?project=P03&amp;lang=en">Share feedback →</a>
+      </footer>
+    </main>
+    <script src="en.js" defer></script>
+  </body>
+</html>
