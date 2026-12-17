@@ -1,6 +1,6 @@
-# 我做的六个产品实验
+# 我做的八个产品实验
 
-[**English · Explore the six projects →**](https://shizhen-yi.github.io/shizhen-yi/en/)
+[**English · Explore the eight projects →**](https://shizhen-yi.github.io/shizhen-yi/en/)
 
 我关心 AI 参与工作后，人怎么发现错误，又怎么把决定改回来。
 
@@ -12,13 +12,13 @@
 
 [English case study](https://shizhen-yi.github.io/shizhen-yi/manual-studio/) · [中文体验](https://shizhen-yi.github.io/shizhen-yi/manual-studio/zh.html) · [Replay an AI draft](https://shizhen-yi.github.io/shizhen-yi/manual-studio/studio.html#en-trial) · [双语离线版](https://github.com/shizhen-yi/manual-studio/releases/latest)
 
-[![A reviewer checks the speaker packing list](docs/manual-studio/cover.png)](https://shizhen-yi.github.io/shizhen-yi/manual-studio/)
+[![A reviewer checks the speaker packing list](docs/specimens/manual-alt.png)](https://shizhen-yi.github.io/shizhen-yi/manual-studio/)
 
 ### 改完稿，还能找到原来的那句话吗？
 
 [公众号 Creator](https://github.com/shizhen-yi/wechat-official-account-creator) 支持逐字核对原话、检查配图、预览手机稿。试着删掉故事里的“他的”，看看审稿栏会怎么提示。
 
-[![公众号 Creator 的本地审稿与手机预览](docs/creator/studio.png)](https://shizhen-yi.github.io/shizhen-yi/creator/)
+[![公众号 Creator 的本地审稿与手机预览](docs/specimens/creator.png)](https://shizhen-yi.github.io/shizhen-yi/creator/)
 
 [试改一篇样稿](https://shizhen-yi.github.io/shizhen-yi/creator/) · [下载离线版](https://github.com/shizhen-yi/wechat-official-account-creator/archive/refs/heads/main.zip)
 
@@ -26,15 +26,19 @@
 
 | 项目 | 可以试什么 |
 | --- | --- |
+| [Batch Proof · 展签校对](https://github.com/shizhen-yi/batch-proof) | [四件展品，哪一年抄错了？](https://shizhen-yi.github.io/shizhen-yi/batch-proof/?lang=zh) · [Trace the copied year](https://shizhen-yi.github.io/shizhen-yi/batch-proof/) |
+| [Signal Cube · 信号小方](https://github.com/shizhen-yi/signal-cube) | [固定两帧，对照模拟信号](https://shizhen-yi.github.io/shizhen-yi/signal-cube/) · [Compare pixel captures](https://shizhen-yi.github.io/shizhen-yi/signal-cube/?lang=en) |
 | [帧笺 FrameLog](https://github.com/shizhen-yi/framelog) | [Watch the 22s demo · 双语短片](https://shizhen-yi.github.io/shizhen-yi/framelog/watch.html) · [第二镜换了，片尾该删掉谁？](https://shizhen-yi.github.io/shizhen-yi/framelog/) |
 | [AI PM 产品总监](https://github.com/shizhen-yi/ai-pm-skill) | [散会了，AI 能直接在 Jira 建单吗？](https://shizhen-yi.github.io/shizhen-yi/ai-pm/) |
 | [智记 Zhiji](https://github.com/shizhen-yi/zhiji-public) | [“明早发，改周三下午。”留哪条？](https://shizhen-yi.github.io/shizhen-yi/zhiji/) |
 | [纸上见 Paper Receipts](https://github.com/shizhen-yi/paper-receipts) | [第一张纸只打了一半，第二封还发吗？](https://shizhen-yi.github.io/shizhen-yi/receipts/) |
 
-欢迎在对应仓库的 Issues 留下你卡住的那一步。请使用虚构例子，避免贴出个人信息或工作材料。
+[哪一步卡住了？](https://shizhen-yi.github.io/shizhen-yi/feedback/) · [Share a real trial](https://shizhen-yi.github.io/shizhen-yi/feedback/?lang=en)　请使用虚构例子，避免贴出个人信息或工作材料。
 
 ### 实验笔记 · Field notes
 
 [我把标准表也改错了，手册的最后一条告警消失了](https://shizhen-yi.github.io/shizhen-yi/manual-studio/retro.html) · [I cleared the last warning by copying the mistake](https://shizhen-yi.github.io/shizhen-yi/manual-studio/retro-en.html)
 
 [回执重试了，纸会再打一张吗？](https://shizhen-yi.github.io/shizhen-yi/receipts/retry/) · [If a receipt times out, should you print again?](https://shizhen-yi.github.io/shizhen-yi/receipts/retry/en.html)
+
+[Would you fill in the blank warranty line?](https://gist.github.com/shizhen-yi/33487f61f7b936c7c372f45a0f00290b) · Run the Manual Studio M2 comparison with two JSON files.

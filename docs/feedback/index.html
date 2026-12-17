@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>反馈登记 · Project feedback</title>
+  <link rel="stylesheet" href="feedback.css">
+</head>
+<body>
+  <header class="rail">
+    <a class="back" href="../" data-i18n="back">← 返回作品索引</a>
+    <div class="wordmark">SHIZHEN-YI　/　FEEDBACK DESK</div>
+    <button id="lang" class="text-button" type="button" aria-label="Switch language">EN</button>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow" data-i18n="eyebrow">PUBLIC FIELD NOTE · LOCAL ONLY</p>
+      <h1 id="page-title" data-i18n="title">留下可核验的使用反馈</h1>
+      <p class="lede" data-i18n="lede">选择作品，记下你做了什么、原本期待什么、实际发生了什么。内容只在本页生成，提交前由你亲自确认。</p>
+    </section>
+
+    <form id="feedback-form" novalidate>
+      <fieldset>
+        <legend data-i18n="about">这次反馈关于</legend>
+        <div class="wide" role="group" aria-labelledby="project-label"><b id="project-label" data-i18n="project">作品</b><div class="choices" id="project"></div></div>
+        <label><span data-i18n="step">哪个环节</span><input id="step" name="step" required maxlength="160" data-ph="stepPh"></label>
+        <label><span data-i18n="action">你做了什么</span><textarea id="action" name="action" required maxlength="1200" rows="4" data-ph="actionPh"></textarea></label>
+        <label><span data-i18n="expected">原本期待</span><textarea id="expected" name="expected" required maxlength="1000" rows="3" data-ph="expectedPh"></textarea></label>
+        <label><span data-i18n="actual">实际发生</span><textarea id="actual" name="actual" required maxlength="1200" rows="4" data-ph="actualPh"></textarea></label>
+        <div class="wide" role="group" aria-labelledby="reuse-label"><b id="reuse-label" data-i18n="reuse">愿意再用吗</b><div class="choices" id="reuse"></div></div>
+      </fieldset>
+
+      <aside class="notice" role="note">
+        <strong data-i18n="privacyTitle">只写公开、去身份化的事实</strong>
+        <p data-i18n="privacy">不要粘贴姓名、邮箱、手机号、私密链接、客户资料、会议原文、密钥、令牌或任何私人材料。请只描述可公开的操作与结果。</p>
+      </aside>
+      <label class="check"><input id="publicOnly" type="checkbox" required><span data-i18n="confirm">我确认这段内容不含私人信息，并同意在提交前自行复核。</span></label>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <section id="preview" class="preview" hidden aria-labelledby="preview-title">
+        <div class="preview-head"><h2 id="preview-title" data-i18n="preview">提交前预览</h2><span class="local" data-i18n="local">LOCAL DRAFT</span></div>
+        <pre id="draft"></pre>
+        <div class="actions">
+          <button id="copy" class="secondary" type="button" data-i18n="copy">复制反馈</button>
+          <button id="github" class="primary" type="button" data-i18n="github">前往 GitHub 新建 Issue</button>
+        </div>
+        <p class="micro" data-i18n="githubNote">GitHub 页面会打开一个未提交的预填草稿；只有你再次确认并点击 GitHub 的提交按钮，反馈才会公开。</p>
+      </section>
+      <button id="make" class="make" type="submit" data-i18n="make">生成本地预览</button>
+    </form>
+  </main>
+  <footer class="rail foot"><span>FIELD NOTES / 08 PROJECTS</span><span data-i18n="owner">维护者：shizhen-yi</span></footer>
+  <script src="feedback.js" defer></script>
+</body>
+</html>

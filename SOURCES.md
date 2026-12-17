@@ -14,3 +14,11 @@
 [FrameLog S02](docs/framelog/watch.html) uses synthetic scenes, fictional credits, an original soundtrack and bilingual captions. The handoff example contains no private footage.
 
 - [Manual Studio · eea63a9c](https://github.com/shizhen-yi/manual-studio/tree/eea63a9c7ed60a600f7719598b612dcf702575e5) 公开演示仅用虚构音箱资料。用仓库里的 `python3 tools/site.py ../public` 生成静态页面。英文和中文回放各使用一次保存的起草结果，网页不调用模型。
+
+## Presentation updates
+
+The catalogue uses captures of the interactive demos. The hosted editions have their own typography, navigation and presentation layers. Historical walkthrough videos can show earlier layouts. Feedback goes to the selected project's GitHub issue composer after an explicit click. The gallery has no analytics scripts.
+
+- [batch-proof · e146b5bc](https://github.com/shizhen-yi/batch-proof/tree/e146b5bc41133717247745e6e6ce14452a3cf836) A fictional exhibition and synthetic packets.
+
+- [signal-cube · 417ff605](https://github.com/shizhen-yi/signal-cube/tree/417ff6059c4a94d7016fd65e2634541b58ed1d89) Host-rendered frames and simulated readings. No live Wi-Fi data.

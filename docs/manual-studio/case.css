@@ -65,3 +65,24 @@ footer{margin-top:46px;border-top:1px solid var(--rule);padding:22px 0 42px;colo
  .callout{display:block;padding:21px}.callout .btn{margin-top:14px}.grid{gap:12px}.stat{display:block}.big{display:block;font-size:42px}.story p{font-size:19px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+
+/* Acoustic service manual */
+:root{--paper:#e9e8e3;--ink:#1e2022;--secondary:#525350;--rule:#bdbcb4;--rust:#a73909;--lime:#ffad81;--serif:"Helvetica Neue",Arial,"PingFang SC",sans-serif}
+header{border-bottom:2px solid var(--ink)}
+.brand i,.btn,.sheet,.panel,.stamp span,.badge,.callout,.paired article,.wide video{border-radius:2px}
+.brand i{background:#d5430d;color:white;font-family:Arial}
+.kicker,.ref{color:#3e4142}.kicker:before{background:#d9480f;border-radius:0;width:24px;height:10px}
+.intro{position:relative}.intro:after{content:"";width:100%;height:8px;position:absolute;bottom:0;left:0;background:repeating-linear-gradient(90deg,#767876 0 1px,transparent 1px 13px)}
+h1,h2,.big{font-weight:680}h1 em{font-style:normal;color:#b33709}
+h1{font-size:clamp(42px,4.9vw,73px)}.intro h1:lang(zh-CN){line-height:1.24}
+.panel{background:#252728;box-shadow:none;position:relative;border-top:6px solid #e5541c}
+.stamp,.device small{color:#e2e1da}.stamp span,.answer{border-color:#777875}.device strong{font-weight:600}
+.device{background:radial-gradient(#ffffff25 .7px,transparent .8px) 0 0/9px 9px}
+.device img{height:auto;max-height:158px}.badge{color:#2f4b18;background:#dee7cd}
+.choice button{border-color:#9a9a95}.choice button:last-child{background:#ecebe6}
+.choice button:hover,.choice button[aria-pressed=true],.panel .choice button:last-child[aria-pressed=true]{color:#181818;background:#ffad81}
+.btn:not(.outline):hover{background:#ab3408}.outline{border-color:#7f817b}
+.paired article{background:#f9f9f7;border-top:3px solid #202323}.callout{background:#d6d5ce;border-left:5px solid #d9480f}
+.story p,.story blockquote{font-family:Georgia,'Songti SC',serif;color:#282b2b}.story .by{color:#505352}
+
+h1 em:lang(zh-CN){white-space:nowrap!important}.intro h1:lang(zh-CN){font-size:clamp(32px,4.24vw,66px);text-wrap:pretty}

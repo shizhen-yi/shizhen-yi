@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TSWr4fcTYDguA+4hUTL4vQ3jYoC1ubTeCyHH29h3H+8=' 'sha256-btV3NIDnwJwiwPwnYXuq1LXNLhkGfSD6Xhfd7BvuyKE=' 'sha256-gnsQb6UzyWUS32YjeYfE2KkafL7sIFmkotmm2MfVGvY=' 'sha256-23yTlw96G4F+gLRt18SHJSwFBg7HrJH+cQpaE8JLFNI=' 'sha256-5J1u0khJXxB4FlCn0Ly4eqlXJf53fHmD8HSeFuzt/gw=' 'sha256-1TZeLxmMZTcByzs/FSq7oGr2q4IWjz0+R5oV+x/NlSA=' 'sha256-ogUjHbzkkU+B9ovpQVecYAAZRSiWDm3B8KJQlFrnyCM=' 'sha256-i07LteSYQQrseRNPrIyZm9GHJizMXCIauE4FExe/FTc=' 'sha256-rn/BiguLY2MDU56OwCGnS5+gardrRjaGg2LNz3uSNnk='; style-src 'sha256-wlQu0yWK90TzUa3nMlu9Bu1ybrCMr8Gbd8E7TVwVPnE='; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TSWr4fcTYDguA+4hUTL4vQ3jYoC1ubTeCyHH29h3H+8=' 'sha256-btV3NIDnwJwiwPwnYXuq1LXNLhkGfSD6Xhfd7BvuyKE=' 'sha256-gnsQb6UzyWUS32YjeYfE2KkafL7sIFmkotmm2MfVGvY=' 'sha256-23yTlw96G4F+gLRt18SHJSwFBg7HrJH+cQpaE8JLFNI=' 'sha256-5J1u0khJXxB4FlCn0Ly4eqlXJf53fHmD8HSeFuzt/gw=' 'sha256-1TZeLxmMZTcByzs/FSq7oGr2q4IWjz0+R5oV+x/NlSA=' 'sha256-ogUjHbzkkU+B9ovpQVecYAAZRSiWDm3B8KJQlFrnyCM=' 'sha256-i07LteSYQQrseRNPrIyZm9GHJizMXCIauE4FExe/FTc=' 'sha256-rn/BiguLY2MDU56OwCGnS5+gardrRjaGg2LNz3uSNnk='; style-src 'sha256-kHtJWjL2J9DCRGHUUGwrIzAtRttjDdW7nnCaOH/wxK4='; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="description" content="Review a fictional speaker manual, check evidence and try a stale approval. No account or model key required."><link rel="icon" href="data:,"><title>Manual Studio · From draft to sign-off</title>
 <style>:root{--ink:#153d36;--soft:#586d65;--bg:#f5f5ef;--line:#d5dfd6;--pine:#175448;--ok:#e3f4e7;--coral:#a6381f;color:var(--ink);background:var(--bg);font:15px/1.56 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
 *{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body{overflow-wrap:anywhere}main{margin:auto;width:min(1190px,94%)}button,input,textarea{font:inherit;color:inherit}
@@ -67,6 +67,13 @@ li b{display:block;font-size:13px}#sheet label{font-size:14px;display:block;marg
 .walk{display:flex;align-items:baseline;gap:16px;padding:13px 16px;margin-bottom:12px;background:#e3ead7;border:1px solid #cddac4;border-radius:12px;font-size:14px}.walk strong{white-space:nowrap}.walk span{color:#315149}
 @media(max-width:680px){.walk{font-size:13px;gap:4px;display:grid;padding:10px 13px}.step{font-size:11px}.brand small{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+:root{--ink:#1e2022;--soft:#535554;--bg:#e8e7e2;--line:#c9c8c1;--pine:#262828;--ok:#e8eedc;--coral:#ad3408}
+button,#pick,input,textarea,section,.line,.step,.cell,.paper,.hero,.notice,.receipt,.quote,.modal,.facts,.stats,.pair,.alert,.card,.version{border-radius:2px!important}
+header{border-bottom:2px solid #1e2022} .brand{letter-spacing:-.03em}
+.eyebrow{color:#9e340e;letter-spacing:.1em} .primary:hover:not(:disabled),#pick:hover{background:#af3a08!important}
+.step[aria-current=step],.step.active{background:#1e2022;color:white}
+.paper{border-top:4px solid #ce410e}.hero{font-variant-numeric:tabular-nums}
 </style></head>
 <body><main>
 <header><div class="brand"><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect x="0" y="0" width="36" height="36" rx="10" fill="#175448"/><path d="M8 10h13m-13 6h10M8 22h5m2-1 5 5 9-12" fill="none" stroke="#fff9df" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div>Manual Studio<small id="sub"></small></div></div>

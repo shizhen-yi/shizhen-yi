@@ -8,7 +8,7 @@
 | `cover.png` | 本轮用几何路径、椭圆、分层景物和固定种子纸面纹理构造，960 × 438。戴帽小孩在树下玩石头。没有使用第三方照片或底图 |
 | `photo.png` | 本轮以相同方法绘制叶船和石头，960 × 552。文件名沿用样例约定，内容为插画。两图仅用本机已有的栅格化工具输出 PNG，未分发该工具 |
 | `preview.html`、`docs/*.png` | 本候选渲染的文章及其本地浏览器截图。内嵌两张插画。没有微信后台界面、外部字体文件、二维码或真实账户信息 |
-| `skills/wechat-official-account-creator/scripts/content-quality.mjs`、保留的质量回归及文档结构 | 基于项目提交 `851dfbc471e9ec1e64efb1b9750691327e56f7d4` 的 MIT 源码修改和裁剪，保留 [原许可](LICENSE)。没有沿用旧版故事、两张旧插图或第三方发布组件 |
+| `skills/wechat-official-account-creator/scripts/content-quality.mjs`、保留的质量回归及文档结构 | 基于项目提交 `851dfbc471e9ec1e64efb1b9750691327e56f7d4` 的 MIT 源码修改和裁剪，保留 [原许可](LICENSE.txt)。没有沿用旧版故事、两张旧插图或第三方发布组件 |
 
 新增的 `index.html`、`studio/` 和手写线性图标来自本轮本地开发。README 截图 `docs/studio.png`、`mobile.png`、`read.png` 来自隔离浏览器中的合成故事。工作副本和用户导入的文章、图片始终由使用者管理，不纳入分发。
 

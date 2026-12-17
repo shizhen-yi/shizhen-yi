@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-y5dm6p9O6oDOJpkuR8NbdFyMWjXKtsRgkyy9vWj0khk='; style-src 'sha256-Ug3dFVTxSFmdczfD7Ez2z/+OEoxL4HFdiosQhJ5cICg='; img-src data:; base-uri 'none'; connect-src 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-y5dm6p9O6oDOJpkuR8NbdFyMWjXKtsRgkyy9vWj0khk='; style-src 'sha256-I/R8F/3o7GMlKs/AynMi9idF9cYScMgegkdLlHxC7GA='; img-src data:; base-uri 'none'; connect-src 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <title>公众号 Creator · 离线审稿</title>
@@ -177,6 +177,14 @@ input[type=checkbox]{appearance:auto;accent-color:#18634a;width:18px;height:18px
 #toast{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:28px;width:max-content;max-width:90vw;color:#fff;background:#223c32;padding:11px 17px;border-radius:12px;font-size:14px;box-shadow:0 4px 20px #11252025;pointer-events:none}
 #toast.notice{background:#8d3d21}
 #feedback{margin-top:9px;font-size:13px;color:var(--green)}
+/* Newsdesk proof: cobalt verification marks on warm newsprint. */
+:root{--page:#f6f2e9;--fg:#121212;--dim:#625f58;--mute:#817a6e;--line:#d8d0c1;--green:#1c4e80;--light:#e9d758;--red:#b83a2d;--orange:#f3ead0;--shadow:0 8px 20px #251d1012;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--fg);background:var(--page)}
+body{background:var(--page)} header{background:#fbf8f1;border-bottom:1px solid var(--line)}
+.nav{height:62px}.brand{font-family:Georgia,"Songti SC",serif;letter-spacing:.01em;color:var(--fg)}.brand i{background:var(--green);border-radius:2px;width:30px;height:30px}
+.safe{color:var(--green);background:#e7edf3;border-radius:2px;font-family:ui-monospace,Menlo,monospace;letter-spacing:.04em}button{border-radius:2px}
+button:focus-visible,article:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--red);outline-offset:2px}button.primary{background:var(--green);border-color:var(--green)}button.primary:hover{background:#153d64}button.outlined{border-color:#b7c4d1;color:var(--green)}button.soft{background:#eef2f4;color:var(--green)}
+.panel{border-color:var(--line);border-radius:2px;box-shadow:var(--shadow);background:#fbf8f1}.tabs{border-color:var(--line)}.tabs button[aria-pressed=true]{color:var(--green)}.tabs button[aria-pressed=true]:after{background:var(--green);border-radius:0}
+.intro{background:#f0eadc;border-left:3px solid var(--light);border-radius:0;color:#625f58}.title{font-family:Georgia,"Songti SC",serif;color:var(--fg)}.paper{font-family:Georgia,"Songti SC",serif;background:#fffdf8;color:#121212}.paper blockquote{border-inline-start-color:var(--green);background:#edf2f6;color:var(--green);border-radius:0}.paper aside{background:#fff6d2;border-inline-start:3px solid var(--light)}.paper strong{color:var(--green)}
 @media(max-width:1100px){
  main,.nav{width:96%}main{gap:14px;grid-template-columns:minmax(0,1.1fr) minmax(426px,1fr)}
  .tabs{gap:11px;padding:0 12px}#write,.padded{padding-inline:18px}.stage{padding-inline:12px}
