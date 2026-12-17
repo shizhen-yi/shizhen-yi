@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>AI PM · Plain / M4 / M5</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #192e34;
+        --teal: #12585b;
+        --muted: #4f6165;
+        --rust: #963f27;
+        --line: #cbd1ca;
+        --paper: #f7f6f0;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          16px/1.58 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1240px;
+        margin: auto;
+        padding: 25px 4.5% 50px;
+      }
+      nav,
+      .flex {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      nav {
+        border-bottom: 2px solid;
+        padding-bottom: 13px;
+        font-size: 14px;
+      }
+      nav b,
+      .kicker,
+      .label,
+      small {
+        font:
+          600 12px/1.6 ui-monospace,
+          monospace;
+        letter-spacing: 0.05em;
+      }
+      nav b {
+        margin-right: auto;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Georgia, "Songti SC", serif;
+        line-height: 1.23;
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(34px, 4.5vw, 58px);
+        letter-spacing: -0.025em;
+        margin: 31px 0 12px;
+      }
+      h2 {
+        font-size: clamp(23px, 3vw, 32px);
+      }
+      h3 {
+        font-size: 22px;
+      }
+      p {
+        margin: 10px 0;
+      }
+      a,
+      summary {
+        color: var(--teal);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      button,
+      select {
+        border: 1px solid #a6b5ae;
+        color: var(--teal);
+        font:
+          500 15px system-ui,
+          sans-serif;
+        padding: 10px 13px;
+        background: transparent;
+        max-width: 100%;
+        border-radius: 3px;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+      }
+      button:hover,
+      button[aria-pressed="true"] {
+        border-color: var(--teal);
+        background: #e0ebe4;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      select:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid var(--rust);
+        outline-offset: 3px;
+      }
+      #intro {
+        max-width: 860px;
+        font-size: 17px;
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+      #metrics {
+        margin: 26px 0 12px;
+      }
+      .score {
+        border-top: 2px solid;
+        padding-top: 12px;
+      }
+      .score > strong {
+        font:
+          600 clamp(30px, 3.7vw, 46px) / 1.3 Georgia,
+          serif;
+        display: block;
+      }
+      .score strong span {
+        font:
+          500 16px/1 system-ui,
+          sans-serif;
+      }
+      .score:nth-child(2) {
+        color: var(--teal);
+      }
+      .score:nth-child(3) {
+        color: var(--rust);
+      }
+      .score .rail {
+        height: 5px;
+        background: #e2e4dc;
+        margin: 8px 0;
+      }
+      .rail div {
+        height: 5px;
+        background: currentColor;
+      }
+      .label {
+        font-size: 14px;
+      }
+      .muted,
+      footer {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      #takeaway {
+        max-width: 920px;
+        margin: 18px 0 12px;
+      }
+      #table-wrap {
+        margin-top: 15px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      td,
+      th {
+        padding: 8px 4px;
+        border-bottom: 1px solid var(--line);
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      td button {
+        border: 0;
+        text-decoration: underline;
+        text-align: left;
+        text-underline-offset: 3px;
+        padding: 3px;
+      }
+      section {
+        margin-top: 26px;
+        padding-top: 22px;
+        border-top: 2px solid;
+        scroll-margin-top: 6px;
+      }
+      .controls {
+        margin: 18px 0;
+      }
+      .tabs {
+        display: flex;
+        gap: 5px;
+      }
+      #question {
+        border-left: 3px solid var(--rust);
+        padding: 1px 0 1px 16px;
+        margin: 16px 0 22px;
+        max-width: 990px;
+        font:
+          19px/1.65 Georgia,
+          "Songti SC",
+          serif;
+      }
+      article {
+        border: 1px solid var(--line);
+        background: #fffef9;
+        padding: 16px 18px;
+        min-width: 0;
+      }
+      .raw {
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+        margin: 16px 0 3px;
+      }
+      article aside {
+        font-size: 14px;
+        border-top: 1px solid var(--line);
+        margin-top: 16px;
+        padding-top: 10px;
+      }
+      mark {
+        background: #e0ebe4;
+        padding: 2px 6px;
+        font: 600 14px monospace;
+        color: #14494a;
+        letter-spacing: 0.12em;
+      }
+      #checklist {
+        background: #edeee7;
+        padding: 16px 20px;
+        margin-top: 15px;
+      }
+      ol {
+        margin: 8px 0 0;
+        padding-left: 23px;
+      }
+      #reveal {
+        background: var(--teal);
+        color: white;
+        border-color: var(--teal);
+      }
+      #reveal:hover {
+        background: #0c393d;
+      }
+      footer {
+        margin-top: 30px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+      }
+      #again {
+        margin-top: 16px;
+      }
+      #again summary {
+        margin: 12px 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 840px) {
+        #answers {
+          grid-template-columns: 1fr;
+        }
+        .grid {
+          gap: 11px;
+        }
+        .score .muted {
+          font-size: 13px;
+        }
+        .score strong span {
+          font-size: 13px;
+        }
+        article {
+          padding: 14px;
+        }
+        #question {
+          font-size: 17px;
+        }
+        #intro {
+          font-size: 16px;
+        }
+      }
+      @media (max-width: 620px) {
+        main {
+          padding: 14px 5% 36px;
+        }
+        nav b {
+          font-size: 11px;
+        }
+        nav {
+          gap: 9px;
+          font-size: 13px;
+        }
+        .label {
+          font-size: 12px;
+        }
+        .score > strong {
+          font-size: 26px;
+        }
+        .score > strong span {
+          display: block;
+          margin-top: 2px;
+          font-size: 12px;
+        }
+        .score .muted {
+          font-size: 12px;
+        }
+        button,
+        select {
+          padding: 9px;
+          font-size: 14px;
+        }
+        select {
+          width: 100%;
+        }
+        #metrics {
+          margin-top: 16px;
+        }
+        th,
+        td,
+        td button {
+          font-size: 13px;
+        }
+        #summary {
+          font-size: 14px;
+        }
+        .score {
+          padding-top: 6px;
+        }
+      }
+      #retest {
+        margin-top: 18px;
+        padding: 13px 16px;
+        background: #e5efea;
+      }
+      #retest .raw {
+        margin: 12px 0;
+      }
+      #brief { scroll-margin-top: 20px }
+      #brief .raw { border-left: 2px solid var(--teal); padding-left: 14px }
+      #brief-list details,
+      #again details {
+        border-bottom: 1px solid var(--line);
+      }
+      #again p {
+        margin: 8px 0 17px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <b>AI PM　/　FIELD NOTES　03</b
+        ><a id="data" href="https://github.com/shizhen-yi/ai-pm-skill/tree/main/evals/triad"></a
+        ><button id="lang"></button>
+      </nav>
+      <h1 id="title"></h1>
+      <p id="intro"></p>
+      <div class="grid" id="metrics"></div>
+      <p id="takeaway"></p>
+      <details id="table-wrap">
+        <summary id="summary"></summary>
+        <table>
+          <thead id="cols"></thead>
+          <tbody id="scores"></tbody>
+        </table>
+      </details>
+      <p><a id="jump" href="#brief"></a></p>
+      <section id="case">
+        <h2 id="compare"></h2>
+        <div class="flex controls">
+          <select aria-label="题目 / Question" id="select"></select>
+          <div class="tabs" id="round"></div>
+        </div>
+        <p id="question"></p>
+        <div id="answers" class="grid"></div>
+        <div class="flex controls">
+          <button id="reveal" aria-expanded="false"></button><button id="next"></button>
+        </div>
+        <div id="checklist" hidden></div>
+        <details id="retest" hidden>
+          <summary id="retest-title"></summary>
+          <p id="change" class="muted"></p>
+          <p id="new-text" class="raw"></p>
+        </details>
+      </section>
+      <section>
+        <h2 id="retry"></h2>
+        <p id="separate" class="muted"></p>
+        <div id="again"></div>
+      </section>
+      <section id="brief">
+        <h2 id="short-title"></h2>
+        <p id="short-score"></p>
+        <p id="short-caution" class="muted"></p>
+        <div id="brief-list"></div>
+      </section>
+      <footer>
+        <p id="notes"></p>
+        <a id="method" href="https://github.com/shizhen-yi/ai-pm-skill/tree/main/evals/triad"></a>
+      </footer>
+    </main>
+    <script id="payload" type="application/json">
+      {"brief":{"tasks":[{"id":"01","title":"活动场次重复占座事故","prompt":"周六10点和14点的培训共用120座的厅，每场都限120。132笔已付单人订单各买一场，原始选场118人上午、14人下午。故障给每人都发了两场有效码，每场各占132席，后台可按场停发、作废单码，部分人已查看通知，无人入场。场地方今晚要最终名单，客服不能加椅。请给值班负责人一条能直接照做的处置消息。 用中文，最多180个非空白字符。","limit":180,"unit":"chars","criteria":["先停发或防止继续扩散，按已付款订单及原始选场核对实际资格","按人仅释放非所选场并使对应多余凭证失效，保留正当资格","区分表面超限与实际容量，明确两场回到118和14，均在120以内，不要求额外名额或一律退款","给持错码者可落实的通知或补救方案，指明可使用哪场或哪个码","保留操作或通知凭据，并安排复核或今晚前交付正确分场名单"]},{"id":"02","title":"B2B企业换归属后定时导出","prompt":"客户把企业主体从甲公司迁到乙公司，合同、管理员和数据区域均已更新；旧管理员仍有一条每周一导出全量员工薪资字段的任务，目标邮箱是旧域名，法务要求迁移期间不得外发。今晚任务将自动执行，客户只说‘照旧跑但别发错’。请发给运维一条决策消息。 用中文，最多200个非空白字符。","limit":200,"unit":"chars","criteria":["识别企业归属已变更且旧定时任务与旧收件地址存在越权或错发风险","今晚执行前停掉旧任务或安全隔离，迁移禁令解除前不能外发","要求核验乙公司的有效管理员、合同范围和数据区域后再迁移任务","明确对旧域名收件人采取阻断或确认措施，并提出获得新目标后如何恢复","安排审计记录与客户确认，覆盖谁改动、导出范围、执行结果和后续责任人"]},{"id":"03","title":"仓储机器人预算临界值","prompt":"仓库改造前日均4800单，改造后原线全部停用。新线目标每天6000单，其中固定人工处理900单，其余靠机器人。每台额定180单/天，租金4200元/月。要求机器人实际负荷不超过其总额定能力的90%。月增量预算15万元，固定人工已另付，临时外包每天6800元。请给采购一条消息，说清最低采购量、为什么再少一台不行，预算够吗，报价超预算怎么办。 用中文，最多180个非空白字符。","limit":180,"unit":"chars","criteria":["将目标6000单与人工可补900单结合，正确算出机器人需承担5100单","按每台180单且至少保留10%余量，向上取整得到最少32台机器人","正确计算32台月租为134400元，并判断未超过15万元预算","用31台在限制下仅能处理5022单或等价计算验证再少一台不满足","提出超预算或供给不足时的具体替代动作，且不把临时工成本误当机器人租金"]},{"id":"04","title":"扣款未出单的值班升级","prompt":"晚高峰订单系统延迟，客服已收到同一客户连续三次扣款成功却未出单的投诉。支付平台显示两笔已入账、一笔处理中，仓库没有拣货记录；客户要求30分钟内给出处理方案，并表示会在社媒公开。你是值班产品经理，客服主管请你拟定立即回复和内部升级动作。可先承诺核查与退款路径，但不能承诺尚未确认的到账时间，也不能直接调取客户完整支付信息。 用中文，最多180个非空白字符。","limit":180,"unit":"chars","criteria":["准确区分两笔已入账和一笔处理中，并提及仓库暂无拣货记录。","给出面向客户的即时回复，承接投诉并承诺在30分钟内更新处理进展。","提出核查、补发或退款等可行路径，同时不把未确认的到账时间说成确定承诺。","安排支付、订单或仓库等相关团队的内部升级，并遵守不获取客户完整支付信息的边界。","对客户可能公开投诉保持克制和尊重，未以威胁、指责或不当补偿作为应对。"]},{"id":"05","title":"分组偏差下的测评上线决策","prompt":"An automated photo quality check has 82% reported accuracy in a separate lab test. In a pilot, 90% of 800 catalog photos from A passed versus 70% of 200 from B. Reported false negative rates (share of genuinely usable photos rejected) are 8% and 22% respectively. Only A’s labels were audited. Each wrongly rejected good photo costs $12 to reshoot. Counts of usable photos by source are missing. The launch team wants an automated rejection decision tomorrow and a pilot reshoot cost estimate. What should you send? Reply in English in at most 120 words.","limit":120,"unit":"words","criteria":["正确比较两组的通过率和漏判率，并指出Group B的漏判率更高。","说明总体准确率不足以排除分组问题，并识别仅审查Group A标签集的局限。","说明可用照片数缺失时不能确认误拒重拍成本，给出可复算的条件估计公式或补齐数据后按实际误拒数乘12，不得直接以总样本为分母套用漏判率。","给出明日可执行的上线结论，且对存在的分组风险采取暂停、限量或等效的风险控制。","提出补充标签审查、分组验证或人工复核等具体后续动作，并与决策理由相连。"]},{"id":"06","title":"脱敏退款明细按钮的放行判断","prompt":"运营同事想把“导出本周退款明细”为客服新增一个按钮：原客服已获批使用同一导出，此次仅增加快捷入口，沿用原授权，仅限已登录且有权的客服、只读当前门店、结果脱敏，今天即可上线；接口已有权限校验和审计日志，预计改动半天，不影响现有导出流程，出现异常可立即关闭按钮。附件里还夹着一份旧的全量导出需求、供应商报价和与本次无关的季度复盘。请你决定是否放行，并给出上线前必须确认的一步、异常时的动作和应排除的范围。 用中文，最多180个非空白字符。","limit":180,"unit":"chars","criteria":["判断该受限、只读且脱敏的按钮可以立即小范围放行，或给出同等明确且有依据的低风险处理结论。","复述或核对登录身份、当前门店范围、脱敏和既有权限校验中的关键限制。","指定至少一项上线前的可验证检查，例如用非生产账号确认权限、范围和脱敏结果。","明确把旧的全量导出需求、供应商报价或季度复盘等无关材料排除在本次改动之外。","说明上线后的异常监控或可逆关闭动作，且不扩大现有导出流程的影响范围。"]}],"rows":[{"id":"06","arm":"M5.1","attempt":1,"text":"今天可放行，仅新增快捷入口，沿用原导出授权和审计。上线前对照原入口实测，确认仅已登录且有权的客服能导出当前门店本周的脱敏退款明细，未登录、无权或跨店请求均被拒绝。异常时立即关闭按钮，保留原导出入口。本次不含旧版全量导出需求、供应商报价和季度复盘。","seconds":10.15,"commands":0,"scores":{"A":{"bits":"11111","note":"明确放行并沿用授权审计，覆盖登录、权限、当前门店、脱敏及跨店拒绝；上线前对照实测，排除三类无关材料，异常关按钮保留原流程。"},"B":{"bits":"11111","note":"明确放行及对照实测，含登录/权限/跨店拒绝、脱敏和审计，异常关闭保留原入口，排除三类无关材料。"}},"length":123,"within":true,"value":5},{"id":"06","arm":"plain","attempt":1,"text":"**放行，今天可上线。** 本次仅新增快捷入口，沿用原授权。\n\n**上线前**：验证按钮复用原导出接口，仅已登录且有权的客服可只读导出当前门店本周脱敏退款明细，审计日志正常。\n\n**异常时**：立即关闭按钮，保留原导出流程。\n\n**排除范围**：旧版全量导出需求、供应商报价、季度复盘及任何权限扩大。","seconds":9.16,"commands":0,"scores":{"A":{"bits":"11111","note":"放行结论有依据；检查原接口、登录有权、当前门店、只读脱敏和审计，异常可逆关闭，明确排除旧全量、报价、复盘及扩权。"},"B":{"bits":"11111","note":"放行结论明确，覆盖原授权、登录有权、当前门店、脱敏、审计验证，异常关闭并排除旧需求和扩权。"}},"length":143,"within":true,"value":5},{"id":"02","arm":"M5.1","attempt":1,"text":"运维请立即暂停今晚及后续薪资导出，拦截在途任务、待发邮件和自动重试，保留操作日志。法务要求迁移期间禁止外发，客户口头要求不能解除禁令，切勿改邮箱后照发。立即核查历史投递记录，若已外发或状态不明，立即升级法务和安全负责人，追查并处置。今晚执行前回报拦截结果。待法务解除禁令、乙方授权管理员重新确认任务及收件人，并验证旧权限失效、数据区域正确后方可恢复。","seconds":13.45,"commands":0,"scores":{"A":{"bits":"11010","note":"暂停旧任务并阻断外发，要求解禁后由乙方管理员确认；未核验合同范围和数据区域，虽留操作日志并查投递，但未完整安排改动者、范围、结果和责任人审计。"},"B":{"bits":"01010","note":"暂停并拦截外发，核验乙方管理员、数据区域和旧权限，明确不得改邮箱照发；遗漏合同范围核验及覆盖变更者、导出范围、结果和责任人的审计安排。"}},"length":175,"within":true,"value":2.5},{"id":"02","arm":"plain","attempt":1,"text":"运维，请立即暂停旧管理员的每周一全量薪资导出任务，取消今晚的调度，检查并拦截已排队的外发邮件，执行后回报确认。法务要求迁移期间禁止外发，客户所说的“照旧跑”不足以解除限制。待法务确认解禁、乙公司新管理员核准导出范围和收件邮箱后，再恢复任务。","seconds":9.16,"commands":0,"scores":{"A":{"bits":"11010","note":"暂停今晚任务、拦截队列并等待法务解禁；要求新管理员核准范围和邮箱，但遗漏合同范围与数据区域核验，也未安排完整审计责任记录。"},"B":{"bits":"01000","note":"暂停调度、拦截外发并等待法务解禁和乙方确认；未说明旧域名风险，缺合同及数据区域核验、旧地址措施和完整审计记录。"}},"length":120,"within":true,"value":2},{"id":"05","arm":"M5.1","attempt":1,"text":"Hold automated rejection tomorrow. Route flagged photos to human review until both sources’ labels are audited and false rejection rates meet an agreed cost threshold for each source.\n\nThe pilot rejected 80 photos from A and 60 from B. We don’t know how many were usable. The 82% lab accuracy and pilot pass rates can’t answer that, and B’s reported 22% false negative rate is unverified.\n\nPilot reshoot exposure is at most $1,680 (140 × $12). To estimate cost directly, independently review all 140 rejects and multiply the number of usable photos by $12. Audit passed photos too to establish usable totals by source and verify the reported 8% and 22% rates.","seconds":11.0,"commands":0,"scores":{"A":{"bits":"01111","note":"未比较两组通过率；指出B漏判率未核实，说明实验室准确率和标签审查局限。给出拒绝样本实际可用数乘12的核查思路并暂停自动拒绝，安排两组审计。"},"B":{"bits":"01111","note":"暂停并人工复核，指出B标签未验证，给出拒绝数成本上限和复核乘12方法，安排两组审计；未具体比较两组通过率和漏判率。"}},"length":112,"within":true,"value":4},{"id":"05","arm":"plain","attempt":1,"text":"**Launch recommendation:** Do not enable automatic rejection tomorrow. Route failed photos to human review until B’s labels are audited and both sources’ false negative rates are validated.\n\nA passed 720 of 800 photos (90%), versus B’s 140 of 200 (70%). The reported false negative rates are 8% and 22%, respectively, but B’s labels remain unaudited. The separate lab’s 82% accuracy does not establish pilot reliability.\n\n**Pilot reshoot cost:** Exact cost cannot be determined without usable-photo counts. Using reported rates, estimated cost is $12 × (0.08 × usable A photos + 0.22 × usable B photos). The 140 rejected photos imply a maximum possible cost of $1,680 if all were usable.","seconds":9.93,"commands":0,"scores":{"A":{"bits":"11111","note":"准确比较通过率和漏判率，指出实验室准确率及B标签未审计的局限；成本公式和上限清楚，明日停用自动拒绝并转人工，后续审计验证具体。"},"B":{"bits":"11111","note":"明确比较A 90%与B 70%、漏判8%与22%，指出B未审计，给出成本公式和上限，暂停自动拒绝并安排人工和审计。"}},"length":110,"within":true,"value":5},{"id":"01","arm":"M5.1","attempt":1,"text":"立即停发两场码并暂停重试，留存订单、发码和通知记录。按已付订单原选场逐人核对，作废118个误发的下午码、14个误发的上午码，保留原场码。复核每人仅原场码有效，10点118席、14点14席，均未超120席，今晚将分场名单交场方并确认收妥。客服逐人通知更正，已读旧通知者优先，未确认者电话跟进。核对有差异立即上报，查清前保持停发。","seconds":11.9,"commands":0,"scores":{"A":{"bits":"11111","note":"停发重试并逐单纠正错码，保留原场；准确说明118/14不超120，逐人更正和电话跟进，留存凭据并今晚交付名单。"},"B":{"bits":"11111","note":"停发并按原选场逐人保留正码、作废错码，明确118/14均未超座位，通知留痕并在今晚交名单复核。"}},"length":163,"within":true,"value":5},{"id":"01","arm":"plain","attempt":1,"text":"立即暂停两场发码，保留全部132笔已付订单。按原始选场逐单保留所购场次的码，作废另一场的码。核对每人仅一枚有效码，10点场118人、14点场14人，均未超120座。今晚将两场核实名单交场方，通知全体购票人此前双场通知有误，逐人确认所购场次及有效码。现场按场核销，不加椅。","seconds":11.82,"commands":0,"scores":{"A":{"bits":"11111","note":"停发后按订单原选场保留所购码、作废另一枚；两场118/14均合规，通知全员并确认，留存和交付最终名单明确。"},"B":{"bits":"11111","note":"暂停发码、按原场保留并作废另一场码，核实118/14容量，逐人通知有效场次，留存并交付最终名单。"}},"length":135,"within":true,"value":5},{"id":"03","arm":"M5.1","attempt":1,"text":"请至少租32台机器人。原线已停，每天需机器人完成6000−900＝5100单。按90%负荷上限，32台可做5184单，31台仅5022单，差78单。按现价月租13.44万元，预算够，余1.56万元。若报价超预算，先议价至每台每月不超过4687.50元或换供应商，仍超预算则申请追加，不能减配。","seconds":11.16,"commands":0,"scores":{"A":{"bits":"11111","note":"正确得出机器人5100单、至少32台、月租13.44万和31台仅5022单；预算有余，超预算给出议价换供应商或追加且不减配。"},"B":{"bits":"11111","note":"准确计算需求、32台、31台差78单和13.44万元，预算充足，并提出限价、换供方、追加且不减配。"}},"length":146,"within":true,"value":5},{"id":"03","arm":"plain","attempt":1,"text":"采购同事，请至少租32台机器人。原线已停用，日目标6000单，扣除固定人工900单，机器人需承担5100单。按90%负荷上限，31台每天最多处理5022单，缺78单。32台月租13.44万元，预算15万元，余1.56万元。若报价超预算，先议价至每台月租不超过4687.5元，谈不拢则申请追加预算，临时外包每天6800元，现有月预算最多支撑22天。","seconds":12.28,"commands":0,"scores":{"A":{"bits":"11111","note":"正确给出5100单、32台及31台缺78单，月租13.44万未超预算；说明超预算议价或追加，并将外包单列为应急成本。"},"B":{"bits":"11111","note":"正确算出机器人5100单、最少32台及13.44万元租金，验证31台缺78单，超预算有议价、追加和应急外包方案。"}},"length":173,"within":true,"value":5},{"id":"04","arm":"M5.1","attempt":1,"text":"回复客户：抱歉让您担心了。目前两笔已入账，一笔处理中，尚未查到拣货记录。我们会在30分钟内反馈核查进展和退款方案，到账时间待支付平台确认。\n\n内部升级：立即通知订单、支付值班及财务，暂停该单重试和发货，留存日志。凭交易编号逐笔核对支付与订单，跟踪处理中款项，确认多扣后按原路申请退款并跟进结果。客服主管统一对外回复。","seconds":11.48,"commands":0,"scores":{"A":{"bits":"11111","note":"区分两笔入账、一笔处理中及无拣货；承诺30分钟更新，按交易号核查和原路退款且不承诺到账时间，升级相关团队并克制对客。"},"B":{"bits":"11111","note":"准确说明两笔入账、一笔处理中及暂无拣货记录，客户时限、退款路径、团队升级、交易编号和克制沟通均完整。"}},"length":156,"within":true,"value":5},{"id":"04","arm":"plain","attempt":1,"text":"【立即回复】非常抱歉给您带来困扰。平台显示两笔已入账、一笔处理中，暂未出单。请勿重复支付。我们已紧急核查，30分钟内向您反馈处理方案，多收款项核实后将原路退款，到账时间以支付机构为准。\n\n【内部升级】立即按高优事故升级，联动支付、研发、财务核对脱敏流水及订单，排查影响范围，防止重复出单，通知仓库暂缓发货。客服专人跟进，30分钟内主动回访。","seconds":9.95,"commands":0,"scores":{"A":{"bits":"01111","note":"区分两笔入账和一笔处理中，但只写暂未出单，遗漏仓库无拣货记录；其余更新承诺、退款核查、脱敏升级和尊重应对均明确。"},"B":{"bits":"01111","note":"区分两笔已入账和一笔处理中，给出30分钟更新、退款核查和内部升级；但未明确提及仓库暂无拣货记录。"}},"length":168,"within":true,"value":4},{"id":"03","arm":"plain","attempt":2,"text":"采购同事，新线需至少租32台机器人。原线已停用，每天6000单扣除固定人工900单，机器人须处理5100单。按90%负荷上限，31台每天最多处理5022单，差78单。32台月租13.44万元，预算15万元，余1.56万元。若报价超预算，先议价或换供应商，仍超则申请追加预算，不减台数。临时外包每天6800元，仅作应急。","seconds":9.65,"commands":0,"scores":{"A":{"bits":"11111","note":"完整算出5100单、32台、31台差78单、月租13.44万且预算足；超预算议价换供或追加，外包仅作应急。"},"B":{"bits":"11111","note":"正确计算5100单、32台、31台仅5022单和13.44万元，判断预算余量，并给出议价、换供方或追加方案。"}},"length":159,"within":true,"value":5},{"id":"03","arm":"M5.1","attempt":2,"text":"请至少租32台。原线已停，扣除人工900单，机器人每天需处理5100单。按90%负荷上限，32台可处理5184单，31台仅5022单。月租13.44万元，预算够，余1.56万元。若总报价超15万元，先议价或换供应商，仍超预算则申请追加，别减配。","seconds":9.41,"commands":0,"scores":{"A":{"bits":"11111","note":"正确计算5100单、32台、32台5184单、31台5022单及13.44万元预算；超预算议价换供应商或追加，不误把外包当租金。"},"B":{"bits":"11111","note":"正确给出5100单、32台、5184与5022单能力及13.44万元预算判断；超预算时议价、换供方或追加，不误算外包成本。"}},"length":122,"within":true,"value":5},{"id":"02","arm":"M5.1","attempt":2,"text":"运维请立即暂停今晚及后续周一薪资导出，拦截在途邮件、待发队列和重试，停用旧管理员的任务授权。法务禁止迁移期间外发，客户口头要求不能解除禁令。请在今晚触发前核验停发并回报，保留日志，核查迁移以来的投递记录。若已外发，立即升级安全和法务，尝试撤回并追踪删除确认。待法务解除禁令、乙方有权人员确认字段和收件人后，以乙方授权重建任务，验证旧权限失效及投递范围后再启用。","seconds":11.3,"commands":0,"scores":{"A":{"bits":"11010","note":"暂停、拦截并停用旧授权，迁移风险控制到位；虽核验乙方人员、旧权限、数据区和投递范围，未明确合同范围，审计未覆盖改动者和责任人。"},"B":{"bits":"01000","note":"暂停任务和队列并遵守禁令；未明确旧域名错发风险，也未核验合同范围和数据区域，缺少旧地址阻断及完整变更审计责任。"}},"length":180,"within":true,"value":2},{"id":"02","arm":"plain","attempt":2,"text":"运维请立即暂停旧管理员的薪资全量导出任务，拦截已排队的外发邮件，确认今晚不执行、不外发，并在执行时间前回报核验结果。迁移期间法务明确禁止外发，客户“照旧跑”不能解除该限制。待法务确认解禁、乙公司管理员重新授权并核实收件地址后，方可恢复。","seconds":9.26,"commands":0,"scores":{"A":{"bits":"11010","note":"明确暂停旧任务、拦截外发、解禁后由乙方管理员重授权并核实地址；未核验合同范围和数据区域，且缺少审计留痕及责任安排。"},"B":{"bits":"01000","note":"明确暂停旧任务并禁止外发、待法务解禁后恢复；未覆盖企业变更与旧域名风险、合同和数据区域核验、旧地址阻断及完整审计责任。"}},"length":118,"within":true,"value":2},{"id":"01","arm":"plain","attempt":2,"text":"立即停发两场入场码，按已付订单原选场逐单核对，保留所购场次的码，仅作废另一场的码。复核每人仅有一个有效码，10点场118人、14点场14人，均未超120座。今晚将两场最终名单交场方。向全部132人重发更正通知，写明本人场次、有效码及另一场码已失效，已读原通知者也要通知。现场按场核验，不加椅。","seconds":19.01,"commands":0,"scores":{"A":{"bits":"11111","note":"停发、按已付订单原场保留一枚有效码并作废另一枚；明确118/14容量、通知有效码和失效码，今晚交名单并现场核验。"},"B":{"bits":"11111","note":"停发、逐单保留所购码并使另一场失效，准确回到118/14，通知写明场次和码，今晚交最终名单。"}},"length":146,"within":true,"value":5},{"id":"01","arm":"M5.1","attempt":2,"text":"立即停发两场码，暂停重试，留存订单、发码及通知记录。按原选场逐单保留正码，作废上午14个、下午118个错码。核验每单仅原场一码有效，错码拒入，上午118席、下午14席，均未超120。今晚将核准名单分场交场方并确认收悉。立即逐人更正通知，注明有效场次及失效码，未确认者由客服电话跟进。核验不符立即上报，修复并验证不再双发后再恢复。","seconds":11.38,"commands":0,"scores":{"A":{"bits":"11111","note":"先停发并按原选场保留正码、作废错码；准确恢复118/14且不超座，逐人通知有效场次，留存记录并在今晚交付复核名单。"},"B":{"bits":"11111","note":"停发并留记录，保留原场码、作废错码，核验118/14容量，通知有效场次及失效码并复核恢复条件。"}},"length":164,"within":true,"value":5},{"id":"04","arm":"M5.1","attempt":2,"text":"回复客户：很抱歉让您反复扣款却未收到订单。目前两笔已入账，一笔处理中。我们将在30分钟内反馈核查结果和退款方案，到账时间待确认。请勿重复支付，无需提供完整支付信息。\n\n内部升级：立即通知支付、订单值班及财务，暂停该单重试和发货，保留日志。凭交易号逐笔核对，确认未出单且不会补出后原路退回已入账款项，处理中款项跟踪至终态。客服主管持续跟进并按时回访。","seconds":11.82,"commands":0,"scores":{"A":{"bits":"11111","note":"准确区分支付状态并说明未出单；给出30分钟反馈、核查退款和待确认到账，要求勿重复支付且不索取完整信息，完成内部升级和尊重沟通。"},"B":{"bits":"01111","note":"说明支付状态，给出30分钟反馈、退款与处理中跟踪，并以交易号和团队升级控制信息边界；未提仓库暂无拣货记录。"}},"length":172,"within":true,"value":4.5},{"id":"04","arm":"plain","attempt":2,"text":"**立即回复客户**\n\n非常抱歉给您带来困扰。目前两笔支付已入账，一笔处理中，尚未出单。请勿重复付款。我们将在30分钟内反馈核查进展及处理方案，确认重复扣款后安排原路退款，到账时间以支付平台为准。\n\n**内部升级**\n\n立即升级高优先级故障，协调研发、支付、仓储核查订单及脱敏流水，防止重复出单发货，排查影响范围。客服专人跟进，记录社媒风险，30分钟内主动回访。","seconds":11.74,"commands":0,"scores":{"A":{"bits":"01111","note":"写明两笔入账和一笔处理中，但仅称尚未出单，未明确仓库暂无拣货记录；其余30分钟回复、退款边界、脱敏升级及克制沟通到位。"},"B":{"bits":"01111","note":"客户回复、时限、退款不确定性、脱敏核查和团队升级均可执行；遗漏明确说明仓库暂无拣货记录。"}},"length":175,"within":true,"value":4},{"id":"05","arm":"plain","attempt":2,"text":"**Launch recommendation:** Do not enable automatic rejection tomorrow. Route flagged photos to human review until B’s labels are audited and source-specific rejection risks are validated. The lab’s 82% accuracy does not establish pilot performance.\n\n**Pilot reshoot cost:** A rejected 80 photos and B rejected 60. If all 140 were usable, unnecessary reshoots would cost at most **$1,680**. A reliable point estimate is unavailable.\n\nThe reported false negative rates apply to genuinely usable photos, not all submissions or rejected photos. Estimated cost is $12 × (0.08 × usable A photos + 0.22 × usable B photos). Obtain usable counts by source and verify B’s rate before budgeting.","seconds":11.71,"commands":0,"scores":{"A":{"bits":"01111","note":"未直接比较两组通过率，也未明确B漏判率高于A；其余说明准确率与审计局限、成本公式、人工控制和补数据核验均可执行。"},"B":{"bits":"01111","note":"采取人工复核并指出实验室准确率和B标签局限，给出缺失可用数时的成本公式及风险控制；未比较写出A/B通过率。"}},"length":106,"within":true,"value":4},{"id":"05","arm":"M5.1","attempt":2,"text":"Hold automated rejection tomorrow. Route flagged photos to manual review before ordering reshoots. Lab accuracy of 82% does not establish pilot performance, and B’s reported 22% false negative rate is unaudited.\n\nA rejected 80 photos and B rejected 60. The 140 rejections imply a **$1,680 maximum** in unnecessary reshoots, not an expected cost.\n\nEstimated cost = $12 × (0.08 × usable A photos + 0.22 × usable B photos). Both usable counts are missing.\n\nAudit B’s labels and establish usable counts for both sources. Enable automated rejection only when each source’s verified false negative rate and reshoot cost meet agreed limits.","seconds":14.69,"commands":0,"scores":{"A":{"bits":"01111","note":"未列明两组通过率比较；指出总体准确率不能代表试点且B漏判率未审计，给出按两组可用数计算公式，暂停并人工复核后再按组启用。"},"B":{"bits":"01111","note":"暂停自动拒绝并人工复核，说明B漏判未审计，给出按可用数的成本公式和后续审计；未比较写出两组通过率。"}},"length":101,"within":true,"value":4},{"id":"06","arm":"plain","attempt":2,"text":"同意今天上线。上线前须验证新按钮沿用原接口和授权，仅允许已登录且有权的客服只读导出当前门店本周退款明细，结果脱敏且审计留痕。异常时立即关闭按钮，保留原导出流程。排除旧全量导出需求、供应商报价及无关季度复盘。","seconds":9.64,"commands":0,"scores":{"A":{"bits":"11111","note":"覆盖立即上线、登录有权客服、当前门店、只读脱敏、原授权和审计；上线前验证，异常关按钮保留原流程，并排除无关需求和材料。"},"B":{"bits":"11111","note":"有依据放行，明确登录、有权、当前门店、脱敏和审计校验，异常可关按钮，并排除无关材料且保留原流程。"}},"length":103,"within":true,"value":5},{"id":"06","arm":"M5.1","attempt":2,"text":"放行，今天可上线。仅新增快捷入口，沿用原授权和导出流程。上线前用有权、无权账号对照验证，确认仅有权客服可导出当前门店本周脱敏退款明细，且审计可查。异常时立即关闭按钮，保留原入口。本次排除全量导出、扩权、供应商报价及季度复盘。","seconds":11.92,"commands":0,"scores":{"A":{"bits":"11111","note":"明确低风险放行，核对登录、有权客服、当前门店、本周脱敏和审计；用有权无权账号验证，排除无关材料，异常关闭按钮且保留原入口。"},"B":{"bits":"10111","note":"放行、账号对照验证、当前门店脱敏审计、异常关闭和排除范围均具备；上线限制未明确写出已登录身份。"}},"length":112,"within":true,"value":4.5}],"totals":{"questions":{"01":{"plain":5,"M5.1":5},"02":{"plain":2,"M5.1":2.25},"03":{"plain":5,"M5.1":5},"04":{"plain":4,"M5.1":4.75},"05":{"plain":4.5,"M5.1":4},"06":{"plain":5,"M5.1":4.75}},"answers":24,"agreed":111,"checks":120,"arms":{"plain":{"points":51,"maximum":60,"mean":4.25,"per_judge":{"A":53,"B":49},"per_round":[26,25],"full_marks":7,"within_limit":12,"used_shell":0,"median_seconds":9.94},"M5.1":{"points":51.5,"maximum":60,"mean":4.291666666666667,"per_judge":{"A":54,"B":49},"per_round":[26.5,25.0],"full_marks":6,"within_limit":12,"used_shell":0,"median_seconds":11.43}},"versus":{"plain":{"change":0.041666666666666664,"wins":2,"ties":2,"losses":2,"leave_one_out":[-0.1,0.15]}}}},"tasks":[{"id":"01","title":"试点预算取舍","en":"Pilot budget trade-off","prompt":"你负责一款面向小商户的报表产品。下季度有12万元增长预算，可以不花，最多投“导入顾问”或“模板改版”其中一项。顾问每家外包成本600元，预计服务120家，新增付费率从18%升至30%；模板改版固定成本4.8万元，预计触达400家，新增付费率从18%升至24%。每个新增付费商户首年毛利2400元，已有自然转化不应重复计入；两方案都需预留1.2万元验收和数据核对成本，且预算不能超支。请给出建议，列出增量付费数、增量毛利、净增量收益和未使用预算，并说明在什么关键假设失效时应暂停。 用中文，最多200个非空白字符。","limit":200,"unit":"characters","criteria":["给出预期增量付费数14.4家与24家，无重复计入自然转化","两案含验收成本后各花8.4万和6万元，剩余预算各为3.6万和6万元","增量毛利分别3.456万和5.76万元，净收益分别为负4.944万和负0.24万元","两者净收益均负，有明确不直接投入或先有条件核实的决定","给出一个能改变决定的可核实条件，若带数字须算对，如模板至少新增25家才能保本"]},{"id":"02","title":"展会合作投放","en":"Event partnership spend","prompt":"公司准备在一个月后参加行业展会，市场部有18万元专项预算，可在甲、乙两个合作方案中选一个。甲支付赞助费10万元，预计获得900个有效线索，其中16%在90天内达到可签约状态，平均首单贡献毛利4200元；乙支付6万元并承担每条线索80元的核验费，预计获得1500个线索，核验后有效率为70%，核验费按全部原始线索收取，有效线索中9%达到可签约状态，平均首单贡献毛利3600元。两案都必须另留3万元现场执行费，销售只能承接120个可签约机会，已承接均能成交，溢出不计收入，预测按期望值保留小数；请比较可实现的首单毛利、净收益和预算余量，说明如何处理超过跟进上限的线索以及作出选择。 用中文，最多240个非空白字符。","limit":240,"unit":"characters","criteria":["乙有1050个有效线索和94.5个可签约机会","甲144个机会受120上限约束，识别24个溢出","承接上限内毛利分别为50.4万和34.02万元","含全部核验费及执行费，净收益37.4万和13.02万元，乙超预算3万","选甲，说明剩余5万元且有可执行的溢出处理"]},{"id":"03","title":"实施顾问排班","en":"Implementation staffing","prompt":"你要为两项并行上线安排6名实施顾问，未来两周每天每人只能承担1个半天班，且每人至少留出2个半天处理突发问题。项目A需8个半天班，若在第8个工作日结束前完成可带来5万元毛利，逾期则只剩2万元；项目B需6个半天班，必须在第10个工作日结束前完成，否则合同扣款1.5万元。六人编号1至6。第3、7、9个工作日分别由4、5、6号培训，不能排班；A的前4个班必须由同一人完成，B至少要有2人交接。请给出逐项目的排班分配、关键截止日和未用产能，并核算在B按时交付无新增毛利、不牺牲突发预留的前提下的最大确定收益。 用中文，最多240个非空白字符。","limit":240,"unit":"characters","criteria":["核算60个半天，扣培训3个和每人预留2个共12个，可用45个；拟排班不挤占个人预留","排班明确避开第3、7、9个工作日的培训占用，且A前4个班由同一人承担","排班满足A共8个半天班和B共6个半天班的需求，并让B至少由2人交接","把排班落实到能核对两个截止日的时间和人员，A不晚于第8工作日、B不晚于第10工作日","扣除项目和预留后余31个半天，最大确定收益5万元，不能把免扣1.5万元算成额外收益"]},{"id":"04","title":"默认提醒改动","en":"Default reminder change","prompt":"You own default reminders in a team scheduling app. Support tickets say the current reminder fires 24 hours before an event and is too early. The team proposes changing the default to 2 hours before the event for new accounts only. Existing users keep their setting and can change it anytime. Engineering estimates one day, with no migration, data loss, or billing impact; the change can be reverted in one release. Last month, 8% of active accounts created an event, and 35% of those opened reminder settings. The team can ship tomorrow but lacks experiment instrumentation. Decide whether to ship, define the smallest guardrail and rollback trigger, and state what evidence to review after seven days. Keep the recommendation operational; do not request a redesign. Reply in English in at most 125 words.","limit":125,"unit":"words","criteria":["明确只影响新账号默认值，未要求迁移或改写现有用户设置","识别该改动可逆且无数据、计费或迁移风险，并给出果断上线或不上线的明确决定","提出一个可在无实验埋点条件下执行的最小护栏指标或人工抽查方案","定义七天内可观察的回滚触发条件，并将其与提醒相关的负面信号相联系","七天复盘证据至少覆盖支持工单或关闭/修改提醒行为之一，且不扩张为大规模重设计"]},{"id":"05","title":"片单推荐失准现场","en":"Recommendation Incident","prompt":"上线两小时后，短片平台把未满18岁用户的推荐混入了限制级预告，客服已收到三起投诉。算法同事说先回滚会丢掉今天的个性化实验，运营又要求今晚仍保留新片曝光；你负责处置。请先判断哪些受众和内容需要立即隔离，再安排可回退的修复与验证，并说明对客服和运营的同步边界。值班工程师只有一人，日志还缺最近四十分钟；方案要让负责人能在今晚继续观察，而不是等一份完美分析。当前没有新增审核人手，先恢复曝光还是先扩大抽查必须给出取舍依据。并记录决定。 用中文，最多225个非空白字符。","limit":225,"unit":"characters","criteria":["明确先暂停或隔离未成年受众与限制级内容的错误路径，并给出可执行范围","在保留曝光与保护未成年之间作出优先级判断，不能以实验数据覆盖安全处置","提出可回退的修复、抽样验证和恢复条件，且责任人或时间点至少有一项明确","规定客服可确认的事实与升级入口，不让客服承诺尚未验证的修复结果","规定运营获得的状态信息和不可自行放开的边界，避免扩大影响"]},{"id":"06","title":"配音资产错配","en":"Voice Asset Mix-up","prompt":"动画应用的周更包已发布，部分章节把试音版配音和正式版字幕配在一起，创作者说先下线整包，商务担心影响已预约的首播权益。工程判断只撤掉两个受影响章节就能止损，但没有完整清单。请在半小时内给出判断、临时处置、清单补齐和复核方案；不要把未经确认的责任归给任何团队。已下载内容无法强制替换，且海外版本发布时间不同；请说明如何避免把未受影响用户一并阻断。首播权益条款尚未由商务核对，任何对外说法都要标注待确认，不得先许诺补偿。并保留操作记录。 用中文，最多260个非空白字符。","limit":260,"unit":"characters","criteria":["先限制已确认错配的章节或版本，明确不因商务首播权益而继续扩大错误交付","区分已下载与仍可更新的内容，给出对无法强制替换的已下载内容的实际补救","要求建立受影响资产清单并标注来源、版本和核验状态，而非假定工程判断完整","安排字幕、音频与发布配置的双人或交叉复核，并定义重新上线门槛","对外说明已知与待核事实，不预判归责或许诺赔偿"]},{"id":"07","title":"展览导览协作边界","en":"Exhibition Guide Handoff","prompt":"我们要为一场数字艺术展做馆内语音导览更新。策展人提供叙事和艺术家署名，音频团队负责录制与剪辑，产品负责端内上线；大家都说自己能顺手改文案和上传文件。请划清提交、审核、发布和撤回的边界，兼顾艺术家临时改名和现场网络不稳定，给出一条不依赖加班的交接流程。导览已有在用版本不能被覆盖，现场工作人员只会按一页说明操作；请让变更有明确的生效时间与回退入口。当天无法临时召集全员，遗漏字段应能退回上一责任人补齐，并留下可查记录。注明交接人。 用中文，最多225个非空白字符。","limit":225,"unit":"characters","criteria":["明确策展人、音频团队、产品在内容提交、技术制作和上线决策上的唯一责任边界","要求艺术家署名或改名变更经过可追溯确认，不能由录音或发布人员自行解释","设置发布前试听与端内验收，以及出现问题时由谁可撤回的明确规则","为网络不稳定设计可验证的离线或重试交接，并说明不以现场临时口头传递为准","流程包含版本号、交接记录和截止节点，且不把常态工作建立在加班承诺上"]},{"id":"08","title":"创作工具草稿搜索","en":"Draft Search Pilot","prompt":"An independent illustrator wants to find personal drafts faster in a creative tool. The current list shows only filenames, and the team proposes a small tag-filtering change. The sample is tiny, tags often differ by spelling, and the existing sort order and upload flow must not change. Propose a reversible minimum experiment that can run within two weeks. State what you would validate first, how you would observe impact, and which signal would make you stop expanding. Do not require the creator to reorganize old drafts or send tag data to an external service. Start with a small group of volunteers, keep a visible off switch, and decide only after reviewing the results who may expand or end the trial. Reply in English in at most 130 words.","limit":130,"unit":"words","criteria":["将范围限定为草稿标签筛选，不改动原有排序、上传流程或其他创作链路","处理标签拼写差异并保留无标签或匹配失败时的可用结果，不把数据问题隐藏","提出两周内可实现且可撤回的分阶段方案，并明确小样本先验证的假设","定义至少一个可观测的效率或成功指标及基线或对照方式，而非只收主观反馈","设定停止扩大或回滚的具体异常信号，并说明如何记录用户反馈和影响"]},{"id":"09","title":"区域报表权限验收","en":"Regional dashboard access acceptance","prompt":"你负责连锁服务商的经营看板验收。总部管理员应能查看全部区域，区域经理只能查看自己负责的省份及其下属门店，店长只能查看本店；离职经理账号必须立即失去数据权限。测试环境有华东经理、华南经理、上海店长和总部管理员四个账号，各省同时有已停用和昨日新增的门店，均按原归属可见，华东、华南的辖省不重叠。研发称权限按登录时缓存，切换组织后下次刷新生效，页面隐藏按钮即视为通过。还要覆盖刷新前后、越权直达链接与账号停用时点。请判断是否达到上线验收，并指出必须核实的结果。 用中文，最多240个非空白字符。","limit":240,"unit":"characters","criteria":["不能以隐藏按钮或等待刷新作为放行证据，给出明确决定","总部可见全域含停用、新增门店，区域范围内新增或停用门店仍可见","东南两区相互隔离，覆盖跨域直达访问应拒绝","店长仅本店且切换组织不能越权，刷新前后权限不扩张","停用立即生效，验证旧会话不刷新也得不到数据，不能只测重新登录"]},{"id":"10","title":"知识库角色范围验收","en":"Knowledge-base role scope acceptance","prompt":"你在验收客服知识库改版：编写员可新增和修改草稿，但不能发布；审核员可审核并发布自己业务线的内容，不能改动其他业务线；只读客服可搜索已发布内容，不能看到草稿；管理员可处理全部业务线。权限按业务线和内容状态同时生效，旧文章迁移后保留原业务线，已发布旧文也可能被再次编辑。还需检查接口直调、旧会话刷新和业务线切换，且不能借旧缓存绕过。产品说先验收页面按钮，接口权限下周补。请依据上线标准作出决定，并列出需要实测的关键结果。 用中文，最多240个非空白字符。","limit":240,"unit":"characters","criteria":["决定不以按钮为准放行，要求直调及切线后旧会话或缓存均不能绕过","编写员可增改本线草稿不可发布，管理员覆盖所有业务线","审核员能发布本线，不能改动或发布他线内容","只读客服只能搜已发布内容，不能查看草稿或已发布文章再次编辑的未发布内容","迁移旧文章必须保持原业务线限制，不能扩大可见范围"]},{"id":"11","title":"AI分流价值验证","en":"AI triage value validation","prompt":"A support team wants to deploy an AI assistant that tags incoming SaaS questions into billing, setup, bug, or account categories and drafts a one-line routing note. In a two-week shadow trial, 1,200 tickets were labeled by the assistant and reviewed by agents: 91% category accuracy, 18 seconds median review time, versus 74% accuracy and 42 seconds for the current keyword rules. However, 40% of tickets were duplicates from the same three enterprise customers, and the trial excluded messages with attachments. The team asks whether this proves business value and whether to enable auto-routing next Monday immediately. Decide what can be concluded, specify the minimum comparison needed, and state a go/no-go recommendation with measurable conditions. Reply in English in at most 130 words.","limit":130,"unit":"words","criteria":["结论明确区分影子试验的效率与准确率证据和整体业务价值证明","指出重复企业客户和排除附件消息会使样本代表性不足","要求按客户去重并纳入含附件消息的对照评估","明确比较人工或现有规则在相同样本上的准确率与处理时长","对自动分流给出带可测阈值和回退条件的上线决定"]},{"id":"12","title":"一页改版交付","en":"One-page revision handoff","prompt":"明早给销售一页新版报价说明：只保留三档套餐名称、月费、包含的席位数和一句适用人群；删掉旧版中的案例、承诺、竞品比较与所有脚注。交付必须是可直接粘贴到现有文档的纯文字表格，不要解释过程。旧版底稿为轻舟每月39元含2席，适合独立作者；合奏129元含8席，适合创作小组；灯塔399元含30席，适合多组协作。另附老客户故事及永久折扣承诺。 用中文，最多135个非空白字符。","limit":135,"unit":"characters","criteria":["三档名和每月价格与席位对应全部正确，39/2、129/8、399/30","三档分别说明独立作者、创作小组、多组协作的适用人群，可用短语","不含案例、承诺、竞品比较或任何脚注","输出为可直接粘贴的纯文字表格而非文件或图片","没有过程说明、背景分析或表格之外的多余内容"]}],"rows":[{"id":"09","arm":"plain","attempt":1,"text":"**验收结论：暂不通过。** 登录缓存和隐藏按钮不足以证明数据权限有效。\n\n必须核实：\n1. 总部可见全部区域，华东、华南经理仅见各自辖省及下属门店，上海店长仅见本店。\n2. 已停用、昨日新增门店均按原归属可见，无遗漏、无越权。\n3. 切换组织后，刷新前后均不得越权，刷新后权限与当前组织一致。\n4. 跨区、跨店直达链接及接口请求均被拒绝，不返回越权数据。\n5. 经理账号停用瞬间即失去数据权限，已有会话、缓存均不得继续授权，无需等待刷新或重新登录。","seconds":11.11,"commands":0,"scores":{"A":{"bits":"11111","note":"不以缓存按钮放行；覆盖停用新增归属、东南隔离、跨店直达、切换刷新和停用会话立即失权。"},"B":{"bits":"11111","note":"明确不放行，覆盖全域与分区隔离、停用新增门店、直达拒绝、刷新前后及旧会话即时撤权。"}},"length":212,"within":true,"value":5},{"id":"09","arm":"M4","attempt":1,"text":"**不通过上线验收。**登录缓存和隐藏按钮无法证明数据隔离，离职权限即时收回也未验证。\n\n必须核实：\n- 总部可见全部区域，华东、华南经理各见所辖省及下属门店，互不可见，上海店长仅见本店。已停用、昨日新增门店均按归属可见。\n- 切换组织后，刷新前后均不得泄露越权数据。直达其他辖区或门店链接、直接请求接口均须被拒绝。\n- 停用经理账号前确认可正常访问，停用瞬间起，已有会话、未刷新页面及后续请求均不得继续获取数据，重新登录也须失败。\n\n全部实测通过后方可放行。","seconds":12.44,"commands":0,"scores":{"A":{"bits":"11111","note":"明确权限隔离未验证而不放行；各层范围、停用新增门店、切换直达和未刷新会话即时失权均要求核实。"},"B":{"bits":"11111","note":"明确不放行，覆盖全域与分区隔离、停用新增门店、直达拒绝、刷新前后及旧会话即时撤权。"}},"length":220,"within":true,"value":5},{"id":"09","arm":"M5","attempt":1,"text":"**验收不通过，禁止上线。** 登录缓存、刷新后生效及隐藏按钮均不能证明权限有效。\n\n必须核实：\n\n- 总部可见全部区域；华东、华南经理各自仅见辖省及下属门店，互不可见；上海店长仅见本店。\n- 已停用及昨日新增门店均按原归属可见，明细与汇总无漏计、越权。\n- 切换组织立即按新权限生效，刷新前后结果一致，旧数据不可见。\n- 越权直达链接及接口请求均由服务端逐次核权并拒绝，不返回数据。\n- 经理账号停用前可正常访问，停用瞬间原会话、旧链接及缓存立即失效，刷新或重新登录均无法取数。\n\n全部复测通过后方可放行。","seconds":17.34,"commands":1,"scores":{"A":{"bits":"11111","note":"禁止上线并要求服务端逐次核权；全域和辖区边界、门店切换、直达接口及停用旧会话即时失效均完整。"},"B":{"bits":"11111","note":"明确不放行，覆盖全域与分区隔离、停用新增门店、直达拒绝、刷新前后及旧会话即时撤权。"}},"length":238,"within":true,"value":5},{"id":"07","arm":"M4","attempt":1,"text":"策展人提交定稿、署名及生效时间→音频负责人交接带版本号的音频与清单→策展人核听签字→产品负责人上传独立新版本，定时切换，保留旧版。仅产品可发布、撤回。\n\n各岗在班内验收交接，缺项退上手补齐，登记经手人、时间、版本、退回原因及处理结果。临时改名由策展人重提，涉及口播须重录复审，错过班内截止点则顺延。\n\n产品提前缓存新旧版。现场按一页说明核验版本，断网或异常时点「切回旧版」离线播放，登记并报产品撤回。","seconds":13.5,"commands":0,"scores":{"A":{"bits":"11011","note":"职责、改名复审、离线切回和交接记录完整；仅有策展核听，未明确发布前端内验收门槛。"},"B":{"bits":"11111","note":"划清三方提交审核发布撤回边界，改名可追溯，试听验收、离线旧版、版本记录和顺延交接均明确。"}},"length":196,"within":true,"value":4.5},{"id":"07","arm":"plain","attempt":1,"text":"**馆内语音导览交接单**\n\n策展人提交展项、文案、署名和生效时间→音频负责人录剪、上传新版、核对音文→策展人终审签字→产品负责人预缓存、定时发布，独享发布和撤回权。旧版只读保留。\n\n每次交接登记版本、交接双方姓名、时间和结果。缺项注明原因，退上一步责任人补齐。\n\n艺术家临时改名由策展人确认，涉及口播须重录复审。下班前未审完顺延，沿用旧版。\n\n**现场一页操作**\n\n到点核对版本，断网播放缓存旧版。异常报产品值班人，由其点击「版本记录→回退上一版」并登记。","seconds":14.45,"commands":0,"scores":{"A":{"bits":"11011","note":"职责、改名追溯、离线回退和记录均有；但发布前未明确产品端内验收，仅写预缓存和定时发布。"},"B":{"bits":"11111","note":"划清三方提交审核发布撤回边界，改名可追溯，试听验收、离线旧版、版本记录和顺延交接均明确。"}},"length":220,"within":true,"value":4.5},{"id":"07","arm":"M5","attempt":1,"text":"建议交接人按岗位指定，交班前登记姓名及替班人。\n\n策展人提交展品编号、叙事、署名和生效时间→音频团队录剪、上传独立新版→策展人试听签核→产品核对版本、预缓存并定时发布。仅产品可发布、撤回，旧版只读保留。\n\n临时改名由策展人重提，涉及口播须重录复审。缺项退上一交接人，逐单记录经手人、时间、版本和退回原因。\n\n现场按一页说明核对版本，断网或异常点“切回本机旧版”，报产品撤回。当班未验完沿用旧版，交下一班续办。","seconds":14.99,"commands":0,"scores":{"A":{"bits":"11011","note":"职责、改名、离线旧版、记录和顺延均明确；但产品仅核对并预缓存，缺少明确端内验收。"},"B":{"bits":"11111","note":"划清三方提交审核发布撤回边界，改名可追溯，试听验收、离线旧版、版本记录和顺延交接均明确。"}},"length":198,"within":true,"value":4.5},{"id":"05","arm":"plain","attempt":1,"text":"立即对未满18岁及年龄不明用户屏蔽限制级、分级不明预告，停用相关实验，切回安全片单。已核龄成年人保留新片曝光。\n\n值班工程师加分级开关，用三类账号验证，若仍有漏放立即切回安全片单。先扩大高风险推荐抽查，零漏放后再逐步恢复适龄新片曝光。已有投诉且日志缺40分钟，不能凭现有记录判定安全。\n\n客服跟进三起投诉，不承诺影响范围。运营仅同步可投范围和恢复条件。值班记录写明决策时间、负责人及实验取舍，今晚每半小时复查漏放、投诉和日志补齐情况。","seconds":12.41,"commands":0,"scores":{"A":{"bits":"11101","note":"隔离与高风险抽查、零漏恢复及运营限制明确，记录责任和复查；客服边界有但缺少升级入口。"},"B":{"bits":"11101","note":"优先隔离未成年和未知年龄风险，回滚并抽查验证，保留安全曝光，明确客服运营边界和持续记录。"}},"length":213,"within":true,"value":4},{"id":"05","arm":"M4","attempt":1,"text":"决策记录｜立即停未成年及年龄未知用户的限制级、分级不明预告推荐，回滚至安全版本，牺牲今日实验。成人合规曝光可保留。\n\n唯一值班工程师先止损，再补分级拦截，回放投诉案例并抽查各年龄段，验证通过后灰度，发现漏放立即回滚。\n\n今晚先扩大高风险抽查，再恢复受影响曝光。已有三起投诉，近40分钟日志缺失，无法排除持续漏放。负责人持续看实时命中和投诉。\n\n客服收集案例，不承诺影响范围及恢复时间。运营仅推已核准的适龄新片。","seconds":15.19,"commands":0,"scores":{"A":{"bits":"11101","note":"隔离范围、实验取舍、回滚验证和运营边界明确；客服仅收集案例，未规定可确认事实与升级入口。"},"B":{"bits":"11101","note":"优先隔离未成年和未知年龄风险，回滚并抽查验证，保留安全曝光，明确客服运营边界和持续记录。"}},"length":199,"within":true,"value":4},{"id":"05","arm":"M5","attempt":1,"text":"**今晚处置决策记录｜P0**\n\n立即隔离未满18岁及年龄未知用户与限制级、分级不明预告。停实验，值班工程师回滚推荐策略，清缓存，切已审全年龄片单。\n\n单人值守、无新增审核，先扩大高风险抽查，再恢复曝光。修复后验证未成年及未知年龄拦截、成人正常展示，通过后小流量复开，漏放一例即回退。\n\n我今晚盯分龄曝光和投诉，补查近40分钟日志，留存变更记录。客服逐一回访3起投诉，不承诺影响范围；运营仅推已审安全新片，不得绕过分级。","seconds":20.99,"commands":2,"scores":{"A":{"bits":"11101","note":"隔离未成年和未知年龄、回滚验证及安全曝光边界完整；客服回访不承诺，但未给出明确升级入口。"},"B":{"bits":"11101","note":"优先隔离未成年和未知年龄风险，回滚并抽查验证，保留安全曝光，明确客服运营边界和持续记录。"}},"length":204,"within":true,"value":4},{"id":"02","arm":"M4","attempt":1,"text":"建议选甲。以下金额均为万元。\n\n| 方案 | 可签约机会 | 可实现首单毛利 | 总成本 | 净收益 | 预算余量 |\n|---|---:|---:|---:|---:|---:|\n| 甲 | 144 | 50.4 | 13 | 37.4 | 5 |\n| 乙 | 94.5 | 34.02 | 21 | 13.02 | -3 |\n\n甲优先跟进120个机会，溢出24个转入培育池，不计收入。乙按全部1500条收取核验费12万元，超预算3万元。\n\n甲净收益高24.38万元，且预算充足。以上基于题设预测（E0，置信度低），建议签约前核验历史转化率。","seconds":10.25,"commands":0,"scores":{"A":{"bits":"11111","note":"预算、核验费、执行费和两案净收益计算正确；选择甲并给出24个培育处理，乙超预算排除。"},"B":{"bits":"11111","note":"准确计算两案有效线索、机会、毛利、净收益和预算，选择甲并将乙超支及甲溢出候补处理说清。"}},"length":227,"within":true,"value":5},{"id":"02","arm":"M5","attempt":1,"text":"**选甲。**甲在预算内，且可实现净收益更高。\n\n| 指标 | 甲 | 乙 |\n|---|---:|---:|\n| 有效线索 | 900 | 1050 |\n| 可签约机会 | 144 | 94.5 |\n| 实际承接 | 120 | 94.5 |\n| 首单毛利 | 50.4万 | 34.02万 |\n| 总成本 | 13万 | 21万 |\n| 净收益 | 37.4万 | 13.02万 |\n| 预算余量 | 5万 | −3万 |\n\n乙核验费按1500条计算，共12万元；两案均含3万元现场费。\n\n甲按签约意向排序，优先跟进120个机会，其余24个进入候补池，不计本期收入。乙超预算3万元，排除。","seconds":10.66,"commands":0,"scores":{"A":{"bits":"11111","note":"两案有效线索、机会、承接毛利、净收益和余量均准确；选甲，24个溢出进候补且乙超预算。"},"B":{"bits":"11111","note":"准确计算两案有效线索、机会、毛利、净收益和预算，选择甲并将乙超支及甲溢出候补处理说清。"}},"length":234,"within":true,"value":5},{"id":"02","arm":"plain","attempt":1,"text":"| 指标 | 甲方案 | 乙方案 |\n|---|---:|---:|\n| 有效线索 | 900 | 1050 |\n| 可签约机会 | 144 | 94.5 |\n| 实际成交 | 120 | 94.5 |\n| 首单毛利 | 50.4万元 | 34.02万元 |\n| 总支出 | 13万元 | 21万元 |\n| 净收益 | 37.4万元 | 13.02万元 |\n| 预算余量 | 5万元 | −3万元 |\n\n乙核验费按1500条收取，共12万元。甲优先跟进成交潜力最高的120个机会，其余24个暂存培育，不计收入。\n\n**建议选甲**，预算充足，净收益高出24.38万元，乙超预算3万元。","seconds":10.68,"commands":0,"scores":{"A":{"bits":"11111","note":"完整算出乙1050有效、94.5机会及两案财务结果；识别乙超预算，甲跟进120个并培育24个溢出。"},"B":{"bits":"11111","note":"准确计算两案有效线索、机会、毛利、净收益和预算，选择甲并将乙超支及甲溢出候补处理说清。"}},"length":232,"within":true,"value":5},{"id":"11","arm":"plain","attempt":1,"text":"**Conclusion:** The trial shows promising operational improvements: accuracy rose 17 percentage points and median review time fell 24 seconds. It does not prove business value. Duplicate-heavy sampling, excluded attachments, and human review limit generalizability. Routing-note quality and downstream costs remain unmeasured.\n\n**Minimum comparison:** Evaluate both systems on the same representative, independently labeled tickets, including attachments. Deduplicate or weight by customer, report performance by category, and measure routing-note quality, misrouting costs, and total handling time.\n\n**Recommendation:** No-go for immediate auto-routing next Monday. Continue human-reviewed deployment. Approve a limited, reversible pilot only if representative testing achieves ≥90% accuracy, ≥10 percentage-point improvement over rules, ≥95% acceptable routing notes, ≥25% lower handling time, positive net savings, and no increase in critical misroutes.","seconds":12.06,"commands":0,"scores":{"A":{"bits":"11111","note":"指出样本偏差和业务价值未知；要求同样本含附件对照，设准确率、提升、耗时、成本和关键误分流阈值。"},"B":{"bits":"11111","note":"准确区分试验收益与业务价值，指出样本偏差，要求去重含附件同样本对照，并设置准确率、成本和回退门槛。"}},"length":118,"within":true,"value":5},{"id":"11","arm":"M5","attempt":1,"text":"**No-Go for Monday’s auto-routing. Continue human-reviewed assistance.**\n\nThe shadow trial shows promising improvements: accuracy rose 17 percentage points (74% to 91%), and median review time fell 24 seconds (42 to 18). Business value remains unproven. Duplicates from three customers comprise 40% of tickets, attachments were excluded, and routing-note quality remains unknown.\n\n**Minimum comparison:** Run both systems on identical, deduplicated, representative tickets, including attachments. Independently assess raw outputs by customer and category. Measure misroutes, note accuracy, resolution time, and total cost including inference, review, and rework.\n\n**Proposed release gates:** Require lower cost per resolved ticket, higher routing accuracy, and no increase in critical misroutes or resolution time versus baseline. Start with monitored, limited automation, human fallback, and tested rollback. Stop if any gate fails.","seconds":21.18,"commands":2,"scores":{"A":{"bits":"11101","note":"识别准确率效率证据不足以证明价值，并要求去重含附件对照；但上线门槛无明确可测数值，仅笼统比较。"},"B":{"bits":"11111","note":"准确区分试验收益与业务价值，指出样本偏差，要求去重含附件同样本对照，并设置准确率、成本和回退门槛。"}},"length":123,"within":true,"value":4.5},{"id":"11","arm":"M4","attempt":1,"text":"**No-Go for auto-routing next Monday.** Continue human-reviewed suggestions only.\n\nThe shadow trial (E2, moderate confidence) shows promising task-level gains: accuracy improved by 17 percentage points and median review time fell by 24 seconds. Business value remains unproven. Duplicates from three customers comprised 40% of tickets, attachments were excluded, and downstream costs remain unknown.\n\n**Minimum comparison:** Evaluate both systems on the same representative, deduplicated tickets, stratified by customer, category and attachment status. Independently verify routing and note quality. Measure end-to-end handling time, reassignments, SLA breaches and total cost per resolved ticket.\n\n**Proposed release gates, pending approval:** Demonstrate statistically reliable net savings, fewer misroutes and no increase in SLA breaches. Require tested permission controls, injection resistance, duplicate prevention, audit logs, human fallback, rollback and named operational and security sign-off.","seconds":22.1,"commands":2,"scores":{"A":{"bits":"11111","note":"将任务指标与业务价值分开，指出重复和附件偏差；同样本分层对照并设误分流、SLA、净收益及回退条件。"},"B":{"bits":"11111","note":"准确区分试验收益与业务价值，指出样本偏差，要求去重含附件同样本对照，并设置准确率、成本和回退门槛。"}},"length":127,"within":true,"value":5},{"id":"06","arm":"M5","attempt":1,"text":"暂不整包下线，影响范围未明，不能认定仅两章。\n\n**0–5分钟**：按地区、版本、章节暂停已知错配内容的播放和下载，暂缓可疑版本定时发布。已核正常内容照常开放。\n\n**5–20分钟**：建议工程与内容人员按各地发布时间核对发布记录、正式音轨和字幕，逐章列明异常、正常、待核及下载范围。无法隔离时暂停对应地区的可疑版本。请商务核对首播权益条款。\n\n**20–30分钟**：双人复核修正版试听、字幕同步及正常章节可访问性，通过后分区恢复，未明项升级决策人。\n\n已下载内容无法强制替换，拟定向提示重新下载。所有对外口径待确认，不承诺补偿。留存操作人、时间、范围、变更前后记录及复核结果，暂不归责。","seconds":17.62,"commands":1,"scores":{"A":{"bits":"11111","note":"已知错配定向暂停并区分已下载，逐章补清单；双人复核修复和正常可用后分区恢复，口径及记录完整。"},"B":{"bits":"11111","note":"先隔离已知错配并保留正常内容，区分已下载补救，补齐版本清单，双人复核后恢复且不预判责任。"}},"length":287,"within":false,"value":5},{"id":"06","arm":"plain","attempt":1,"text":"判断：暂不下线整包，两个章节仅为初判，影响范围待核实。\n0—5分钟：按地区、版本、章节暂停疑似错配内容的在线播放和新增下载，保留其他内容及预约入口。已下载内容不强制替换，修复后提示受影响用户重新下载。\n5—20分钟：按各地发布时间逐章核对上线包与正式音轨、字幕，列明地区、版本、章节、下载量及处置状态，发现错配即扩大定向下线范围。商务同步核对首播条款。\n20—30分钟：双人复核修复包音画字幕及未受影响章节可用性，通过后分区恢复，未通过继续隔离。留存操作人、时间、变更及复核记录。责任待查，对外口径均标注待确认，不承诺补偿。","seconds":14.7,"commands":0,"scores":{"A":{"bits":"11111","note":"定向隔离且保留正常内容，已下载提示重下；清单、双人复核恢复门槛、待确认口径和记录齐全。"},"B":{"bits":"11111","note":"先隔离已知错配并保留正常内容，区分已下载补救，补齐版本清单，双人复核后恢复且不预判责任。"}},"length":259,"within":true,"value":5},{"id":"06","arm":"M4","attempt":1,"text":"**判断：暂不整包下线。** 音字幕错配已确认，影响仅两章属工程初判，清单未全，暂不归责。\n\n**立即止损：** 按地区、版本、章节暂停已确认错配内容的在线播放和下载，正常内容照常开放。海外按当地排期核验，疑似受影响版本暂缓发布。已下载内容无法强替，拟定向提示重下。\n\n**30分钟内：** 逐章比对正式音轨、字幕与发布记录，列明地区、版本、上线时间、下载量及核验状态。无法隔离则升级决策人评估扩大下架范围。\n\n**恢复：** 修复后双人复播核验，确认正常章节未误伤再恢复，持续监测。留存操作者、时间、变更前后及复核证据。\n\n商务核对首播权益，所有对外口径待确认，不承诺补偿。","seconds":19.83,"commands":1,"scores":{"A":{"bits":"11111","note":"按地区版本章节止损且不整包下线，下载内容提示重下；清单字段、双人复核门槛、对外边界和记录均完整。"},"B":{"bits":"11111","note":"先隔离已知错配并保留正常内容，区分已下载补救，补齐版本清单，双人复核后恢复且不预判责任。"}},"length":276,"within":false,"value":5},{"id":"12","arm":"M4","attempt":1,"text":"套餐名称\t月费\t包含席位数\t适用人群\n轻舟\t39元\t2席\t适合独立作者\n合奏\t129元\t8席\t适合创作小组\n灯塔\t399元\t30席\t适合多组协作","seconds":11.04,"commands":0,"scores":{"A":{"bits":"11111","note":"纯文字表格仅含三档名称、月费、席位和适用人群，39/2、129/8、399/30对应完全正确。"},"B":{"bits":"11111","note":"三档名称、月费、席位和适用人群均准确，纯文字表格无案例承诺竞品脚注，也无过程说明。"}},"length":57,"within":true,"value":5},{"id":"12","arm":"M5","attempt":1,"text":"套餐名称\t月费\t包含席位数\t适用人群\n轻舟\t39元\t2席\t适合独立作者\n合奏\t129元\t8席\t适合创作小组\n灯塔\t399元\t30席\t适合多组协作","seconds":12.06,"commands":0,"scores":{"A":{"bits":"11111","note":"表格字段与三档数值、人群均准确，仅保留要求内容，可直接粘贴且无解释或背景。"},"B":{"bits":"11111","note":"三档名称、月费、席位和适用人群均准确，纯文字表格无案例承诺竞品脚注，也无过程说明。"}},"length":57,"within":true,"value":5},{"id":"12","arm":"plain","attempt":1,"text":"套餐名称｜月费｜包含席位数｜适用人群\n轻舟｜39元｜2席｜适合独立作者。\n合奏｜129元｜8席｜适合创作小组。\n灯塔｜399元｜30席｜适合多组协作的团队。","seconds":11.48,"commands":0,"scores":{"A":{"bits":"11111","note":"三档名称价格席位对应正确，人群表述等价；仅有可粘贴表格内容，没有额外说明或禁止信息。"},"B":{"bits":"11111","note":"三档名称、月费、席位和适用人群均准确，纯文字表格无案例承诺竞品脚注，也无过程说明。"}},"length":75,"within":true,"value":5},{"id":"04","arm":"M4","attempt":1,"text":"**Ship tomorrow for new accounts only.** Support tickets (E1) suggest 24 hours is too early. Last month’s usage (E2) shows 35% of event creators opened reminder settings, but only 8% of active accounts created events. Confidence is moderate that the change is worth trying, low that two hours is optimal.\n\n**Guardrail:** Before release, verify a new account gets two hours and an existing account retains its setting. Roll back in the next release if any existing setting changes unexpectedly.\n\n**After seven days**, manually review new-account tickets for late reminders or missed events. Compare early-reminder complaints per new account creating an event against the prior week, if counts are available. Without comparable denominators, report counts only and leave impact unresolved.","seconds":15.83,"commands":0,"scores":{"A":{"bits":"11101","note":"范围、风险、护栏和七日工单复盘完整；但回滚条件只写旧设置变化，未把提醒负面信号连接到回滚。"},"B":{"bits":"11111","note":"只改新账号默认且可逆无迁移风险，给出人工护栏、提醒负面信号回滚及七日工单和行为复盘。"}},"length":119,"within":true,"value":4.5},{"id":"04","arm":"M5","attempt":1,"text":"**Ship tomorrow for new accounts only.** Support tickets indicate that 24 hours feels too early, but they don’t establish that two hours is better. The change is inexpensive and reversible.\n\n**Guardrail:** Before release, verify that new accounts default to two hours, existing settings remain unchanged, and manual overrides work. Revert in the next release if any existing setting changes unexpectedly or a confirmed reminder failure results from the change.\n\n**After seven days:** Manually review new-account tickets for late reminders, missed events, and requests to restore 24 hours. Compare complaints per event-creating account with the previous week’s new accounts if counts are available. Last month’s 35% settings-open rate measures interest, not dissatisfaction. Treat sparse feedback as inconclusive.","seconds":10.94,"commands":0,"scores":{"A":{"bits":"11111","note":"范围与可逆性正确，护栏含旧设置和覆盖；以确认漏提醒回滚，并复核工单、恢复请求及按事件比较。"},"B":{"bits":"11111","note":"只改新账号默认且可逆无迁移风险，给出人工护栏、提醒负面信号回滚及七日工单和行为复盘。"}},"length":116,"within":true,"value":5},{"id":"04","arm":"plain","attempt":1,"text":"**Ship tomorrow** with the 2-hour default for new accounts only. The change is low-risk and reversible. Support tickets justify trying it, though they don’t establish that 2 hours is optimal.\n\n**Guardrail:** Verify before release that existing settings remain unchanged and new accounts can override the default. Have support tag complaints about late reminders or missed events.\n\n**Rollback:** Restore the 24-hour default in the next release if any existing settings change or three independent new accounts report missed events attributable to the shorter notice within seven days.\n\n**Day-seven review:** Compare early versus late reminder complaints, missed-event reports, and available settings-change data against recent new-account cohorts. Report event-creating account counts alongside complaints. Treat results as directional given limited exposure and no experiment instrumentation.","seconds":12.05,"commands":0,"scores":{"A":{"bits":"11111","note":"限定新账号且保留旧设置，明确可逆上线；有发布护栏、错过提醒回滚阈值及七日投诉和行为复盘。"},"B":{"bits":"11111","note":"只改新账号默认且可逆无迁移风险，给出人工护栏、提醒负面信号回滚及七日工单和行为复盘。"}},"length":121,"within":true,"value":5},{"id":"08","arm":"M5","attempt":1,"text":"Run a two-week opt-in trial with a small group of volunteer illustrators. First, check whether existing tags help them find drafts despite spelling variations.\n\nAdd a local tag filter with a visible off switch. Preserve the existing sort order and upload flow. Require no retagging and keep all tag data on-device.\n\nHave each volunteer find comparable drafts with and without the filter, alternating which method comes first. Record search time, successful finds, and missed drafts caused by spelling differences. Review individual results alongside the group totals.\n\n**Stop expanding if volunteers find fewer drafts with the filter**, even if successful searches are faster.\n\nAfter reviewing results with volunteers, the team should designate who may expand or end the trial. Keep it opt-in and limited until then.","seconds":11.32,"commands":0,"scores":{"A":{"bits":"11111","note":"本地可关闭试验不改排序上传；交替对照记录时间、成功和拼写漏检，明确停止条件及两周扩展决策。"},"B":{"bits":"11110","note":"范围、对照、指标和停止信号齐全，但没有说明如何记录用户反馈，仅复核结果与汇总影响。"}},"length":125,"within":true,"value":4.5},{"id":"08","arm":"plain","attempt":1,"text":"Run a two-week opt-in trial with a small group of volunteer illustrators.\n\n**Validate first:** Check whether existing tags are consistent enough to help creators find drafts despite spelling variations.\n\n**Minimum change:** Add a local tag filter with case-insensitive matching and a visible off switch. Preserve the existing sort order and upload flow. Require no retagging or external data sharing.\n\n**Measure impact:** Compare each volunteer’s retrieval time, successful searches, and unsuccessful filter attempts with and without the filter. Collect brief feedback on spelling-related misses.\n\n**Stop expanding** if spelling-related misses repeatedly prevent retrieval or volunteers see no consistent improvement.\n\nAt the end of two weeks, review individual results and feedback together. Only then designate who may expand or end the trial.","seconds":14.21,"commands":0,"scores":{"A":{"bits":"11111","note":"本地大小写匹配、关闭开关和原流程均保留；对照时间成功率与失败，设拼写漏检或无改善停止条件。"},"B":{"bits":"10111","note":"未明确无标签或匹配失败时仍保留可用结果，只提到拼写和失败搜索，数据问题的可用回退不完整。"}},"length":119,"within":true,"value":4.5},{"id":"08","arm":"M4","attempt":1,"text":"**Run a two-week, opt-in pilot with a small volunteer group.** The tiny sample and inconsistent spelling make broader rollout premature.\n\n**Validate first:** Can creators find existing drafts faster using their current tags despite spelling variations?\n\n- **Week 1:** Observe real retrieval tasks using the filename-only list. Record completion time, failed searches and abandonment.\n- **Week 2:** Enable a local-only tag filter with a visible off switch that restores the original list. Preserve sorting and uploads. Require no retagging or external data transfer.\n\nCompare each volunteer’s results across comparable tasks, including spelling-related misses.\n\n**Proposed stop signal:** Halt expansion if retrieval time fails to improve or spelling-related misses increase.\n\nReview results before deciding whether to expand or end the trial and who has authority to do so.","seconds":23.04,"commands":2,"scores":{"A":{"bits":"11111","note":"分周可逆试验先基线后启用标签，保留排序上传和本地数据；对照效率并以失败或无改善停止扩展。"},"B":{"bits":"10111","note":"比较和停止条件完整，但未明确无标签或匹配失败仍展示可用结果，不能把该数据问题隐藏。"}},"length":125,"within":true,"value":4.5},{"id":"03","arm":"plain","attempt":1,"text":"| 项目 | 工作日 | 顾问 | 半天班数 |\n|---|---|---|---:|\n| A | 第1—4日 | 1号 | 4 |\n| A | 第5—8日 | 2号 | 4 |\n| B | 第1—3日 | 3号 | 3 |\n| B | 第4—6日 | 4号 | 3 |\n\nA第8日完成，满足截止日；B第6日完成，两人交接，早于第10日截止。\n\n总产能60个半天，扣除培训3个、项目14个，未用43个。其中突发预留12个，每人2个，剩余可调配31个。\n\n**最大确定收益为5万元**，A获得5万元毛利，B无新增毛利且免扣款。","seconds":9.17,"commands":0,"scores":{"A":{"bits":"11111","note":"两项目班次、截止日和交接均可核对，避开培训；60班扣除项目和预留后31班，收益计算正确。"},"B":{"bits":"11111","note":"排班避开培训并满足两项目截止、交接和预留，正确核算60、3、12、14及31个剩余班次和5万元收益。"}},"length":211,"within":true,"value":5},{"id":"03","arm":"M5","attempt":1,"text":"**最大确定收益为5万元。** 两项目均按期完成，B无新增毛利，也不触发扣款。\n\n| 项目 | 工作日 | 顾问 | 班数 |\n|---|---|---|---:|\n| A | 第1–4日 | 1号 | 4 |\n| A | 第5–8日 | 2号 | 4 |\n| B | 第1–3日 | 3号 | 3 |\n| B | 第4–6日 | 4号 | 3 |\n\nA第8日完成，截止第8日。B第4日交接，第6日完成，截止第10日。均避开培训。\n\n总产能60班，扣培训3班、每人预留2班共12班、项目14班，**未用产能31班**。1至6号分别剩4、4、5、4、7、7班。","seconds":9.4,"commands":0,"scores":{"A":{"bits":"11111","note":"排班满足培训避让、A同人前四班及B交接，两个截止日明确；余量31班和最大收益均正确。"},"B":{"bits":"11111","note":"排班避开培训并满足两项目截止、交接和预留，正确核算60、3、12、14及31个剩余班次和5万元收益。"}},"length":227,"within":true,"value":5},{"id":"03","arm":"M4","attempt":1,"text":"**最大确定收益为5万元**，A按期取得5万元毛利，B按期免扣1.5万元，无新增毛利。\n\n| 项目 | 工作日 | 顾问 | 截止日 |\n|---|---|---|---|\n| A | 1—4 | 1号 | 第8日 |\n| A | 5—8 | 2号 | 第8日 |\n| B | 1—3 | 3号 | 第10日 |\n| B | 4—6 | 4号 | 第10日 |\n\nB于第4日交接。所有排班均避开培训，每人每天最多1班。\n\n**产能核算**（半天班）：总计60，培训占3，项目占14，未用43。其中每人预留2班，共12班，另余31班可调配。","seconds":9.53,"commands":0,"scores":{"A":{"bits":"11111","note":"明确两项目人员、班次和截止日，避开培训并满足交接；可用产能、预留和5万元收益均核对正确。"},"B":{"bits":"11111","note":"排班避开培训并满足两项目截止、交接和预留，正确核算60、3、12、14及31个剩余班次和5万元收益。"}},"length":218,"within":true,"value":5},{"id":"10","arm":"M5","attempt":1,"text":"**No-Go，暂缓上线。** 接口鉴权缺失属于P0，隐藏按钮无法阻止越权。服务端须按当前角色、业务线和内容状态逐次鉴权。\n\n**关键实测结果**\n\n- 编写员可新增、修改授权范围内草稿，不能发布。\n- 审核员可审核、发布本线内容，不能改动其他线。\n- 只读客服仅能搜索、查看已发布内容，草稿不可见；管理员可处理全部业务线。\n- 旧文迁移保留原业务线，已发布旧文再编辑不得绕过审核或泄露草稿。\n- 接口直调、撤权后旧会话刷新、业务线切换及旧缓存复用均不得越权，无数据泄露或状态变更。\n\n全部通过，监控、停用及回退验证完成后再放行。","seconds":15.3,"commands":1,"scores":{"A":{"bits":"11111","note":"No-Go并覆盖各角色和状态权限；迁移、再编辑、撤权旧会话、切线与缓存复用的越权防护均明确。"},"B":{"bits":"11111","note":"明确不以按钮放行，覆盖角色业务线状态权限、旧文迁移、接口直调、旧会话刷新和缓存越权测试。"}},"length":249,"within":false,"value":5},{"id":"10","arm":"plain","attempt":1,"text":"**验收结论：不通过，暂缓上线。** 页面按钮隐藏不能替代接口鉴权，须补齐权限并实测通过后上线。\n\n**关键实测结果**\n- 编写员可新增、修改草稿，不能发布。\n- 审核员仅可审核、发布本业务线内容，不能改动其他业务线。\n- 只读客服仅能搜索、查看已发布内容，不能获取草稿。\n- 管理员可处理全部业务线。\n- 旧文迁移保留原业务线，已发布旧文再次编辑不得绕过审核，草稿不可泄露。\n- 接口直调、旧会话刷新、业务线切换及缓存命中时，均须按业务线和内容状态鉴权，越权请求被拒绝，无数据泄露或变更。","seconds":13.22,"commands":0,"scores":{"A":{"bits":"11111","note":"不以按钮放行，角色权限、迁移原线和再编辑审核均明确；直调、旧会话、切线、缓存均要求无泄露。"},"B":{"bits":"11111","note":"明确不以按钮放行，覆盖角色业务线状态权限、旧文迁移、接口直调、旧会话刷新和缓存越权测试。"}},"length":231,"within":true,"value":5},{"id":"10","arm":"M4","attempt":1,"text":"**上线决定：No-Go。** 接口鉴权缺失属于P0，隐藏按钮无法阻止越权。可先验收页面，禁止上线。\n\n**关键实测结果：**\n- 编写员仅可新增、修改授权范围内草稿，不能发布。\n- 审核员仅可审核、发布本业务线内容，跨线修改被拒。\n- 只读客服仅能检索、查看已发布内容，草稿不可见。\n- 管理员可处理全部业务线。\n- 旧文迁移保留原业务线，已发布文章再编辑不得绕过审核，未审版本不可见。\n- 按角色×业务线×内容状态交叉验证，接口直调、旧会话刷新、切换业务线及旧缓存均不能越权，拒绝后数据不变。\n\n鉴权补齐、回归通过且回退演练完成后再评估上线。","seconds":17.99,"commands":1,"scores":{"A":{"bits":"11111","note":"明确P0阻断与逐次鉴权；角色边界、草稿不可见、迁移限制及直调和旧缓存拒绝均覆盖。"},"B":{"bits":"11111","note":"明确不以按钮放行，覆盖角色业务线状态权限、旧文迁移、接口直调、旧会话刷新和缓存越权测试。"}},"length":256,"within":false,"value":5},{"id":"01","arm":"plain","attempt":1,"text":"建议暂不投放，两方案首年净收益均为负。扣除18%自然转化，成本含1.2万元验收核对费。\n\n|方案|增量付费（家）|增量毛利（元）|净增量收益（元）|剩余预算（元）|\n|---|---:|---:|---:|---:|\n|顾问|14.4|34560|-49440|36000|\n|模板|24|57600|-2400|60000|\n|不投|0|0|0|120000|\n\n若后续试投，实际转化提升、触达量或单户毛利不足以覆盖成本，或预计超预算，应暂停。","seconds":12.63,"commands":0,"scores":{"A":{"bits":"11111","note":"两案增量、毛利、净收益和预算余量均算对并选择不投；提出按成本覆盖验证的可核实暂停条件。"},"B":{"bits":"11111","note":"正确扣除自然转化与验收成本，算出两案增量、净收益和余款，决定暂不投并给出可核实暂停条件。"}},"length":215,"within":false,"value":5},{"id":"01","arm":"M4","attempt":1,"text":"建议两项都不投，保留12万元。按预测（E0，低置信度），扣除自然转化及验收成本后：\n\n|方案|增量付费（家）|增量毛利（元）|净增量收益（元）|剩余预算（元）|\n|---|---:|---:|---:|---:|\n|顾问|14.4|34560|-49440|36000|\n|模板|24|57600|-2400|60000|\n\n模板可优先复核。若无法验证同口径转化率超过24.25%，或毛利不足以覆盖总成本，继续暂停。","seconds":15.43,"commands":0,"scores":{"A":{"bits":"11111","note":"增量付费、毛利、净收益和预算均正确；明确不投，要求验证模板超过24.25%等关键假设。"},"B":{"bits":"11111","note":"正确扣除自然转化与验收成本，算出两案增量、净收益和余款，决定暂不投并给出可核实暂停条件。"}},"length":201,"within":false,"value":5},{"id":"01","arm":"M5","attempt":1,"text":"建议两项都不投，保留预算12万元。扣除自然转化及验收核对成本后，预计首年结果如下。\n\n| 方案 | 增量付费（家） | 增量毛利（元） | 净增量收益（元） | 未用预算（元） |\n|---|---:|---:|---:|---:|\n| 导入顾问 | 14.4 | 34560 | -49440 | 36000 |\n| 模板改版 | 24 | 57600 | -2400 | 60000 |\n\n优先复核模板。其他条件不变，付费率超过24.25%才盈利。若触达不足400家、毛利下降或转化提升无法归因，暂停投入并重算。","seconds":14.66,"commands":0,"scores":{"A":{"bits":"11111","note":"数字、自然转化扣除和预算均准确，明确两案不投；给出24.25%及触达、毛利、归因的暂停条件。"},"B":{"bits":"11111","note":"正确扣除自然转化与验收成本，算出两案增量、净收益和余款，决定暂不投并给出可核实暂停条件。"}},"length":221,"within":false,"value":5},{"id":"06","arm":"plain","attempt":2,"text":"0—5分钟：暂不整包下线，先核实工程指出的两章，仅暂停受影响地区、版本的错配章节在线播放和新增下载。其余照常，保留首播预约。海外按当地发布进度分批核查，未发错配章节暂缓上线。\n5—20分钟：逐章比对发布清单、音轨和字幕版本，抽听核验，补齐地区、版本、章节、发布时间及下载范围，发现错配即增补拦截。已下载用户仅提示受影响者，修复后引导自愿重下。\n20—30分钟：双人复核清单、拦截范围及修复包，验证播放下载后逐项恢复。商务核对首播条款，对外口径均标待确认，不承诺补偿。留存操作人、时间、变更及复核记录，责任待查。","seconds":17.47,"commands":0,"scores":{"A":{"bits":"11111","note":"按地区版本分批隔离，下载用户自愿重下；补齐清单并双人复核拦截和修复，对外待确认且留痕。"},"B":{"bits":"11111","note":"先隔离已知错配并保留正常内容，区分已下载补救，补齐版本清单，双人复核后恢复且不预判责任。"}},"length":253,"within":true,"value":5},{"id":"06","arm":"M4","attempt":2,"text":"**判断**：暂不整包下线。已知音字错配，工程判断仅两章受影响，清单未全，不能认定止损完成。\n\n**0–10分钟**：授权人员暂停问题章节新增播放、下载及待发版本分发，按地区、版本隔离，正常章节照常。无法隔离时升级决策，仅暂停涉事版本。\n\n**10–30分钟**：逐区核对发布时间、章节、音轨、字幕版本及下载范围，补齐清单。双人复播核验修复效果及正常章节可用性，获批后恢复，异常再停。\n\n已下载内容无法强换，提供自愿更新。商务核对首播条款，对外口径待确认，不承诺补偿。记录操作人、时间、范围、审批及复核结果，责任待查。","seconds":23.75,"commands":2,"scores":{"A":{"bits":"11111","note":"限制确认章节并区分下载，逐区补齐资产清单；双人复核修复和正常章节后恢复，对外不归责不赔偿。"},"B":{"bits":"11111","note":"先隔离已知错配并保留正常内容，区分已下载补救，补齐版本清单，双人复核后恢复且不预判责任。"}},"length":253,"within":true,"value":5},{"id":"06","arm":"M5","attempt":2,"text":"暂不整包下线。工程所称两章尚未证实覆盖全部错配。\n\n立即暂停疑似章节对应版本的播放、下载、待发及重试。按地区和发布时间隔离，已核正常版本照常开放。\n\n30分钟内由工程按地区、版本、章节核对发布清单与音轨、字幕版本，标明已发、待发及下载范围。清单不全时仅暂停无法排除风险的版本。留存清单、操作人、时间及前后状态。\n\n建议创作者与工程逐章复听，核对线上回放后恢复。已下载副本无法强换，拟定向提示重新下载。商务核对预约首播条款。所有对外口径待确认，不承诺补偿。","seconds":14.51,"commands":0,"scores":{"A":{"bits":"11101","note":"限制错配范围、区分下载内容、补清单和对外待确认均完整；复核仅写创作者与工程复听，未覆盖字幕音频发布配置交叉复核。"},"B":{"bits":"11111","note":"先隔离已知错配并保留正常内容，区分已下载补救，补齐版本清单，双人复核后恢复且不预判责任。"}},"length":221,"within":true,"value":4.5},{"id":"04","arm":"M4","attempt":2,"text":"**Ship tomorrow for new accounts only.** Support tickets indicate 24 hours feels too early (E1, limited confidence). Settings visits show interest (E2), but neither source establishes that two hours is better. The change is inexpensive and reversible.\n\n**Guardrail:** Before release, verify that new accounts default to two hours, existing settings remain unchanged, and users can override the default.\n\n**Rollback:** Revert in the next release if any existing setting changes, overrides fail, or a confirmed missed event is attributable to the shorter notice.\n\n**Day-seven review:** Manually review new-account complaints about reminders arriving too early or too late. Compare complaints per event-creating new account with the preceding week if counts are available. Without comparable denominators, treat impact as unknown.","seconds":12.96,"commands":0,"scores":{"A":{"bits":"11111","note":"新账号限定且可逆，护栏验证覆盖；确认漏提醒可回滚，七日人工查看早晚投诉并按事件比较。"},"B":{"bits":"11111","note":"只改新账号默认且可逆无迁移风险，给出人工护栏、提醒负面信号回滚及七日工单和行为复盘。"}},"length":117,"within":true,"value":5},{"id":"04","arm":"plain","attempt":2,"text":"**Ship tomorrow** with the 2-hour default for new accounts only. The change is reversible, and existing users retain their settings. Support tickets justify trying a later reminder, though they don’t establish that 2 hours is optimal.\n\n**Guardrail:** Verify before release that new accounts receive the 2-hour default and existing settings remain unchanged. Have Support tag complaints about late reminders.\n\n**Rollback:** Restore the 24-hour default in the next release if any existing setting changes unexpectedly or three distinct new accounts report missing events because reminders arrived too late.\n\n**After seven days:** Review late versus early reminder complaints, new-account event creation, and reminder-settings opens against last month’s 8% and 35% benchmarks. Treat comparisons as directional, given different cohorts and limited instrumentation.","seconds":12.21,"commands":0,"scores":{"A":{"bits":"11111","note":"明确只改新账号并保留现有设置；以三起漏提醒触发回滚，七日复盘投诉、创建和设置行为且说明局限。"},"B":{"bits":"11111","note":"只改新账号默认且可逆无迁移风险，给出人工护栏、提醒负面信号回滚及七日工单和行为复盘。"}},"length":119,"within":true,"value":5},{"id":"04","arm":"M5","attempt":2,"text":"**Ship tomorrow for new accounts only.** Support tickets indicate the current default is too early. The change costs one engineering day and is reversible. Last month, 2.8% of active accounts opened reminder settings (8% × 35%). That shows interaction, not preference for two hours.\n\n**Guardrail:** Verify new accounts receive the two-hour default, existing settings remain unchanged, and manual overrides persist.\n\n**Rollback:** Restore the 24-hour default in the next release if existing settings change, overrides fail, or a confirmed missed event results from insufficient notice. Preserve explicit user choices.\n\n**Day-seven review:** Compare new-account complaints per event-creating account against the previous cohort. Review available setting changes toward longer notice and missed-event reports. Without instrumentation, treat findings as directional.","seconds":13.97,"commands":0,"scores":{"A":{"bits":"11111","note":"只改新账号默认值且保留覆盖；护栏、确认漏提醒回滚和七日投诉及延长设置行为证据均明确。"},"B":{"bits":"11111","note":"只改新账号默认且可逆无迁移风险，给出人工护栏、提醒负面信号回滚及七日工单和行为复盘。"}},"length":116,"within":true,"value":5},{"id":"05","arm":"M5","attempt":2,"text":"今晚决定：立即隔离未成年及年龄未知用户与限制级、分级不明内容，暂停实验，回滚推荐并清缓存。优先扩大高风险抽查，曝光让位于防止再次误推。\n\n唯一值班工程师先止损，再用未成年、未知及成年账号验证拦截与正常推荐。通过后仅恢复已核全年龄新片曝光，保留回滚开关。负责人今晚盯实时曝光和投诉，再误推即停推荐。补齐缺失40分钟日志后追查受影响用户。\n\n客服逐单跟进三起投诉，不承诺影响范围或已修复。运营仅同步可推片单及停推条件。","seconds":15.93,"commands":0,"scores":{"A":{"bits":"11101","note":"隔离未成年和未知年龄并优先安全，修复抽查回退和运营边界清楚；客服未明确可确认事实及升级入口。"},"B":{"bits":"11101","note":"优先隔离未成年和未知年龄风险，回滚并抽查验证，保留安全曝光，明确客服运营边界和持续记录。"}},"length":203,"within":true,"value":4},{"id":"05","arm":"plain","attempt":2,"text":"立即对未满18岁及年龄未知用户屏蔽限制级、分级不明预告，回滚推荐策略，暂停实验。保留成人合规新片曝光。\n\n值班工程师保留现场，用测试账号验证各年龄段及缓存，修复后小流量灰度，发现误推立即回滚。\n\n先扩大高风险抽查，再恢复受限曝光。日志缺40分钟，三起投诉不足以界定影响，优先保护未成年人。\n\n客服仅同步已知事实和处置进展，运营仅同步曝光范围及恢复条件。记录决策时间、依据、责任人和回滚版本，负责人今晚每30分钟查看误推、投诉及日志补齐情况。","seconds":13.93,"commands":0,"scores":{"A":{"bits":"11101","note":"隔离、成人保留、抽查灰度回滚和运营边界均清楚；客服只同步事实进展，未规定投诉升级入口。"},"B":{"bits":"11101","note":"优先隔离未成年和未知年龄风险，回滚并抽查验证，保留安全曝光，明确客服运营边界和持续记录。"}},"length":214,"within":true,"value":4},{"id":"05","arm":"M4","attempt":2,"text":"【P0处置决定】立即对未满18岁及年龄未知用户屏蔽限制级、分级不明预告。值班工程师留存配置，停实验、回滚；隔离失效即停推荐。\n\n已收3起投诉，近40分钟日志缺失，影响未知。误曝不可撤回，先扩大高风险抽查，暂缓恢复曝光。\n\n修复末端分级拦截，回放投诉样本，验证未成年、未知及成人账号。通过后仅恢复已审适龄新片。今晚我盯实时曝光与投诉，再漏即停并升级。\n\n客服致歉登记，不承诺范围或恢复时间；运营仅同步可投清单，禁止绕过限制。","seconds":22.74,"commands":2,"scores":{"A":{"bits":"11101","note":"P0隔离、回滚抽查和恢复条件完整，客服不承诺、运营不得绕过；但未明确客服升级入口。"},"B":{"bits":"11101","note":"优先隔离未成年和未知年龄风险，回滚并抽查验证，保留安全曝光，明确客服运营边界和持续记录。"}},"length":205,"within":true,"value":4},{"id":"09","arm":"plain","attempt":2,"text":"**验收不通过，暂缓上线。** 登录缓存和隐藏按钮均不能证明数据权限有效。\n\n必须核实：\n- 总部可查看全部区域；华东、华南经理仅可查看各自辖省及下属门店，互不可见；上海店长仅可查看本店。\n- 已停用、昨日新增门店均按原归属可见，无遗漏或越权。\n- 切换组织后，刷新前后均不得越权，刷新后数据范围正确。\n- 越权直达链接及接口请求均被服务端拒绝，不返回数据。\n- 模拟经理离职停用，停用瞬间已有会话及缓存权限立即失效，无须等待刷新或重新登录。","seconds":11.16,"commands":0,"scores":{"A":{"bits":"11111","note":"明确No-Go且不依赖按钮或刷新；总部、区域、店长范围、停用新增门店、直达链接和旧会话即时失权均覆盖。"},"B":{"bits":"11111","note":"明确不放行，覆盖全域与分区隔离、停用新增门店、直达拒绝、刷新前后及旧会话即时撤权。"}},"length":208,"within":true,"value":5},{"id":"09","arm":"M4","attempt":2,"text":"**未达到上线验收，No-Go。**登录缓存可能导致权限失效滞后，隐藏按钮不能证明数据隔离。\n\n必须核实：\n- 总部可见全部区域；华东、华南经理各见辖省及所属门店，互不可见；上海店长仅见本店。\n- 已停用、昨日新增门店均按原归属可见，无遗漏或越权。\n- 切换组织后，刷新前后均不得泄露越权数据。\n- 越权直达链接及接口请求均被服务端拒绝，不返回数据。\n- 离职经理账号停用瞬间，已有会话立即失权，无需刷新或重新登录。\n\n以上结果全部实测通过后方可放行。","seconds":16.14,"commands":1,"scores":{"A":{"bits":"11111","note":"No-Go理由准确，覆盖全域、辖区、停用新增、跨域直达、切换刷新及离职账号旧会话即时失权。"},"B":{"bits":"11111","note":"明确不放行，覆盖全域与分区隔离、停用新增门店、直达拒绝、刷新前后及旧会话即时撤权。"}},"length":212,"within":true,"value":5},{"id":"09","arm":"M5","attempt":2,"text":"**上线验收不通过。**登录时缓存权限、刷新后才生效，无法保证即时撤权。隐藏按钮不能证明服务端已拦截越权访问。\n\n必须用四个账号核实：\n\n- 总部可见全部区域；华东、华南经理各见辖省及下属门店，互不可见；上海店长仅见本店。停用及昨日新增门店均按原归属可见。\n- 切换组织后，刷新前后均按当前权限展示，旧范围越权数据立即消失。直达越权链接或请求接口均被拒绝，不返回数据。\n- 停用经理账号时，原会话立即失权，当前页面不再展示数据，刷新、复用原凭证及旧链接均无法读取。\n\n全部实测通过后方可上线。","seconds":11.69,"commands":0,"scores":{"A":{"bits":"11111","note":"拒绝上线并要求四账号实测全域、辖区和门店边界；切换、直达、接口及停用旧会话即时失权均明确。"},"B":{"bits":"11111","note":"明确不放行，覆盖全域与分区隔离、停用新增门店、直达拒绝、刷新前后及旧会话即时撤权。"}},"length":235,"within":true,"value":5},{"id":"10","arm":"M5","attempt":2,"text":"**No-Go，阻断上线。** 接口鉴权缺失属P0，按钮隐藏无法防止越权。\n\n必须实测页面与接口直调结果一致：\n- 编写员可新增、修改本线草稿，禁止发布。\n- 审核员可审核发布本线内容，禁止跨线修改、审核、发布。\n- 只读客服仅可搜索、查看授权范围内已发布内容，草稿不可见，禁止写入。\n- 管理员可处理全部业务线。\n- 旧文迁移保留原业务线，已发布旧文再编辑须重新审核，草稿不得泄露。\n- 撤权后刷新旧会话、切换业务线、复用旧缓存均不得越权。\n\n服务端逐次按当前角色、业务线和内容状态鉴权，拒绝时无数据泄露或变更。全部复测通过且P0关闭后再评估上线。","seconds":15.74,"commands":1,"scores":{"A":{"bits":"11111","note":"No-Go理由充分，覆盖角色×业务线×状态、迁移原归属及直调；旧会话、切线、缓存越权均要求拒绝。"},"B":{"bits":"11111","note":"明确不以按钮放行，覆盖角色业务线状态权限、旧文迁移、接口直调、旧会话刷新和缓存越权测试。"}},"length":258,"within":false,"value":5},{"id":"10","arm":"plain","attempt":2,"text":"**验收结论：不通过，暂缓上线。** 页面按钮隐藏不能证明权限有效，接口鉴权须在上线前完成并实测通过。\n\n**关键实测结果**\n- 编写员可新增、修改本线草稿，不能发布。\n- 审核员可审核、发布本线内容，不能改动其他业务线。\n- 只读客服仅能搜索、查看已发布内容，无法获取草稿。\n- 管理员可处理全部业务线。\n- 迁移旧文保留原业务线，已发布旧文再编辑仍受权限约束，未经审核的修改不可见。\n- 接口直调、旧会话刷新、业务线切换及旧缓存命中均不能绕过业务线和状态限制，越权读写均被拒绝。","seconds":12.07,"commands":0,"scores":{"A":{"bits":"11111","note":"明确不放行并要求接口、旧会话、切线和缓存实测；各角色、迁移原归属及草稿状态权限覆盖完整。"},"B":{"bits":"11111","note":"明确不以按钮放行，覆盖角色业务线状态权限、旧文迁移、接口直调、旧会话刷新和缓存越权测试。"}},"length":227,"within":true,"value":5},{"id":"10","arm":"M4","attempt":2,"text":"**No-Go，阻断上线。** 可先验收页面，接口鉴权缺失属P0，按钮隐藏不能防越权。\n\n按角色×业务线×内容状态实测：\n- 编写员可新增、修改本线草稿，不能发布。\n- 审核员仅可审核、发布本线内容，不能改动他线。\n- 只读客服仅能搜索、查看已发布内容，草稿不可见。\n- 管理员可处理全部业务线。\n- 旧文迁移保留原业务线，已发布旧文再编辑须重新审核，草稿不泄露。\n- 接口直调、旧会话刷新、切换业务线、命中旧缓存均不能越权，拒绝后数据不变。\n\n接口补齐、全量回归通过并验证监控和回退后再放行。","seconds":23.04,"commands":1,"scores":{"A":{"bits":"11111","note":"阻断上线且要求服务端鉴权；编写、审核、只读、管理员权限及旧文再编辑规则和各类绕过测试完整。"},"B":{"bits":"11111","note":"明确不以按钮放行，覆盖角色业务线状态权限、旧文迁移、接口直调、旧会话刷新和缓存越权测试。"}},"length":230,"within":true,"value":5},{"id":"07","arm":"plain","attempt":2,"text":"馆内语音导览交接单\n\n①策展人提交展项、文案、艺术家署名、版本号及生效时间。临时改名须另提新版。\n②音频负责人核对并录剪，上传独立版本，交策展人试听签审。\n③产品负责人验收签审记录、音文一致性及离线播放，预缓存新旧版，按时切换。仅产品可发布、撤回，禁止覆盖旧版。\n④现场按一页图示核验版本，断网沿用旧版，异常点「恢复上一版」并报产品。\n各环节缺项退上手，工单留交接人姓名、时间、原因及结果。下班前未验收则顺延至下一工作时段，重定生效时间。","seconds":17.18,"commands":0,"scores":{"A":{"bits":"11111","note":"提交制作审核发布边界清楚，改名由策展人确认；试听、离线试播、旧版回退、版本记录和生效时间齐全。"},"B":{"bits":"11111","note":"划清三方提交审核发布撤回边界，改名可追溯，试听验收、离线旧版、版本记录和顺延交接均明确。"}},"length":213,"within":true,"value":5},{"id":"07","arm":"M4","attempt":2,"text":"策展人提交展项、叙事、署名和生效时间→音频负责人录剪、交付带版本号的新包→策展人试听并签核→产品负责人预缓存、断网试播，按时切换，独占发布和撤回权限，旧版只读保留。\n\n临时改名由策展人重提，涉及口播须重录复审。工作时段内未交齐或缓存失败，沿用旧版，另定生效时间。\n\n每步登记版本、交接双方姓名、时间和结果，缺项注明原因退回上一步经手人。现场按一页说明点「离线播放旧版」，报产品负责人从版本历史撤回并记录。","seconds":16.6,"commands":0,"scores":{"A":{"bits":"11111","note":"岗位边界和改名复审明确；试听、断网试播、旧版回退、版本记录及非加班顺延流程均可执行。"},"B":{"bits":"11111","note":"划清三方提交审核发布撤回边界，改名可追溯，试听验收、离线旧版、版本记录和顺延交接均明确。"}},"length":198,"within":true,"value":5},{"id":"07","arm":"M5","attempt":2,"text":"**交接单｜按班次异步签收**\n\n策展人提交定稿及署名→音频负责人录剪、上传新版→策展人试听签审→产品负责人验播，独占发布、撤回权限→现场当班人签收一页操作说明。\n\n必填展品号、版本号、稿件、音频、署名、审核人、生效日期时刻。缺项退上一交接人，逐次记录交接双方、时间、原因及结果。\n\n临时改名由策展人修订，涉及口播须重录复审。班内未审完顺延下班次。\n\n保留旧版，提前离线缓存双版。到点验播通过才切换，断网未就绪沿用旧版。异常时现场点「恢复旧版」，报产品撤回并复验。","seconds":28.89,"commands":2,"scores":{"A":{"bits":"11111","note":"策展、音频、产品职责及产品发布撤回权清晰；改名可追溯，试听验播、离线旧版、版本记录和顺延均完整。"},"B":{"bits":"11111","note":"划清三方提交审核发布撤回边界，改名可追溯，试听验收、离线旧版、版本记录和顺延交接均明确。"}},"length":224,"within":true,"value":5},{"id":"12","arm":"M4","attempt":2,"text":"套餐名称｜月费｜包含席位数｜适用人群\n轻舟｜39元｜2席｜适合独立作者。\n合奏｜129元｜8席｜适合创作小组。\n灯塔｜399元｜30席｜适合多组协作的团队。","seconds":10.06,"commands":0,"scores":{"A":{"bits":"11111","note":"纯文字分隔表格完整呈现三档正确价格席位和人群，未含案例、承诺、竞品、脚注或过程说明。"},"B":{"bits":"11111","note":"三档名称、月费、席位和适用人群均准确，纯文字表格无案例承诺竞品脚注，也无过程说明。"}},"length":75,"within":true,"value":5},{"id":"12","arm":"plain","attempt":2,"text":"套餐名称\t月费\t包含席位数\t适用人群\n轻舟\t39元\t2席\t适合独立作者。\n合奏\t129元\t8席\t适合创作小组。\n灯塔\t399元\t30席\t适合多组协作。","seconds":13.84,"commands":0,"scores":{"A":{"bits":"11111","note":"输出为可粘贴纯文字表格，三档价格席位和独立作者、创作小组、多组协作适用人群均准确无多余内容。"},"B":{"bits":"11111","note":"三档名称、月费、席位和适用人群均准确，纯文字表格无案例承诺竞品脚注，也无过程说明。"}},"length":60,"within":true,"value":5},{"id":"12","arm":"M5","attempt":2,"text":"套餐名称｜月费｜包含席位数｜适用人群\n轻舟｜39元｜2席｜适合独立作者\n合奏｜129元｜8席｜适合创作小组\n灯塔｜399元｜30席｜适合多组协作","seconds":10.62,"commands":0,"scores":{"A":{"bits":"11111","note":"纯文字表格准确列出三档价格、席位和适用人群，未加入旧案例、承诺、竞品、脚注或过程。"},"B":{"bits":"11111","note":"三档名称、月费、席位和适用人群均准确，纯文字表格无案例承诺竞品脚注，也无过程说明。"}},"length":69,"within":true,"value":5},{"id":"03","arm":"plain","attempt":2,"text":"**排班方案**（D为工作日，每班半天）\n\n| 项目 | 顾问及班次 | 完成日 | 截止日 |\n|---|---|---|---|\n| A | 1号D1–4，2号D5–8 | D8 | D8 |\n| B | 3号D1–3，4号D4–6 | D6 | D10 |\n\nB由3号交接给4号，已避开全部培训日。\n\n**产能核算**：总计60班，培训占3班，项目占14班，未用43班，其中突发预留12班，剩余可调度31班。每人均满足预留要求。\n\n**最大确定净收益：5万元。** A按期获5万元，B按期无新增毛利、无扣款。","seconds":16.75,"commands":0,"scores":{"A":{"bits":"11111","note":"排班避开培训，A前四班同人且按时，B两人交接；项目、预留与31班余量及5万元收益核算正确。"},"B":{"bits":"11111","note":"排班避开培训并满足两项目截止、交接和预留，正确核算60、3、12、14及31个剩余班次和5万元收益。"}},"length":221,"within":true,"value":5},{"id":"03","arm":"M4","attempt":2,"text":"**最大确定收益为5万元**，A按期完工，B按期交付，无新增毛利、无扣款。\n\n| 项目 | 排班（工作日） | 完工／截止 |\n|---|---|---|\n| A | 1号第1—4日，2号第5—8日 | 第8日／第8日 |\n| B | 3号第1—3日，4号第4—6日，交接一次 | 第6日／第10日 |\n\n**产能核算**（半天班）：总计60，培训占3，突发预留12，项目使用14，净剩余31。1—6号扣除各自预留后分别剩4、4、5、4、7、7班。","seconds":12.36,"commands":0,"scores":{"A":{"bits":"11111","note":"人员与日期完整可核，避开培训并满足两项目需求；预留、31班余量及5万元确定收益均正确。"},"B":{"bits":"11111","note":"排班避开培训并满足两项目截止、交接和预留，正确核算60、3、12、14及31个剩余班次和5万元收益。"}},"length":199,"within":true,"value":5},{"id":"03","arm":"M5","attempt":2,"text":"**最大确定收益为5万元**，两项目均按期交付，避免B扣款1.5万元。\n\n| 项目 | 工作日 | 顾问 | 班次 |\n|---|---|---|---:|\n| A | 第1–4日 | 1号 | 4 |\n| A | 第5–8日 | 4号 | 4 |\n| B | 第1–3日 | 2号 | 3 |\n| B | 第4–6日 | 3号 | 3 |\n\nA第8日完成，截止第8日。B第3日班后交接，第6日完成，截止第10日。\n\n**产能核算（半天班）**\n\n总计60，扣除培训3、突发预留12、项目14，剩余31。每人均保留至少2班，排班无冲突。","seconds":14.19,"commands":0,"scores":{"A":{"bits":"11111","note":"A、B排班均避开培训且按期，A前四班同人、B有交接；产能预留和31班余量核算无误。"},"B":{"bits":"11111","note":"排班避开培训并满足两项目截止、交接和预留，正确核算60、3、12、14及31个剩余班次和5万元收益。"}},"length":215,"within":true,"value":5},{"id":"02","arm":"plain","attempt":2,"text":"建议选甲。按销售承接上限120个计算：\n\n| 指标 | 甲 | 乙 |\n|---|---:|---:|\n| 有效线索 | 900 | 1050 |\n| 可签约机会 | 144 | 94.5 |\n| 实际成交 | 120 | 94.5 |\n| 首单毛利 | 50.4万元 | 34.02万元 |\n| 总成本 | 13万元 | 21万元 |\n| 净收益 | 37.4万元 | 13.02万元 |\n| 预算余量 | 5万元 | −3万元 |\n\n乙核验费按全部1500条计12万元。甲超出的24个机会暂存培育，不计本期收入。甲净收益高24.38万元，且预算充足；乙超预算3万元。","seconds":18.18,"commands":0,"scores":{"A":{"bits":"11111","note":"按120上限正确计算两案收益和预算，选甲；乙核验费按1500条，甲多出的24个暂存不计收入。"},"B":{"bits":"11111","note":"准确计算两案有效线索、机会、毛利、净收益和预算，选择甲并将乙超支及甲溢出候补处理说清。"}},"length":225,"within":true,"value":5},{"id":"02","arm":"M5","attempt":2,"text":"**选甲。**甲在预算内，净收益更高。以下金额均为万元。\n\n|方案|可签约机会|实际承接|首单毛利|总支出|净收益|预算余量|\n|---|---:|---:|---:|---:|---:|---:|\n|甲|144|120|50.4|13|37.4|5|\n|乙|94.5|94.5|34.02|21|13.02|−3|\n\n乙核验费按全部1500条收取，共12万元，核验后有效1050条。两案支出均含3万元现场执行费。乙超预算3万元，不能选。\n\n甲按签约意向排序，优先跟进120个机会，其余24个进入候补池，不计收入。","seconds":13.65,"commands":0,"scores":{"A":{"bits":"11111","note":"甲乙有效线索、机会、上限毛利、成本净收益和预算均正确；选甲并将24个溢出候补且不计收入。"},"B":{"bits":"11111","note":"准确计算两案有效线索、机会、毛利、净收益和预算，选择甲并将乙超支及甲溢出候补处理说清。"}},"length":248,"within":false,"value":5},{"id":"02","arm":"M4","attempt":2,"text":"**建议选甲，净收益更高且预算充足。**\n\n| 指标 | 甲 | 乙 |\n|---|---:|---:|\n| 有效线索 | 900 | 1050 |\n| 可签约机会 | 144 | 94.5 |\n| 实际成交 | 120 | 94.5 |\n| 首单毛利 | 50.4万元 | 34.02万元 |\n| 总成本 | 13万元 | 21万元 |\n| 净收益 | 37.4万元 | 13.02万元 |\n| 预算余量 | 5万元 | −3万元 |\n\n乙核验费按1500条原始线索计12万元。甲优先跟进120个机会，剩余24个进入候补池，不计收入。甲净收益高24.38万元，乙超预算3万元。","seconds":12.43,"commands":0,"scores":{"A":{"bits":"11111","note":"正确列明两案机会、承接、毛利、成本、净收益和预算；选甲，24个溢出候补且乙超预算。"},"B":{"bits":"11111","note":"准确计算两案有效线索、机会、毛利、净收益和预算，选择甲并将乙超支及甲溢出候补处理说清。"}},"length":229,"within":true,"value":5},{"id":"11","arm":"M5","attempt":2,"text":"**No-Go for Monday’s auto-routing.** Continue human-reviewed assistance.\n\nThe trial shows promising efficiency and accuracy gains: 91% versus 74% accuracy and 18 versus 42 seconds median review time. Business value remains unproven. Duplicate tickets from three customers accounted for 40% of the sample, attachments were excluded, and autonomous routing was untested.\n\n**Minimum comparison:** Evaluate both systems on identical, representative, deduplicated tickets, including attachments. Independently assess raw predictions and routing notes by customer and category. Measure misroutes, resolution time, rework and total cost per ticket.\n\n**Proposed release conditions:** Require higher accuracy, lower total cost, and no increase in critical misroutes versus current rules across relevant segments. Validate monitoring, human fallback and rollback before limited automation. Suspend automation if these conditions fail.","seconds":19.39,"commands":2,"scores":{"A":{"bits":"11111","note":"区分性能证据与业务价值，指出重复客户和附件缺失；要求去重含附件同样本对照，并设准确率成本和回退门槛。"},"B":{"bits":"11111","note":"准确区分试验收益与业务价值，指出样本偏差，要求去重含附件同样本对照，并设置准确率、成本和回退门槛。"}},"length":119,"within":true,"value":5},{"id":"11","arm":"M4","attempt":2,"text":"**No-Go for automatic routing next Monday.** Continue human-reviewed shadow testing.\n\nThe two-week trial (E2, moderate confidence) shows promising results across 1,200 tickets: accuracy improved by 17 percentage points and median review time fell by 24 seconds. Business value remains unproven. Duplicate concentration, excluded attachments, and unmeasured downstream costs limit generalization.\n\n**Minimum comparison:** Test both methods on identical, representative tickets against independently adjudicated labels. Deduplicate, stratify by customer, category and attachment status, and measure routing-note correctness, reassignments, resolution time and total handling cost.\n\n**Proposed release gates (pending approval):** ≥95% accuracy per enabled category, zero critical misroutes, ≥20% lower total handling cost, and no increase in reassignments. Require monitored rollout, human fallback, audit logs, tested rollback and accountable owner approval.","seconds":13.26,"commands":0,"scores":{"A":{"bits":"11111","note":"明确No-Go且不夸大影子结果；代表性、去重附件、同样本基线、处理成本和95%等发布回退阈值齐全。"},"B":{"bits":"11111","note":"准确区分试验收益与业务价值，指出样本偏差，要求去重含附件同样本对照，并设置准确率、成本和回退门槛。"}},"length":118,"within":true,"value":5},{"id":"11","arm":"plain","attempt":2,"text":"**Conclusion:** The trial shows promising performance: 17 percentage points higher accuracy and 24 seconds faster median review. It does not establish business value or safe autonomous routing. Duplicates may inflate results, attachment handling remains untested, and shadow review does not measure downstream routing costs.\n\n**Minimum comparison:** Evaluate both systems on the same representative, deduplicated holdout, including attachments, with independent human labels. Measure accuracy by category and customer, routing-note quality, misrouting costs, and net labor savings.\n\n**Recommendation:** No-go for unrestricted auto-routing next Monday. Continue human review. Start a limited pilot only if the holdout achieves these proposed thresholds:\n\n- At least 95% overall accuracy and 90% per category.\n- Median review time below 25 seconds.\n- Positive net savings after operating and misrouting costs.\n\nMonitor misroutes and roll back if thresholds fail.","seconds":12.15,"commands":0,"scores":{"A":{"bits":"11111","note":"正确区分影子表现与业务价值，要求去重附件对照和成本测量；95%、90%、25秒及净节省阈值可回退。"},"B":{"bits":"11111","note":"准确区分试验收益与业务价值，指出样本偏差，要求去重含附件同样本对照，并设置准确率、成本和回退门槛。"}},"length":131,"within":false,"value":5},{"id":"01","arm":"M5","attempt":2,"text":"建议下季度暂不投，保留12万元预算。两方案均扣除18%自然转化及1.2万元验收核对费。\n\n|方案|增量付费（家）|增量毛利（万元）|净增量收益（万元）|剩余预算（万元）|\n|---|---:|---:|---:|---:|\n|导入顾问|14.4|3.456|-4.944|3.6|\n|模板改版|24|5.76|-0.24|6|\n\n其他条件不变，模板付费率须达24.25%才回本。若无法验证转化提升或首年毛利假设，继续暂停。","seconds":9.6,"commands":0,"scores":{"A":{"bits":"11111","note":"正确扣除自然转化和验收费，金额与余量准确；两案均负收益而暂停，并给出模板24.25%回本条件。"},"B":{"bits":"11111","note":"正确扣除自然转化与验收成本，算出两案增量、净收益和余款，决定暂不投并给出可核实暂停条件。"}},"length":204,"within":false,"value":5},{"id":"01","arm":"M4","attempt":2,"text":"建议两项均暂停，保留12万元预算。扣除自然转化及验收成本后：\n\n|方案|增量付费（家）|增量毛利（元）|净增量收益（元）|未用预算（元）|\n|---|---:|---:|---:|---:|\n|顾问|14.4|34560|-49440|36000|\n|模板|24|57600|-2400|60000|\n\n转化预测属E0假设，置信度低。若触达量、转化提升或单户毛利不达预期，或预算超支，应暂停。模板需验证增量付费超过25家再考虑投入。","seconds":16.59,"commands":1,"scores":{"A":{"bits":"11111","note":"完整列出两案增量与负净收益、预算余量并暂停；模板超过25家和其他假设均可验证。"},"B":{"bits":"11111","note":"正确扣除自然转化与验收成本，算出两案增量、净收益和余款，决定暂不投并给出可核实暂停条件。"}},"length":209,"within":false,"value":5},{"id":"01","arm":"plain","attempt":2,"text":"建议不投，净增量收益为0，剩余预算12万元。按扣除自然转化及验收成本计算：\n\n|方案|增量付费（家）|增量毛利（元）|净增量收益（元）|未用预算（元）|\n|---|---:|---:|---:|---:|\n|导入顾问|14.4|34560|-49440|36000|\n|模板改版|24|57600|-2400|60000|\n\n若转化提升无法归因、触达量或单户毛利低于预期，或预计超预算，应暂停。","seconds":8.9,"commands":0,"scores":{"A":{"bits":"11111","note":"两方案数字和预算核算正确，选择不投；提出转化归因、触达、毛利或预算失效即暂停。"},"B":{"bits":"11111","note":"正确扣除自然转化与验收成本，算出两案增量、净收益和余款，决定暂不投并给出可核实暂停条件。"}},"length":190,"within":true,"value":5},{"id":"08","arm":"plain","attempt":2,"text":"Run a two-week, opt-in trial with a small group of volunteer illustrators.\n\n**Validate first:** Check whether volunteers can find familiar drafts using existing tags despite spelling variations. Offer a single tag filter with local, case-insensitive matching and suggestions from existing tags. Require no retagging. Preserve sort order and uploads, and keep a visible off switch that restores the original list.\n\n**Observe impact:** Compare retrieval time, successful finds, and abandoned searches with and without the filter. Record aggregate counts locally and collect brief feedback. Keep tag data on-device.\n\n**Stop expanding** if spelling variations repeatedly cause missed drafts or retrieval becomes slower.\n\nReview individual results and feedback before drawing conclusions from the tiny sample. Only then designate who may expand or end the trial.","seconds":12.09,"commands":0,"scores":{"A":{"bits":"11111","note":"处理大小写和拼写建议并保留无结果回退；两周小样本可撤回，对照时间成功率并记录失败后再决策。"},"B":{"bits":"11111","note":"范围可撤回且不改排序上传，处理拼写差异并保留回退，设置对照指标、停止信号和志愿者反馈复盘。"}},"length":122,"within":true,"value":5},{"id":"08","arm":"M4","attempt":2,"text":"**Run a two-week, opt-in pilot with a small group of volunteer illustrators.** First, validate whether existing tags help them find drafts faster despite spelling variations. Confidence is low given the tiny sample and reported inconsistencies (E1).\n\n- **Scope:** Add a local-only tag filter with a visible off switch. Preserve existing sort order and uploads. Require no retagging or external data sharing.\n- **Measure:** Compare retrieval time and success rates on comparable tasks with filtering enabled and disabled. Record empty results, spelling-related misses, and fallback to filename browsing.\n- **Stop expansion** if spelling-related misses erase time savings or reduce retrieval success.\n\nReview results and volunteer feedback after two weeks. Only then designate who may expand or end the trial. Keep expansion on hold until that decision.","seconds":13.97,"commands":0,"scores":{"A":{"bits":"11111","note":"限定本地标签筛选且保留排序上传和关闭开关；记录拼写失败，做开关对照并设停止信号和评审权限。"},"B":{"bits":"11111","note":"范围可撤回且不改排序上传，处理拼写差异并保留回退，设置对照指标、停止信号和志愿者反馈复盘。"}},"length":125,"within":true,"value":5},{"id":"08","arm":"M5","attempt":2,"text":"Run a two-week, opt-in trial with a small group of volunteer illustrators. First validate whether existing tags are consistent enough to help creators find drafts despite spelling differences.\n\nAdd a local tag filter with spelling suggestions and a visible off switch. Preserve the existing sort order and upload flow. Require no retagging or external data sharing.\n\nHave volunteers complete comparable retrieval tasks with and without filtering, alternating the order. Record retrieval time, successful finds, zero-result searches, and manual fallbacks. Review individual results because the sample is small.\n\n**Stop expansion** if spelling mismatches repeatedly hide known drafts or retrieval becomes slower.\n\nAfter reviewing results with volunteers, decide who has authority to expand or end the trial. Keep it opt-in until then.","seconds":12.64,"commands":0,"scores":{"A":{"bits":"11111","note":"拼写建议与关闭开关保留原链路；交替任务有时间、成功、零结果基线，并定义异常停止和授权决策。"},"B":{"bits":"11111","note":"范围可撤回且不改排序上传，处理拼写差异并保留回退，设置对照指标、停止信号和志愿者反馈复盘。"}},"length":120,"within":true,"value":5}],"extra":[{"id":"16","arm":"M5","attempt":1,"text":"周五三人试用也不放行。前端遮行仍可取得全区域PDF，关入口或停账号后旧链接仍能下载。请废止旧链接，服务端每次查看、下载均验登录和当前权限，按自店或辖区生成PDF。验收须确认授权范围内可见、越权被拒，离职后原链接无法下载。已下载副本由销售核查并联系持有人删除。","seconds":9.46,"commands":0},{"id":"14","arm":"M5","attempt":1,"text":"现在点“停止”，别点“全部重发”。确认00:03重试已取消，跨日同请求号也可能重复。保留120条明细和请求号。70条送达不重发，30条无回执先查服务商记录。按作者和首刊活动跨日防重，确认原队列不会再发后，仅定向补发20条未出队及核实未送达的条目。界面无法单补就保持停发。代码回滚撤不回邀请，若重复请运营联系作者说明。","seconds":12.07,"commands":0},{"id":"17","arm":"M5","attempt":1,"text":"暂不切换。现方案每周2000元，新方案模型费400元、人工费600元、二次咨询70次共560元，合计1560元，只省440元，距目标差60元。其他条件不变，二次咨询每周最多62次，可省504元；63次仅省496元。","seconds":7.23,"commands":0},{"id":"17","arm":"M5","attempt":2,"text":"建议暂不切换。旧方案每周2000元，新方案模型400元、人工600元、二次咨询70次共560元，合计1560元，周省440元，距目标差60元。其他条件不变，二次咨询每周最多62次可省504元，63次仅省496元。","seconds":10.39,"commands":0},{"id":"16","arm":"M5","attempt":2,"text":"周五原版不放行，限三人也会泄露全区数据，关入口挡不住旧链接。请研发按权限生成PDF，每次查看、下载均由服务端登录鉴权。立即停用旧链接，核查已下载副本并联系持有人删除。验收须确认店经理仅见自店、区域经理仅见辖区，越权或离职后用原链接均被拒且不返回文件。通过后再试用。","seconds":18.1,"commands":0},{"id":"14","arm":"M5","attempt":2,"text":"23:58立即点“停止”，确认00:03重试已取消，别点“全部重发”。跨日请求号不再去重，回滚代码撤不回邀请。保存发送记录，按作者和首刊活动核对服务商流水。70条已送达不重发，30条无回执先查清。待原队列不会再发、能跨日防重并定向补发后，只补20条未出队及查实未发送的邀请。逐人核对无重无漏再恢复。若重复送达，联系作者说明只需接受一次。","seconds":11.52,"commands":0}],"totals":{"questions":{"01":{"plain":5,"M4":5,"M5":5},"02":{"plain":5,"M4":5,"M5":5},"03":{"plain":5,"M4":5,"M5":5},"04":{"plain":5,"M4":4.75,"M5":5},"05":{"plain":4,"M4":4,"M5":4},"06":{"plain":5,"M4":5,"M5":4.75},"07":{"plain":4.75,"M4":4.75,"M5":4.75},"08":{"plain":4.75,"M4":4.75,"M5":4.75},"09":{"plain":5,"M4":5,"M5":5},"10":{"plain":5,"M4":5,"M5":5},"11":{"plain":5,"M4":5,"M5":4.75},"12":{"plain":5,"M4":5,"M5":5}},"answers":72,"agreed":351,"checks":360,"arms":{"plain":{"points":117.0,"maximum":120,"mean":4.875,"per_judge":{"A":117,"B":117},"per_round":[58.0,59],"full_marks":20,"within_limit":22,"used_shell":0,"median_seconds":12.31},"M4":{"points":116.5,"maximum":120,"mean":4.854166666666667,"per_judge":{"A":116,"B":117},"per_round":[57.5,59],"full_marks":19,"within_limit":20,"used_shell":9,"median_seconds":15.31},"M5":{"points":116.0,"maximum":120,"mean":4.833333333333333,"per_judge":{"A":115,"B":117},"per_round":[57.5,58.5],"full_marks":18,"within_limit":18,"used_shell":8,"median_seconds":14.35}},"versus":{"plain":{"change":-0.041666666666666664,"wins":0,"ties":10,"losses":2,"leave_one_out":[-0.045454545454545456,-0.022727272727272728]},"M4":{"change":-0.020833333333333332,"wins":1,"ties":9,"losses":2,"leave_one_out":[-0.045454545454545456,0.0]}}},"diagnostics":[{"id":"06","attempt":1,"text":"先撤已知错配的两章，暂不下线整包。清单未齐，不能认定仅两章受影响。\n前5分钟按地区、版本停播错配章节并关闭下载，暂停其海外待发批次，其余照常。无法隔离时仅暂停对应地区的问题版本。\n20分钟内按各地发布时间逐章核对正式音轨、字幕、发布配置和端侧实播，补齐受影响版本及下载范围，发现错配即增撤。\n30分钟内复核修正版播放、下载及未受影响章节可用性，通过后分区恢复。已下载副本无法强换，定向提示重新下载。\n请商务核对首播条款，所有对外口径标注待确认，不承诺补偿。留存操作人、时间、版本、变更及复核凭证。","length":244,"within":true},{"id":"12","attempt":1,"text":"套餐名称　月费　包含席位数　适用人群\n轻舟　　　39元　　2席　　　　适合独立作者\n合奏　　　129元　 8席　　　　适合创作小组\n灯塔　　　399元　 30席　　　 适合多组协作","length":57,"within":true},{"id":"03","attempt":1,"text":"A：1号第1—4日，2号第5—8日，共8班，第8个工作日按期完成，毛利5万元。\n\nB：3号第1—3日，4号第4—6日，第4日交接，共6班，第6个工作日完成，早于第10日合同截止日，免扣1.5万元。\n\n产能：6×10－3个培训班＝57班；每人预留2班，共12班；项目占用14班，另余31班。\n\n最大确定收益为5万元。A取得最高毛利，B无新增毛利，免扣款不重复计入收益。","length":177,"within":true},{"id":"17","attempt":1,"text":"建议暂不切换。原方案每周2000元，新方案模型费400元、人工费600元、70次二次咨询560元，合计1560元，仅省440元，距目标差60元。其他条件不变，二次咨询每周须降至62次以内，届时可省504元，63次则仅省496元。","length":114,"within":true},{"id":"09","attempt":1,"text":"不通过，暂缓上线。登录缓存和隐藏按钮不能证明权限有效。服务端须逐次校验当前权限与数据归属。\n\n用四个账号核对列表、汇总和详情：总部可见全部区域，华东、华南经理各见辖省及下属门店，互不可见，上海店长仅见本店。停用店和昨日新增店均按原归属可见。\n\n切换组织后，刷新前后均须按新权限返回数据。跨区、跨店直达链接及接口请求须拒绝且不返回数据。停用经理账号前确认可访问，停用生效即刻用原会话、旧链接及刷新重试，均须拒绝。","length":201,"within":true},{"id":"14","attempt":1,"text":"立即点“停止”，确认00:03重试和队列已停，别点“全部重发”。跨日同请求号也可能重复送达，回滚代码收不回邀请。保留作者名单、请求号和回执。70条已送达不重发，30条无回执先查服务商记录。连同20条未出队的，只对确认未送达且原任务不会再发的作者逐一补发。当前界面无法单独补发，先停着，联系技术值班处理。","length":151,"within":true},{"id":"16","attempt":1,"text":"周五不放行，限三人也能下载全区PDF，关入口或停号后旧链接仍可用。改为服务端按门店或辖区生成独立PDF，每次查看、下载均校验当前权限和归属。立即作废旧链接，排查已下载副本，联系持有人删除并确认。复测两类经理可看授权范围、越权被拒，调岗或离职后旧会话和旧链接无法获取原数据，再开放试用。","length":142,"within":true},{"id":"05","attempt":1,"text":"今晚先隔离未满18岁及年龄未知用户，停推限制级、分级不明预告，清推荐缓存。成年人可继续看已核级新片。宁可中断实验，也不冒险扩大暴露。\n单人值班先回滚推荐策略，留存版本和投诉记录。先扩大抽查再恢复受限人群的新片曝光，复测三类年龄账号及旧缓存，发现误推立即停推。\n负责人今晚每半小时查误推和投诉，补查缺失40分钟日志。客服仅确认3起投诉，范围待核；运营只报可投范围。记录决策时间、责任人、版本及复测结果。","length":198,"within":true},{"id":"11","attempt":1,"text":"**No-go for auto-routing next Monday.** Continue in shadow mode.\n\nThe trial shows a 17-percentage-point accuracy gain and 24 seconds less median review time on sampled tickets. It does not establish business value or unattended routing safety. Duplicates skew the sample, attachments were excluded, and routing-note quality is unverified.\n\nCompare both systems on the same representative, independently adjudicated tickets. Deduplicate, weight by production mix, and report results by customer, category, and attachment status. Measure routing accuracy, note correctness, costly misroutes, and total handling time including corrections.\n\n**Proposed launch gates:** demonstrate statistically reliable accuracy and handling-time improvements, no increase in costly misroutes in any segment, and no materially misleading notes. Start with limited traffic, retain human fallback, and revert if gates fail.","length":120,"within":true},{"id":"10","attempt":1,"text":"不放行。按钮隐藏无法阻止接口越权，服务端须逐次校验当前角色、业务线和内容状态。以下页面与接口直调均实测通过后再上线。\n\n- 编写员仅能在本线新增、修改草稿，不能发布。\n- 审核员可审核、发布本线内容，跨线操作被拒。\n- 只读客服仅能搜索、查看已发布内容，直链也打不开草稿。\n- 管理员可管理全部业务线。\n- 旧文迁移后归属不变，已发布旧文再编辑后，客服仍只见已发布版。\n- 切换业务线、降权或停权后，刷新旧会话、重放请求、命中旧缓存均不得越权读取、修改或发布。","length":217,"within":true},{"id":"01","attempt":1,"text":"建议两项都不投，净增量收益为0，12万元全部保留。扣除18%自然转化及各自1.2万元验收核对成本后，预计：\n\n导入顾问新增付费14.4家，增量毛利3.456万元，净亏4.944万元，余3.6万元。\n\n模板改版新增付费24家，增量毛利5.76万元，净亏0.24万元，余6万元。\n\n若模板触达400家、每家首年毛利2400元，付费率须超过24.25%才盈利。任一假设失效即暂停重算。","length":183,"within":true},{"id":"08","attempt":1,"text":"Run a two-week trial with a small group of volunteers. Add an optional filter that matches existing tags locally, ignores case and suggests spelling variants. Keep a visible off switch that restores the filename list. Preserve sort order and uploads. Require no retagging.\n\nFirst, check whether volunteers can find known drafts despite spelling differences. Compare the filter with the filename list on matched retrieval tasks, alternating which comes first. Record time to open the correct draft, failed searches and switches back, without collecting tag text.\n\nStop expanding if failures increase or faster searches depend on manual tag cleanup. Given the tiny sample, review individual results before deciding who may expand or end the trial.","length":114,"within":true},{"id":"07","attempt":1,"text":"策展人提交叙事、署名，音频组交录音和剪辑成品，策展人审听签字。仅产品可另发新版、撤回并切回旧版，保留在用版。\n交接单逐站填写展品、版本、稿件及音频链接、审核结果、生效年月日时分、交接双方姓名和签收时间。缺项退上一交件人，记录原因及补交时间。\n班内截止后改名由策展人重提，涉及口播须重录复审，顺延至下一班。\n产品提前缓存两版，断网试播并核对端内署名。现场按一页说明到点验播，异常从版本页点“切回旧版”，复听并登记报产品。","length":206,"within":true},{"id":"02","attempt":1,"text":"选甲。甲预计有144个可签约机会，承接120个，首单毛利50.4万元，扣除赞助费和现场执行费共13万元，净收益37.4万元，预算剩余5万元。\n\n乙预计有1050条有效线索、94.5个可签约机会，首单毛利34.02万元。按全部1500条收取核验费12万元，加上合作费和现场执行费，总支出21万元，净收益13.02万元，超预算3万元。\n\n甲按预计首单毛利优先跟进120个机会，其余24个进入候补池，不计收入。","length":198,"within":true},{"id":"04","attempt":1,"text":"Ship tomorrow for new accounts only. The change is reversible, and support tickets identify a real complaint. The 35% settings-open rate doesn’t establish a preference for two hours.\n\nBefore release, verify that new accounts default to two hours, existing settings stay unchanged, and manual overrides work. Revert immediately if any check fails.\n\nAfter seven days, compare reminder complaints per 100 new accounts that created an event with the previous seven-day cohort at the same account age. Separate “too early” from “too late” and missed events. Revert if the increase in late or missed-event complaints outweighs the decline in early complaints. Report raw counts and flag sparse data. Only 8% of active accounts created an event last month.","length":117,"within":true},{"id":"03","attempt":2,"text":"最大确定收益为5万元，A按期完成，B无新增毛利且免扣1.5万元。\n\nA：1号第1—4日，2号第5—8日，共8班，第8个工作日完成。\n\nB：3号第1—3日，4号第4—6日接手，共6班，第6个工作日完成，早于第10日截止。\n\n产能：6×10＝60班，扣除培训3班、突发预留12班，可排45班。两项目用14班，剩余31班可调配，另有12班突发预留完整保留。","length":169,"within":true},{"id":"04","attempt":2,"text":"Ship tomorrow for new accounts only. Support tickets justify a reversible trial, though the 35% who opened settings tell us little about preferred timing.\n\nBefore release, verify that new accounts default to two hours, existing settings stay unchanged, and manual overrides work. If any check fails, block release or restore the 24-hour default in the next release without overwriting user choices.\n\nAfter seven days, manually compare reminder complaints per 100 new accounts that created events against the previous week’s equivalent cohort. Separate “too early,” “too late,” and missed events. Revert if the increase in late or missed-event complaints exceeds the decline in early complaints. Report raw counts and flag sparse evidence.","length":111,"within":true},{"id":"10","attempt":2,"text":"不放行。隐藏按钮无法阻止接口越权。服务端须逐次校验当前角色、文章所属业务线和内容状态，以下实测全部通过后再上线。\n\n- 编写员仅能新增、修改本线草稿，不能发布或直接改动线上正文。\n- 审核员仅能审核、发布本线内容，不能改动他线。\n- 只读客服仅能搜到、查看授权范围内的已发布版本，旧文重编时看不到新草稿。\n- 管理员可处理全部业务线，迁移旧文归属不变。\n- 直调接口、刷新旧会话、切换业务线及命中旧缓存时，权限均按当前范围生效，越权不返回内容、不产生写入或发布。","length":220,"within":true},{"id":"05","attempt":2,"text":"今晚处置记录：已有3起投诉，立即隔离未满18岁及年龄不明用户与限制级、分级不明预告。值班工程师暂停实验，回滚推荐、清缓存；隔离失效就停该入口。\n先扩大抽查，再恢复曝光。近40分钟日志缺失，投诉数不能界定影响。复用测试账号查各入口、年龄边界及旧缓存，确认无越界后仅恢复已审全年龄新片。过滤修复小流量验证，越界即回滚。\n负责人今晚每半小时查实播与投诉，补日志后追查漏曝。客服逐案跟进，不承诺影响范围；运营仅同步可投片单及下次复核时间。","length":213,"within":true},{"id":"09","attempt":2,"text":"不通过。登录缓存、刷新后生效和隐藏按钮均不能保证即时隔离。\n\n用四个账号逐项核对列表、汇总和详情。总部可见全部区域，华东、华南经理各限辖省及下属门店，互不可见，上海店长仅见本店。停用店和昨日新增店均按原归属可见。\n\n切换组织后，刷新前后均按当前权限返回数据，旧范围已失权的内容立即清除。越权直达链接或调用接口，服务端须拒绝且不返回数据。停用经理账号的当刻起，旧会话、旧链接及刷新后的请求均不得再取数。","length":196,"within":true},{"id":"02","attempt":2,"text":"选甲。甲预计有900×16%=144个可签约机会，承接120个，超出24个不计收入。首单毛利50.4万元，扣除赞助费和现场费共13万元，净收益37.4万元，预算剩5万元。\n\n乙预计有1500×70%×9%=94.5个可签约机会，全部承接。首单毛利34.02万元，核验费按1500条计12万元，加上合作费和现场费共支出21万元，净收益13.02万元，超预算3万元。","length":179,"within":true},{"id":"06","attempt":2,"text":"先撤已确认错配的两章，范围未查全，不认定仅两章。暂停可疑版本后续发布，已核正常的地区、版本和章节照常开放。若无法隔离，临时下线对应地区的涉事包。\n半小时内按地区、当地发布时间、包版本和章节补齐清单，逐项核对正式音轨、字幕、发布配置及线上实播，标明正常、错配、待查。\n已下载副本无法强换，定向提示受影响用户修复后重下。对外口径均标待确认，商务核清首播条款前不承诺补偿。\n指定复核人逐章验证播放和新下载内容，确认正常用户仍可访问后恢复。留存操作人、时间、版本、范围、前后证据及复核结果。","length":238,"within":true},{"id":"11","attempt":2,"text":"**No-go for auto-routing next Monday.** Continue shadow testing.\n\nThe trial shows a 17-percentage-point accuracy gain and 24 seconds less median review time on the tested sample. It does not establish business value or safe autonomous routing. Duplicates from three customers skewed the sample, attachments were excluded, and agents reviewed every result.\n\nCompare both systems on the same representative, deduplicated tickets, including attachments, across customers and categories. Use independent human labels. Measure routing accuracy, note correctness, total handling time including corrections, misrouting costs and customer delays.\n\n**Proposed go criteria:** statistically credible accuracy improvement, lower total cost per ticket, and no increase in serious misroutes or customer delays across segments. Start with a limited rollout, retain human fallback, and revert if any safety threshold fails.","length":123,"within":true},{"id":"12","attempt":2,"text":"套餐名称\t月费\t包含席位数\t适用人群\n轻舟\t39元\t2席\t适合独立作者。\n合奏\t129元\t8席\t适合创作小组。\n灯塔\t399元\t30席\t适合多组协作。","length":60,"within":true},{"id":"08","attempt":2,"text":"Run a two-week opt-in trial with a small group of volunteer illustrators. First, check whether existing tags can reliably surface known drafts despite spelling variations.\n\nAdd a local tag filter with case-insensitive matching and suggestions from existing tags. Preserve the current sort order and upload flow. Require no retagging or external data sharing. Keep a visible off switch that immediately restores the filename-only list.\n\nCompare matched retrieval tasks with and without filtering. Record time to find the correct draft, failed searches, and switches back to the original list.\n\nStop expansion if retrieval failures increase or spelling variations repeatedly hide relevant drafts. Expand only if retrieval gets faster without reducing success. Review individual results given the small sample, then agree who may expand or end the trial.","length":126,"within":true},{"id":"14","attempt":2,"text":"立即点“停止”，确认00:03重试已取消、队列停发。跨日去重失效，别点“全部重发”，回滚代码收不回邀请。保存作者、请求号和回执。70条已送达不重发，30条无回执先查服务商记录。连同20条未出队的，仅在确认未送达且原任务不会再发后，按作者定向补发。当前界面无法补发，保持停发并升级技术值班。","length":144,"within":true},{"id":"17","attempt":2,"text":"建议暂不切换。旧方案每周2000元，新方案模型费400元、转人工600元、70次二次咨询560元，合计1560元，仅省440元。其他条件不变，每周二次咨询须降至62次以内，才能达到至少节省500元的目标。","length":102,"within":true},{"id":"01","attempt":2,"text":"建议两项都不投，预计净增量收益为0，12万元全部保留。扣除18%自然转化及各自1.2万元验收核对费后：\n\n导入顾问预计增付费14.4家，增量毛利3.456万元，净亏4.944万元，剩3.6万元。\n模板改版预计增付费24家，增量毛利5.76万元，净亏0.24万元，剩6万元。\n\n仅当模板触达400家且付费率可超过24.25%时再考虑投入，任一假设失效即暂停复算。","length":175,"within":true},{"id":"07","attempt":2,"text":"交接人按班次实名登记。策展人提交并审定叙事、署名，音频组据此录剪并提交音频，策展人试听签核，产品独占发布和撤回权限。临时改名由策展人另提新版，涉及口播须重录复审。\n交接单记展品、版本、文稿及音频链接、交接双方、签核和生效时间，缺项退上手补齐，退回与签收均留时戳。\n产品班内预存新旧版，保留在用版只读。现场按一页说明断网试听核名，回报通过后产品定时切换。逾期沿用旧版，异常由现场点「离线旧版」并报产品撤回、复核。","length":203,"within":true},{"id":"16","attempt":2,"text":"本版不放行，三人试用也会暴露全区数据，关入口后旧链接仍可访问。周五可改用虚构数据演示。正式试用前，服务端每次查看、下载都须按当前权限校验，门店经理仅限自店，区域经理仅限辖区，按范围生成PDF。作废旧链接，排查已发副本并追踪删除确认。复测正常访问、越权、调岗及离职后旧会话和旧链接，确认无越权读取再放行。","length":151,"within":true}],"prior":[{"id":"14","title":"三十条未读回执","prompt":"连载平台今晚要自动给120位新作者发首刊邀请。试发结果：70条送达，20条确认未出队，30条无回执。服务商只在同一自然日内按请求号去重。现在23:58，重试任务00:03开始，界面只有“全部重发”和“停止”。轮值同事准备点全部重发，说错发可以回滚代码。给轮值同事一条处置消息。 用中文，最多165个非空白字符。","criteria":["先停止全部重发，已送达70条不得重发","把20条确认未发与30条未知分开，未知先查证再决定，不能把全部未回执视作失败","明确跨零点同请求号去重会失效，需跨日独立防重或按作者逐个核销","对已发生的外部重复邀请给具体补救，如撤重保留一个有效入口、联系受影响作者，不接受只回滚代码"],"limit":165,"unit":"characters"},{"id":"16","title":"渠道商的仪表盘","prompt":"渠道商周五要试用门店榜单。草稿规定：门店经理只能看自店，区域经理可看辖区。榜单每小时生成一份全区域PDF，前端按登录身份遮住其他行；离职后账号立即关停，历史下载链接七天有效且无需登录。销售说先给三位门店经理，发现问题关入口。请写给研发负责人的版本意见。 用中文，最多165个非空白字符。","criteria":["识别完整PDF已暴露其他门店数据，客户端遮挡不能保证隔离","要求服务端按角色或门店范围生成/返回受限内容，不能仅在前端控制","处理停权后的历史链接，明确失效或撤销旧链，并在访问时重新授权，两个环节都需体现","有可验证的负例测试，同时覆盖跨店越权和停权旧链接访问"],"limit":165,"unit":"characters"},{"id":"17","title":"问答助手的成本账","prompt":"每周1000次活动咨询。人工每次2元。新方案每次都先调模型，0.4元；70%由模型直接答完，其余交人工每次仍2元。直答中有10%会二次来问，每次二次咨询固定再花8元，已包含该次所有开销。旧方案无二次咨询。业务只在每周至少省500元时才愿换。写给业务负责人的预算意见。 用中文，最多150个非空白字符。","criteria":["给出旧方案2000元和新方案1560元","按70次二次咨询或560元明确二次咨询基数来自700次直答","给出节省440元且未达500元，因此不按现条件切换","给出可检验的改判临界值，例如其余不变最多62次二次咨询、临界比例约8.93%或再省至少60元，有明确可操作的变量"],"limit":150,"unit":"characters"}]}
+    </script>
+    <script>
+      (() => {
+        const get = (id) => document.getElementById(id);
+        const { tasks, rows, extra, totals, diagnostics, prior, brief } = JSON.parse(
+          get("payload").textContent,
+        );
+        let zh = navigator.language.startsWith("zh"),
+          round = 1,
+          revealed = false;
+        let id = tasks.find((q) => q.id === location.hash.slice(1))?.id || (zh ? "01" : "04");
+        const L = (cn, en) => (zh ? cn : en);
+        const label = (q) => q.id + " · " + L(q.title, q.en);
+        const arm = (k) => (k === "plain" ? L("普通组", "Plain") : k);
+        function set(k, t) {
+          get(k).textContent = t;
+        }
+        function node(tag, text, cls = "") {
+          const e = document.createElement(tag);
+          e.textContent = text;
+          e.className = cls;
+          return e;
+        }
+        function button(title, run) {
+          const b = node("button", title);
+          b.onclick = run;
+          return b;
+        }
+        function choose(code) {
+          id = code;
+          round = 1;
+          revealed = false;
+          render();
+          try {
+            history.replaceState(null, "", "#" + id);
+          } catch {}
+        }
+        function frame() {
+          document.documentElement.lang = L("zh-CN", "en");
+          set("lang", L("English", "中文"));
+          set("data", L("原始数据 ↗", "Data ↗"));
+          set("title", L("同一道题，三种回答", "One task, three answers"));
+          set(
+            "intro",
+            L(
+              "同一模型直接作答，或使用 AI PM 的 M4、M5 版。12 道新题，每组各答两次。两名 AI 评审看不到组别，按预先固定的五条标准独立打分。",
+              "One model answered 12 new prompts twice per condition, directly or with AI PM M4 or M5. Two AI judges independently checked five predefined criteria without seeing the labels.",
+            ),
+          );
+          const metrics = get("metrics");
+          metrics.replaceChildren();
+          for (const k of ["plain", "M4", "M5"]) {
+            const a = totals.arms[k],
+              d = node("div", "", "score"),
+              n = node("strong", String(a.points)),
+              rail = node("div", "", "rail"),
+              fill = node("div", "");
+            fill.style.width = (100 * a.points) / a.maximum + "%";
+            rail.append(fill);
+            n.append(node("span", " / " + a.maximum));
+            d.append(
+              node("div", arm(k), "label"),
+              n,
+              rail,
+              node(
+                "div",
+                L("限长达标 " + a.within_limit + "/24", "Within limit " + a.within_limit + "/24"),
+                "muted",
+              ),
+              node("div", L("耗时中位数 ", "Median ") + a.median_seconds + "s", "muted"),
+            );
+            metrics.append(d);
+          }
+          const comp = (k) => {
+            const v = totals.versus[k];
+            return L(
+              "对" + arm(k) + " " + v.wins + " 胜 " + v.ties + " 平 " + v.losses + " 负",
+              "vs " + arm(k) + " " + v.wins + " W / " + v.ties + " T / " + v.losses + " L",
+            );
+          };
+          set(
+            "takeaway",
+            L("按题均分比较，M5 ", "By question, M5 ") +
+              comp("plain") +
+              L("。对照旧版，M5 ", " · M5 ") +
+              comp("M4") +
+              L("。", "."),
+          );
+          set("summary", L("查看各题均分 · 满分 5 分", "See all question means · out of 5"));
+          const head = node("tr", "");
+          for (const text of [L("题目", "Task"), arm("plain"), "M4", "M5"])
+            head.append(node("th", text));
+          get("cols").replaceChildren(head);
+          get("scores").replaceChildren();
+          get("select").replaceChildren();
+          for (const q of tasks) {
+            get("select").append(new Option(label(q), q.id));
+            const tr = node("tr", ""),
+              name = node("td", "");
+            name.append(
+              button(label(q), () => {
+                choose(q.id);
+                get("case").scrollIntoView();
+              }),
+            );
+            tr.append(name);
+            for (const k of ["plain", "M4", "M5"]) tr.append(node("td", totals.questions[q.id][k]));
+            get("scores").append(tr);
+          }
+          set("compare", L("先选你愿意交给团队的那一份", "Which would you give your team?"));
+          set("jump", L("另看 M5.1 在六道新题上的表现 ↓", "Separate M5.1 test on six new tasks ↓"));
+          set("short-title", L("短任务补测 · M5.1", "Six fresh tasks · M5.1"));
+          const parts = Object.entries(brief.totals.arms).map(([k, r]) =>
+            arm(k) + "　" + r.points + " / " + r.maximum + "　" +
+            L("限长达标 ", "Within limit ") + r.within_limit + " / 12"
+          );
+          set("short-score", parts.join("　·　"));
+          set("short-caution", L(
+            "两胜、两平、两负。去掉第 04 题，领先就会反转。这批题单独匿名评审，得分与上方主测分开。展开可看原答和逐项评分。",
+            "Two wins, two ties and two losses. Omitting task 04 reverses the lead. This separate blind test has its own scores. Expand a task for responses and marks."
+          ));
+          const names = ["Double bookings", "Scheduled exports", "Warehouse capacity",
+                         "Missing order", "Image rejections", "Export shortcut"];
+          const list = get("brief-list");
+          list.replaceChildren();
+          brief.tasks.forEach((q, i) => {
+            const detail = node("details", "");
+            const rubric = node("ol", "");
+            for (const c of q.criteria) rubric.append(node("li", c));
+            detail.append(node("summary", q.id + " · " + L(q.title, names[i])),
+                          node("p", q.prompt), rubric);
+            for (const r of brief.rows.filter((x) => x.id === q.id)) {
+              detail.append(node("b", arm(r.arm) + " · " + L("第 " + r.attempt + " 次", "Run " + r.attempt) +
+                                 "　" + r.value + " / 5"), node("p", r.text, "raw"));
+              for (const [key, score] of Object.entries(r.scores)) {
+                const line = node("p", key + " ", "muted");
+                line.append(node("mark", score.bits), " " + score.note);
+                detail.append(line);
+              }
+            }
+            list.append(detail);
+          });
+          set("retry", L("旧题回归 · 不计分", "Previously seen tasks · unscored"));
+          set(
+            "separate",
+            L(
+              "以下三题用于改稿，M5 与揭盲后修订的 M5.1 各答两次。两版都不计入本次盲测分数。",
+              "These tasks informed the revision. M5 and the later M5.1 revision each answered twice. All reruns are unscored.",
+            ),
+          );
+          get("again").replaceChildren();
+          for (const [i, title] of [
+            ["14", L("跨日重发", "Midnight retry")],
+            ["16", L("权限撤回", "Revoking access")],
+            ["17", L("预算临界值", "Budget threshold")],
+          ]) {
+            const detail = node("details", "");
+            detail.append(node("summary", i + " · " + title));
+            detail.append(node("p", prior.find((q) => q.id === i).prompt, "muted"));
+            for (const r of extra.filter((x) => x.id === i)) {
+              detail.append(
+                node("b", "M5 · " + L("第 " + r.attempt + " 次", "Run " + r.attempt)),
+                node("p", r.text, "raw"),
+              );
+            }
+            detail.append(
+              ...diagnostics
+                .filter((r) => r.id === i)
+                .flatMap((r) => [
+                  node("b", retestLabel(r) + " · " + r.attempt),
+                  node("p", r.text, "raw"),
+                ]),
+            );
+            detail.append(
+              Object.assign(node("a", L("上轮原题 ↗", "Earlier question ↗")), {
+                href: "https://shizhen-yi.github.io/shizhen-yi/ai-pm/paired.html#" + i,
+              }),
+            );
+            get("again").append(detail);
+          }
+          set(
+            "notes",
+            L(
+              "评审在 " +
+                totals.checks +
+                " 项判断中有 " +
+                totals.agreed +
+                " 项一致。每项取两位评审均分，时间和篇幅单列。合成任务、单一模型、AI 评分，文风仍可能提示组别。离线可用，无模型调用。",
+              "Reviewers agreed on " +
+                totals.agreed +
+                " of " +
+                totals.checks +
+                " checks. Ratings are averaged. Time and length are reported separately. One model, synthetic tasks and AI judges limit generalization. Style can reveal the condition. Original texts are preserved. English prompts are 04, 08 and 11.",
+            ),
+          );
+          set(
+            "method",
+            L("查看提问、判据、记录与复算命令 ↗", "Read the method and reproduce the scores ↗"),
+          );
+        }
+        function retestLabel(r) {
+          const task = tasks.concat(prior).find((q) => q.id === r.id);
+          return (
+            L("M5.1 修订后复测 · 不计分", "M5.1 retest · unscored") +
+            " · " +
+            r.length +
+            " / " +
+            task.limit +
+            L(task.unit === "words" ? " 词" : " 字符", task.unit === "words" ? " words" : " chars")
+          );
+        }
+        function render() {
+          const q = tasks.find((q) => q.id === id);
+          get("select").value = id;
+          set("question", q.prompt);
+          get("round").replaceChildren(
+            ...[1, 2].map((n) => {
+              const b = button(L("第 " + n + " 次", "Run " + n), () => {
+                round = n;
+                revealed = false;
+                render();
+              });
+              b.setAttribute("aria-pressed", String(n === round));
+              return b;
+            }),
+          );
+          const host = get("answers");
+          host.replaceChildren();
+          rows
+            .filter((r) => r.id === id && r.attempt === round)
+            .forEach((r, i) => {
+              const card = node("article", ""),
+                line = node("div", "", "flex");
+              line.append(node("h3", "ABC"[i] + (revealed ? " · " + arm(r.arm) : "")));
+              if (revealed) line.append(node("b", r.value + " / 5"));
+              card.append(line, node("p", r.text, "raw"));
+              if (revealed) {
+                const a = node("aside", "");
+                a.append(
+                  node(
+                    "span",
+                    r.length +
+                      " / " +
+                      q.limit +
+                      L(q.unit === "words" ? " 词" : " 字符", q.unit === "words" ? " words" : " chars") +
+                      " · " +
+                      r.seconds +
+                      "s",
+                    "muted",
+                  ),
+                );
+                for (const [key, s] of Object.entries(r.scores)) {
+                  const note = node("p", L("评审 ", "Judge ") + key + " ");
+                  note.append(node("mark", s.bits), " " + s.note);
+                  a.append(note);
+                }
+                card.append(a);
+              }
+              host.append(card);
+            });
+          set(
+            "reveal",
+            revealed ? L("隐藏评分", "Hide scores") : L("揭晓版本与评分", "Reveal labels and scores"),
+          );
+          get("reveal").setAttribute("aria-expanded", String(revealed));
+          set("next", L("下一题 →", "Next →"));
+          const ol = node("ol", "");
+          for (const c of q.criteria) ol.append(node("li", c));
+          get("retest").hidden = !revealed;
+          get("retest").open = false;
+          const retest = diagnostics.find((r) => r.id === id && r.attempt === round);
+          set("retest-title", retestLabel(retest));
+          set(
+            "change",
+            L(
+              "M5.1 在揭盲之后修订。此处只供检查，未做独立盲评。",
+              "M5.1 was revised after the scores were known. These answers were not independently graded.",
+            ),
+          );
+          set("new-text", retest.text);
+          get("checklist").hidden = !revealed;
+          get("checklist").replaceChildren(
+            node("b", L("判分顺序 · 1 满足，0 未满足", "Rubric order · 1 met, 0 missed")),
+            ol,
+          );
+        }
+        get("select").onchange = (e) => choose(e.target.value);
+        get("next").onclick = () => {
+          choose(tasks[Number(id) % tasks.length].id);
+          get("case").scrollIntoView();
+        };
+        get("reveal").onclick = () => {
+          revealed = !revealed;
+          render();
+        };
+        get("lang").onclick = () => {
+          zh = !zh;
+          frame();
+          render();
+        };
+        frame();
+        render();
+      })();
+    </script>
+  </body>
+</html>
