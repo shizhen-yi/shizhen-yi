@@ -34,3 +34,9 @@ The hosted [Creator](docs/creator/en.html), [AI PM Skill](docs/ai-pm/en.html) an
 [Three single-file editions](docs/offline/README.md) are built from this repository’s hosted examples. The hosted Creator comparison and AI PM memo accept user-supplied text. Their inputs are used locally, never passed to the feedback form. The comparison checks code points after browser newline normalization. Its optional whitespace rule collapses each run to one space. Neither tool validates the truth of a statement or calls a model.
 
 The English Manual Studio exercise records a fictional choice. Its review notes and updated layout belong to the hosted edition. The full editor and historical releases remain separate.
+
+## Review exercises
+
+The hosted Zhiji, FrameLog and Paper Receipts walkthroughs use fixed examples. The Chinese apps remain available from those pages. Batch Proof works on a fictional catalogue. Signal Cube replays simulated input captured on the host. It makes no live radio measurements.
+
+The [regression set](workshop/decision-review-cases/README.md) contains synthetic examples of the eight review tasks. Codex assisted with implementation and example preparation. Neon reviewed layouts and copy. The reference checks test the stated rules for these cases. They do not measure model accuracy or external usage.

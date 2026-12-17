@@ -8,9 +8,22 @@ Working on your own project? [Compare a draft with the original](https://shizhen
 
 [**Make the call in Decision Lab →**](https://shizhen-yi.github.io/shizhen-yi/lab/) · [Try it on Hugging Face](https://huggingface.co/spaces/zackshizhenyi/decision-lab) · [Explore all eight in English](https://shizhen-yi.github.io/shizhen-yi/en/) · [中文版](https://shizhen-yi.github.io/shizhen-yi/)
 
-[Code review exercise](workshop/README.md) · Give a coding assistant a passing test. Find the bad output it still accepts. Try all eight cases with one dependency-free Node.js file.
+A museum clock is dated **1884**. The model copies **1886** from the lamp. Both years are in the catalogue, so a test passes. [Try the broken check](workshop/README.md) or run `python3 workshop/decision-review-cases/verify.py` after cloning this repo. [32 synthetic cases on Hugging Face](https://huggingface.co/datasets/zackshizhenyi/decision-review-cases) · [Offline files](workshop/decision-review-cases/README.md)
 
-I’m Zack Shi. I build tools for reviewing AI output, correcting it and recovering when a handoff goes wrong. Try a case in your browser with fictional records or simulated readings. No login or model key needed.
+I’m Zack Shi. I build tools for reviewing AI output, correcting it and recovering when a handoff goes wrong. The eight browser examples use fictional records or simulated readings. No login or model key needed.
+
+## Four agent skills · 四个 Skill
+
+| Read the instructions | A question to try | License in repo |
+| --- | --- | --- |
+| [Zhiji · 智记](https://github.com/shizhen-yi/zhiji-public/tree/main/skills/zhiji-chinese-planner) | “改到周三，附件还是 v3。” Can you move one reminder and keep its attachment? | MIT |
+| [Creator · 公众号排版](https://github.com/shizhen-yi/wechat-official-account-creator/tree/main/skills/wechat-official-account-creator) | Can you format an article without changing a quote? | MIT |
+| [AI PM · 产品评审](https://github.com/shizhen-yi/ai-pm-skill/blob/main/SKILL.md) | What would you ask before letting an agent assign tickets? | Unspecified |
+| [Manual Studio · 手册草稿](https://github.com/shizhen-yi/manual-studio/tree/main/skills/manual-draft) | Which claims need evidence before they go to print? | Unspecified |
+
+[Discuss a Chinese note](https://github.com/anthropics/skills/discussions/2401) · 同样是零条待办，怎样区分“时间有冲突”和“安排已取消”？
+
+## Eight cases to try
 
 | Try a prototype | What would you check? |
 | --- | --- |
@@ -27,7 +40,7 @@ I’m Zack Shi. I build tools for reviewing AI output, correcting it and recover
 
 ## 八个产品实验
 
-我关心 AI 参与工作后，人怎么发现错误，又怎么把决定改回来。
+模型把台灯的年份抄到了座钟上，两个年份都能在目录里找到。怎样写测试才能抓到这个错？[下载 32 条合成样例和离线验证脚本](workshop/decision-review-cases/README.md)。
 
 [**在浏览器里试用全部作品 →**](https://shizhen-yi.github.io/shizhen-yi/)　无需注册。所有例子都用虚构或合成数据。
 

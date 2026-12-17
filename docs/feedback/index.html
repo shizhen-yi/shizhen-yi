@@ -21,9 +21,9 @@
     <main>
       <section class="intro">
         <p class="eyebrow" data-i18n="eyebrow">FEEDBACK · LOCAL DRAFT</p>
-        <h1 data-i18n="title">Where did you hesitate?</h1>
+        <h1 data-i18n="title">How did it go?</h1>
         <p class="lede" data-i18n="lede">
-          Draft a note in your browser. Copy it or sign in to GitHub to post publicly under your account.
+          Pick a task and an outcome. No typing needed. Preview locally, then copy the note or post it on GitHub.
         </p>
       </section>
       <form id="feedback-form" novalidate>
@@ -45,16 +45,16 @@
           ><input id="task" maxlength="160" required
         /></label>
         <div id="suggestions" role="group" aria-label="Suggested tasks"></div>
-        <label class="question"
-          ><span data-i18n="result">In one sentence, what did you do and what happened?</span
-          ><textarea id="result" maxlength="600" rows="4" required></textarea>
-        </label>
+        <fieldset id="outcome">
+          <legend data-i18n="statusLegend">How far did you get?</legend>
+          <div class="chips" id="status-chips"></div>
+        </fieldset>
         <details class="optional">
-          <summary data-i18n="optional">Add an outcome or a reason to return (optional)</summary>
-          <fieldset>
-            <legend data-i18n="statusLegend">OPTIONAL SIGNAL</legend>
-            <div class="chips" id="status-chips"></div>
-          </fieldset>
+          <summary data-i18n="optional">Add a detail or tell us if you’d try it again</summary>
+          <label class="question">
+            <span data-i18n="result">What happened? One sentence is enough.</span>
+            <textarea id="result" maxlength="600" rows="3"></textarea>
+          </label>
           <fieldset>
             <legend data-i18n="reuseLegend">WOULD YOU TRY IT AGAIN?</legend>
             <div class="chips" id="reuse-chips"></div>

@@ -1,87 +1,73 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="referrer" content="no-referrer" />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'"
-    />
-    <title>Zhiji · keep the change, not the confusion</title>
-    <link rel="stylesheet" href="en.css" />
-  </head>
-  <body>
-    <header class="top">
-      <nav class="nav">
-        <span class="brand"><i class="seal">记</i> Zhiji</span><small>fictional note · offline demo</small>
-        <div class="links">
-          <a href="../en/">All projects</a><a href="app.html" lang="zh-CN">中文原版</a
-          ><a href="https://github.com/shizhen-yi/zhiji-public" target="_blank" rel="noopener">GitHub ↗</a
-          ><a href="../feedback/?project=P01&amp;lang=en">Feedback</a>
-        </div>
-      </nav>
-    </header>
-    <main class="wrap">
-      <section class="hero">
-        <div>
-          <div class="eyebrow">GUIDED SAMPLE / P01</div>
-          <h1>Move the deadline.<br />Keep the file.</h1>
-        </div>
-        <p>
-          Lin needs the draft on Wednesday instead of tomorrow. Can you reschedule it without losing the PDF?
-        </p>
-      </section>
-      <div class="notice">
-        <strong>Try the correction</strong> — apply the Wednesday change, then compare it with the old task.
-        Check the file name on both sides.
-      </div>
-      <section class="grid">
-        <article class="panel">
-          <div class="label">01 / original note</div>
-          <h2>Draft delivery</h2>
-          <div class="note">
-            I will send the draft to Lin tomorrow morning. Actually, make it Wednesday afternoon. Keep the
-            attachment, v3.
-          </div>
-          <div class="label">Parsed proposal</div>
-          <div class="task">
-            <div><span class="chip">OLD</span><small>first pass</small></div>
-            <div>
-              <b>Send the draft</b><small>Tomorrow morning</small>
-              <div class="attachment">📎 draft-v3.pdf</div>
-            </div>
-          </div>
-        </article>
-        <article class="panel">
-          <div class="label">02 / revised result</div>
-          <h2>Compare before accepting</h2>
-          <div class="task">
-            <div><span class="chip">RESULT</span><small>after revision</small></div>
-            <div>
-              <b>Send the draft</b><small id="newWhen">Tomorrow morning</small>
-              <div class="attachment">📎 <span id="newAttachment">draft-v3.pdf</span></div>
-            </div>
-          </div>
-          <div class="actions">
-            <button id="reschedule" class="primary">Apply Wednesday</button
-            ><button id="resetSchedule">Show tomorrow again</button>
-          </div>
-          <div id="scheduleStatus" class="status" role="status">
-            No change applied yet. The original task is still visible.
-          </div>
-          <div class="compare">
-            <strong>Change record</strong><br /><span id="compareText"
-              >No date change · attachment unchanged</span
-            >
-          </div>
-        </article>
-      </section>
-      <div class="cta">
-        <p>Finished the sample? Tell us which evidence made you trust the result.</p>
-        <a href="../feedback/?project=P01&amp;lang=en">Share feedback →</a>
-      </div>
-    </main>
-    <script src="en.js" defer></script>
-  </body>
-</html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<title>Zhiji · Change one reminder without losing its attachment</title>
+<meta name="description" content="Revise a fictional reminder. Compare two dates, keep the right file and catch an accidental duplicate. A local English and Chinese exercise.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="en.css">
+<script src="en.js" defer></script>
+</head>
+<body>
+<header>
+  <nav>
+    <a class="brand" href="../en/"><span>记</span>Zhiji</a>
+    <div class="links"><a id="gallery" href="../en/">All projects</a>
+    <button id="language" lang="zh-CN">中文</button>
+    <a href="https://github.com/shizhen-yi/zhiji-public" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="feed" href="../feedback/?project=P01&amp;lang=en">Feedback</a></div>
+  </nav>
+</header>
+<main>
+ <div class="hero">
+  <div>
+
+    <h1 id="title">Lin needs the draft<br><em>on Wednesday.</em></h1>
+  </div>
+  <div class="utility">
+   <p id="intro">You already have a reminder for tomorrow. Can you move it without losing the attachment?</p>
+
+  </div>
+ </div>
+ <section class="paper" aria-labelledby="note-title">
+  <div class="paper-heading">
+   <h2 id="note-title">Note to self</h2><span id="sample">Monday</span>
+  </div>
+  <div class="note">
+    <span id="source">Send the draft to Lin</span> <span id="old">tomorrow morning</span><span id="stop">.</span>
+    <span id="turn">Actually, make it</span> <strong id="replacement">Wednesday afternoon</strong><span id="end">. Keep v3 attached.</span>
+  </div>
+  <div class="bind">
+    <div class="details">
+     <div class="field"><small id="due">Due</small><b id="newWhen">Tomorrow morning</b></div>
+     <div class="field"><small id="file">File reference</small><b class="file"><svg width="16" height="21" viewBox="0 0 16 21" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M13 7v7a5.6 5.6 0 0 1-11.2 0V5A3.7 3.7 0 0 1 9.2 5v9a1.82 1.82 0 0 1-3.64 0V6"/></svg><span id="newAttachment">draft-v3.pdf</span></b></div>
+    </div>
+    <span class="seal" id="stamp">1 task</span>
+  </div>
+  <div class="actions">
+   <button id="reschedule" class="primary">Apply Wednesday</button>
+   <button id="resetSchedule" disabled>Show tomorrow again</button>
+
+  </div>
+  <div class="log" role="status" aria-live="polite" aria-atomic="true">
+   <span id="scheduleStatus">The reminder still uses the first date.</span>
+   <span id="compareText" hidden></span>
+  </div>
+ </section>
+ <section class="review" id="review" hidden aria-labelledby="test">
+  <div><div class="kicker" id="more">One last check</div><h2 id="test">Which export would you keep?</h2></div>
+  <div class="answers">
+   <button data-answer="both">Both dates, one file</button>
+   <button data-answer="one">Wednesday with v3</button>
+   <button data-answer="none">Wednesday, no file</button>
+  </div>
+  <p id="explanation" role="status"></p>
+  <div class="end"><button type="button" id="save" disabled>Save change record (.txt)</button>
+  <a class="feed" href="../feedback/?project=P01&amp;lang=en">What did you check first? ↗</a></div>
+ </section>
+ <footer><span id="scope">Sample note · No calendar access or file uploads.</span><a id="editor" href="./">Open the full Chinese demo →</a></footer>
+</main>
+</body></html>

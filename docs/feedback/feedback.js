@@ -47,17 +47,17 @@
   };
   const c = {
     en: {
-      optional: "Outcome and future use (optional)",
+      optional: "Add a detail or tell us if you’d return (optional)",
       back: "Back to gallery",
       eyebrow: "FEEDBACK · LOCAL DRAFT",
-      title: "Where did you hesitate?",
-      lede: "Draft a note in your browser. Copy it or sign in to GitHub to post publicly under your account.",
+      title: "How did it go?",
+      lede: "Pick a task and an outcome. No typing needed. Preview locally, then copy the note or sign in to GitHub to post publicly.",
       about: "THE NOTE IS ABOUT",
       project: "Project",
       change: "Change",
       question: "What were you trying to do?",
       result: "In one sentence, what did you do and what happened?",
-      statusLegend: "OPTIONAL SIGNAL",
+      statusLegend: "HOW FAR DID YOU GET?",
       reuseLegend: "WOULD YOU TRY IT AGAIN?",
       privacyTitle: "Leave out private details.",
       privacy:
@@ -71,7 +71,7 @@
       owner: "Maintainer: shizhen-yi",
       taskPh: "e.g. check whether the adapter is included",
       resultPh: "I opened… then…",
-      required: "Choose a project, write the task and result, then confirm the privacy check.",
+      required: "Pick a task, choose an outcome or add a note, and check the privacy box.",
       copied: "Copied to clipboard.",
       copyManual: "Clipboard unavailable—copy the preview manually.",
       open: "Opening an unsubmitted draft. Review it before deciding whether to publish.",
@@ -79,17 +79,17 @@
       reuse: ["Yes", "Maybe", "No"],
     },
     zh: {
-      optional: "完成情况与复用意愿（选填）",
+      optional: "补充细节和复用意愿（选填）",
       back: "返回作品索引",
       eyebrow: "产品反馈 · 本地草稿",
-      title: "哪一步让你犹豫了？",
-      lede: "草稿在本机生成。你可以复制，也可以登录 GitHub，用自己的账号公开发布。",
+      title: "试得怎么样？",
+      lede: "选一项任务和结果就能生成本地草稿，无需打字。可以复制，也可以登录 GitHub 后自行公开发布。",
       about: "这条记录关于",
       project: "作品",
       change: "切换",
       question: "你想完成的简短任务是什么？",
       result: "用一句话写下你做了什么、结果如何？",
-      statusLegend: "可选：当前状态",
+      statusLegend: "试到哪一步了？",
       reuseLegend: "愿意再次试用吗？",
       privacyTitle: "只写公开、去身份化内容。",
       privacy: "不要粘贴姓名、邮箱、私密链接、客户资料、会议原文、密钥、令牌或任何机密。细节可不填。",
@@ -100,10 +100,7 @@
       github: "确认后打开 GitHub 草稿",
       githubNote: "不会自动打开。只有明确确认后才会打开 GitHub；请在那里复核未提交的草稿。",
       owner: "维护者：shizhen-yi",
-      taskPh: "例如：确认适配器是否包含在内",
-      resultPh: "我打开了……然后……",
-      required: "请选择作品，填写任务和结果，并确认隐私检查。",
-      copied: "已复制到剪贴板。",
+
       copyManual: "剪贴板不可用，请手动复制预览。",
       open: "即将打开未提交草稿，请复核后再决定是否公开。",
       status: ["已完成", "卡住了", "未开始"],
@@ -120,7 +117,6 @@
     document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
     document.querySelectorAll("[data-i18n]").forEach((e) => (e.textContent = tr()[e.dataset.i18n]));
     $("lang").textContent = lang === "en" ? "中文" : "EN";
-    $("task").placeholder = tr().taskPh;
     $("result").placeholder = tr().resultPh;
   }
   function radio(group, value, title, checked = false) {
@@ -135,6 +131,7 @@
   }
   function suggest() {
     const area = $("suggestions");
+    $("task").placeholder = lang === "en" ? "Choose below or type your own" : "可选下方任务或自行填写";
     area.setAttribute("aria-label", lang === "en" ? "Suggested tasks" : "可选任务");
     area.replaceChildren(
       ...examples[selected].map((labels) => {
@@ -148,8 +145,9 @@
           }
           task.value = b.textContent;
           task.setCustomValidity("");
+          $("publicOnly").checked = false;
           reset();
-          $("result").focus();
+          $("status-chips").querySelector("input").focus({ preventScroll: true });
         });
         return b;
       }),
@@ -187,10 +185,11 @@
     let p = projects[selected],
       s = chosen("status"),
       r = chosen("reuse");
+    const note = value("result");
     let body =
       lang === "en"
-        ? `## Public field note\n\n- Project: ${p[0]} (${selected})\n- Task: ${value("task")}\n- What I did and what happened: ${value("result")}${s ? `\n- Signal: ${tr().status[s]}` : ""}${r ? `\n- Try again: ${tr().reuse[r]}` : ""}\n\n`
-        : `## 公开现场笔记\n\n- 作品：${p[0]}（${selected}）\n- 任务：${value("task")}\n- 操作与结果：${value("result")}${s ? `\n- 状态：${tr().status[s]}` : ""}${r ? `\n- 再次试用：${tr().reuse[r]}` : ""}\n\n`;
+        ? `## Public field note\n\n- Project: ${p[0]} (${selected})\n- Task: ${value("task")}${note ? `\n- What happened: ${note}` : ""}${s ? `\n- Signal: ${tr().status[s]}` : ""}${r ? `\n- Try again: ${tr().reuse[r]}` : ""}\n\n`
+        : `## 公开现场笔记\n\n- 作品：${p[0]}（${selected}）\n- 任务：${value("task")}${note ? `\n- 操作与结果：${note}` : ""}${s ? `\n- 状态：${tr().status[s]}` : ""}${r ? `\n- 再次试用：${tr().reuse[r]}` : ""}\n\n`;
     let title = lang === "en" ? `[Feedback] ${p[0]}` : `【使用反馈】${p[0]}`;
     return {
       body,
@@ -204,8 +203,23 @@
   };
   $("project").onchange = (e) => {
     const wasSuggested = examples[selected].flat().includes(value("task"));
+    const fields = $("feedback-form").elements;
+    if (
+      (value("result") || (!wasSuggested && value("task")) || chosen("status") || chosen("reuse")) &&
+      !confirm(
+        lang === "en"
+          ? "Start a new note? This will clear your current answers."
+          : "换作品会清空当前回答，继续吗？",
+      )
+    ) {
+      fields["project-choice"].value = selected;
+      return;
+    }
     selected = e.target.value;
-    if (wasSuggested) $("task").value = "";
+    $("result").value = "";
+    for (const radio of document.querySelectorAll(".chips input")) radio.checked = false;
+    $("task").setCustomValidity("");
+    $("task").value = "";
     $("publicOnly").checked = false;
     suggest();
     $("project-name").textContent = projects[selected][0];
@@ -215,6 +229,8 @@
     reset();
   };
   $("feedback-form").addEventListener("input", (e) => {
+    if (e.target.name === "project-choice") return;
+    if (["status", "reuse"].includes(e.target.name)) $("publicOnly").checked = false;
     if (["task", "result"].includes(e.target.id)) {
       $("publicOnly").checked = false;
       e.target.setCustomValidity("");
@@ -226,6 +242,7 @@
   });
   $("lang").onclick = () => {
     const picked = examples[selected].find((labels) => labels.includes(value("task")));
+    $("publicOnly").checked = false;
     lang = lang === "en" ? "zh" : "en";
     if (picked) $("task").value = picked[lang === "en" ? 0 : 1];
     reset();
@@ -233,7 +250,12 @@
   };
   $("feedback-form").onsubmit = (e) => {
     e.preventDefault();
-    for (const id of ["task", "result"]) $(id).setCustomValidity(value(id) ? "" : tr().required);
+    $("task").setCustomValidity(value("task") ? "" : tr().required);
+    if (!chosen("status") && !value("result")) {
+      $("status").textContent = tr().required;
+      $("status-chips").querySelector("input").focus();
+      return;
+    }
     if (!e.target.checkValidity()) {
       $("status").textContent = tr().required;
       e.target.reportValidity();
@@ -242,7 +264,10 @@
     let d = makeDraft();
     $("draft").textContent = d.body;
     $("preview").hidden = false;
-    $("preview").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("preview").scrollIntoView({
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      block: "start",
+    });
   };
   $("copy").onclick = async () => {
     try {
@@ -258,7 +283,7 @@
     }
   };
   $("github").onclick = () => {
-    if (!$("preview").hidden) {
+    if (!$("preview").hidden && $("publicOnly").checked && $("draft").textContent === makeDraft().body) {
       if (
         !confirm(
           lang === "en"

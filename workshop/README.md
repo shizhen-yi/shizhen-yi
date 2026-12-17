@@ -1,5 +1,7 @@
 # Decision Lab · review a coding agent’s acceptance tests
 
+[Run the Python companion](decision-review-cases/README.md) · Check 32 synthetic examples offline, or [browse the rows on Hugging Face](https://huggingface.co/datasets/zackshizhenyi/decision-review-cases).
+
 A coding assistant proposes this check for an exhibition label.
 
 ```js
