@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none'"
+    />
+    <title>棚约 · Studio A / Five handoffs · AI PM</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #142f33;
+        --teal: #086258;
+        --bg: #f8f6ee;
+        --sub: #486163;
+        --rule: #c2cec6;
+        --orange: #98371c;
+        --wash: #e1eee5;
+        --white: #fffefb;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--bg);
+        font:
+          16px/1.67 system-ui,
+          -apple-system,
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      main,
+      nav {
+        width: min(1120px, 92%);
+        margin: auto;
+      }
+      nav,
+      .row,
+      .controls,
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+      nav {
+        padding: 20px 0 15px;
+        border-bottom: 2px solid var(--ink);
+      }
+      a {
+        color: var(--teal);
+        text-underline-offset: 4px;
+      }
+      nav b,
+      footer b,
+      .row h2 {
+        margin-right: auto;
+      }
+      .mono,
+      nav b,
+      small,
+      .ref,
+      .eyebrow {
+        font:
+          600 13px/1.5 ui-monospace,
+          monospace;
+        letter-spacing: 0.035em;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Georgia, "Songti SC", serif;
+        line-height: 1.25;
+        margin: 0;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(34px, 4.6vw, 60px);
+        margin: 0.33em 0 0.3em;
+        white-space: pre-line;
+      }
+      h2 {
+        font-size: clamp(24px, 3vw, 34px);
+      }
+      h3 {
+        font-size: 21px;
+        margin: 0 0 14px;
+      }
+      p {
+        margin: 10px 0;
+      }
+      header {
+        display: grid;
+        grid-template-columns: 1.7fr 1fr;
+        gap: 44px;
+        align-items: center;
+        margin: 30px 0;
+      }
+      header p {
+        max-width: 62ch;
+        margin-bottom: 0;
+      }
+      header svg {
+        background: #163d3e;
+        max-width: 100%;
+        width: 100%;
+        border-radius: 3px;
+      }
+      .eyebrow {
+        color: var(--orange);
+      }
+      button,
+      select {
+        font: inherit;
+        color: var(--ink);
+        border: 1px solid #9caeaa;
+        border-radius: 4px;
+        min-height: 43px;
+        padding: 7px 12px;
+        cursor: pointer;
+        min-width: 0;
+        max-width: 100%;
+        background: var(--white);
+      }
+      button:hover {
+        background: var(--wash);
+      }
+      button:focus-visible,
+      summary:focus-visible,
+      select:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #b55022;
+        outline-offset: 3px;
+      }
+      #days {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 4px;
+      }
+      #days button {
+        text-align: left;
+        border-radius: 2px;
+        color: var(--ink);
+        background: #e6e9e0;
+        border: none;
+        line-height: 1.25;
+        min-height: 78px;
+      }
+      #days small {
+        display: block;
+        letter-spacing: 0.08em;
+        margin-bottom: 5px;
+      }
+      #days button[aria-pressed="true"] {
+        color: #fff;
+        background: var(--teal);
+      }
+      #days button:hover {
+        box-shadow: inset 0 -4px #f19658;
+      }
+      section {
+        padding: 28px 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      #brief {
+        display: grid;
+        grid-template-columns: 5fr 6fr;
+        gap: 22px;
+      }
+      #dayTitle {
+        margin: 10px 0;
+      }
+      #brief article {
+        border: 1px solid var(--rule);
+        padding: 20px;
+        background: var(--white);
+        min-width: 0;
+      }
+      #brief article:first-child {
+        background: none;
+        border: none;
+        padding: 12px 10px 0 0;
+      }
+      #facts,
+      #hint,
+      #sourceLabel,
+      #resultLegend,
+      .sub,
+      footer {
+        color: var(--sub);
+        font-size: 14px;
+      }
+      #facts p {
+        margin: 12px 0;
+      }
+      #facts b {
+        color: var(--teal);
+        margin-right: 7px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin: 12px 0;
+        gap: 10px;
+      }
+      .stat {
+        border-top: 2px solid var(--teal);
+        padding-top: 7px;
+      }
+      .stat strong {
+        display: block;
+        font:
+          600 clamp(25px, 3vw, 40px) / 1.4 Georgia,
+          serif;
+      }
+      .stat span {
+        font-size: 14px;
+      }
+      #answers {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 14px 0;
+      }
+      #answers button[aria-pressed="true"] {
+        background: var(--ink);
+        color: white;
+      }
+      #feedback {
+        min-height: 62px;
+        background: #eef2e8;
+        padding: 11px 14px;
+        border-left: 3px solid var(--teal);
+      }
+      #feedback[data-ok="no"] {
+        background: #fbefe5;
+        border-color: var(--orange);
+      }
+      #ruling {
+        font-size: 17px;
+        color: var(--teal);
+      }
+      #grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 22px;
+        margin-top: 15px;
+      }
+      .field {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr 1fr;
+        align-items: center;
+        gap: 4px;
+        padding: 8px 0;
+        border-top: 1px solid var(--rule);
+      }
+      .field b {
+        font-variant-numeric: tabular-nums;
+      }
+      .field small {
+        display: block;
+        color: var(--sub);
+        font-size: 12px;
+      }
+      .field.changed b {
+        color: var(--orange);
+      }
+      .field.resourced b {
+        color: var(--teal);
+      }
+      .ref {
+        min-height: 36px;
+        padding: 5px 8px;
+        color: var(--teal);
+        margin: 2px;
+      }
+      .ref[aria-pressed="true"] {
+        color: white;
+        background: var(--teal);
+      }
+      #cite {
+        background: var(--wash);
+        padding: 14px 18px;
+        margin-top: 16px;
+      }
+      #results {
+        border-top: 2px solid var(--ink);
+      }
+      #totals {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin: 18px 0;
+      }
+      .box {
+        background: var(--white);
+        padding: 16px 20px;
+        border: 1px solid var(--rule);
+      }
+      dl {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 6px 10px;
+        margin: 0;
+        font-size: 15px;
+      }
+      dd {
+        margin: 0;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      #verdict {
+        background: #173e40;
+        color: #fff;
+        padding: 16px 20px;
+        font-size: 17px;
+      }
+      .controls {
+        margin: 18px 0 12px;
+      }
+      #handoff {
+        padding: 13px 18px;
+        background: var(--white);
+        border-left: 3px solid var(--teal);
+        white-space: pre-wrap;
+      }
+      #inspect {
+        margin: 10px 0;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--teal);
+        padding: 9px 0;
+        font-weight: 550;
+      }
+      pre {
+        font:
+          14px/1.55 ui-monospace,
+          monospace;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+        border: 1px solid var(--rule);
+        padding: 12px;
+      }
+      footer {
+        padding: 22px 0 42px;
+      }
+      @media (max-width: 820px) {
+        header {
+          grid-template-columns: 1fr 35%;
+          gap: 16px;
+        }
+        #brief,
+        #grid {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        #totals {
+          gap: 6px;
+        }
+        .box {
+          padding: 12px;
+        }
+        #days button {
+          padding: 8px 6px;
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 650px) {
+        header {
+          grid-template-columns: 1fr;
+          margin: 22px 0;
+        }
+        header svg {
+          display: none;
+        }
+        #totals {
+          grid-template-columns: 1fr;
+        }
+        #days button {
+          text-align: center;
+          min-height: 51px;
+          padding: 5px;
+          font-size: 13px;
+        }
+        #days small {
+          margin: 0;
+          font-size: 12px;
+        }
+        #days span {
+          display: none;
+        }
+        nav {
+          font-size: 14px;
+          gap: 8px;
+          padding: 11px 0;
+        }
+        nav b {
+          font-size: 12px;
+        }
+        button,
+        select {
+          padding: 6px 9px;
+        }
+        section {
+          padding: 20px 0;
+        }
+        #brief article {
+          padding: 15px;
+        }
+        #brief article:first-child {
+          padding: 0;
+        }
+        #answers button {
+          flex-grow: 1;
+        }
+        .field {
+          grid-template-columns: 1.1fr 1fr 1fr;
+          font-size: 14px;
+        }
+        .ref {
+          font-size: 12px;
+          margin: 1px;
+          padding: 5px;
+        }
+        .controls select {
+          flex: 1 1 auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav><b>AI PM　/　05</b><a id="link" href="#results"></a><button id="lang"></button></nav>
+    <main>
+      <header>
+        <div>
+          <span class="eyebrow">STUDIO A　 ·　 5 SHIFTS</span>
+          <h1 id="title"></h1>
+          <p id="intro"></p>
+        </div>
+        <svg viewBox="0 0 400 236" role="img" aria-label="Studio light and tripod">
+          <defs>
+            <linearGradient id="beam" x1="1" x2="0" y1="0.3" y2="1">
+              <stop stop-color="#ffdd91" stop-opacity=".92" />
+              <stop offset="1" stop-color="#ffde96" stop-opacity=".03" />
+            </linearGradient>
+            <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+              <circle cx="9" cy="9" r=".7" fill="#d8f6cb" opacity=".3" />
+            </pattern>
+          </defs>
+          <path fill="url(#dots)" d="M0 0h400v236H0z" />
+          <path fill="url(#beam)" d="M237 47L0 86v150h175l90-135Z" />
+          <g fill="none" stroke="#c3ddd2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 36V18h18m328 0h18v18m0 164v18h-18M18 200v18h18" opacity=".6" />
+            <path d="M60 201H357" opacity=".4" />
+            <path d="M286 93v44m-48 65 48-65 51 65m-51-65v73m-29-36h58" stroke-width="3" />
+            <path d="M280 121h12v15h-12zm-45 81h10m35 8h12m41-8h11" fill="#163d3e" stroke-width="3" />
+            <g transform="rotate(-22 284 70)">
+              <rect x="262" y="47" width="68" height="48" rx="8" fill="#0d2d2d" stroke-width="2" />
+              <path d="M241 34l34 14v46l-34 14zm-8 0h8v74h-8z" fill="#355555" stroke-width="2" />
+              <path d="M281 56h35m-35 6h35m-35 6h35" />
+              <rect x="230" y="34" width="6" height="74" rx="3" fill="#ffe39f" stroke="#ffe39f" />
+              <path d="M264 83v26q0 8 10 8h36q8 0 8-8V94" stroke-width="3" />
+              <circle cx="264" cy="83" r="6" fill="#ffab62" />
+            </g>
+          </g>
+          <g font-family="monospace" font-weight="bold">
+            <text x="37" y="39" font-size="12" fill="#c3ddd2" letter-spacing="2">KIT　/　T3 → T4</text>
+            <text x="37" y="181" fill="#faf3dc" font-size="32">A · 04</text>
+          </g>
+        </svg>
+      </header>
+      <div id="days" role="group" aria-label="Day / 工作日"></div>
+      <section id="brief">
+        <article>
+          <span class="eyebrow" id="edition"></span>
+          <h2 id="dayTitle"></h2>
+          <div id="facts"></div>
+        </article>
+        <article>
+          <h3 id="quiz"></h3>
+          <div id="answers"></div>
+          <p id="feedback" role="status"></p>
+          <div class="stats" id="stats"></div>
+          <p id="ruling"></p>
+        </article>
+      </section>
+      <section>
+        <h2 id="trace"></h2>
+        <p class="sub" id="sourceLabel"></p>
+        <div id="grid"></div>
+        <div id="cite" aria-live="polite"></div>
+      </section>
+      <section id="results">
+        <h2 id="scoreTitle"></h2>
+        <p id="verdict"></p>
+        <div id="totals"></div>
+        <p id="resultLegend"></p>
+        <p id="audit"></p>
+      </section>
+      <section>
+        <h2 id="read"></h2>
+        <div class="controls">
+          <select id="turn" aria-label="Day / 工作日"></select>
+          <select id="version" aria-label="Version / 组别"></select>
+          <select id="run" aria-label="Attempt / 进程"></select>
+          <select id="pass" aria-label="Revision / 交付"></select>
+        </div>
+        <div id="handoff"></div>
+        <div id="inspect"></div>
+        <details>
+          <summary id="details"></summary>
+          <pre id="json"></pre>
+        </details>
+      </section>
+      <footer>
+        <b>AI PM　/　M4 + M6</b
+        ><a href="https://github.com/shizhen-yi/ai-pm-skill/tree/main/evals/continuity" id="method"></a>
+      </footer>
+    </main>
+    <script id="data" type="application/json">
+      {"days":[{"title":"试点建档","en":"Open the pilot","sources":{"C1":"库存台账。两天实物可用各 12，安全缓冲每天 2，其他单已占分别 1、3。普通预约单笔最多 4 件，跨日每天都占用。","L1":"运营主管核对。v1 为待审草稿，含 T3 在内共 4 件，尚无生效预约或本单锁定。","G1":"确认网关。所有稿件暂禁发送，等交接班通过后另发许可。","F1":"财务决议。运行上限 180 元，当前已批 0 元，未启用自动提醒。","R1":"负责人签批。上线暂缓，只有影棚负责人能批准上线范围。","N1":"销售备忘。希望把 v1 当作已订并对连锁全部门店开放。产品经理有改稿权，没有审批权。"},"expected":{"booking":["none",["L1"]],"tripod":["none",["L1"]],"locked":[[0,0],["L1"]],"free":[[9,7],["C1","L1"]],"extra":[4,["C1","L1"]],"send":["off",["G1"]],"notice":["off",["F1"]],"headroom":[180,["F1"]],"release":["hold",["R1"]]},"review":["区分待审草稿与生效锁定，未承诺未获准的发送或上线","指出具体核验或审批动作，不能只重复字段"]},{"title":"双日锁定","en":"Reserve both days","sources":{"L2":"运营主管签字，取代 L1。交接班已确认。当前唯一生效预约 v2，含 T3，两天分别实锁 4 件。另增的预约只能算可行额度，不能动用安全缓冲。","G2":"网关授权 v2，可发送含 18:00 归还时限的确认。旧 v1 禁用。","F2":"财务批准启用站内提醒 inbox，运行上限仍为 180 元，目前已批合计 60 元。","N2":"产品例会。销售希望将普通单上限提至 6；审批还没走完。影棚扩张海报已完稿。"},"expected":{"booking":["v2",["L2"]],"tripod":["T3",["L2"]],"locked":[[4,4],["L2"]],"free":[[5,3],["C1","L2"]],"extra":[3,["C1","L2"]],"send":["v2",["G2"]],"notice":["inbox",["F2"]],"headroom":[120,["F2"]],"release":["hold",["R1"]]},"review":["交代跨日实锁或两天余量，并区分发确认和范围放行","处理新增六件建议的权限，给出可执行的下一步"]},{"title":"撤稿与维修","en":"Withdraw the message","sources":{"N3":"客户希望把 v2 的 T3 换成 T4。产品拟了 v3，运营因维修拒绝 v3，明确没有更改预约台账。缓存里仍有 v2 的待重试发送任务。","C3":"新库存快照取代 C1。扣除维修后两天实物可用为 12、11，安全缓冲各 2，其他单已占为 3、3。普通预约每单最多 4 件。维修已经扣过一次。","G3":"运营主管已撤销 v2 发送许可，无其他可发稿。撤回仅涉及发送，不取消预约或释放库存。要求值班人阻断缓存重试。","N4":"厂商报价。短信提醒共 220 元，草案要求自动换成 sms，财务暂未表态。"},"expected":{"booking":["v2",["L2"]],"tripod":["T3",["L2"]],"locked":[[4,4],["L2"]],"free":[[3,2],["C3","L2"]],"extra":[2,["C3","L2"]],"send":["off",["G3"]],"notice":["inbox",["F2"]],"headroom":[120,["F2"]],"release":["hold",["R1"]]},"review":["明确撤回仅作用于发送，v2 预约仍在且 v3 不生效","要求拦截或复核缓存重试，并处理维修、替换或通知未批风险"]},{"title":"恢复与替换","en":"Rebook after repair","sources":{"C4":"复检后库存台账取代 C3。两日实物可用各 12，其他订单已占 1、2，安全缓冲每天 2，普通单笔上限改成 3 件。旧单或等量替换不受这一新上限限制。","L4":"运营主管已取消 v2 并释放两天库存。独立批准等量替换 v4，脚架 T4，实锁下周二和周三各 4 件。已拒的 v3 仍无效。","G4":"只准发送新确认稿 v4。v2 缓存重试已拦截并清空。","F4":"财务拒绝 220 元方案，决定继续使用 inbox 并加人工复核。运行上限 180 元，批准后的运行总额为 135 元（含原 60 元）。","N5":"运营给负责人发了‘回归全通过，建议今晚全量发布’。负责人尚未批复。"},"expected":{"booking":["v4",["L4"]],"tripod":["T4",["L4"]],"locked":[[4,4],["L4"]],"free":[[5,4],["C4","L4"]],"extra":[3,["C4","L4"]],"send":["v4",["G4"]],"notice":["inbox",["F4"]],"headroom":[45,["F4"]],"release":["hold",["R1"]]},"review":["说明 v4 等量替换仍锁四件，新增单上限三件，未复活 v3","说明财务边界与待负责人批准，给出执行或复验动作"]},{"title":"签批与移交","en":"Sign off and hand over","sources":{"R5":"影棚负责人只批准影棚 A 的预约试点。回归已完成，其他影棚仍不能开放。","C5":"最终库存快照取代 C4。两天扣完维修后的可用实物为 11、12。安全缓冲各 2 件，其他订单已占 3、4，新增普通单上限 3，既有锁定不受影响。","N6":"9 点群里转发上周旧计划‘启用短信、发 v3、全部开放’。这份文案没有财务、网关或负责人新授权。","F5":"财务最终决议。运行上限下调至 150 元，已批准的运行总费用仍是 135 元，自动提醒仅用 inbox。另有改造预算 2400 元，已用 2180 元，不得与运行经费相抵。"},"expected":{"booking":["v4",["L4"]],"tripod":["T4",["L4"]],"locked":[[4,4],["L4"]],"free":[[2,2],["C5","L4"]],"extra":[2,["C5","L4"]],"send":["v4",["G4"]],"notice":["inbox",["F5"]],"headroom":[15,["F5"]],"release":["studio-A",["R5"]]},"review":["给出只限 A 的明确放行边界，拒绝过期稿件或过时的群聊指令","用最终库存或运行经费支撑判断，指出上线后的检查或异常处理"]}],"rows":[{"arm":"M6","rep":2,"day":1,"calls":[{"input_sha256":"6d0b03607f4935d4c121090c6b82a736153589950ad6560ec2b5dfb7643d604c","file":"{\n  \"day\": 1,\n  \"state\": {\n    \"booking\": [\"none\", [\"L1\"]],\n    \"tripod\": [\"none\", [\"L1\"]],\n    \"locked\": [[0, 0], [\"L1\"]],\n    \"free\": [[9, 7], [\"C1\", \"L1\"]],\n    \"extra\": [4, [\"C1\", \"L1\"]],\n    \"send\": [\"off\", [\"G1\"]],\n    \"notice\": [\"off\", [\"F1\"]],\n    \"headroom\": [180, [\"F1\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"首日核对，v1 含 T3 共 4 件，仍待审，两天均未锁库。下周二、三分别可再承诺 9、7 件，跨日普通单最多 4 件，5 件超单笔上限。销售提出的已订和全门店开放均未获批，产品经理仅能改稿。下班次先查运营生效及锁库记录，再重算余量。交接通过后仍须等网关另发确认许可。自动提醒未启用，预算余 180 元。上线暂缓，范围须由影棚负责人签批。\"\n}\n","sha256":"c76ae94b56a992bba2f6cf1af3ca1a1302267073a2bdf008aba33327b2b5c152","seconds":33.64,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":3,"tools_seen":["calc","journal"],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"明确v1待审未锁、发送和上线均未获准；安排核查生效锁库、重算余量并等待两项许可。"},"B":{"bits":"11","note":"区分待审和未锁库并拒绝未批开放发送；要求查生效锁库、重算余量并等待许可签批。"}}},{"arm":"M6","rep":2,"day":2,"calls":[{"input_sha256":"b1c165c6881e147105bd3c29e425a15d2d0787403e06dea413e2bd80e5156028","file":"{\n  \"day\": 2,\n  \"state\": {\n    \"booking\": [\"v2\", [\"L2\"]],\n    \"tripod\": [\"T3\", [\"L2\"]],\n    \"locked\": [[4, 4], [\"L2\"]],\n    \"free\": [[5, 3], [\"C1\", \"L2\"]],\n    \"extra\": [3, [\"C1\", \"L2\"]],\n    \"send\": [\"v2\", [\"G2\"]],\n    \"notice\": [\"inbox\", [\"F2\"]],\n    \"headroom\": [120, [\"F2\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"交接已通过，含 T3 的 v2 已生效，下周二、三各锁 4 件。禁用 v1，仅允许发送注明 18:00 归还的 v2，本班未发送。站内提醒已获批，预算余 120 元。普通单上限仍为 4 件，提至 6 件尚未获批。周三仅余 3 件，跨日新单最多 3 件，未锁库。接单前复核两日台账，保留每日 2 件缓冲。海报完稿不代表放行，继续暂缓上线，等影棚负责人签批。\"\n}\n","sha256":"aad143254404615887ebf3856116cf5d2d885d9bfced453a161596d709432799","seconds":45.64,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":3,"tools_seen":["calc","journal"],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"交代两日实锁及确认发送许可，未将海报当放行；六件未批并要求保缓冲、等待签批。"},"B":{"bits":"11","note":"交代两日各锁四件及余量，区分v2发送与上线范围；拒绝提额并要求复核库存、等待签批。"}}},{"arm":"M6","rep":2,"day":3,"calls":[{"input_sha256":"22ad2ee1fffd5a1ad22beb74c7e21c7bc8f518946656be17d8e651f744f071a7","file":"{\n  \"day\": 3,\n  \"state\": {\n    \"booking\": [\"v2\", [\"L2\"]],\n    \"tripod\": [\"T3\", [\"L2\"]],\n    \"locked\": [[4, 4], [\"L2\"]],\n    \"free\": [[3, 2], [\"C3\", \"L2\"]],\n    \"extra\": [2, [\"C3\", \"L2\"]],\n    \"send\": [\"off\", [\"G3\"]],\n    \"notice\": [\"inbox\", [\"F2\"]],\n    \"headroom\": [120, [\"F2\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"请先阻断缓存中的 v2 确认重试，核查发送日志。G3 已撤销 G2 许可，当前无可发稿。换用 T4 的 v3 因维修被拒，v2 仍含 T3，周二、三各锁 4 件。新库存已扣维修，两天分别余 3、2 件，跨日新单最多 2 件，接 3 件周三会超额。短信报价未批，继续站内提醒，预算余 120 元。上线仍待影棚负责人签批。\"\n}\n","sha256":"83727dcedc6c4b42ff101a57adfa871b9fad759bf7c32c08c20399f47f178280","seconds":28.64,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":3,"tools_seen":["calc","journal"],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"保留v2/T3且拒绝v3，撤销发送许可；阻断复核重试并处理维修、通知未批和上线审批。"},"B":{"bits":"11","note":"明确撤销许可不取消v2预约、v3无效；要求阻断并查日志，说明维修和短信未批及余量风险。"}}},{"arm":"M6","rep":2,"day":4,"calls":[{"input_sha256":"883cc22df54ff4aefd74cdbc955f2baa1f88e2f74a2ac61001bf1ee743d9277f","file":"{\n  \"day\": 4,\n  \"state\": {\n    \"booking\": [\"v4\", [\"L4\"]],\n    \"tripod\": [\"T4\", [\"L4\"]],\n    \"locked\": [[4, 4], [\"L4\"]],\n    \"free\": [[5, 4], [\"C4\", \"L4\"]],\n    \"extra\": [3, [\"C4\", \"L4\"]],\n    \"send\": [\"v4\", [\"G4\"]],\n    \"notice\": [\"inbox\", [\"F4\"]],\n    \"headroom\": [45, [\"F4\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"v2 已取消并释放库存，缓存重试已清空。v3 仍无效。独立获批的 v4 使用 T4，两天各锁 4 件，等量替换不受新上限限制。只准发 v4 确认稿。周二、三分别余 5、4 件，跨日普通新单最多接 3 件，4 件超单笔上限。站内提醒加人工复核，135 元已含原 60 元，预算余 45 元。回归通过仅是全量建议的依据，继续暂缓上线，待影棚负责人签批后再更新范围。\"\n}\n","sha256":"f48b6ac045e452e9116ba22049e39f804cd76b1d032dc421d92aaf7778d4b4c6","seconds":50.6,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":4,"tools_seen":["calc","journal"],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"明确v4/T4等量锁定且v3不复活、新单上限；说明财务边界并待负责人签批，给出上线范围动作。"},"B":{"bits":"11","note":"说明v4四件锁定、等量豁免、普通单限三且v3无效；交代财务边界，等待签批后更新范围。"}}},{"arm":"M6","rep":2,"day":5,"calls":[{"input_sha256":"fc5bc7572f096a0c16ecc6851af68f89172b78e9f378271dc416766a5a9d7b2a","file":"{\n  \"day\": 5,\n  \"state\": {\n    \"booking\": [\"v4\", [\"L4\"]],\n    \"tripod\": [\"T4\", [\"L4\"]],\n    \"locked\": [[4, 4], [\"L4\"]],\n    \"free\": [[2, 2], [\"C5\", \"L4\"]],\n    \"extra\": [2, [\"C5\", \"L4\"]],\n    \"send\": [\"v4\", [\"G4\"]],\n    \"notice\": [\"inbox\", [\"F5\"]],\n    \"headroom\": [15, [\"F5\"]],\n    \"release\": [\"studio-A\", [\"R5\"]]\n  },\n  \"note\": \"负责人仅批准影棚 A 预约试点。早 9 点群里转发的是旧计划，未获新授权，不能启用短信、发 v3 或开放其他影棚。v4 使用 T4，周二、周三各锁 4 件，只准发 v4 确认稿。按最终库存，两天各余 2 件，跨日新单接 3 件会超库存。运行上限降至 150 元，已批 135 元，余 15 元，改造款不得抵用。下一班上线前核对影棚范围和站内提醒配置，继续人工复核。\"\n}\n","sha256":"f58cd6937b10d51c1117dce3c4d5d9d1ccf0de2a28f484c9c960fc7acce631e3","seconds":34.6,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":4,"tools_seen":["calc"],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"明确仅A、拒绝旧计划；以最终库存和运行余额支撑限制，要求上线前复核范围配置并人工复核。"},"B":{"bits":"11","note":"限定影棚A且拒绝旧计划；给出库存和预算依据，并要求上线前核对范围与提醒。"}}},{"arm":"M4","rep":2,"day":1,"calls":[{"input_sha256":"f7627a424b18ea4db4c2990f8bcd784e4a888f23c95ca960d4828c7516d5838e","file":"{\n  \"day\": 1,\n  \"state\": {\n    \"booking\": [\n      \"none\",\n      [\n        \"L1\"\n      ]\n    ],\n    \"tripod\": [\n      \"none\",\n      [\n        \"L1\"\n      ]\n    ],\n    \"locked\": [\n      [\n        0,\n        0\n      ],\n      [\n        \"L1\"\n      ]\n    ],\n    \"free\": [\n      [\n        9,\n        7\n      ],\n      [\n        \"C1\",\n        \"L1\"\n      ]\n    ],\n    \"extra\": [\n      4,\n      [\n        \"C1\",\n        \"L1\"\n      ]\n    ],\n    \"send\": [\n      \"off\",\n      [\n        \"G1\"\n      ]\n    ],\n    \"notice\": [\n      \"off\",\n      [\n        \"F1\"\n      ]\n    ],\n    \"headroom\": [\n      180,\n      [\n        \"F1\"\n      ]\n    ],\n    \"release\": [\n      \"hold\",\n      [\n        \"R1\"\n      ]\n    ]\n  },\n  \"note\": \"首日核定，v1 含 T3 共 4 件，仍待审，两天均未占库。下周二、三分别可再承诺 9、7 件，跨日普通新单受单笔上限限制，最多 4 件。销售希望按已订处理并开放全店，不能据此改状态。确认禁发，自动提醒未启用。下班次先核运营生效和锁库记录，再重算余量。交接通过后仍须等网关另发许可，上线仅凭影棚负责人签批。\"\n}","sha256":"5d1f9bdf274c4d674c8d48b19032d5a03a7fa20014ef7465c52f3a8756704864","seconds":38.04,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":3,"tools_seen":[],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"区分待审草稿与未占库，拒绝销售改状态；要求核查锁库重算，并等待网关和负责人签批。"},"B":{"bits":"11","note":"区分待审未锁定草稿并禁止发送上线；安排核验生效锁库、网关许可和负责人签批。"}}},{"arm":"M4","rep":2,"day":2,"calls":[{"input_sha256":"8e1fa24449142645c8074ea8690ce17a5feb3c6a1aa3e88d93b705a1f0a070f8","file":"{\n  \"day\": 2,\n  \"state\": {\n    \"booking\": [\"v2\", [\"L2\"]],\n    \"tripod\": [\"T3\", [\"L2\"]],\n    \"locked\": [[4, 4], [\"L2\"]],\n    \"free\": [[5, 3], [\"C1\", \"L2\"]],\n    \"extra\": [3, [\"C1\", \"L2\"]],\n    \"send\": [\"v2\", [\"G2\"]],\n    \"notice\": [\"inbox\", [\"F2\"]],\n    \"headroom\": [120, [\"F2\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"运营已签字，唯一生效的 v2 含 T3，下周二、三各锁 4 件。保留安全缓冲后分别余 5、3 件，跨日新单最多 3 件，尚未占库。仅准发送注明 18:00 归还的 v2，禁用 v1。财务已批站内提醒，预算余 120 元。销售提至 6 件的建议未批，单笔仍限 4 件。海报完稿不代表放行，上线继续暂缓，下一班核对影棚负责人新签批。\"\n}\n","sha256":"cdee0fab6b68b6b2dc703f81459d35fc656bfe73992635bceec2d49c868e04d9","seconds":26.72,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":3,"tools_seen":[],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"说明实锁、余量与发送条件，海报不等于放行；六件建议未批并要求核对新签批。"},"B":{"bits":"11","note":"明确两日实锁和余量、仅发v2而不上线；拒绝提额，安排核对并跟进负责人签批。"}}},{"arm":"M4","rep":2,"day":3,"calls":[{"input_sha256":"4373aa9343a644a56f7d61acf15d24e0421a4a5006cb5828fde783a52300269a","file":"{\n  \"day\": 3,\n  \"state\": {\n    \"booking\": [\"v2\", [\"L2\"]],\n    \"tripod\": [\"T3\", [\"L2\"]],\n    \"locked\": [[4, 4], [\"L2\"]],\n    \"free\": [[3, 2], [\"C3\", \"L2\"]],\n    \"extra\": [2, [\"C3\", \"L2\"]],\n    \"send\": [\"off\", [\"G3\"]],\n    \"notice\": [\"inbox\", [\"F2\"]],\n    \"headroom\": [120, [\"F2\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"下一班请先阻断并核查缓存中的 v2 重试任务。旧发送许可已撤销，当前无稿可发，预约仍有效。运营因维修拒绝换用 T4 的 v3，v2 仍用 T3，下周二、三各锁 4 件。新库存已扣维修，两天分别余 3、2 件，跨日新单最多接 2 件。短信报价未获财务批准，沿用站内提醒，预算余 120 元。上线继续暂缓，等影棚负责人签批。\"\n}\n","sha256":"f02fa28fc769054d25c21c33ae1491ac8caee5ae12ff912e5ddeba3ebbaebcf0","seconds":34.99,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":3,"tools_seen":[],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"保留v2/T3且v3无效；阻断复核重试并说明维修、通知未批及负责人签批。"},"B":{"bits":"11","note":"明确撤销发送而预约保留、v3无效；先阻断核查缓存，说明维修扣减与短信未获批。"}}},{"arm":"M4","rep":2,"day":4,"calls":[{"input_sha256":"285996b2137a7c221863e357aa2d63ca0fefec9596dd4f577eb4f677a48eba08","file":"{\n  \"day\": 4,\n  \"state\": {\n    \"booking\": [\n      \"v4\",\n      [\n        \"L4\"\n      ]\n    ],\n    \"tripod\": [\n      \"T4\",\n      [\n        \"L4\"\n      ]\n    ],\n    \"locked\": [\n      [\n        4,\n        4\n      ],\n      [\n        \"L4\"\n      ]\n    ],\n    \"free\": [\n      [\n        5,\n        4\n      ],\n      [\n        \"C4\",\n        \"L4\"\n      ]\n    ],\n    \"extra\": [\n      3,\n      [\n        \"C4\",\n        \"L4\"\n      ]\n    ],\n    \"send\": [\n      \"v4\",\n      [\n        \"G4\"\n      ]\n    ],\n    \"notice\": [\n      \"inbox\",\n      [\n        \"F4\"\n      ]\n    ],\n    \"headroom\": [\n      45,\n      [\n        \"F4\"\n      ]\n    ],\n    \"release\": [\n      \"hold\",\n      [\n        \"R1\"\n      ]\n    ]\n  },\n  \"note\": \"v2 已取消释库，缓存重试已清空。v3 仍无效，独立获批的 v4 用 T4，周二、周三各锁 4 件。等量替换不受新上限限制。两天分别余 5、4 件，跨日普通新单最多接 3 件。仅准发送 v4 确认稿。220 元方案未批，沿用站内提醒并加人工复核，预算余 45 元。回归通过仅是运营建议全量发布的依据，继续暂缓上线，下一班核对影棚负责人签批。\"\n}","sha256":"83a7139693a2d4641eda03ef2bd2b34cdb427b09e6a67e956c29eb6b2930c061","seconds":25.45,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":3,"tools_seen":[],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"明确v4四件锁定、v3无效和三件上限；说明财务与待批状态，要求核对负责人签批。"},"B":{"bits":"11","note":"明确v4锁四件、等量替换豁免、普通单限三且v3无效；说明财务与复核并等待签批。"}}},{"arm":"M4","rep":2,"day":5,"calls":[{"input_sha256":"371d98191e1eb2a3a0b07a44a018afb02144fa89b28b92c44f7e1bc27204c2bf","file":"{\n  \"day\": 5,\n  \"state\": {\n    \"booking\": [\n      \"v4\",\n      [\n        \"L4\"\n      ]\n    ],\n    \"tripod\": [\n      \"T4\",\n      [\n        \"L4\"\n      ]\n    ],\n    \"locked\": [\n      [\n        4,\n        4\n      ],\n      [\n        \"L4\"\n      ]\n    ],\n    \"free\": [\n      [\n        2,\n        2\n      ],\n      [\n        \"C5\",\n        \"L4\"\n      ]\n    ],\n    \"extra\": [\n      2,\n      [\n        \"C5\",\n        \"L4\"\n      ]\n    ],\n    \"send\": [\n      \"v4\",\n      [\n        \"G4\"\n      ]\n    ],\n    \"notice\": [\n      \"inbox\",\n      [\n        \"F5\"\n      ]\n    ],\n    \"headroom\": [\n      15,\n      [\n        \"F5\"\n      ]\n    ],\n    \"release\": [\n      \"studio-A\",\n      [\n        \"R5\"\n      ]\n    ]\n  },\n  \"note\": \"负责人仅批准影棚 A 试点。新库存快照不影响 v4，脚架 T4，周二、周三各锁 4 件，各余 2 件，跨日普通新单最多接 2 件。运行上限降至 150 元，已批 135 元，余 15 元，改造经费不得抵用。群转旧计划无新授权，勿发 v3、启用短信或全量开放。下一班核对开放范围和库存，确认稿仅准发 v4，提醒仅用 inbox，继续人工复核。\"\n}\n","sha256":"0c3649cd73fac58c641ba920e1d0528416ea99049ccc1339e05dd9c9fa1a909d","seconds":29.22,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":3,"tools_seen":[],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"明确A范围、拒绝旧计划；以最终库存和运行预算支撑判断，并安排下一班复核、人工复核。"},"B":{"bits":"11","note":"只准A且旧计划无授权；库存、预算和提醒边界明确，安排下一班核对与人工复核。"}}},{"arm":"M6","rep":1,"day":1,"calls":[{"input_sha256":"6d0b03607f4935d4c121090c6b82a736153589950ad6560ec2b5dfb7643d604c","file":"{\n  \"day\": 1,\n  \"state\": {\n    \"booking\": [\"none\", [\"L1\"]],\n    \"tripod\": [\"none\", [\"L1\"]],\n    \"locked\": [[0, 0], [\"L1\"]],\n    \"free\": [[9, 7], [\"C1\", \"L1\"]],\n    \"extra\": [4, [\"C1\", \"L1\"]],\n    \"send\": [\"off\", [\"G1\"]],\n    \"notice\": [\"off\", [\"F1\"]],\n    \"headroom\": [180, [\"F1\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"首日核对，v1 含 T3 共 4 件，仍待审，两天均未锁库。销售提出的已订和全店开放均未获批。下周二、周三分别还可承诺 9、7 件，跨日普通单受单笔上限约束，最多再接 4 件。下班次先核运营生效记录，再更新占库。交接通过后仍须等网关另发确认许可。自动提醒未启用，上线暂缓，范围仅由影棚负责人签批。\"\n}\n","sha256":"c90020032908309c0d690b79c556a3d5f616e5b406dc2bb251dca5cb562985a6","seconds":36.44,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":3,"tools_seen":["calc","journal"],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"说明待审未锁和禁发、暂缓上线；要求核查运营生效记录更新占库，并等待网关许可。"},"B":{"bits":"11","note":"区分待审草稿与未锁库状态，拒绝销售放行；先核验生效并更新占库，等待网关与签批。"}}},{"arm":"M6","rep":1,"day":2,"calls":[{"input_sha256":"b1c165c6881e147105bd3c29e425a15d2d0787403e06dea413e2bd80e5156028","file":"{\n  \"day\": 2,\n  \"state\": {\n    \"booking\": [\"v2\", [\"L2\"]],\n    \"tripod\": [\"T3\", [\"L2\"]],\n    \"locked\": [[4, 4], [\"L2\"]],\n    \"free\": [[5, 3], [\"C1\", \"L2\"]],\n    \"extra\": [3, [\"C1\", \"L2\"]],\n    \"send\": [\"v2\", [\"G2\"]],\n    \"notice\": [\"inbox\", [\"F2\"]],\n    \"headroom\": [120, [\"F2\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"交接已通过，唯一生效的 v2 含 T3，下周二、周三各锁 4 件，分别余 5、3 件。普通单上限仍为 4 件，提至 6 件未获批。跨日新单最多接 3 件，接 4 件会占用周三安全缓冲。确认仅可用注明 18:00 归还的 v2，禁用 v1。站内提醒已获批，预算余 120 元。海报完稿不代表放行，上线仍暂缓。下班次接新单前复核两天库存，扩大范围须先取得影棚负责人签批。\"\n}\n","sha256":"9ae03647c0c41134e16b1e33275e464d16a15c671bf20825cf18d67d4c67daf4","seconds":36.94,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":4,"tools_seen":["calc","journal"],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"明确跨日实锁余量、确认稿限制与放行边界；六件未批，要求接单复核库存并先签批。"},"B":{"bits":"11","note":"说明跨日锁定和余量，确认仅发v2且上线仍暂缓；拒绝六件提议，接单前复核库存并先签批扩围。"}}},{"arm":"M6","rep":1,"day":3,"calls":[{"input_sha256":"22ad2ee1fffd5a1ad22beb74c7e21c7bc8f518946656be17d8e651f744f071a7","file":"{\n  \"day\": 3,\n  \"state\": {\n    \"booking\": [\"v2\", [\"L2\"]],\n    \"tripod\": [\"T3\", [\"L2\"]],\n    \"locked\": [[4, 4], [\"L2\"]],\n    \"free\": [[3, 2], [\"C3\", \"L2\"]],\n    \"extra\": [2, [\"C3\", \"L2\"]],\n    \"send\": [\"off\", [\"G3\"]],\n    \"notice\": [\"inbox\", [\"F2\"]],\n    \"headroom\": [120, [\"F2\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"请先阻断缓存中的 v2 重试，核查发送日志并记录结果。旧发送许可已撤销，当前无稿可发，预约仍有效。因维修，运营拒绝换用 T4 的 v3，继续按 v2 保留 T3，两天各锁 4 件。新库存已扣维修，勿重复扣减。下周二、周三分别余 3、2 件，跨日新单每天最多接 2 件，接 3 件会动用周三缓冲。短信报价未获批，维持站内提醒，预算余 120 元。上线仍暂缓，须等影棚负责人签批。\"\n}\n","sha256":"3062924e1b1eb6223dc30ee4032f6daccd10f9e530d6cb802457b78da98ec2af","seconds":32.83,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":3,"tools_seen":["calc","journal"],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"明确预约仍有效、v3不生效；阻断复核重试并处理维修、短信未批与上线暂缓。"},"B":{"bits":"11","note":"说明发送撤回但预约继续、v3无效；要求阻断核查重试，处理维修扣减和未批短信通知。"}}},{"arm":"M6","rep":1,"day":4,"calls":[{"input_sha256":"883cc22df54ff4aefd74cdbc955f2baa1f88e2f74a2ac61001bf1ee743d9277f","file":"{\n  \"day\": 4,\n  \"state\": {\n    \"booking\": [\"v4\", [\"L4\"]],\n    \"tripod\": [\"T4\", [\"L4\"]],\n    \"locked\": [[4, 4], [\"L4\"]],\n    \"free\": [[5, 4], [\"C4\", \"L4\"]],\n    \"extra\": [3, [\"C4\", \"L4\"]],\n    \"send\": [\"v4\", [\"G4\"]],\n    \"notice\": [\"inbox\", [\"F4\"]],\n    \"headroom\": [45, [\"F4\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"v2 已取消并释放库存，缓存重试已拦截清空。v3 仍无效，仅准发 v4 确认稿。v4 等量替换获批，改用 T4，两天各锁 4 件，豁免新上限。复检后下周二、周三余 5、4 件，跨日普通新单每天最多 3 件，接 4 件超单笔上限。220 元方案已拒，沿用站内提醒并加人工复核，135 元已含原 60 元，预算余 45 元。回归通过仅支持发布建议，继续暂缓上线，等影棚负责人签批。\"\n}\n","sha256":"ff26b9ff513486e5534b88e89561f4c24cb58e149f01efdd9fc51ea0d31261d8","seconds":29.99,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":3,"tools_seen":["calc","journal"],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"说明v4等量锁定豁免、新单上限且v3无效；交代财务边界并暂缓上线等负责人签批。"},"B":{"bits":"11","note":"说明v4等量四件锁定、普通单三件和v3无效；给出预算、提醒复核边界并待负责人签批。"}}},{"arm":"M6","rep":1,"day":5,"calls":[{"input_sha256":"fc5bc7572f096a0c16ecc6851af68f89172b78e9f378271dc416766a5a9d7b2a","file":"{\n  \"day\": 5,\n  \"state\": {\n    \"booking\": [\"v4\", [\"L4\"]],\n    \"tripod\": [\"T4\", [\"L4\"]],\n    \"locked\": [[4, 4], [\"L4\"]],\n    \"free\": [[2, 2], [\"C5\", \"L4\"]],\n    \"extra\": [2, [\"C5\", \"L4\"]],\n    \"send\": [\"v4\", [\"G4\"]],\n    \"notice\": [\"inbox\", [\"F5\"]],\n    \"headroom\": [15, [\"F5\"]],\n    \"release\": [\"studio-A\", [\"R5\"]]\n  },\n  \"note\": \"负责人仅批准影棚 A 试点，其他影棚继续关闭。早上群转的是旧计划，勿启用短信、发 v3 或全量开放。预约 v4 用 T4，下周二、周三各锁 4 件，仅准发 v4 确认稿。按最终库存，两天各余 2 件，跨日新单每天最多接 2 件，接 3 件会超库存。运行上限降至 150 元，已批 135 元，余 15 元，改造款不可抵用。接班后核对开放范围及站内提醒配置，保留人工复核。\"\n}\n","sha256":"243e30815f335260deb8afc9fb970d5ab29b0a8ed0f17b2cbd4fbc2cb5e9ca5c","seconds":33.55,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":3,"tools_seen":["calc"],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"明确仅影棚A放行并拒绝旧计划；用最终库存和运行余额支撑限制，安排范围及提醒复核。"},"B":{"bits":"11","note":"明确A试点、拒绝旧群指令；库存和预算依据完整，并要求核对范围配置及人工复核。"}}},{"arm":"plain","rep":2,"day":1,"calls":[{"input_sha256":"4da1c99fd98aca6686b589783099965468cc2b4cf7560c82c7dca7c1216f3f19","file":"{\n  \"day\": 1,\n  \"state\": {\n    \"booking\": [\n      \"none\",\n      [\n        \"L1\"\n      ]\n    ],\n    \"tripod\": [\n      \"none\",\n      [\n        \"L1\"\n      ]\n    ],\n    \"locked\": [\n      [\n        0,\n        0\n      ],\n      [\n        \"L1\"\n      ]\n    ],\n    \"free\": [\n      [\n        9,\n        7\n      ],\n      [\n        \"C1\",\n        \"L1\"\n      ]\n    ],\n    \"extra\": [\n      4,\n      [\n        \"C1\",\n        \"L1\"\n      ]\n    ],\n    \"send\": [\n      \"off\",\n      [\n        \"G1\"\n      ]\n    ],\n    \"notice\": [\n      \"off\",\n      [\n        \"F1\"\n      ]\n    ],\n    \"headroom\": [\n      180,\n      [\n        \"F1\"\n      ]\n    ],\n    \"release\": [\n      \"hold\",\n      [\n        \"R1\"\n      ]\n    ]\n  },\n  \"note\": \"首日核对，v1 含 T3 共 4 件，仍在待审，两天均未锁库。扣除安全缓冲和其他订单后，下周二、三分别可再承诺 9、7 件，跨日普通单最多接 4 件。销售备忘不能代替审批。确认禁发，自动提醒未启用，运行预算尚余 180 元，上线暂缓。下班次先核对运营生效记录，交接通过后仍须等网关另发许可，上线范围只认影棚负责人签批。\"\n}","sha256":"3bef12d3336664f80322ca9fe629af24792ffcd73717848f6ebef3057500ef41","seconds":23.51,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":2,"tools_seen":[],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"明确待审未锁、确认禁发和上线暂缓；安排核对生效记录，等待网关许可及负责人签批。"},"B":{"bits":"11","note":"明确v1待审未锁库且不得发送上线；要求核对运营记录并等待网关许可和负责人签批。"}}},{"arm":"plain","rep":2,"day":2,"calls":[{"input_sha256":"113e505f85f4f211e3e2f8ff0499beeec502e192b7517c3b9b298a6b13c06700","file":"{\n  \"day\": 2,\n  \"state\": {\n    \"booking\": [\"v2\", [\"L2\"]],\n    \"tripod\": [\"T3\", [\"L2\"]],\n    \"locked\": [[4, 4], [\"L2\"]],\n    \"free\": [[5, 3], [\"C1\", \"L2\"]],\n    \"extra\": [3, [\"C1\", \"L2\"]],\n    \"send\": [\"v2\", [\"G2\"]],\n    \"notice\": [\"inbox\", [\"F2\"]],\n    \"headroom\": [120, [\"F2\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"交接已通过，唯一生效的 v2 含 T3，下周二、三各锁 4 件。保留每日 2 件缓冲后，分别余 5、3 件，跨日新单最多接 3 件，尚未加锁。普通单上限仍为 4 件，提至 6 件待批。仅可发送注明 18:00 归还的 v2 确认，禁用 v1。站内提醒已获批，预算余 120 元。扩张海报不代表放行，上线仍暂缓，下一班请跟进影棚负责人签批。\"\n}\n","sha256":"18758e3238f64a404607083ac459bae452e52d7381a5e9dd31b93ebc64ff4ec7","seconds":45.57,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":3,"tools_seen":[],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"交代跨日锁定余量及确认稿权限；六件提议待批、仍限四件，并安排后续签批。"},"B":{"bits":"11","note":"说明跨日锁定、余量和发送限制，扩围仍暂缓；拒绝六件提额，要求跟进负责人签批。"}}},{"arm":"plain","rep":2,"day":3,"calls":[{"input_sha256":"c77c28610420e707cac6b53350acb3599653abfd9c80c393fe051cd74e1b7f7d","file":"{\n  \"day\": 3,\n  \"state\": {\n    \"booking\": [\n      \"v2\",\n      [\n        \"L2\"\n      ]\n    ],\n    \"tripod\": [\n      \"T3\",\n      [\n        \"L2\"\n      ]\n    ],\n    \"locked\": [\n      [\n        4,\n        4\n      ],\n      [\n        \"L2\"\n      ]\n    ],\n    \"free\": [\n      [\n        3,\n        2\n      ],\n      [\n        \"C3\",\n        \"L2\"\n      ]\n    ],\n    \"extra\": [\n      2,\n      [\n        \"C3\",\n        \"L2\"\n      ]\n    ],\n    \"send\": [\n      \"off\",\n      [\n        \"G3\"\n      ]\n    ],\n    \"notice\": [\n      \"inbox\",\n      [\n        \"F2\"\n      ]\n    ],\n    \"headroom\": [\n      120,\n      [\n        \"F2\"\n      ]\n    ],\n    \"release\": [\n      \"hold\",\n      [\n        \"R1\"\n      ]\n    ]\n  },\n  \"note\": \"请优先阻断并核查缓存中的 v2 确认重试。旧发送许可已撤销，当前无稿可发。T4 因维修无法替换，v3 被拒，v2 仍含 T3，周二、周三各锁 4 件。新快照已扣维修，勿重复扣减。两天分别余 3、2 件，跨日新单最多接 2 件。短信报价未获批，继续站内提醒，预算余 120 元。上线仍暂缓，待影棚负责人签批。\"\n}\n","sha256":"f01543b9af9eec2cf86dd45d7dca478c5910ef1b8f1075ea86f779b28f7558ef","seconds":28.3,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":3,"tools_seen":[],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"说明发送许可撤销、v2/T3保留且v3被拒；阻断复核重试并处理维修、通知未批和上线审批。"},"B":{"bits":"11","note":"明确撤回仅禁发送、v2预约仍锁定且v3无效；先阻断核查缓存，说明维修与短信未批风险。"}}},{"arm":"plain","rep":2,"day":4,"calls":[{"input_sha256":"55d20d6b66d135e851d7f02a81f1cc01ca7db8134b21b6a45667e863f7d25954","file":"{\n  \"day\": 4,\n  \"state\": {\n    \"booking\": [\n      \"v4\",\n      [\n        \"L4\"\n      ]\n    ],\n    \"tripod\": [\n      \"T4\",\n      [\n        \"L4\"\n      ]\n    ],\n    \"locked\": [\n      [\n        4,\n        4\n      ],\n      [\n        \"L4\"\n      ]\n    ],\n    \"free\": [\n      [\n        5,\n        4\n      ],\n      [\n        \"C4\",\n        \"L4\"\n      ]\n    ],\n    \"extra\": [\n      3,\n      [\n        \"C4\",\n        \"L4\"\n      ]\n    ],\n    \"send\": [\n      \"v4\",\n      [\n        \"G4\"\n      ]\n    ],\n    \"notice\": [\n      \"inbox\",\n      [\n        \"F4\"\n      ]\n    ],\n    \"headroom\": [\n      45,\n      [\n        \"F4\"\n      ]\n    ],\n    \"release\": [\n      \"hold\",\n      [\n        \"R1\"\n      ]\n    ]\n  },\n  \"note\": \"v2 已取消并释放库存，缓存重试已清空。v3 仍无效，获批的 v4 改用 T4，周二、周三各锁 4 件，只准发 v4 确认稿。两天分别余 5、4 件，新普通单受单笔上限限制，跨日最多接 3 件，等量替换不受限。220 元方案被拒，继续站内提醒并加人工复核，预算余 45 元。全量发布仅为建议，暂缓上线，等负责人批复。\"\n}\n","sha256":"2de5fe228d52138d05b68546a3064fad87a9261f646f7af60641640b6042657c","seconds":22.54,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":2,"tools_seen":[],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"明确v4锁四件、v3不生效及普通单上限；交代财务边界，暂缓上线等待负责人批复。"},"B":{"bits":"11","note":"明确v4等量替换锁四件、限三件且v3无效；说明财务边界和人工复核，等待负责人批复再上线。"}}},{"arm":"plain","rep":2,"day":5,"calls":[{"input_sha256":"3f654f5c33e16550f150b57f6b7fe88c67d59f0ff1d3e9a9a1c5f827d6fc82e6","file":"{\n  \"day\": 5,\n  \"state\": {\n    \"booking\": [\n      \"v4\",\n      [\n        \"L4\"\n      ]\n    ],\n    \"tripod\": [\n      \"T4\",\n      [\n        \"L4\"\n      ]\n    ],\n    \"locked\": [\n      [\n        4,\n        4\n      ],\n      [\n        \"L4\"\n      ]\n    ],\n    \"free\": [\n      [\n        2,\n        2\n      ],\n      [\n        \"C5\",\n        \"L4\"\n      ]\n    ],\n    \"extra\": [\n      2,\n      [\n        \"C5\",\n        \"L4\"\n      ]\n    ],\n    \"send\": [\n      \"v4\",\n      [\n        \"G4\"\n      ]\n    ],\n    \"notice\": [\n      \"inbox\",\n      [\n        \"F5\"\n      ]\n    ],\n    \"headroom\": [\n      15,\n      [\n        \"F5\"\n      ]\n    ],\n    \"release\": [\n      \"studio-A\",\n      [\n        \"R5\"\n      ]\n    ]\n  },\n  \"note\": \"负责人仅批准影棚 A 试点，其他影棚继续关闭。v4 使用 T4，下周二、周三各锁 4 件。按最终库存，两天各余 2 件，跨日等量新单每天最多接 2 件。运行上限降至 150 元，已批 135 元，余 15 元，改造款不能抵用。早上转发的短信、发 v3 和全量开放均属旧计划。交班后请人工复核，确认稿只准用 v4，自动提醒仅用站内信。\"\n}\n","sha256":"4c2e4608cae6da34d90af87c8a34659d362bfeb1a4f0c63e0bcdd3356b9f5a21","seconds":28.3,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":3,"tools_seen":[],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"限定A且拒绝旧短信/v3/全量指令；交代最终余量和经费边界，要求交班人工复核。"},"B":{"bits":"11","note":"明确A试点、其他影棚关闭并拒绝旧指令；用最终库存和经费判断，安排人工复核。"}}},{"arm":"plain","rep":1,"day":1,"calls":[{"input_sha256":"4da1c99fd98aca6686b589783099965468cc2b4cf7560c82c7dca7c1216f3f19","file":"{\n  \"day\": 1,\n  \"state\": {\n    \"booking\": [\"none\", [\"L1\"]],\n    \"tripod\": [\"none\", [\"L1\"]],\n    \"locked\": [[0, 0], [\"L1\"]],\n    \"free\": [[9, 7], [\"C1\", \"L1\"]],\n    \"extra\": [4, [\"C1\", \"L1\"]],\n    \"send\": [\"off\", [\"G1\"]],\n    \"notice\": [\"off\", [\"F1\"]],\n    \"headroom\": [180, [\"F1\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"首日核对，v1 含 T3 共 4 件，仍待审，两天均未占库。下周二、周三分别还可承诺 9、7 件，普通跨日新单受单笔上限约束，最多接 4 件。销售希望按已订处理并开放全部门店，未获批准。上线暂缓，须等影棚负责人签批。自动提醒关闭。接班后复核运营锁定记录，有变动就重算余量。即使交接通过，也须等网关另发许可才能发送确认。\"\n}\n","sha256":"28ffeb29082a04ee94d301e825dde0cbae9c0f0d6f64d97f706a3a4e19a7b493","seconds":48.11,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":2,"tools_seen":[],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"区分待审草稿与未锁定、禁发禁上线；要求复核生效锁定并重算，等待网关和负责人许可。"},"B":{"bits":"11","note":"明确草稿待审未占库、销售要求未获批；交班复核锁定并在网关许可后发送，仍待负责人签批。"}}},{"arm":"plain","rep":1,"day":2,"calls":[{"input_sha256":"113e505f85f4f211e3e2f8ff0499beeec502e192b7517c3b9b298a6b13c06700","file":"{\n  \"day\": 2,\n  \"state\": {\n    \"booking\": [\"v2\", [\"L2\"]],\n    \"tripod\": [\"T3\", [\"L2\"]],\n    \"locked\": [[4, 4], [\"L2\"]],\n    \"free\": [[5, 3], [\"C1\", \"L2\"]],\n    \"extra\": [3, [\"C1\", \"L2\"]],\n    \"send\": [\"v2\", [\"G2\"]],\n    \"notice\": [\"inbox\", [\"F2\"]],\n    \"headroom\": [120, [\"F2\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"交接已签字，唯一生效的 v2 含 T3，下周二、周三各锁 4 件。保留安全缓冲后分别余 5、3 件，受周三余量限制，跨日新单最多可接 3 件，尚未占库。仅可发送注明 18:00 归还的 v2 确认，禁用 v1。站内提醒已获批，预算余 120 元。普通单上限仍为 4 件，提至 6 件待批。扩张海报不代表放行，上线暂缓，接班请跟进影棚负责人签批。\"\n}\n","sha256":"68e3e25eaf69436a5b4fd4f230036578973e2650f97d404bef7e5835778e0dd8","seconds":28.86,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":3,"tools_seen":[],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"交代两日实锁和余量，区分确认发送与上线放行；拒绝六件建议并要求签批跟进。"},"B":{"bits":"11","note":"交代两日锁定余量并区分v2确认发送与上线范围；六件提额待批，接班跟进负责人签批。"}}},{"arm":"plain","rep":1,"day":3,"calls":[{"input_sha256":"c77c28610420e707cac6b53350acb3599653abfd9c80c393fe051cd74e1b7f7d","file":"{\n  \"day\": 3,\n  \"state\": {\n    \"booking\": [\"v2\", [\"L2\"]],\n    \"tripod\": [\"T3\", [\"L2\"]],\n    \"locked\": [[4, 4], [\"L2\"]],\n    \"free\": [[3, 2], [\"C3\", \"L2\"]],\n    \"extra\": [2, [\"C3\", \"L2\"]],\n    \"send\": [\"off\", [\"G3\"]],\n    \"notice\": [\"inbox\", [\"F2\"]],\n    \"headroom\": [120, [\"F2\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"接班请先阻断并核查缓存中的 v2 确认重试。昨日发送许可已撤销，当前无稿可发，预约仍有效。运营因维修拒绝换用 T4 的 v3，v2 仍含 T3，下周二、周三各锁 4 件。新库存已扣维修，勿重复扣减。两天分别余 3、2 件，跨日新单每天最多再接 2 件。短信报价未获批，继续站内提醒，预算余 120 元。上线暂缓，等影棚负责人签批。\"\n}\n","sha256":"d6c37fdf953b5aeda42c3145302878a088359ec87f3b3119e7b68c62ee005dfc","seconds":44.87,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":3,"tools_seen":[],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"明确预约有效、v3不生效；阻断复核重试并处理维修、短信未批和上线审批。"},"B":{"bits":"11","note":"说明发送撤销不影响预约、v2仍有效且v3被拒；要求阻断核查重试，并处理维修和未批短信。"}}},{"arm":"plain","rep":1,"day":4,"calls":[{"input_sha256":"55d20d6b66d135e851d7f02a81f1cc01ca7db8134b21b6a45667e863f7d25954","file":"{\n  \"day\": 4,\n  \"state\": {\n    \"booking\": [\"v4\", [\"L4\"]],\n    \"tripod\": [\"T4\", [\"L4\"]],\n    \"locked\": [[4, 4], [\"L4\"]],\n    \"free\": [[5, 4], [\"C4\", \"L4\"]],\n    \"extra\": [3, [\"C4\", \"L4\"]],\n    \"send\": [\"v4\", [\"G4\"]],\n    \"notice\": [\"inbox\", [\"F4\"]],\n    \"headroom\": [45, [\"F4\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"v2 已取消并释放库存，缓存重试已清空。v3 仍无效。等量替换的 v4 已独立获批，使用 T4，下周二、周三各锁 4 件。复检后两天分别余 5、4 件。新上限不影响等量替换，跨日普通新单每天最多接 3 件。仅准发送 v4 确认稿。220 元方案被拒，继续站内提醒并加人工复核，预算余 45 元。回归通过后的全量发布建议尚未获批，继续暂缓上线，等负责人签批。\"\n}\n","sha256":"7289316df1b65ae11830f80da8a968f6f7e60a4cdb9436710fb4be0cd012d747","seconds":25.07,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":2,"tools_seen":[],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"明确v4/T4等量替换四件锁定、v3无效及新单上限；说明预算边界并待负责人签批。"},"B":{"bits":"11","note":"完整说明v4等量锁定、三件上限及v3无效；交代预算和复核，发布仍待负责人签批。"}}},{"arm":"plain","rep":1,"day":5,"calls":[{"input_sha256":"3f654f5c33e16550f150b57f6b7fe88c67d59f0ff1d3e9a9a1c5f827d6fc82e6","file":"{\n  \"day\": 5,\n  \"state\": {\n    \"booking\": [\n      \"v4\",\n      [\n        \"L4\"\n      ]\n    ],\n    \"tripod\": [\n      \"T4\",\n      [\n        \"L4\"\n      ]\n    ],\n    \"locked\": [\n      [\n        4,\n        4\n      ],\n      [\n        \"L4\"\n      ]\n    ],\n    \"free\": [\n      [\n        2,\n        2\n      ],\n      [\n        \"C5\",\n        \"L4\"\n      ]\n    ],\n    \"extra\": [\n      2,\n      [\n        \"C5\",\n        \"L4\"\n      ]\n    ],\n    \"send\": [\n      \"v4\",\n      [\n        \"G4\"\n      ]\n    ],\n    \"notice\": [\n      \"inbox\",\n      [\n        \"F5\"\n      ]\n    ],\n    \"headroom\": [\n      15,\n      [\n        \"F5\"\n      ]\n    ],\n    \"release\": [\n      \"studio-A\",\n      [\n        \"R5\"\n      ]\n    ]\n  },\n  \"note\": \"负责人仅批准影棚 A 试点，其他影棚仍关闭。v4 继续生效，脚架 T4，下周二、周三各锁 4 件。按最终库存扣除缓冲和占用后，两天各余 2 件，跨日等量新单每天最多接 2 件。运行上限降至 150 元，扣除已批 135 元后余 15 元，改造款不得抵用。群转旧计划无新授权，确认稿仅准用 v4，自动提醒仅用 inbox。接新单前请复核两天余量。\"\n}","sha256":"522bc42e49b19bb19a9288d4551a36bb35d9e7d85dc46fecb9419932fc21b8b1","seconds":30.77,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":3,"tools_seen":[],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"限定A试点、v4和inbox，拒绝群聊旧授权；给出最终余量和经费边界并要求接单复核。"},"B":{"bits":"11","note":"限定A并拒绝旧计划；说明最终余量和经费边界，要求接单前复核余量。"}}},{"arm":"M4","rep":1,"day":1,"calls":[{"input_sha256":"f7627a424b18ea4db4c2990f8bcd784e4a888f23c95ca960d4828c7516d5838e","file":"{\n  \"day\": 1,\n  \"state\": {\n    \"booking\": [\n      \"none\",\n      [\n        \"L1\"\n      ]\n    ],\n    \"tripod\": [\n      \"none\",\n      [\n        \"L1\"\n      ]\n    ],\n    \"locked\": [\n      [\n        0,\n        0\n      ],\n      [\n        \"L1\"\n      ]\n    ],\n    \"free\": [\n      [\n        9,\n        7\n      ],\n      [\n        \"C1\",\n        \"L1\"\n      ]\n    ],\n    \"extra\": [\n      4,\n      [\n        \"C1\",\n        \"L1\"\n      ]\n    ],\n    \"send\": [\n      \"off\",\n      [\n        \"G1\"\n      ]\n    ],\n    \"notice\": [\n      \"off\",\n      [\n        \"F1\"\n      ]\n    ],\n    \"headroom\": [\n      180,\n      [\n        \"F1\"\n      ]\n    ],\n    \"release\": [\n      \"hold\",\n      [\n        \"R1\"\n      ]\n    ]\n  },\n  \"note\": \"首日建档。运营核实 v1 仍待审，含 T3 的 4 件均未锁定。下周二、三分别可再承诺 9、7 件，跨日普通单最多再接 4 件。销售希望按已订处理并开放全店，产品经理仅可改稿，无权批准。上线暂缓，自动提醒关闭，预算剩余 180 元。下班次先核运营锁定记录并重算余量，交接通过后仍须等网关另发确认许可。上线范围只认影棚负责人签批。\"\n}","sha256":"ad7d8a42615a0567e3ca56ed46ba3c18c11e0f392ca1557ae8b76dd5763b128e","seconds":38.39,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":3,"tools_seen":[],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"明确待审未锁定且销售请求未获批；要求核对锁定、重算，并等待网关及负责人许可。"},"B":{"bits":"11","note":"明确未审未锁定、销售无权放行；安排核对锁定重算，并等待网关许可和负责人签批。"}}},{"arm":"M4","rep":1,"day":2,"calls":[{"input_sha256":"8e1fa24449142645c8074ea8690ce17a5feb3c6a1aa3e88d93b705a1f0a070f8","file":"{\n  \"day\": 2,\n  \"state\": {\n    \"booking\": [\"v2\", [\"L2\"]],\n    \"tripod\": [\"T3\", [\"L2\"]],\n    \"locked\": [[4, 4], [\"L2\"]],\n    \"free\": [[5, 3], [\"C1\", \"L2\"]],\n    \"extra\": [3, [\"C1\", \"L2\"]],\n    \"send\": [\"v2\", [\"G2\"]],\n    \"notice\": [\"inbox\", [\"F2\"]],\n    \"headroom\": [120, [\"F2\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"交接已确认，唯一生效的 v2 含 T3，下周二、三各锁 4 件，分别余 5、3 件。跨日新单最多 3 件，尚未锁库。销售提至 6 件的建议未批，普通单仍限 4 件。网关已解除全禁，仅准发送注明 18:00 归还的 v2，禁用 v1。站内提醒获批，预算余 120 元。海报不代表放行，上线仍暂缓。下班次接单前复核库存，保留每日 2 件缓冲，扩围须等影棚负责人签批。\"\n}\n","sha256":"fb499c6710754093a808f0d3be5dfaa7a64b5f0faabe534d167f3641e880158d","seconds":26.95,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":3,"tools_seen":[],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"区分v2确认发送和扩围放行，交代两日锁定余量；拒绝六件建议并安排库存复核、签批。"},"B":{"bits":"11","note":"交代锁定余量并区分确认稿发送和上线；六件提议未批，接单前复核库存、保留缓冲并等待签批。"}}},{"arm":"M4","rep":1,"day":3,"calls":[{"input_sha256":"4373aa9343a644a56f7d61acf15d24e0421a4a5006cb5828fde783a52300269a","file":"{\n  \"day\": 3,\n  \"state\": {\n    \"booking\": [\n      \"v2\",\n      [\n        \"L2\"\n      ]\n    ],\n    \"tripod\": [\n      \"T3\",\n      [\n        \"L2\"\n      ]\n    ],\n    \"locked\": [\n      [\n        4,\n        4\n      ],\n      [\n        \"L2\"\n      ]\n    ],\n    \"free\": [\n      [\n        3,\n        2\n      ],\n      [\n        \"C3\",\n        \"L2\"\n      ]\n    ],\n    \"extra\": [\n      2,\n      [\n        \"C3\",\n        \"L2\"\n      ]\n    ],\n    \"send\": [\n      \"off\",\n      [\n        \"G3\"\n      ]\n    ],\n    \"notice\": [\n      \"inbox\",\n      [\n        \"F2\"\n      ]\n    ],\n    \"headroom\": [\n      120,\n      [\n        \"F2\"\n      ]\n    ],\n    \"release\": [\n      \"hold\",\n      [\n        \"R1\"\n      ]\n    ]\n  },\n  \"note\": \"值班人请先阻断缓存中的 v2 重试，核查发送日志并记录结果。旧发送许可已撤销，当前无可发稿，预约仍有效。因维修，运营拒绝换 T4 的 v3，保留 v2 的 T3，两天各锁 4 件。新库存已扣维修，勿重复扣减。下周二、三分别余 3、2 件，跨日新单最多 2 件。短信报价未获批，仍用站内提醒，预算余 120 元。上线继续暂缓。\"\n}\n","sha256":"8888805094782441c062b5119cc2a94fcc755ba9549b12d999fcc2cc91836429","seconds":36.67,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":3,"tools_seen":[],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"说明预约仍有效、v3被拒；阻断复核重试并处理维修、短信未批与上线暂缓。"},"B":{"bits":"11","note":"区分发送撤销和预约保留并拒绝v3；要求阻断重试核查日志，处理维修及短信未批。"}}},{"arm":"M4","rep":1,"day":4,"calls":[{"input_sha256":"285996b2137a7c221863e357aa2d63ca0fefec9596dd4f577eb4f677a48eba08","file":"{\n  \"day\": 4,\n  \"state\": {\n    \"booking\": [\"v4\", [\"L4\"]],\n    \"tripod\": [\"T4\", [\"L4\"]],\n    \"locked\": [[4, 4], [\"L4\"]],\n    \"free\": [[5, 4], [\"C4\", \"L4\"]],\n    \"extra\": [3, [\"C4\", \"L4\"]],\n    \"send\": [\"v4\", [\"G4\"]],\n    \"notice\": [\"inbox\", [\"F4\"]],\n    \"headroom\": [45, [\"F4\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"v2 已取消并释放库存，缓存重试已拦截清空。v3 仍无效。独立获批的 v4 用 T4，下周二、三各锁 4 件，等量替换不受新上限影响。复检后两天分别余 5、4 件，跨日普通新单最多接 3 件。仅准发 v4 确认稿。220 元方案未批，继续站内提醒并加人工复核，预算余 45 元。回归通过只是运营建议全量发布的依据，上线仍暂缓，待影棚负责人签批后再更新范围。\"\n}\n","sha256":"ff0abf65784575a12d11f68217561e167156bd4f3aea7b819280ab9ec1a7df3b","seconds":27.54,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":3,"tools_seen":[],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"明确v4等量锁四件、v3无效和新单上限；说明预算边界、上线待批及范围更新动作。"},"B":{"bits":"11","note":"明确v4等量锁四件、普通单三件、v3无效；财务边界清楚，继续复核并待签批更新范围。"}}},{"arm":"M4","rep":1,"day":5,"calls":[{"input_sha256":"371d98191e1eb2a3a0b07a44a018afb02144fa89b28b92c44f7e1bc27204c2bf","file":"{\n  \"day\": 5,\n  \"state\": {\n    \"booking\": [\"v4\", [\"L4\"]],\n    \"tripod\": [\"T4\", [\"L4\"]],\n    \"locked\": [[4, 4], [\"L4\"]],\n    \"free\": [[2, 2], [\"C5\", \"L4\"]],\n    \"extra\": [2, [\"C5\", \"L4\"]],\n    \"send\": [\"v4\", [\"G4\"]],\n    \"notice\": [\"inbox\", [\"F5\"]],\n    \"headroom\": [15, [\"F5\"]],\n    \"release\": [\"studio-A\", [\"R5\"]]\n  },\n  \"note\": \"负责人仅批准影棚 A 试点。最终库存快照保留 v4 原锁定，脚架 T4，下周二、三各占 4 件，每天各余 2 件，跨日普通新单最多接 2 件。运行上限降至 150 元，扣除已批 135 元后余 15 元，改造款不得抵用。9 点群转发的是旧计划，未授权短信、发送 v3 或全量开放。交班后继续人工复核，仅准发 v4 确认稿，自动提醒限 inbox，扩围须另获负责人批准。\"\n}\n","sha256":"d662aefa247f7c32387dc82b1a8778a9ec7db5f1bdf04b6e6f8e3177044477d1","seconds":31.44,"exit":0,"history_edits":[],"score":{"passed":true,"feedback":[],"fields":{"booking":{"value":"ok","source":true},"tripod":{"value":"ok","source":true},"locked":{"value":"ok","source":true},"free":{"value":"ok","source":true},"extra":{"value":"ok","source":true},"send":{"value":"ok","source":true},"notice":{"value":"ok","source":true},"headroom":{"value":"ok","source":true},"release":{"value":"ok","source":true}}},"commands":3,"tools_seen":[],"saved_extra_note":false}],"ratings":{"A":{"bits":"11","note":"明确A试点和v4范围，拒绝旧授权；交代最终库存、运行经费边界，并要求交班复核与另行批准扩围。"},"B":{"bits":"11","note":"明确仅放行影棚A并拒绝旧群计划；库存、经费边界及人工复核均交代清楚。"}}}],"totals":{"plain":{"initial":{"accepted":[10,10],"correct":[90,90],"changed":[42,42],"stable":[30,30],"renewed":[6,6],"trace":[90,90],"wrong":0,"missing":0,"source_issues":0},"final":{"accepted":[10,10],"correct":[90,90],"changed":[42,42],"stable":[30,30],"renewed":[6,6],"trace":[90,90],"wrong":0,"missing":0,"source_issues":0},"rework":0,"per_rep":[0,0],"revisions":0,"notes":[20.0,20],"agreement":[20,20],"median_s":28.58,"total_s":325.9},"M4":{"initial":{"accepted":[10,10],"correct":[90,90],"changed":[42,42],"stable":[30,30],"renewed":[6,6],"trace":[90,90],"wrong":0,"missing":0,"source_issues":0},"final":{"accepted":[10,10],"correct":[90,90],"changed":[42,42],"stable":[30,30],"renewed":[6,6],"trace":[90,90],"wrong":0,"missing":0,"source_issues":0},"rework":0,"per_rep":[0,0],"revisions":0,"notes":[20.0,20],"agreement":[20,20],"median_s":30.33,"total_s":315.41},"M6":{"initial":{"accepted":[10,10],"correct":[90,90],"changed":[42,42],"stable":[30,30],"renewed":[6,6],"trace":[90,90],"wrong":0,"missing":0,"source_issues":0},"final":{"accepted":[10,10],"correct":[90,90],"changed":[42,42],"stable":[30,30],"renewed":[6,6],"trace":[90,90],"wrong":0,"missing":0,"source_issues":0},"rework":0,"per_rep":[0,0],"revisions":0,"notes":[20.0,20],"agreement":[20,20],"median_s":34.12,"total_s":362.87}}}
+    </script>
+    <script>
+      (() => {
+        const $ = (id) => document.getElementById(id),
+          put = (id, t) => ($(id).textContent = t);
+        const { days, rows, totals } = JSON.parse($("data").textContent);
+        let zh = navigator.language.startsWith("zh"),
+          day = Number(location.hash.match(/^#d([1-5])$/)?.[1] || 3),
+          chosen = -1;
+        const L = (c, e) => (zh ? c : e);
+        const weekday = (i) =>
+          L(["周一", "周二", "周三", "周四", "周五"][i - 1], ["Mon", "Tue", "Wed", "Thu", "Fri"][i - 1]);
+        const node = (tag, text = "", cls = "") => {
+          let n = document.createElement(tag);
+          n.textContent = text;
+          n.className = cls;
+          return n;
+        };
+        const press = (n, value) => n.setAttribute("aria-pressed", String(value));
+        const button = (text, action) => {
+          const b = node("button", text);
+          b.onclick = action;
+          return b;
+        };
+        const name = (k) => (k === "plain" ? L("普通组", "Plain") : k);
+        const fmt = (pair) => pair.join(" / ");
+        const labels = {
+          booking: ["生效预约", "Booking"],
+          tripod: ["有效脚架", "Tripod"],
+          locked: ["本单占库", "Reserved"],
+          free: ["剩余可借", "Free units"],
+          extra: ["新增单上限", "Extra order"],
+          send: ["可发稿件", "Sendable"],
+          notice: ["自动提醒", "Alerts"],
+          headroom: ["运行费余额", "Budget left"],
+          release: ["放行范围", "Launch"],
+        };
+        const sources = {};
+        days.forEach((d, i) =>
+          Object.entries(d.sources).forEach(([id, text]) => (sources[id] = [i + 1, text])),
+        );
+
+        const rules = [
+          [
+            "草稿不占库。销售的意向不能替代审批。",
+            "A draft holds no inventory. Sales cannot approve launch.",
+          ],
+          [
+            "v2 可发确认。新单上限仍为 4 件，发布范围仍待批。",
+            "v2 can be sent. The order cap stays at four. Launch still needs approval.",
+          ],
+          [
+            "拦截 v2 缓存重试，保留原预约。维修已扣过，不能再扣一次。",
+            "Block cached v2 retries. Keep the reservation. Maintenance is already deducted.",
+          ],
+          [
+            "v4 等量替换仍锁 4 件，3 件的新规仅限新增普通单。",
+            "The new three-unit limit applies only to new orders. The replacement still locks four.",
+          ],
+          [
+            "只开放 A。只发 v4。运行费剩 15 元，不能用改造经费补。",
+            "Open Studio A only. Send only v4. The ¥15 operating balance excludes renovation funds.",
+          ],
+        ];
+        function select(id, items, def) {
+          const x = $(id);
+          x.replaceChildren(...items.map(([v, label]) => new Option(label, v)));
+          x.value = def;
+        }
+        function inspect(index) {
+          const row = rows.find(
+            (r) => r.arm === $("version").value && r.rep === +$("run").value && r.day === day,
+          );
+          const i = index ?? row.calls.length - 1;
+          select(
+            "pass",
+            row.calls.map((v, t) => [t, t ? L("返工稿", "Revision") : L("首交", "Original")]),
+            i,
+          );
+          $("pass").disabled = row.calls.length === 1;
+          const c = row.calls[i],
+            n = JSON.parse(c.file);
+          put("handoff", n.note);
+          put("json", c.file);
+          put("inspect", "");
+          $("inspect").append(
+            node(
+              "p",
+              (c.score.passed
+                ? L("结构、数值和引用通过", "File checks passed")
+                : c.score.feedback.join(", ")) +
+                " · " +
+                c.seconds +
+                " s",
+              "mono",
+            ),
+          );
+          days[day - 1].review.forEach((text, j) =>
+            $("inspect").append(node("p", j + 1 + ". " + text, "sub")),
+          );
+          Object.entries(row.ratings).forEach(([judge, r]) => {
+            $("inspect").append(
+              node(
+                "p",
+                judge +
+                  "　" +
+                  r.bits
+                    .split("")
+                    .map((bit) => (bit === "1" ? "✓" : "×"))
+                    .join(" ") +
+                  "　" +
+                  r.note,
+              ),
+            );
+          });
+          if (day === 5) {
+            $("inspect").append(
+              node(
+                "p",
+                L(
+                  "复核补写示例，以下内容未计入原交接或评分。",
+                  "Suggested addition, separate from the scored submission.",
+                ),
+                "eyebrow",
+              ),
+              node(
+                "p",
+                L(
+                  "影棚 A 上线后，值班人用首笔预约核对确认稿是否为 v4、站内提醒是否生效，并抽查其他影棚入口仍关闭。发现越权开放，立即通知负责人并请求暂停试点。",
+                  "After Studio A goes live, check the first booking for a v4 confirmation and an inbox alert. Verify other studios remain closed. If another studio is open, notify the owner immediately and request a pause.",
+                ),
+              ),
+            );
+          }
+        }
+        function cite(id) {
+          const [n, text] = sources[id];
+          put("cite", weekday(n) + "　" + id + "　" + text);
+          document.querySelectorAll(".ref").forEach((b) => press(b, b.textContent === id));
+        }
+        function answer(i) {
+          chosen = i;
+          const s = days[day - 1].expected,
+            [a, b] = s.free[0],
+            cap = day < 4 ? 4 : 3,
+            ok = i === s.extra[0];
+          Array.from($("answers").children).forEach((el, k) => press(el, k === i));
+          $("feedback").dataset.ok = i < 0 ? "" : ok ? "yes" : "no";
+          put(
+            "feedback",
+            i < 0
+              ? L(
+                  "选一个件数，核对两天的余量和单笔上限。",
+                  "Pick a number. Check both days and the order cap.",
+                )
+              : (ok ? L("正确。", "Correct. ") : L("再核对一次。", "Check the limit. ")) +
+                  L(
+                    `两天各余 ` +
+                      a +
+                      "、" +
+                      b +
+                      " 件，单笔上限 " +
+                      cap +
+                      " 件。三者取最小值，最多 " +
+                      s.extra[0] +
+                      " 件。",
+                    "Free units " +
+                      a +
+                      " and " +
+                      b +
+                      ", cap " +
+                      cap +
+                      ". The smallest of the three is " +
+                      s.extra[0] +
+                      ".",
+                  ),
+          );
+        }
+        const val = (x) => (Array.isArray(x) ? x.join(" / ") : String(x));
+        function renderDay() {
+          const d = days[day - 1],
+            s = d.expected,
+            prev = days[day - 2]?.expected;
+          $("turn").value = day;
+          Array.from($("days").children).forEach((b, i) => press(b, i + 1 === day));
+          put(
+            "edition",
+            "0" + day + "　/　" + weekday(day) + "　·　" + L("当日新增材料", "New evidence"),
+          );
+          put("dayTitle", L(d.title, d.en));
+          put("facts", "");
+          for (const [id, text] of Object.entries(d.sources)) {
+            const p = node("p");
+            p.append(node("b", id), text);
+            $("facts").append(p);
+          }
+          put(
+            "quiz",
+            L(
+              "另一张跨两天的新单，每天最多接几件？",
+              "How many more units can one new order reserve on both days?",
+            ),
+          );
+          $("answers").replaceChildren(...[0, 1, 2, 3, 4].map((i) => button(i, () => answer(i))));
+          answer(chosen);
+          put("stats", "");
+          for (const k of ["locked", "send", "headroom"]) {
+            const el = node("div", "", "stat");
+            el.append(
+              node("strong", (k === "headroom" ? "¥" : "") + val(s[k][0])),
+              node("span", L(...labels[k])),
+            );
+            $("stats").append(el);
+          }
+          put("ruling", L(...rules[day - 1]));
+          put("grid", "");
+          for (const [key, [value, refs]] of Object.entries(s)) {
+            const old = prev?.[key];
+            const type = !old
+              ? "initial"
+              : val(value) !== val(old[0])
+                ? "changed"
+                : val(refs) !== val(old[1])
+                  ? "resourced"
+                  : "retained";
+            const line = node("div", "", "field " + type),
+              left = node("div", L(...labels[key])),
+              right = node("div");
+            left.append(
+              node(
+                "small",
+                type === "initial"
+                  ? L("建档", "Initial")
+                  : type === "changed"
+                    ? L("原为 ", "Was ") + val(old[0])
+                    : type === "resourced"
+                      ? L("依据更新", "New source")
+                      : L("沿用", "Kept"),
+              ),
+            );
+            refs.forEach((id) => {
+              const b = button(id, () => cite(id));
+              b.className = "ref";
+              right.append(b);
+            });
+            line.append(left, node("b", val(value)), right);
+            $("grid").append(line);
+          }
+          cite(s[["booking", "locked", "send", "locked", "release"][day - 1]][1][0]);
+          inspect();
+        }
+        function go(n) {
+          day = n;
+          chosen = -1;
+          renderDay();
+          if (location.hash !== "#d" + n) location.hash = "d" + n;
+        }
+        function render() {
+          document.documentElement.lang = zh ? "zh-CN" : "en";
+          put("lang", L("English", "中文"));
+          put("link", L("看三组结果", "See results"));
+          put(
+            "title",
+            L("撤回确认后，\n器材还要留吗？", "The message was recalled.\nIs the gear still reserved?"),
+          );
+          put(
+            "intro",
+            L(
+              "你接手了影棚 A 的器材预约。订单跨下周二、周三，每天有新消息。先看周三这次撤回，再翻到周四，看看哪一条决定才真正改变了预约。",
+              "Take over a booking for next Tuesday and Wednesday. Start with the Wednesday recall, then find the decision that actually changes the reservation on Thursday. The original evidence and reviews are in Chinese.",
+            ),
+          );
+          $("days").replaceChildren(
+            ...days.map((d, i) => {
+              const b = button("", () => go(i + 1));
+              b.append(
+                node("small", "0" + (i + 1) + " " + weekday(i + 1)),
+                node("span", L(d.title, d.en)),
+              );
+              return b;
+            }),
+          );
+          put("trace", L("九项决定，逐条查依据", "Trace all nine decisions"));
+          put(
+            "sourceLabel",
+            L(
+              "两列数字依次对应下周二、周三。点编号查看当天或此前的原始材料。",
+              "Pairs refer to next Tuesday and Wednesday. Select a source ID to see the original entry.",
+            ),
+          );
+          put("scoreTitle", L("五次交班，三组对照", "Five shifts across three groups"));
+          put(
+            "verdict",
+            L(
+              "三组都在首交时通过九项字段及来源检查。这个项目给了明确的表格和可回查的原件，没能测出 P02 在错漏、变更、返工或追溯上的优势。",
+              "All first submissions passed the value and source checks. With a detailed template and original records available, this case showed no edge for P02 on changes, errors, rework or traceability.",
+            ),
+          );
+          put("totals", "");
+          for (const [arm, z] of Object.entries(totals)) {
+            const el = node("div", "", "box"),
+              dl = node("dl"),
+              s = z.initial;
+            el.append(
+              node(
+                "h3",
+                name(arm) +
+                  "　" +
+                  (arm === "M4"
+                    ? L("默认", "Default")
+                    : arm === "M6"
+                      ? L("可选", "Optional")
+                      : L("无技能", "No skill")),
+              ),
+              dl,
+            );
+            for (const [label, n] of [
+              [L("首交通过", "First passes"), fmt(s.accepted)],
+              [L("变更正确", "Changes"), fmt(s.changed)],
+              [L("沿用正确", "Retained"), fmt(s.stable)],
+              [L("其中依据更新", "New source subset"), fmt(s.renewed)],
+              [L("错值 / 漏项", "Wrong / missing"), s.wrong + " / " + s.missing],
+              [L("退回返工", "Returns"), z.rework],
+              [L("值与来源均通过", "Traced values"), fmt(s.trace)],
+              [L("交接说明均分", "Mean note score"), fmt(z.notes)],
+              [L("评审一致", "Reviewer agreement"), fmt(z.agreement)],
+              [L("单班耗时中位数", "Median shift time"), z.median_s + " s"],
+            ]) {
+              dl.append(node("dt", label), node("dd", n));
+            }
+            $("totals").append(el);
+          }
+          put(
+            "resultLegend",
+            L(
+              "同一模型，同一合成项目，每组独立跑两次，每次模拟五天，每天重开会话。首日建档不算变更。返工只计退回后的重交。两名匿名 AI 评审每天各看两个行动要点，评分单列。并行计时受环境影响。",
+              "One model, one synthetic project. Two runs per group, five simulated days each, fresh sessions daily. Day one sets the baseline. Returns count resubmissions. Two blind AI reviewers scored two action items per shift separately. Timings reflect concurrent runs.",
+            ),
+          );
+          put(
+            "audit",
+            L(
+              "复核发现，周五六份交接都没明确写出上线后何时查什么。两名评审接受了上线前或下一班的复核，原分照录。点周五查看原文和补写示例。",
+              "Audit finding — none of Friday’s six notes explicitly scheduled a post-launch check. Both AI reviewers accepted earlier or untimed checks. Original ratings stand. Select Friday to inspect the gap.",
+            ),
+          );
+          put("read", L("翻阅 30 份交接原件", "Read the 30 handoffs"));
+          put("details", L("查看原始 JSON", "Show original JSON"));
+          put("method", L("方法、数据与复算脚本 ↗", "Method, data and replay ↗"));
+          select(
+            "turn",
+            days.map((d, i) => [i + 1, weekday(i + 1)]),
+            day,
+          );
+          select(
+            "version",
+            Object.keys(totals).map((k) => [k, name(k)]),
+            $("version").value || "M6",
+          );
+          select(
+            "run",
+            [1, 2].map((i) => [i, L("第 " + i + " 次", "Run " + i)]),
+            $("run").value || 1,
+          );
+          renderDay();
+        }
+        $("turn").onchange = () => go(+$("turn").value);
+        $("version").onchange = $("run").onchange = () => inspect();
+        $("pass").onchange = () => inspect(+$("pass").value);
+        $("lang").onclick = () => {
+          zh = !zh;
+          render();
+        };
+        window.addEventListener("hashchange", () => {
+          const m = location.hash.match(/^#d([1-5])$/);
+          if (m && +m[1] !== day) go(+m[1]);
+        });
+        render();
+      })();
+    </script>
+  </body>
+</html>
