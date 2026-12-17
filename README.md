@@ -1,10 +1,18 @@
-# 我做的五个产品实验
+# 我做的六个产品实验
 
-[**English · Explore the five projects →**](https://shizhen-yi.github.io/shizhen-yi/en/)
+[**English · Explore the six projects →**](https://shizhen-yi.github.io/shizhen-yi/en/)
 
 我关心 AI 参与工作后，人怎么发现错误，又怎么把决定改回来。
 
 [**在浏览器里试用全部作品 →**](https://shizhen-yi.github.io/shizhen-yi/)　无需注册。所有例子都用虚构或合成数据。
+
+### [Manual Studio](https://github.com/shizhen-yi/manual-studio) · Would you print “adapter included”?
+
+草稿与配置表逐字一致。翻到第 2 页，你还愿意签字吗？
+
+[English case study](https://shizhen-yi.github.io/shizhen-yi/manual-studio/) · [中文体验](https://shizhen-yi.github.io/shizhen-yi/manual-studio/zh.html) · [Replay an AI draft](https://shizhen-yi.github.io/shizhen-yi/manual-studio/studio.html#en-trial) · [双语离线版](https://github.com/shizhen-yi/manual-studio/releases/latest)
+
+[![A reviewer checks the speaker packing list](docs/manual-studio/cover.png)](https://shizhen-yi.github.io/shizhen-yi/manual-studio/)
 
 ### 改完稿，还能找到原来的那句话吗？
 
@@ -26,5 +34,7 @@
 欢迎在对应仓库的 Issues 留下你卡住的那一步。请使用虚构例子，避免贴出个人信息或工作材料。
 
 ### 实验笔记 · Field notes
+
+[我把标准表也改错了，手册的最后一条告警消失了](https://shizhen-yi.github.io/shizhen-yi/manual-studio/retro.html) · [I cleared the last warning by copying the mistake](https://shizhen-yi.github.io/shizhen-yi/manual-studio/retro-en.html)
 
 [回执重试了，纸会再打一张吗？](https://shizhen-yi.github.io/shizhen-yi/receipts/retry/) · [If a receipt times out, should you print again?](https://shizhen-yi.github.io/shizhen-yi/receipts/retry/en.html)

@@ -12,3 +12,5 @@
 
 
 [FrameLog S02](docs/framelog/watch.html) uses synthetic scenes, fictional credits, an original soundtrack and bilingual captions. The handoff example contains no private footage.
+
+- [Manual Studio · eea63a9c](https://github.com/shizhen-yi/manual-studio/tree/eea63a9c7ed60a600f7719598b612dcf702575e5) 公开演示仅用虚构音箱资料。用仓库里的 `python3 tools/site.py ../public` 生成静态页面。英文和中文回放各使用一次保存的起草结果，网页不调用模型。
