@@ -2,11 +2,11 @@
 
 I build tools to check AI work before it reaches a customer or changes someone’s task list.
 
-**[Write a decision memo](https://shizhen-yi.github.io/shizhen-yi/ai-pm/en.html#own-title)** · [Eight projects in English](https://shizhen-yi.github.io/shizhen-yi/en/) · [中文作品集](https://shizhen-yi.github.io/shizhen-yi/)
+**[Would you fund AI search? Compare eight decisions](https://shizhen-yi.github.io/shizhen-yi/ai-pm/field-test.html#03)** · [Eight projects in English](https://shizhen-yi.github.io/shizhen-yi/en/) · [中文作品集](https://shizhen-yi.github.io/shizhen-yi/)
 
 ## Before the team signs off
 
-**Who agreed to take the ticket?** A meeting assistant picks the only person mentioned. [AI PM Skill](https://github.com/shizhen-yi/ai-pm-skill/blob/main/README.en.md) lets you see what changes when the owner goes from “TBD” to a confirmed role. [Try the Jira case](https://shizhen-yi.github.io/shizhen-yi/ai-pm/en.html) · [中文案例](https://shizhen-yi.github.io/shizhen-yi/ai-pm/)
+**Who agreed to take the ticket?** A meeting assistant picks the only person mentioned. [AI PM Skill](https://github.com/shizhen-yi/ai-pm-skill/blob/main/README.en.md) lets you see what changes when the owner goes from “TBD” to a confirmed role. [Write a decision memo](https://shizhen-yi.github.io/shizhen-yi/ai-pm/en.html#own-title) · [中文案例](https://shizhen-yi.github.io/shizhen-yi/ai-pm/)
 
 **Would you print “adapter included”?** The draft and spec agree. The packing list says the adapter costs extra. In [Manual Studio](https://github.com/shizhen-yi/manual-studio), trace the claim to page 2 and decide whether to stop the print run. [Review the claim](https://shizhen-yi.github.io/shizhen-yi/manual-studio/) · [中文审校](https://shizhen-yi.github.io/shizhen-yi/manual-studio/zh.html)
 
