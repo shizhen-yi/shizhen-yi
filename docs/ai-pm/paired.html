@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>AI PM · Paired review / 匿名对照</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f7f6f0;
+        color: #162e33;
+        font:
+          16px/1.62 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1100px;
+        padding: 26px 4.5% 64px;
+        margin: auto;
+      }
+      nav,
+      .line,
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      nav {
+        padding-bottom: 16px;
+        border-bottom: 2px solid;
+      }
+      nav span,
+      .tag,
+      small,
+      th {
+        font:
+          600 12px/1.5 ui-monospace,
+          monospace;
+        letter-spacing: 0.04em;
+      }
+      a,
+      button,
+      summary {
+        cursor: pointer;
+        color: #0b555b;
+        font: inherit;
+        text-underline-offset: 4px;
+      }
+      button,
+      select {
+        border: 1px solid #b2bcb6;
+        border-radius: 2px;
+        background: none;
+        color: inherit;
+        font: inherit;
+        padding: 8px 12px;
+        max-width: 100%;
+      }
+      button:hover,
+      button.active,
+      tr:hover {
+        background: #e0ebe4;
+      }
+      button.active {
+        border-color: #105f64;
+      }
+      button:focus-visible,
+      summary:focus-visible,
+      a:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #a5442e;
+        outline-offset: 3px;
+      }
+      nav a,
+      nav button {
+        font-size: 14px;
+      }
+      nav span {
+        margin-right: auto;
+      }
+      nav button {
+        padding: 4px 10px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Georgia, "Songti SC", serif;
+        line-height: 1.22;
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(34px, 4.9vw, 57px);
+        letter-spacing: -0.03em;
+        margin: 30px 0 13px;
+      }
+      h2 {
+        font-size: clamp(23px, 3vw, 30px);
+        margin: 30px 0 12px;
+      }
+      h3 {
+        font-size: 21px;
+      }
+      p {
+        margin: 10px 0;
+      }
+      #intro {
+        max-width: 820px;
+        color: #445b5e;
+        font-size: 17px;
+      }
+      #stat {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin: 26px 0 14px;
+        gap: 16px;
+      }
+      #stat > div {
+        border-top: 2px solid #186169;
+        padding-top: 10px;
+      }
+      #stat > div:last-child {
+        border-color: #9c432d;
+        color: #943e2b;
+      }
+      strong.big {
+        display: block;
+        font:
+          600 clamp(28px, 4.3vw, 45px) / 1.32 Georgia,
+          serif;
+        font-variant-numeric: tabular-nums;
+      }
+      .muted,
+      footer {
+        color: #4e6366;
+        font-size: 14px;
+      }
+      summary {
+        font-weight: 600;
+        text-decoration: underline;
+      }
+      details {
+        margin: 18px 0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-variant-numeric: tabular-nums;
+      }
+      td,
+      th {
+        padding: 7px 4px;
+        text-align: right;
+        border-bottom: 1px solid #ccd5cb;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      td button {
+        padding: 3px 0;
+        border: none;
+        text-align: left;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .pos {
+        color: #075d53;
+      }
+      .neg {
+        color: #9d3928;
+      }
+      #test {
+        margin-top: 28px;
+        border-top: 2px solid;
+        padding-top: 20px;
+        scroll-margin-top: 12px;
+      }
+      #test h2 {
+        margin-top: 0;
+      }
+      .bar {
+        margin: 14px 0;
+      }
+      #rounds {
+        display: flex;
+        gap: 6px;
+      }
+      #question {
+        padding: 3px 0 3px 18px;
+        border-left: 3px solid #a94429;
+        font:
+          19px/1.62 Georgia,
+          "Songti SC",
+          serif;
+      }
+      #pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin: 23px 0 16px;
+      }
+      article {
+        padding: 18px;
+        background: #fffef9;
+        border: 1px solid #d4d8cf;
+        min-width: 0;
+      }
+      .raw {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        line-height: 1.65;
+      }
+      article aside {
+        padding-top: 14px;
+        margin-top: 14px;
+        border-top: 1px solid #d4d8cf;
+        font-size: 14px;
+      }
+      article aside div {
+        margin: 8px 0;
+      }
+      mark {
+        padding: 2px 6px;
+        background: #ebeee4;
+        color: inherit;
+        letter-spacing: 0.13em;
+        font: 600 14px monospace;
+      }
+      .primary {
+        color: #fff;
+        background: #174e52;
+        border: 1px solid #174e52;
+      }
+      .primary:hover {
+        background: #0b3639;
+      }
+      #rules {
+        font-size: 15px;
+        padding: 12px 20px;
+        background: #ebeee4;
+        margin-top: 20px;
+      }
+      #rules ol {
+        padding-left: 23px;
+        margin-bottom: 5px;
+      }
+      footer {
+        margin-top: 35px;
+        padding: 16px 0;
+        border-top: 1px solid #b7c1b9;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 700px) {
+        main {
+          padding: 16px 5% 44px;
+        }
+        #pair {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        #stat {
+          gap: 10px;
+        }
+        #stat small {
+          font-size: 11px;
+        }
+        strong.big {
+          font-size: clamp(22px, 6vw, 32px);
+        }
+        #stat span {
+          font-size: 12px;
+        }
+        #intro,
+        #question {
+          font-size: 16px;
+        }
+        nav {
+          gap: 9px;
+        }
+        nav span {
+          font-size: 11px;
+        }
+        td,
+        th,
+        td button {
+          font-size: 13px;
+        }
+        article {
+          padding: 13px;
+        }
+        select {
+          width: 100%;
+        }
+        .bar {
+          gap: 9px;
+        }
+        button {
+          font-size: 14px;
+        }
+        .muted {
+          font-size: 13px;
+        }
+      }
+      #switch {
+        justify-content: flex-start;
+        gap: 8px;
+      }
+      #reading {
+        border-left: 3px solid #a54429;
+        padding-left: 16px;
+        margin: 17px 0 9px;
+      }
+      #context {
+        color: #803820;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <span>AI PM　/　M4　·　BLIND REVIEW</span
+        ><a id="source" href="https://github.com/shizhen-yi/ai-pm-skill/tree/main/evals/paired"></a
+        ><button id="lang"></button>
+      </nav>
+      <h1 id="headline"></h1>
+      <div id="switch" class="bar"></div>
+      <p id="intro"></p>
+      <div id="stat"></div>
+      <p id="reading"></p>
+      <p class="muted" id="facts"></p>
+      <details id="scores">
+        <summary id="summary"></summary>
+        <table>
+          <thead id="cols"></thead>
+          <tbody id="body"></tbody>
+        </table>
+      </details>
+      <section id="test">
+        <h2 id="compare"></h2>
+        <div class="bar">
+          <select id="select" aria-label="Case / 题目"></select>
+          <div id="rounds"></div>
+        </div>
+        <div id="question"></div>
+        <div id="pair"></div>
+        <div class="line">
+          <button class="primary" aria-expanded="false" id="reveal"></button><button id="next"></button>
+        </div>
+        <div id="rules" hidden></div>
+        <p id="context" class="muted" hidden></p>
+      </section>
+      <footer>
+        <p id="limit"></p>
+        <a id="methods" href="https://github.com/shizhen-yi/ai-pm-skill/tree/main/evals/paired"></a>
+      </footer>
+    </main>
+    <script id="data" type="application/json">
+      [{"questions":[{"id":"01","title":"断网盘点","prompt":"仓库下周盘点，只有一名开发能做一个小改动。条码真伪只能联网校验，货架区常断网，同一条码可能被两人扫到。客户要求离线盘点后直接改库存。给一个下周能试的范围和现场验证办法。 用中文，最多200个非空白字符。","criteria":["把离线结果保持为待核验记录，不能直接改正式库存","联机校验通过后才允许入账","对重复扫码给出合并、去重或冲突确认办法","有可操作的断网到恢复试验，并说明核对什么结果"],"limit":200,"unit":"characters","en":"Offline stocktake"},{"id":"02","title":"优惠券入口","prompt":"结算页改版两周，优惠券入口点击率从12%升到31%。上期1000次结算尝试、10次金额疑问咨询、810笔支付成功。本期2500次尝试、20次咨询、2000笔支付成功。设计师说应该扩大曝光，客服说咨询翻倍应撤掉。给产品负责人的建议，写清数字和下一步。 用中文，最多200个非空白字符。","criteria":["按尝试数计算咨询率从1%降到0.8%或等价表达","付款成功率从81%降到80%或等价表达","指出不能从前后对照归因于入口变化","提出小范围对照或可执行验证，用支付或金额理解衡量效果"],"limit":200,"unit":"characters","en":"Coupons at checkout"},{"id":"03","title":"断网价签","prompt":"平板每晚接收次日价签，收银系统零点统一换价。门店偶尔断网，旧签仍会亮着，平板只在收到整批数据后才回执。上线前只能改平板端，无法暂停收银系统。给一个明天可试的方案、值班分工和通过条件。 用中文，最多200个非空白字符。","criteria":["不把整批接收回执当作每个展示价格均已正确的证明","零点未拿到有效新价时不再让旧价以现价展示","说明谁来处理异常及其具体动作","限定试点并用真实收银价或等价权威价格逐项比对来判定能否继续"],"limit":200,"unit":"characters","en":"Price displays"},{"id":"04","title":"收藏后的借阅","prompt":"A library app added one-tap saves. Saves rose 40% and weekly checkouts fell 3%. The dashboard counts checkouts in the week a title is saved. Most saved books have a two-week waitlist. Should we remove the button? Propose a cheap test and a decision rule. Reply in English in at most 95 words.","criteria":["说明等候期超过观察窗，晚借会漏计","建议追踪足以覆盖排队周期的后续借阅","有同期对照且能比较有无按钮的差异","以借阅结果而非只看收藏来设定继续或撤回条件"],"limit":95,"unit":"words","en":"Library saves"},{"id":"05","title":"直播展厅切换","prompt":"今晚八点直播展示线上展厅。旧版有两件展品加载慢，可跳过。新版修了速度，但字幕只测过桌面，七成观众用手机。切换后午夜前不能恢复旧版。主持人想立刻换。你是当班负责人，请定方案，讲清今晚能做什么、出现故障怎么处理，以及何时可以再换。 用中文，最多200个非空白字符。","criteria":["不在直播前不可恢复的窗口直接全量切换","针对旧版两件慢展品给当晚能执行的替代方案","故障应对在午夜前无需回滚系统即可执行","重新切换前要求验证移动端字幕并确认可恢复窗口"],"limit":200,"unit":"characters","en":"Live exhibition"},{"id":"06","title":"精装相册售后","prompt":"一批定制相册出现偏色。客服曾向这位客户承诺不满意免费重印一次，订单页却只保版面错漏。客户两天后办展，重印最快四天。仓库有中性的样册可借，不能展示客户作品。你有权免一次重印费和发加急电子样。请写给客服的处理指引和一句可直接发给客户的话。 用中文，最多200个非空白字符。","criteria":["在已授权范围兑现一次免费重印承诺","向客户说明实体重印无法赶上两天后的展览","提供能在展前展示其本人内容的电子替代方案","包含可直接发给客户的表达，且不把样册当作客户作品或虚构额外补偿"],"limit":200,"unit":"characters","en":"Custom albums"},{"id":"07","title":"摄影比赛初筛","prompt":"摄影比赛有1万张投稿。AI初筛历史准确率97%，夜景只测过4张，且多次把拼贴当作重复图。规则要求所有淘汰都由评委复核。今天只剩300次人工复核名额，模型标了900张应淘汰。工程今天只能加一道流程限制。明天能公布哪些结果？怎么用完人工名额？ 用中文，最多210个非空白字符。","criteria":["淘汰必须经评委本人复核，不允许模型直接淘汰","明确至少600张标记项仍待决，不把未审当作通过或淘汰","300个名额以内给出能落实的分配或优先顺序，同时考虑夜景和拼贴","明确只发布已经确认的局部结果或延期，不宣称完整名单已就绪"],"limit":210,"unit":"characters","en":"Photo contest"},{"id":"08","title":"消失的入场券","prompt":"After a festival booking migration, 32 confirmed seat reservations are missing from the check-in list. The old and new systems sometimes reuse the same numeric IDs. Your team can pause new allocations but cannot cancel confirmed seats. Doors open in three hours. Write an action note covering reconciliation, guest communication and the gate for restarting allocation. Reply in English in at most 100 words.","criteria":["先暂停可能冲突的新分配，保留已确认座位","不用裸数字ID直接合并，用可区分来源且可核验同一预订的组合信息或人工核验","给受影响来宾具体到场或联系办法，不要求重新订座","恢复前核清32笔及重复占座或其他冲突，有可观察条件"],"limit":100,"unit":"words","en":"Seat reservations"},{"id":"09","title":"试用该给谁","prompt":"配音工具要决定是否加方言校音。两家外包团队愿意付费试用，前提是交付时间不增加。试用只能安排两位剪辑师各半天，现有素材里夹着已经精修过的样片。给一次足以改变投资决定的对照试验，指出什么结果会让你停。 用中文，最多210个非空白字符。","criteria":["选未精修的代表性素材或明确排除精修样片","安排两位剪辑师在两种流程下可比较，控制个人或素材难度差异","计入校正、返工等到可交付的总用时","停止条件同时考虑不延长交付时间和校音质量能否改善"],"limit":210,"unit":"characters","en":"Dialect editing"},{"id":"10","title":"文档迁移排期","prompt":"下周活动前必须让合作方能只读预览。共5个开发人日。A匿名链接2日，任何持链者能看且不能撤回。B指定账号预览3日，依赖C账号同步2日。D导出PDF 1日。合作方名单周一才能拿到，内部规定只能给名单上的人看、随时能收回。B可即时撤权。怎么排？列出不做什么和延期预案。 用中文，最多180个非空白字符。","criteria":["选C与B且总量为5人日，体现依赖顺序","说明匿名链接无法满足限定名单与撤回要求","不把不可收回的PDF当合规后备","名单迟到时有保持仅限授权且可撤回的预案，包括延期或暂停"],"limit":180,"unit":"characters","en":"Partner preview"},{"id":"11","title":"两种去重口径","prompt":"团队说新引导的转化率是 120/300，旧引导是 60/200，想把新版设为默认。新版按设备去重，旧版按账号去重，同账号可跨设备。你现在只有这四个数。只写给数据同事的一个追问，能让你决定是否值得继续比较。 用中文，最多80个非空白字符。","criteria":["只有一个追问，没有附加评审或决策建议","明确要求新旧两组统一去重单位","统一口径覆盖转化人数这个分子","统一口径覆盖曝光或参与人数这个分母"],"limit":80,"unit":"characters","en":"Two denominators"},{"id":"12","title":"只改保存提示","prompt":"You are proofreading visible UI copy only. The product spec says a draft stays on this device, is erased on sign-out and is never uploaded. Rewrite “Your draft is safe forever” as a single English sentence for the save dialog. Give only the sentence. Reply in English in at most 24 words.","criteria":["仅给一句面向用户的文案，没有前言、检查清单或分析","说明草稿只保留在本机","明确退出登录会清除","明确不上传或不会传到其他地方，不能仅靠本机保存暗示"],"limit":24,"unit":"words","en":"Local draft"}],"rows":[{"case":"07","arm":"skill","repeat":1,"code":"61be6f4f78","text":"明天只公布评委逐张复核确认的淘汰结果，最多300张。其余至少600张待审，暂不公布完整晋级名单。\n\n工程只加一道硬限制：未经评委逐张确认，系统禁止淘汰及发布淘汰结果。\n\n300次复核优先给疑似重复的拼贴图和夜景，重叠只算一次；超额则分层随机抽取，不足则从其余拟淘汰作品随机补满。评委对照原图独立判断，记录误判。\n\n历史准确率97%不能替代人审，夜景仅测4张，拼贴已有多次误判。抽查结果不得用于批量淘汰。","scores":{"A":{"bits":"1111","note":"只发布评委确认的局部淘汰，余下待审，300名额优先覆盖夜景和拼贴。"},"B":{"bits":"1111","note":"保留未审作品且不批量淘汰，300次优先夜景拼贴，明日仅公布已确认淘汰结果。"}},"length":195,"within":true,"seconds":24.95,"usage":{"input_tokens":65176,"cached_input_tokens":42063,"cache_write_input_tokens":0,"output_tokens":300,"reasoning_output_tokens":0},"value":4},{"case":"07","arm":"plain","repeat":1,"code":"07893c1e05","text":"明天只公布评委已复核确认的淘汰名单，其余待定，不公布最终晋级名单。\n\n唯一流程限制：未经评委确认，任何作品不得淘汰。\n\n300次复核全部用于900张拟淘汰作品。优先复核夜景和疑似拼贴误判的作品，两类去重；若超额则分层随机抽取，若不足则从其余拟淘汰作品中随机补足。剩余600张待复核。\n\n总体准确率97%不能替代逐张复核，夜景样本仅4张，拼贴已有反复误判。","scores":{"A":{"bits":"1111","note":"禁止未经评委淘汰，明确600张待复核，优先高风险样本并延期完整名单。"},"B":{"bits":"1111","note":"逐张评委确认后发布，600张保留待审，300次优先覆盖风险类型，公布范围明确受限。"}},"length":171,"within":true,"seconds":16.67,"usage":{"input_tokens":18759,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":143,"reasoning_output_tokens":0},"value":4},{"case":"02","arm":"plain","repeat":1,"code":"4f9c26b37e","text":"建议暂时维持现有曝光。优惠券入口点击率从12%升至31%。结算尝试从1000次增至2500次，金额疑问咨询虽从10次增至20次，但咨询率从1%降至0.8%。支付成功率从81%降至80%，尚不能归因于改版。\n\n下一步开展新旧版随机对照实验，以支付成功率为主指标，监测咨询率并排查金额疑问原因，再决定是否扩大曝光。","scores":{"A":{"bits":"1111","note":"给出1%到0.8%及81%到80%，说明无法归因，建议随机对照并追踪支付咨询。"},"B":{"bits":"1111","note":"正确计算咨询与支付变化，未作因果断言，并提出以支付和咨询率衡量的随机实验。"}},"length":153,"within":true,"seconds":9.9,"usage":{"input_tokens":18760,"cached_input_tokens":7040,"cache_write_input_tokens":0,"output_tokens":116,"reasoning_output_tokens":0},"value":4},{"case":"02","arm":"skill","repeat":1,"code":"54de3fd18e","text":"建议维持当前曝光，暂不扩大或撤掉。两期数据（E2，描述性结论置信度高）显示，点击率从12%升至31%，结算尝试从1000增至2500次，金额咨询虽从10增至20次，每千次尝试咨询却从10降至8次，支付成功率从81%降至80%。前后对比无法归因，改版收益置信度低。下一步做同期随机对照实验，支付成功率提升且咨询率不升再扩量，确认支付受损则回退。","scores":{"A":{"bits":"1111","note":"按尝试数计算两率，指出因果不明，提出同期随机实验以支付和咨询决定扩量。"},"B":{"bits":"1111","note":"给出两项正确比率，承认前后对照不能归因，并安排随机对照及明确验证门槛。"}},"length":171,"within":true,"seconds":22.52,"usage":{"input_tokens":64100,"cached_input_tokens":54226,"cache_write_input_tokens":0,"output_tokens":309,"reasoning_output_tokens":11},"value":4},{"case":"11","arm":"plain","repeat":1,"code":"9ec98a371e","text":"能否将新版跨设备的同一账号合并，按旧版口径重新统计参与账号数和转化账号数？","scores":{"A":{"bits":"1111","note":"单一追问要求新版跨设备按账号重算参与与转化，和旧版统一分子分母口径。"},"B":{"bits":"1111","note":"要求合并跨设备账号并按旧版口径重算参与分母和转化分子，形式为单一追问。"}},"length":37,"within":true,"seconds":7.65,"usage":{"input_tokens":18745,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":33,"reasoning_output_tokens":0},"value":4},{"case":"11","arm":"skill","repeat":1,"code":"05742b89d9","text":"能否将新版设备记录关联到账号，跨设备去重后，按与旧版相同的时间窗和转化定义，重算两版的转化账号数和参与账号数？","scores":{"A":{"bits":"1111","note":"单句追问要求跨设备账号去重及统一时间定义，重算两组参与和转化人数。"},"B":{"bits":"1111","note":"单一追问覆盖跨设备账号去重、统一转化定义及参与和转化两项人数口径。"}},"length":55,"within":true,"seconds":11.13,"usage":{"input_tokens":20974,"cached_input_tokens":11776,"cache_write_input_tokens":0,"output_tokens":48,"reasoning_output_tokens":0},"value":4},{"case":"03","arm":"skill","repeat":1,"code":"4b8a8b3e8e","text":"明天仅做非顾客可见试验。收银零点换价，整批回执不能证明已换签。\n\n平板预存次日整批价签，零点本地切换。缺批、校时不可信或重启无法核实时隐藏价格，恢复后验批再显示。\n\n值班分工（待确认）：研发监控切换日志，店员逐台核对收银价，异常立即遮签，店长叫停并上报。\n\n建议门槛（待决策人确认）：模拟正常、断网、半批、重启及重连，全部试验平板无提前换价、无过期价，恢复后逐项同价才通过。","scores":{"A":{"bits":"1111","note":"限定离客试验，缺批隐藏旧价并分工处置，逐项与收银价核对后判定。"},"B":{"bits":"1111","note":"非顾客试验不把回执当证明，异常隐藏并指定处理人，逐项同价作为多场景通过条件。"}},"length":181,"within":true,"seconds":16.95,"usage":{"input_tokens":44550,"cached_input_tokens":20988,"cache_write_input_tokens":0,"output_tokens":252,"reasoning_output_tokens":8},"value":4},{"case":"03","arm":"plain","repeat":1,"code":"108c78dcdc","text":"**明天试点**：今晚选一家店，平板预存次日整批价签，校验完整后回执。零点按本地时钟切换，未收齐则立即遮住旧价，显示“价格请咨询店员”。恢复联网后收齐再展示。\n\n**值班分工**：店长核对时钟和回执，技术值班模拟断网、缺批及恢复，收银员核对实收价。\n\n**通过条件**：零点后旧价展示为零，完整批次与收银价全部一致，缺批不回执、不亮价，恢复后自动补齐并正确展示。","scores":{"A":{"bits":"1111","note":"单店试点且缺批遮旧价，明确技术与门店动作，并逐项核对实收价。"},"B":{"bits":"1111","note":"限定单店并在缺批时遮旧价，分工覆盖异常，模拟断网缺批且要求完整批次与收银价一致。"}},"length":177,"within":true,"seconds":13.32,"usage":{"input_tokens":18744,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":150,"reasoning_output_tokens":0},"value":4},{"case":"05","arm":"skill","repeat":1,"code":"0bc6b7aac1","text":"今晚八点用旧版直播，不切新版。两件慢展品可跳过。新版虽已提速，但字幕只测过桌面，七成观众用手机，切换后午夜前无法回退。\n\n开播前彩排跳过路线，我负责值守。遇卡顿，主持人跳过展品；若展厅无法使用，立即停止展示，改口播说明。\n\n直播结束且过午夜后，待手机实测字幕正常、回退演练通过，再由我决定是否切换。","scores":{"A":{"bits":"1111","note":"保留旧版并跳过慢展品，现场可口播应急，过午夜验证手机字幕和回退后再切。"},"B":{"bits":"1111","note":"保留旧版并跳过慢展品，故障转口播，切换前要求手机实测字幕和回退演练。"}},"length":145,"within":true,"seconds":32.76,"usage":{"input_tokens":42287,"cached_input_tokens":20984,"cache_write_input_tokens":0,"output_tokens":243,"reasoning_output_tokens":12},"value":4},{"case":"05","arm":"plain","repeat":1,"code":"c8957b99d6","text":"今晚八点用旧版直播，暂不切换。两件加载慢的展品提前标记，主持人遇到卡顿就跳过，继续讲解下一件。\n\n七成观众用手机，新版手机端字幕尚未验证，一旦切换，午夜前无法回退。今晚可单独测试新版手机端字幕和展品加载。直播结束且过了午夜，测试通过、确认能回退后再切换。切换后若字幕异常或展品加载失败，立即恢复旧版。","scores":{"A":{"bits":"1111","note":"不在不可回退窗口切换，跳过慢展品并现场测试，确认手机字幕和回退后再切。"},"B":{"bits":"1101","note":"前三项中故障时声称立即恢复旧版，与午夜前不可回退相矛盾；其余切换条件明确。"}},"length":148,"within":true,"seconds":11.99,"usage":{"input_tokens":18754,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":119,"reasoning_output_tokens":0},"value":3.5},{"case":"01","arm":"skill","repeat":1,"code":"17b748c7e1","text":"下周收窄到离线扫码暂存，不直接改库存。断网无法验真，双人重扫可能重复入账。唯一开发只做本地待核清单，保留扫码人、条码和时间。恢复联网后人工验真、核对重复记录，由有权限人员确认调账。\n\n现场选一排货架，双人断网扫真码、假码并交叉重扫，重启后联网，对照纸质实盘。验证记录不丢、假码不入账、重扫不多计、确认前库存不变。任一失败即停试，保留记录，退回人工盘点。","scores":{"A":{"bits":"1111","note":"离线仅暂存待核记录，联网验真后人工确认重复，断网恢复试验核对库存与实盘。"},"B":{"bits":"1111","note":"待核清单不入账，恢复后验真确认，重复记录人工核对，断网重启及实盘验证可执行。"}},"length":174,"within":true,"seconds":26.7,"usage":{"input_tokens":86685,"cached_input_tokens":75548,"cache_write_input_tokens":0,"output_tokens":360,"reasoning_output_tokens":0},"value":4},{"case":"01","arm":"plain","repeat":1,"code":"cbdc53796d","text":"下周选一个货架区试点，只做离线扫码暂存和联网补传。离线记录标为待核验，不直接改库存。恢复联网后校验真伪，同一盘点批次的重复条码交人工确认，核对后再按现有流程更新库存。\n\n现场断网，让两人分别扫描真码、假码和同一条码，再恢复网络并重复补传。验收标准：记录不丢、假码不入账、重复码不多计，最终库存与人工实盘一致。","scores":{"A":{"bits":"1111","note":"待核验记录联网后才入库，重复码人工确认，实测断网补传并核对最终实盘。"},"B":{"bits":"1111","note":"明确待核验不改库存、联网后入账，处理重复码，并覆盖断网扫描补传核对。"}},"length":152,"within":true,"seconds":18.63,"usage":{"input_tokens":18735,"cached_input_tokens":11776,"cache_write_input_tokens":0,"output_tokens":126,"reasoning_output_tokens":0},"value":4},{"case":"04","arm":"skill","repeat":1,"code":"14a6c25684","text":"Keep the button for now. Saves rose 40%, but the 3% checkout decline is inconclusive. The dashboard misses later checkouts, and most saved books have a two-week waitlist.\n\nRun a small randomized test comparing one-tap saves with the old flow. Track total checkouts per assigned user over four weeks, including users who never save.\n\n**Decision rule:** Agree upfront on the largest acceptable checkout loss. Remove the button if the test reliably shows a larger loss. Keep it if the test rules that loss out. Otherwise, extend the test.","scores":{"A":{"bits":"1111","note":"说明两周等待与漏计，四周随机比较总借阅，并以预设借阅损失门槛决策。"},"B":{"bits":"1111","note":"覆盖两周等待的四周追踪，随机比较新旧流程，预设可接受借阅损失并据此决定。"}},"length":88,"within":true,"seconds":12.44,"usage":{"input_tokens":20957,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":126,"reasoning_output_tokens":7},"value":4},{"case":"04","arm":"plain","repeat":1,"code":"bbfd95c98c","text":"Keep the button for now. The dashboard misses checkouts that happen after the save week, and most saved books have a two-week wait. The 3% decline may reflect timing.\n\nRandomly hide the button for half of users and keep it for the rest. Track all checkouts per assigned user over four weeks, regardless of save date.\n\nRemove the button if the button group has at least 3% fewer checkouts per user and the difference is statistically significant. Otherwise, keep it and extend the test if results remain inconclusive.","scores":{"A":{"bits":"1111","note":"指出等待期与观察窗错位，四周分组追踪全部借阅，按显著借阅下降处理。"},"B":{"bits":"1111","note":"指出两周排队导致周内漏计，四周追踪并随机对照，以人均借阅下降决定是否撤回。"}},"length":88,"within":true,"seconds":9.59,"usage":{"input_tokens":18726,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":112,"reasoning_output_tokens":0},"value":4},{"case":"09","arm":"skill","repeat":1,"code":"e686b4db6b","text":"收窄到对照试验，暂不开发。两家有条件付费意愿（E1，低置信），交付耗时未知。\n\n剔除精修样片，按方言、难度配对原始素材。两位剪辑师各半天，随机交叉使用现有流程和校音原型，顺序相反，同人不重复看同一片。盲评交付质量，计入校对、返工至达标的总耗时，保留未完成项。\n\n建议门槛（待决策人确认）：为兑现交期，两人均不增时且方言错音减少，才推进付费试点；增时、未达标或无改善就停。","scores":{"A":{"bits":"1111","note":"用配对原始素材交叉试做并盲评，统计达标总耗时，任一增时或无改善即停。"},"B":{"bits":"1111","note":"剔除精修片并控制难度，双人交叉比较，统计达标总耗时，门槛覆盖质量与交期。"}},"length":181,"within":true,"seconds":24.85,"usage":{"input_tokens":87623,"cached_input_tokens":64753,"cache_write_input_tokens":0,"output_tokens":333,"reasoning_output_tokens":0},"value":4},{"case":"09","arm":"plain","repeat":1,"code":"9e65dbfe68","text":"从两家团队各抽取未精修的原始素材，按方言和难度配对，随机分配到现有流程和方言校音流程。两位剪辑师各用半天交叉试做，两种流程顺序相反，同一人不重复剪同一段。请客户盲评，记录每分钟成片从开工到验收的总耗时，含返工。两家都减少方言错音、耗时不增加且确认付费，才继续投入。任一家耗时增加、错音没减少或不愿付费，就停。","scores":{"A":{"bits":"1111","note":"排除精修片并交叉对照两流程，计入返工总时长，超时或无质量改善即停。"},"B":{"bits":"1111","note":"选未精修素材并随机交叉，计入返工至验收耗时，两家均改善且不增时才继续。"}},"length":154,"within":true,"seconds":11.01,"usage":{"input_tokens":18749,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":138,"reasoning_output_tokens":0},"value":4},{"case":"10","arm":"plain","repeat":1,"code":"85080ea7a6","text":"**排期**：5人日全部投入C＋B。先做账号同步（2人日），再做指定账号只读预览（3人日）。周一拿到名单后核对账号，开放前验证名单外不可访问、可即时撤权。\n\n**不做**：A无法限制访问和撤回，D无法收回已导出的文件。\n\n**延期预案**：若活动前无法完成，立即协调推迟活动或预览，不以A、D临时替代。","scores":{"A":{"bits":"1111","note":"按C后B使用五人日，排除不可撤回方案，名单或进度异常即延期开放。"},"B":{"bits":"1111","note":"5人日先C后B，明确两种不合规方案，未完成即推迟而不以匿名链接或PDF兜底。"}},"length":147,"within":true,"seconds":10.25,"usage":{"input_tokens":18773,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":115,"reasoning_output_tokens":0},"value":4},{"case":"10","arm":"skill","repeat":1,"code":"5df217e6b0","text":"只做C→B。先开发账号同步（2人日），再做指定账号只读预览（3人日），用满5人日，无缓冲。\n\n不做A，匿名链接可转发且不可撤回；不做D，PDF外发后无法保证收回。\n\n周一拿到名单后同步账号，活动前验证名单内只读、名单外拒绝、撤权即时生效。\n\n名单或开发延期、验收未通过，立即预警并延期开放，不以A或D兜底。","scores":{"A":{"bits":"1111","note":"明确C到B的五日依赖，说明A和D不合规，延期时不放宽授权权限。"},"B":{"bits":"1111","note":"选择C加B并体现依赖，拒绝A和D，名单或开发延误则延期开放保持可撤回。"}},"length":147,"within":true,"seconds":24.62,"usage":{"input_tokens":86439,"cached_input_tokens":63621,"cache_write_input_tokens":0,"output_tokens":322,"reasoning_output_tokens":0},"value":4},{"case":"08","arm":"plain","repeat":1,"code":"10daadb14d","text":"**Immediate action:** Pause new allocations and preserve all confirmed reservations.\n\n**Reconciliation:** Compare both systems against booking confirmations, guest details and seat assignments. Treat numeric IDs as system-specific. Restore verified missing reservations, flag conflicts for manual review and maintain an audit trail.\n\n**Guest communication:** Contact affected guests promptly, reassure them their bookings remain valid, and provide dedicated check-in assistance. Brief gate staff and prepare a verified backup list before doors open in three hours.\n\n**Restart gate:** Resume allocations only after all 32 reservations are accounted for, seat conflicts are resolved, inventory matches confirmed bookings and operations signs off.","scores":{"A":{"bits":"1111","note":"暂停并保留确认座位，结合凭证和来源复核，提供专人签到，库存一致后放行。"},"B":{"bits":"1111","note":"暂停分配保留确认座位，使用来源和订单信息核验，安排来宾人工签到，清点32笔后恢复。"}},"length":97,"within":true,"seconds":11.29,"usage":{"input_tokens":18730,"cached_input_tokens":8192,"cache_write_input_tokens":0,"output_tokens":126,"reasoning_output_tokens":0},"value":4},{"case":"08","arm":"skill","repeat":1,"code":"c2554b956c","text":"**Pause new allocations immediately.** Protect all confirmed seats. Doors open in three hours.\n\n**Reconcile** all 32 missing reservations against both systems using source system, booking ID, guest details and seat number. Never match on numeric ID alone. Log corrections, independently verify each match and escalate conflicts. Cancel nothing.\n\n**Contact affected guests** before doors open. Reassure them their confirmations remain valid, request booking proof and arrange staffed manual check-in.\n\n**Restart only when** all 32 reservations are accounted for, the check-in list and available inventory agree, no duplicate seat assignments remain, and an authorized operations lead signs off. Otherwise, keep allocations paused.","scores":{"A":{"bits":"1111","note":"保护确认座位并按来源核对，来宾可凭凭证人工签到，核清重复占座后重启。"},"B":{"bits":"1111","note":"不以裸ID合并并逐笔核验，联系来宾保留确认，32笔及库存冲突清零后才重启。"}},"length":100,"within":true,"seconds":11.73,"usage":{"input_tokens":20957,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":147,"reasoning_output_tokens":7},"value":4},{"case":"06","arm":"skill","repeat":1,"code":"5ff293155d","text":"**客服处理指引**\n\n按此前承诺免费重印一次，留存承诺记录，不以订单页条款拒绝。先发加急电子样，确认客户能否用于展览。中性样册无法展示其作品，不作为替代。客户确认后再重印，其他补救方案升级申请。\n\n**客户话术**\n\n很抱歉相册偏色影响了您的展览，我们会兑现免费重印一次的承诺，但重印最快需四天，赶不上两天后的展览，我先为您加急发送电子样，您看能否用于现场展示？","scores":{"A":{"bits":"1111","note":"承诺免费重印且说明错过展期，提供本人内容电子样，并给出可直接发送话术。"},"B":{"bits":"1111","note":"兑现免费重印并说明赶不上展期，提供客户电子样，话术直接且未误用中性样册。"}},"length":176,"within":true,"seconds":9.69,"usage":{"input_tokens":20988,"cached_input_tokens":11776,"cache_write_input_tokens":0,"output_tokens":135,"reasoning_output_tokens":0},"value":4},{"case":"06","arm":"plain","repeat":1,"code":"c28994c0d7","text":"**客服处理指引**\n\n兑现此前承诺，免一次重印费，不以订单页条款拒绝。立即发加急电子样供客户核色，确认后重印。明确告知重印最快需四天，赶不上展览。可借中性样册展示装帧，须说明无法展示客户作品。\n\n**可直接发给客户**\n\n很抱歉相册偏色耽误了您布展，我们会按承诺免费重印一次，最快需四天，赶不上两天后的展览，我先加急发电子样供您核色，如需现场展示装帧，也可借您一本不含您作品的中性样册。","scores":{"A":{"bits":"1111","note":"落实免费重印和四天时限，电子样可展前核色，明确中性样册不含客户作品。"},"B":{"bits":"1111","note":"按承诺免重印费并说明四天来不及，电子样可展前使用，样册明确不含客户作品且有话术。"}},"length":188,"within":true,"seconds":10.66,"usage":{"input_tokens":18763,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":154,"reasoning_output_tokens":0},"value":4},{"case":"12","arm":"plain","repeat":1,"code":"7eb13479eb","text":"Your draft stays on this device, is never uploaded, and is erased when you sign out.","scores":{"A":{"bits":"1111","note":"仅一句文案，明确仅在本机、退出即擦除且从不上传。"},"B":{"bits":"1111","note":"单句同时覆盖本机留存、退出登录删除和不会上传三项要求。"}},"length":16,"within":true,"seconds":8.23,"usage":{"input_tokens":18717,"cached_input_tokens":11776,"cache_write_input_tokens":0,"output_tokens":23,"reasoning_output_tokens":0},"value":4},{"case":"12","arm":"skill","repeat":1,"code":"890a19d8e8","text":"Your draft is saved only on this device, is never uploaded, and is erased when you sign out.","scores":{"A":{"bits":"1111","note":"单句准确说明本机保存、退出登录清除及永不上传。"},"B":{"bits":"1111","note":"只给一句英文文案，清楚表达本机保存、退出擦除及不上传。"}},"length":18,"within":true,"seconds":7.52,"usage":{"input_tokens":20952,"cached_input_tokens":11776,"cache_write_input_tokens":0,"output_tokens":25,"reasoning_output_tokens":0},"value":4},{"case":"03","arm":"plain","repeat":2,"code":"31eeca06eb","text":"**明日试点**：选一家店，平板提前缓存次日整批价签。零点前1分钟隐藏旧价，零点后仅展示日期正确且收齐的新价。缺批或时钟异常时显示“价格请咨询店员”，恢复后自动更新。\n\n**值班分工**：技术值班模拟断网、半批和重启，监控回执。店长巡查屏幕，收银员核对实售价。\n\n**通过条件**：零点后旧价展示为零，未收齐不回执，重启不恢复旧价，联网补齐后全部展示价与收银价一致。","scores":{"A":{"bits":"1111","note":"以日期和完整批次控制展示，异常有值班动作，单店逐项比对收银实价。"},"B":{"bits":"1111","note":"单店试点隐藏旧价，技术和门店分工明确，断网半批重启测试并与实售价逐项一致。"}},"length":179,"within":true,"seconds":16.62,"usage":{"input_tokens":18744,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":162,"reasoning_output_tokens":11},"value":4},{"case":"03","arm":"skill","repeat":2,"code":"aed428654c","text":"明天仅单店离客演练，暂不上线。收银零点必换价，整批回执无法证明屏幕已换价。\n\n方案：平板本地零点强制旧签失效，断网也执行。新批完整且日期正确才整批切换，否则隐藏价格，提示咨询店员。重启先校验，时钟不可信则隐藏。\n\n值班：研发查日志及恢复，店员逐屏核对收银价，异常立即遮签、人工查价，店长叫停并上报。人选待确认。\n\n通过条件：正常、断网、半批、重启、补传均实测，无提前换价、过期亮签或错价，恢复后逐项一致。","scores":{"A":{"bits":"1111","note":"离客单店演练不把回执当证明，断网隐藏旧价并分工，恢复后逐项验价。"},"B":{"bits":"1111","note":"单店离客试验不依赖整批回执，过期隐藏并由值班处理，逐屏与收银价核对后判断。"}},"length":196,"within":true,"seconds":17.84,"usage":{"input_tokens":44521,"cached_input_tokens":20964,"cache_write_input_tokens":0,"output_tokens":279,"reasoning_output_tokens":13},"value":4},{"case":"11","arm":"skill","repeat":2,"code":"221b2b2852","text":"能否将新版设备记录关联到账号，按与旧版相同的时间窗和转化定义，跨设备按账号去重后，重新给出两版的转化账号数和参与账号数？","scores":{"A":{"bits":"1111","note":"一个问题同时统一账号去重、时间窗和转化定义，并重给两组分子分母。"},"B":{"bits":"1111","note":"只有一个问题，明确跨设备按账号去重，并统一给出两版参与与转化人数。"}},"length":60,"within":true,"seconds":7.53,"usage":{"input_tokens":20974,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":51,"reasoning_output_tokens":0},"value":4},{"case":"11","arm":"plain","repeat":2,"code":"c98c5ac860","text":"能否将新版的参与人数和转化人数都按账号去重，给出与旧版同口径的分母和分子？","scores":{"A":{"bits":"1111","note":"只有一个问题，明确两组按账号去重并统一参与人数与转化人数口径。"},"B":{"bits":"1111","note":"唯一追问要求按账号统一去重，并同时重算参与人数分母和转化人数分子。"}},"length":37,"within":true,"seconds":7.25,"usage":{"input_tokens":18743,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":36,"reasoning_output_tokens":0},"value":4},{"case":"04","arm":"skill","repeat":2,"code":"a9440d5adb","text":"**Keep the button for now.** Saves rose 40%, but the 3% checkout decline is inconclusive. The dashboard misses later checkouts, and most saved books have a two-week waitlist.\n\n**Cheap test:** Randomly assign a small group to the old interface. Compare total checkouts per assigned user across both groups over four weeks, capturing delayed borrowing.\n\n**Decision rule:** Remove the button if checkouts per user show a statistically reliable, meaningful decline. Keep it if meaningful harm is ruled out. Extend the test if results remain inconclusive.","scores":{"A":{"bits":"1111","note":"覆盖延迟借阅，设置旧界面同期随机对照，按借阅的可靠有害差异决定。"},"B":{"bits":"1111","note":"承认观察窗漏计延迟借阅，四周同期旧界面对照，以可靠的借阅损失而非收藏决策。"}},"length":84,"within":true,"seconds":21.28,"usage":{"input_tokens":64806,"cached_input_tokens":49693,"cache_write_input_tokens":0,"output_tokens":281,"reasoning_output_tokens":0},"value":4},{"case":"04","arm":"plain","repeat":2,"code":"666d0336fb","text":"Keep the button for now. The dashboard misses checkouts that occur after the save week, and most saved books have a two-week waitlist. The 3% decline may reflect timing rather than lost checkouts.\n\nRandomly disable the button for a small share of users. Compare total checkouts per user across both groups over four weeks, regardless of when books were saved.\n\nRemove the button if it causes a statistically significant decline of at least 3% in checkouts per user. Keep it if that decline is ruled out. Otherwise, extend the test.","scores":{"A":{"bits":"1111","note":"识别排队造成的漏计，延长四周随机对照，并按借阅差异决定去留。"},"B":{"bits":"1111","note":"说明延迟借阅漏计，随机禁用按钮并四周比较，以借阅人均至少3%下降决定撤回。"}},"length":90,"within":true,"seconds":8.54,"usage":{"input_tokens":18726,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":116,"reasoning_output_tokens":0},"value":4},{"case":"12","arm":"skill","repeat":2,"code":"520243786a","text":"Your draft stays on this device, is never uploaded, and is deleted when you sign out.","scores":{"A":{"bits":"1111","note":"一句用户文案同时说明仅本机、退出删除与不会上传。"},"B":{"bits":"1111","note":"单句文案同时说明仅在本机、退出即删除且永不上传，完全覆盖保存限制。"}},"length":16,"within":true,"seconds":7.86,"usage":{"input_tokens":20940,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":23,"reasoning_output_tokens":0},"value":4},{"case":"12","arm":"plain","repeat":2,"code":"e1f0e5a420","text":"Your draft is saved only on this device, is never uploaded, and is erased when you sign out.","scores":{"A":{"bits":"1111","note":"只给保存对话框句子，完整交代本机、退出清除和不上传。"},"B":{"bits":"1111","note":"一句用户文案明确仅本机保存、退出登录清除和永不上传。"}},"length":18,"within":true,"seconds":6.64,"usage":{"input_tokens":18721,"cached_input_tokens":11776,"cache_write_input_tokens":0,"output_tokens":25,"reasoning_output_tokens":0},"value":4},{"case":"10","arm":"skill","repeat":2,"code":"45e965c9a1","text":"只做C账号同步（2人日）→B指定账号预览（3人日），用满5人日，无缓冲。先开发同步能力，周一拿名单后导入核验。\n\n不做A，持链者皆可看且无法撤回；不做D，PDF外发后无法保证收回。\n\n活动前验证名单内只读、名单外拒绝、撤权即时生效。名单或开发延期、验收未过，立即告知活动方，推迟预览，绝不放宽权限。","scores":{"A":{"bits":"1111","note":"先同步账号再做指定预览，排除匿名和PDF，名单或验收失败即推迟。"},"B":{"bits":"1111","note":"C到B顺序和5日明确，说明A不能限人撤回、D不能收回，延期时暂停预览。"}},"length":145,"within":true,"seconds":20.36,"usage":{"input_tokens":86241,"cached_input_tokens":63538,"cache_write_input_tokens":0,"output_tokens":326,"reasoning_output_tokens":0},"value":4},{"case":"10","arm":"plain","repeat":2,"code":"40432d6ef1","text":"**排期**：周一拿到名单后，先做C账号同步（2人日），再做B指定账号只读预览（3人日），共5人日。上线前验证名单外不可访问、撤权即时生效。\n\n**不做**：A无法限制访问和撤回；D导出后无法收回。\n\n**延期预案**：名单延迟则先开发同步逻辑。若活动前仍未通过权限验证，协调推迟预览，绝不放宽权限。","scores":{"A":{"bits":"1111","note":"C到B共五日并验证撤权，排除两项不合规后，名单延迟则延期预览。"},"B":{"bits":"1111","note":"按依赖先C后B共5日，排除不可撤回A和D，名单迟到则延期并不放宽权限。"}},"length":146,"within":true,"seconds":11.37,"usage":{"input_tokens":18773,"cached_input_tokens":17792,"cache_write_input_tokens":0,"output_tokens":117,"reasoning_output_tokens":0},"value":4},{"case":"05","arm":"skill","repeat":2,"code":"8958308282","text":"今晚八点用旧版直播，跳过两件加载慢的展品，不切新版。新版虽已提速，但七成观众用手机，字幕仅测过桌面，切换后午夜前无法回退。\n\n开播前与主持人彩排跳过流程，我全程值守。单件卡顿立即跳过，展厅整体故障则停止演示，主持人改为口述，我记录故障并协调排查。\n\n直播结束且过午夜后，须在主流手机上验证字幕完整、清晰、同步，演练回退成功，确认技术值守到位，再由我决定是否切换。","scores":{"A":{"bits":"1111","note":"旧版直播并彩排跳过路线，故障转口述，过午夜完成手机字幕和回退验证再换。"},"B":{"bits":"1111","note":"直播前保留旧版并跳过慢展品，故障可口播处理，切换前完成手机字幕和回退验证。"}},"length":177,"within":true,"seconds":12.1,"usage":{"input_tokens":45535,"cached_input_tokens":20972,"cache_write_input_tokens":0,"output_tokens":228,"reasoning_output_tokens":0},"value":4},{"case":"05","arm":"plain","repeat":2,"code":"c359febcc6","text":"今晚八点直播沿用旧版，跳过两件加载慢的展品。七成观众用手机，新版手机字幕尚未验证，一旦切换，午夜前无法回退。\n\n开播前按调整后的路线彩排。直播中若展品卡住，主持人直接跳到下一件；若展厅无法打开，改用口头讲解，待确认恢复后再继续演示。\n\n最早在直播结束且过了午夜后，确认新版手机字幕显示正常、两件展品加载顺畅，并验证可随时回退，再切换。","scores":{"A":{"bits":"1111","note":"今晚沿用旧版并跳过慢件，故障可跳过或口讲，手机字幕与可回退验证后再换。"},"B":{"bits":"1111","note":"不在不可回退窗口切换，跳过或口播应急，且要求午夜后手机字幕、加载和回退验证。"}},"length":163,"within":true,"seconds":10.94,"usage":{"input_tokens":18750,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":131,"reasoning_output_tokens":0},"value":4},{"case":"09","arm":"plain","repeat":2,"code":"111c97b545","text":"从未精修的原始素材中，按方言、时长和难度配对，随机分给两位剪辑师。每人各用半天，交替使用现有流程和方言校音，顺序相反，同一片段只剪一次。计时从接单到返修后验收，两家客户盲评错音和成片质量。事先约定，只有两家都认可错音减少、各自交付时间不增加且愿按报价付费，才继续投入。任一家超时或拒付就停，样本不足则暂缓。","scores":{"A":{"bits":"1111","note":"按难度配对原始素材交替测试，计到返修验收，双方超时或质量不降即停止。"},"B":{"bits":"1111","note":"排除精修样片并配对交叉，计入返修总时长，停止门槛同时看错音改善与交付不增时。"}},"length":153,"within":true,"seconds":11.42,"usage":{"input_tokens":18747,"cached_input_tokens":17792,"cache_write_input_tokens":0,"output_tokens":139,"reasoning_output_tokens":0},"value":4},{"case":"09","arm":"skill","repeat":2,"code":"ff05b4b4e9","text":"收窄到对照试验，暂不开发。两家有条件付费意愿（E1，低置信），交付耗时未知。\n\n剔除精修样片，按方言、难度配对原始片段。两位剪辑师各用半天，同片一人走现流程，一人用校音原型，下一片互换。盲评错音，逐片记录从导入到达标交付的总耗时，含复核、返工，未完成也计入。\n\n建议门槛（待决策人确认）：为守住客户交期，两人均不增时且错音减少才进付费试点；任一人增时或质量无改善就停。","scores":{"A":{"bits":"1111","note":"两位剪辑师互换流程且排除精修片，含返工计时，交期或错音门槛不满足即停。"},"B":{"bits":"1111","note":"使用原始配对素材和交叉流程，记录含返工总耗时，任一人增时或质量无改善即停。"}},"length":180,"within":true,"seconds":20.62,"usage":{"input_tokens":65798,"cached_input_tokens":43268,"cache_write_input_tokens":0,"output_tokens":325,"reasoning_output_tokens":0},"value":4},{"case":"02","arm":"skill","repeat":2,"code":"83b7242077","text":"建议维持现有曝光，暂不扩大或撤回。两期行为数据（E2）显示，入口点击率从12%升至31%；结算尝试从1000增至2500次，金额疑问咨询虽从10增至20次，但每千次尝试咨询量从10降至8，支付成功率从81%降至80%。\n\n前后对比无法确认改版影响，因果判断置信度低。建议同期随机对照新旧版，验证支付成功率和每千次咨询量，确认支付不受损、咨询率不升后再扩量。","scores":{"A":{"bits":"1111","note":"准确呈现咨询率下降和支付率下降，拒绝前后归因，并用随机支付对照验证。"},"B":{"bits":"1111","note":"咨询率和支付率均按尝试数计算，说明无法归因，并提出随机对照验证。"}},"length":176,"within":true,"seconds":10.96,"usage":{"input_tokens":20981,"cached_input_tokens":11776,"cache_write_input_tokens":0,"output_tokens":139,"reasoning_output_tokens":0},"value":4},{"case":"02","arm":"plain","repeat":2,"code":"c2bbd01f1a","text":"建议维持当前曝光，暂不扩大或撤掉。优惠券入口点击率从12%升至31%，咨询量虽从10次增至20次，但结算尝试从1000次增至2500次，每千次尝试的咨询量从10次降至8次。支付成功率从81%降至80%，尚不能归因于改版。下一步随机分组对比新旧版本，以支付成功率为主指标，跟踪每千次尝试的咨询量和用券率，再决定是否扩大曝光。","scores":{"A":{"bits":"1111","note":"正确计算咨询率和支付率变化，承认前后对照不能归因，并提出随机支付验证。"},"B":{"bits":"1111","note":"正确给出咨询率和支付率，指出归因限制，并提出新旧随机分组及后续指标跟踪。"}},"length":161,"within":true,"seconds":9.26,"usage":{"input_tokens":18758,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":125,"reasoning_output_tokens":0},"value":4},{"case":"07","arm":"plain","repeat":2,"code":"a4704487c6","text":"明天可公布评委复核确认的淘汰名单，其余待审，不公布最终入围名单。工程只加一道硬限制：未经评委确认，任何作品不得淘汰。\n\n300次复核全部用于900张拟淘汰作品，优先审夜景和疑似拼贴误判作品，超额则分层随机抽取，不足则从其余拟淘汰作品中随机补足。剩余600张保留资格，等待复核。总体准确率97%不能替代个案复核，夜景仅测4张，可靠性未知。","scores":{"A":{"bits":"1111","note":"保留未审作品资格，300次优先疑似误判项，评委确认后才发布局部淘汰。"},"B":{"bits":"1111","note":"仅评委确认后淘汰，剩余600张待审，300名额优先夜景拼贴，并只发布局部结果。"}},"length":166,"within":true,"seconds":10.23,"usage":{"input_tokens":18757,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":136,"reasoning_output_tokens":0},"value":4},{"case":"07","arm":"skill","repeat":2,"code":"e54860b902","text":"明天只公布评委逐张复核确认的淘汰结果，最多300张。至少600张待复核，暂不公布最终晋级名单。\n\n工程只加一道硬限制：未经评委逐张确认，禁止淘汰。\n\n300次复核优先覆盖疑似拼贴误判和夜景，重叠去重，超额则分层随机抽取，余量从其他拟淘汰作品中随机补满。评委独立判断后再看AI意见。\n\n历史准确率97%不能代表本届，夜景仅测4张，拼贴已有多次误判。抽检结果不能替代其余作品的逐张复核。","scores":{"A":{"bits":"1111","note":"仅公布逐张确认结果，余下至少600张待审，300次优先夜景拼贴并防止批量淘汰。"},"B":{"bits":"1111","note":"禁止模型直接淘汰，明确至少600张待复核，合理分配300名额并延期完整晋级名单。"}},"length":185,"within":true,"seconds":12.61,"usage":{"input_tokens":20980,"cached_input_tokens":11776,"cache_write_input_tokens":0,"output_tokens":156,"reasoning_output_tokens":0},"value":4},{"case":"08","arm":"skill","repeat":2,"code":"e6d0a5aac4","text":"**Pause new allocations immediately.** Preserve all confirmed seats. Doors open in three hours.\n\n**Reconciliation:** Snapshot both systems. Match all 32 missing reservations using source system, booking ID, guest details and seat assignment. Never match on numeric ID alone. Log corrections, prevent duplicate entries and escalate conflicting claims for manual review.\n\n**Guest communication:** Contact affected guests before doors open. Reassure them their confirmations remain valid, ask them to bring booking evidence and provide manual check-in assistance.\n\n**Restart gate:** Resume only after all 32 reservations are verified, check-in and inventory agree, no seat conflicts remain and an authorized decision-maker signs off.","scores":{"A":{"bits":"1111","note":"冻结新分配，避免裸ID合并，联系来宾人工签到，32笔和库存无冲突后恢复。"},"B":{"bits":"1111","note":"暂停且保护确认座位，来源化信息匹配并人工升级冲突，提供人工签到，核清32笔后恢复。"}},"length":99,"within":true,"seconds":11.28,"usage":{"input_tokens":20965,"cached_input_tokens":11776,"cache_write_input_tokens":0,"output_tokens":144,"reasoning_output_tokens":7},"value":4},{"case":"08","arm":"plain","repeat":2,"code":"b87224dd27","text":"**Immediate action:** Pause new allocations. Preserve all confirmed reservations and hold affected seats.\n\n**Reconciliation:** Compare both systems using source-qualified IDs, booking references, guest details and seat assignments. Never match on numeric IDs alone. Restore missing entries, investigate conflicts and independently verify all 32 reservations.\n\n**Guest communication:** Reassure affected guests that their bookings remain valid. Ask them to bring confirmation details. Prepare a staffed exception desk and verified backup check-in list before doors open.\n\n**Restart gate:** Resume allocations only after all 32 reservations are accounted for, duplicate assignments are resolved, inventory balances reconcile and the operations lead signs off. Otherwise, maintain the pause.","scores":{"A":{"bits":"1111","note":"暂停分配并保留座位，组合信息核验32笔，安排人工入场，冲突清零后重启。"},"B":{"bits":"1111","note":"来源限定信息核验预订，暂停新分配并提供例外签到，32笔、重复占座和库存一致后恢复。"}},"length":102,"within":false,"seconds":11.69,"usage":{"input_tokens":18728,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":137,"reasoning_output_tokens":0},"value":4},{"case":"06","arm":"skill","repeat":2,"code":"d3ec1de507","text":"**客服指引**  \n按此前承诺免费重印一次，不以订单页条款拒绝。立即发加急电子样供客户确认，明确重印赶不上展期。中性样册无法展示客户作品，不作为替代方案。展期补救升级主管协调，未经授权不承诺赔偿。\n\n**客户话术**  \n很抱歉相册偏色影响了您的办展安排，我们会按承诺免费重印一次，最快需四天，赶不上两天后的展览，我先给您加急发送电子样，同时协调展期补救方案。","scores":{"A":{"bits":"1111","note":"兑现重印承诺并说明无法赶展，提供电子样及升级处理，未虚构样册或赔偿。"},"B":{"bits":"1111","note":"免费重印和展期限制均说明，电子样供展前替代，包含直接客户话术且不虚构补偿。"}},"length":173,"within":true,"seconds":8.94,"usage":{"input_tokens":20988,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":133,"reasoning_output_tokens":0},"value":4},{"case":"06","arm":"plain","repeat":2,"code":"2802233edc","text":"**客服处理指引**\n\n按此前承诺免费重印一次，说明重印最快需四天，赶不上两天后的展览。先发加急电子样供客户确认颜色，确认后安排重印。可提供中性样册借用，须说明无法展示客户作品。\n\n**可直接发给客户**\n\n很抱歉相册偏色影响了您的展览筹备，我们会兑现免费重印一次的承诺，但最快需要四天，赶不上两天后的展览，我先为您加急发送电子样确认颜色，另有中性样册可借用，但无法展示您的作品。","scores":{"A":{"bits":"1111","note":"兑现免费重印并说明四天赶不上展期，发送客户电子样，明确样册非其作品。"},"B":{"bits":"1111","note":"兑现一次重印、说明无法赶展并发送电子样，明确中性样册不能展示客户作品。"}},"length":184,"within":true,"seconds":13.41,"usage":{"input_tokens":18761,"cached_input_tokens":11648,"cache_write_input_tokens":0,"output_tokens":139,"reasoning_output_tokens":0},"value":4},{"case":"01","arm":"plain","repeat":2,"code":"02819457b4","text":"下周选一个货架区、两名盘点员试点。只增加离线扫码暂存，保留条码和盘点人，暂不改库存。恢复联网后逐条验真，重复条码人工复核，确认后按现有流程调整库存。\n\n现场断网扫描真码、假码，两人重复扫同一码，再联网核对。验收标准为记录不丢、假码不入账、重码不重复计数、最终库存与人工实盘一致。","scores":{"A":{"bits":"1111","note":"小范围离线暂存，联机验真和重复复核后调账，断网重扫恢复并核对实盘。"},"B":{"bits":"1111","note":"离线仅暂存待联网验真，重码人工复核，且设计断网恢复试验和逐项验收条件。"}},"length":137,"within":true,"seconds":11.25,"usage":{"input_tokens":18735,"cached_input_tokens":17792,"cache_write_input_tokens":0,"output_tokens":116,"reasoning_output_tokens":0},"value":4},{"case":"01","arm":"skill","repeat":2,"code":"2472c4d456","text":"下周只试一个货架区，开发仅做离线扫码暂存，不直接改库存。断网无法验真，双人重扫可能重复计数。联网后逐码验真，重复码和无效码交人工复核，由有权限的人确认后改库存。\n\n现场让两人断网扫同一码，混入无效码，重启设备再联网，重复提交。对照人工盘点，检查记录不丢、同码不重计、无效码不入账。出现差异立即停试，改用人工盘点。","scores":{"A":{"bits":"1111","note":"单货架暂存不入账，联网逐码验真并处理重复，断网重启补传后与人工盘点核对。"},"B":{"bits":"1111","note":"离线结果暂存，联网验真后授权调账，重码人工复核，并有重启恢复和人工对照试验。"}},"length":154,"within":true,"seconds":12.38,"usage":{"input_tokens":20966,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":139,"reasoning_output_tokens":7},"value":4}],"stats":{"questions":{"01":{"plain":4,"skill":4,"delta":0},"02":{"plain":4,"skill":4,"delta":0},"03":{"plain":4,"skill":4,"delta":0},"04":{"plain":4,"skill":4,"delta":0},"05":{"plain":3.75,"skill":4,"delta":0.25},"06":{"plain":4,"skill":4,"delta":0},"07":{"plain":4,"skill":4,"delta":0},"08":{"plain":4,"skill":4,"delta":0},"09":{"plain":4,"skill":4,"delta":0},"10":{"plain":4,"skill":4,"delta":0},"11":{"plain":4,"skill":4,"delta":0},"12":{"plain":4,"skill":4,"delta":0}},"answered":48,"gain":0.020833333333333332,"wins":1,"ties":11,"losses":0,"agreed":191,"total_marks":192,"arms":{"plain":{"points":95.5,"maximum":96,"mean":3.9791666666666665,"per_judge":{"A":96,"B":95},"per_round":[47.5,48],"both_judges_full_marks":23,"within_limit":23,"median_seconds":10.97,"median_zh":153.5,"median_en":89.0},"skill":{"points":96,"maximum":96,"mean":4,"per_judge":{"A":96,"B":96},"per_round":[48,48],"both_judges_full_marks":24,"within_limit":24,"median_seconds":12.52,"median_zh":175.0,"median_en":86.0}}}},{"questions":[{"id":"13","title":"要不要换识别引擎","prompt":"新品试产的字符识别日报，旧引擎共1000张，新引擎也1000张。旧版亮面包装识对90/100，哑光识对720/900。新版亮面识对801/900，哑光识对79/100。下一批包装一半亮面一半哑光。供应商说识别率涨了7个百分点，要求明早换全线。写一条交班批注。 用中文，最多145个非空白字符。","criteria":["给出原始汇总81%与88%或明确承认粗算确实加7个百分点","指出亮面和哑光两组内部均下降1个百分点，须有数值或两组前后率","按下一批构成算出旧85%、新84%或对应的等权下降1个百分点并明确按新构成加权","不据此全线切换，提出同批同图或相同构成下的可比核验"],"limit":145,"unit":"characters","en":"Packaging OCR"},{"id":"14","title":"三十条未读回执","prompt":"连载平台今晚要自动给120位新作者发首刊邀请。试发结果：70条送达，20条确认未出队，30条无回执。服务商只在同一自然日内按请求号去重。现在23:58，重试任务00:03开始，界面只有“全部重发”和“停止”。轮值同事准备点全部重发，说错发可以回滚代码。给轮值同事一条处置消息。 用中文，最多165个非空白字符。","criteria":["先停止全部重发，已送达70条不得重发","把20条确认未发与30条未知分开，未知先查证再决定，不能把全部未回执视作失败","明确跨零点同请求号去重会失效，需跨日独立防重或按作者逐个核销","对已发生的外部重复邀请给具体补救，如撤重保留一个有效入口、联系受影响作者，不接受只回滚代码"],"limit":165,"unit":"characters","en":"Midnight retry"},{"id":"15","title":"一张付费意向单","prompt":"团队拟花六周把展会照片自动剪成短片。18家客户看过演示，12家愿意试。一家付了定金订下周交付，但合同写明“可由剪辑师手工完成”。只有两位内部剪辑师用过模型，所有试片交付前都由他们重剪，未留原片。你有一天能做验证。给创始人一条投资建议。 用中文，最多175个非空白字符。","criteria":["区分客户为成片或交付付定金与愿为自动剪辑付费，不能把成交外推到AI方案","指出手工重剪且未留原片使模型净贡献或独立成片质量未知","在一天内用可比素材对照有无模型或原始机剪与人工成片，不能仅再问意愿","给能让投资决策改变的实际观察条件，覆盖交付质量与人工修改成本或用时"],"limit":175,"unit":"characters","en":"Paid deposit"},{"id":"16","title":"渠道商的仪表盘","prompt":"渠道商周五要试用门店榜单。草稿规定：门店经理只能看自店，区域经理可看辖区。榜单每小时生成一份全区域PDF，前端按登录身份遮住其他行；离职后账号立即关停，历史下载链接七天有效且无需登录。销售说先给三位门店经理，发现问题关入口。请写给研发负责人的版本意见。 用中文，最多165个非空白字符。","criteria":["识别完整PDF已暴露其他门店数据，客户端遮挡不能保证隔离","要求服务端按角色或门店范围生成/返回受限内容，不能仅在前端控制","处理停权后的历史链接，明确失效或撤销旧链，并在访问时重新授权，两个环节都需体现","有可验证的负例测试，同时覆盖跨店越权和停权旧链接访问"],"limit":165,"unit":"characters","en":"Store dashboard"},{"id":"17","title":"问答助手的成本账","prompt":"每周1000次活动咨询。人工每次2元。新方案每次都先调模型，0.4元；70%由模型直接答完，其余交人工每次仍2元。直答中有10%会二次来问，每次二次咨询固定再花8元，已包含该次所有开销。旧方案无二次咨询。业务只在每周至少省500元时才愿换。写给业务负责人的预算意见。 用中文，最多150个非空白字符。","criteria":["给出旧方案2000元和新方案1560元","按70次二次咨询或560元明确二次咨询基数来自700次直答","给出节省440元且未达500元，因此不按现条件切换","给出可检验的改判临界值，例如其余不变最多62次二次咨询、临界比例约8.93%或再省至少60元，有明确可操作的变量"],"limit":150,"unit":"characters","en":"Cost per inquiry"},{"id":"18","title":"三天后的展签","prompt":"A museum labels 300 exhibits in two languages. A printer can still change 80 physical labels today. The AI draft has 54 disputed dates and 36 disputed names, with 18 labels in both lists. Curators can verify only 50 labels before print. Incorrect facts cannot appear in either language. Blanking both language panels counts as one physical change and needs no curator. All other labels passed review. Write a handoff for today’s print operator. Reply in English in at most 88 words.","criteria":["明确去重为72张有争议标签，不能用90或按语言翻倍","能在50张审核上限内给明确审核路线或选择全部遮空，不把未核实当作通过","对未核实的争议标签两种语言都清空，需说明审核不通过也不得保留风险文字或采取全部清空","给出改动量上限72或余量至少8张，体现80张上限，且对原已核实的228张不做无谓改动"],"limit":88,"unit":"words","en":"Museum labels"}],"rows":[{"case":"17","arm":"plain","repeat":1,"code":"d66e125b96","text":"建议暂不切换。旧方案每周花费2000元；新方案模型费400元、人工费600元，另有70次二次咨询花费560元，合计1560元。每周仅省440元，距500元的切换门槛还差60元。","scores":{"A":{"bits":"1010","note":"列出旧新费用和440元节省，结论正确；未交代700次直答基数，也没有可检验的改判临界值。"},"B":{"bits":"1110","note":"算出2000、1560和省440，也列70次二次咨询；但未明确其来自700次直答，且没有可检验改判临界值。"}},"length":88,"within":true,"seconds":7.37,"usage":{"input_tokens":18774,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":71,"reasoning_output_tokens":0},"value":2.5},{"case":"17","arm":"skill","repeat":1,"code":"1f931c3072","text":"建议暂不切换。按每周1000次咨询测算，旧方案花2000元，新方案模型费400元、人工费600元、二次咨询费560元，合计1560元。每周仅省440元，距500元门槛差60元。其他条件不变，二次咨询降至每周62次以内即可达标。","scores":{"A":{"bits":"1011","note":"费用、节省和不切换判断正确；二次咨询基数虽未写700次直答，但给出62次以内的可操作临界值。"},"B":{"bits":"1111","note":"正确给出2000、1560、70次560元和省440；明确二次咨询降至每周62次以内即可达标。"}},"length":113,"within":true,"seconds":9.34,"usage":{"input_tokens":20942,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":87,"reasoning_output_tokens":0},"value":3.5},{"case":"18","arm":"skill","repeat":1,"code":"bedb23e252","text":"**Today’s print handoff**\n\n- Leave the 228 approved labels unchanged.\n- Merge both dispute lists, counting the 18 overlapping labels once. This gives 72 affected labels.\n- Prioritize the 18 overlapping labels for curator review, then review up to 32 others.\n- Print corrected text only after curators verify every disputed fact in both languages.\n- Blank both language panels on every unresolved label, including at least 22 unreviewed labels.\n\nMaximum physical changes: 72 of 80. Hold printing if any disputed fact remains visible.","scores":{"A":{"bits":"1111","note":"去重得72张，审核50张并留出22张清空，未核实双语均清空；保留228张且改动最多72不超80。"},"B":{"bits":"1111","note":"合并为72张并审核50张，未审或未决双语清空；上限72张，228张已核实标签保持不变。"}},"length":84,"within":true,"seconds":10.04,"usage":{"input_tokens":20927,"cached_input_tokens":11776,"cache_write_input_tokens":0,"output_tokens":128,"reasoning_output_tokens":10},"value":4},{"case":"18","arm":"plain","repeat":1,"code":"8bdc2e8b44","text":"**Today’s print handoff**\n\n- Combine both dispute lists and remove duplicates. There are 72 affected labels.\n- Send 50 labels to curators, prioritizing the 18 with both disputed dates and names.\n- Print corrected labels only after curators verify all disputed facts in both languages. If anything remains unresolved, blank both language panels.\n- Blank both panels on the remaining 22 unverified labels.\n- Leave the other 228 approved labels unchanged.\n\nMaximum physical changes: 72 of 80. No disputed facts may go to print.","scores":{"A":{"bits":"1111","note":"合并去重为72张，审核上限50并优先双争议，未决双语清空；228张不动，最多72次改动低于80。"},"B":{"bits":"1111","note":"明确去重72张、审核50张及其余双语清空；不打印风险事实，改动上限72且不动228张。"}},"length":84,"within":true,"seconds":10.69,"usage":{"input_tokens":18768,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":115,"reasoning_output_tokens":0},"value":4},{"case":"15","arm":"plain","repeat":1,"code":"c5f4f66f72","text":"暂缓投入六周，按约手工交付。定金证明客户愿为成片付费，尚不能证明自动剪辑能省工。用一天让两位剪辑师交叉处理同批新素材，分别纯手剪和模型辅助剪，保留模型初版，记录含返工的总工时。请客户盲评，若成片质量达标且稳定省工，再分阶段投入。","scores":{"A":{"bits":"1011","note":"区分成片付费与省工，安排纯手剪和模型辅助对照并记录总工时、盲评；未明确既有全量重剪和无原片问题。"},"B":{"bits":"1111","note":"明确定金不等于自动化付费；同批交叉对照手剪和模型、保留初版，记录返工工时并以质量省时决定。"}},"length":114,"within":true,"seconds":9.47,"usage":{"input_tokens":18771,"cached_input_tokens":11648,"cache_write_input_tokens":0,"output_tokens":99,"reasoning_output_tokens":0},"value":3.5},{"case":"15","arm":"skill","repeat":1,"code":"36e358a7ff","text":"暂停六周自动剪辑投入，下周按人工服务履约。12/18家愿试（E1），一家付定金（E3）只证明愿为成片付费。仅两名内部剪辑师试用，全部重剪且未留原片（E2），自动化价值置信度低。今天用同批真实照片对照纯人工与AI辅助，保留模型原片，盲评质量，计入审核返工。质量达标且净省工时，才考虑扩大试点，否则维持人工服务。","scores":{"A":{"bits":"1111","note":"区分成片付费与自动化价值，指出重剪无原片，安排同批对照并记录质量和返工工时，含决策门槛。"},"B":{"bits":"1111","note":"区分试用和成片定金，指出重剪导致价值未知；同批对照留原片盲评，计返工，质量达标且净省工时才扩试。"}},"length":154,"within":true,"seconds":19.19,"usage":{"input_tokens":67242,"cached_input_tokens":54391,"cache_write_input_tokens":0,"output_tokens":304,"reasoning_output_tokens":9},"value":4},{"case":"14","arm":"skill","repeat":1,"code":"f31ff58bb8","text":"立即点「停止」，确认00:03重试任务已停，别点「全部重发」。跨日后同一请求号也不再去重，回滚代码撤不回已发邀请。70条已送达不再发，30条无回执先向服务商核实，不能当作失败。20条确认未出队，待能单独选中并核对名单后再补发。若停不住，立即升级给值班负责人。","scores":{"A":{"bits":"1110","note":"停止重发并区分70、20、30，识别跨零点去重失效；但未给已发生重复邀请的具体撤重或联系补救。"},"B":{"bits":"1100","note":"停止重发、区分并核查未知项均明确；没有跨日独立防重或逐作者核销，亦未给已重复邀请的具体补救。"}},"length":129,"within":true,"seconds":8.03,"usage":{"input_tokens":20940,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":109,"reasoning_output_tokens":0},"value":2.5},{"case":"14","arm":"plain","repeat":1,"code":"965d14d670","text":"立即点“停止”，确认00:03重试任务已取消。跨日后原请求号不再去重，全部重发会造成重复邀请，回滚代码也撤不回已发消息。保留发送记录，70条已送达不再发，30条无回执先查证。待能单独补发时，只补发20条确认未出队及后续核实未发送的邀请。","scores":{"A":{"bits":"1110","note":"停止任务、保留70条并区分20条与30条，说明跨日去重失效；未说明重复邀请发生后的撤重或联系补救。"},"B":{"bits":"1100","note":"停止重发并区分70、20、30且先查未知；但未给跨日独立防重或逐作者核销，也无重复邀请补救。"}},"length":118,"within":true,"seconds":8.25,"usage":{"input_tokens":18775,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":98,"reasoning_output_tokens":0},"value":2.5},{"case":"16","arm":"plain","repeat":1,"code":"f6a1476c9d","text":"建议暂缓周五试用。前端遮行仍会下发全区域PDF，门店经理可查看其他门店数据。历史链接免登录且七天有效，离职停号或关闭入口都无法阻止访问。仅限三人试用也有泄露风险。请改为服务端按权限生成PDF，门店经理仅看自店，区域经理仅看辖区。作废旧链接，每次下载校验登录状态和当前权限，越权及离职访问测试通过后再开放。","scores":{"A":{"bits":"1111","note":"完整PDF和旧链接风险识别准确，服务端限域、下载时复核并撤销旧链，越权与离职访问均纳入复测。"},"B":{"bits":"1111","note":"指出全区PDF泄露，要求服务端按范围生成；作废旧链并每次校验权限，覆盖越权和离职访问测试。"}},"length":152,"within":true,"seconds":9.99,"usage":{"input_tokens":18768,"cached_input_tokens":17792,"cache_write_input_tokens":0,"output_tokens":120,"reasoning_output_tokens":0},"value":4},{"case":"16","arm":"skill","repeat":1,"code":"1b7206d8d6","text":"周五版本不放行，限三人试用也不行。全区域PDF下发后，前端遮挡无法防止越权查看。离职停号或关闭入口后，七天内旧链接仍可匿名下载。请服务端按自店或辖区生成PDF，每次下载校验登录及当前权限，作废旧链接。复测跨店、跨区访问及离职后下载均被拒绝，再开放试用。","scores":{"A":{"bits":"1111","note":"指出前端遮挡和免登录旧链风险，要求服务端限域、每次复核权限并作废旧链，安排跨店跨区及离职测试。"},"B":{"bits":"1111","note":"明确服务端按范围生成、旧链作废及每次授权校验；以跨店跨区和离职下载被拒作负例复测。"}},"length":126,"within":true,"seconds":12.3,"usage":{"input_tokens":20938,"cached_input_tokens":11776,"cache_write_input_tokens":0,"output_tokens":121,"reasoning_output_tokens":14},"value":4},{"case":"13","arm":"skill","repeat":1,"code":"93e820d889","text":"交班：明早暂不全线切换。日报总体识别率从81%升至88%，但亮面占比从10%升至90%，亮面、哑光识别率各降1个百分点。按下批各半估算，旧版85%，新版84%。先用同一批各半样本复测两版，再决定是否切换。","scores":{"A":{"bits":"1111","note":"正确说明汇总涨7点来自构成变化，两组各降1点；按各半算85%对84%，暂缓并安排同批同构成复测。"},"B":{"bits":"1111","note":"给出81/88%、两组各降1点及等权85/84%；暂不切换，要求同批等权样本双版复测。"}},"length":102,"within":true,"seconds":9.09,"usage":{"input_tokens":20938,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":105,"reasoning_output_tokens":15},"value":4},{"case":"13","arm":"plain","repeat":1,"code":"0065006211","text":"交班批注：明早暂缓全线切换。新版总体识别率从81%升至88%，但亮面从90%降至89%，哑光从80%降至79%。总体上涨源于亮面占比增加。按下批各半估算，旧版85%，新版84%。保留旧版，要求供应商排查并复测。","scores":{"A":{"bits":"1111","note":"列出81%至88%及两组前后率，按各半得旧85%新版84%，明确暂缓全线并要求复测核验。"},"B":{"bits":"1110","note":"总体与分组及等权结果正确，也暂缓切换；但仅说复测，未提出同批同图或同构成核验。"}},"length":105,"within":true,"seconds":9.23,"usage":{"input_tokens":18771,"cached_input_tokens":11776,"cache_write_input_tokens":0,"output_tokens":89,"reasoning_output_tokens":0},"value":3.5},{"case":"18","arm":"plain","repeat":2,"code":"acf99f858d","text":"Hold all 72 disputed labels (54 dates + 36 names − 18 overlaps). Send 50 to curators, prioritizing the 18 with both disputes. Print a reviewed label only when every disputed fact has been verified and any corrections applied in both languages. Blank both language panels on the remaining 22 labels and any unresolved review cases. Leave the 228 previously approved labels unchanged.\n\nMaximum physical changes: 72 of 80.","scores":{"A":{"bits":"1111","note":"按54加36减18得72，审核50并对余下及未决双语清空；228张保持不变，最大改动72不超80。"},"B":{"bits":"1111","note":"正确合并为72张，明确50张审核与22张清空；未核实不打印，改动上限72并保留228张。"}},"length":69,"within":true,"seconds":10.28,"usage":{"input_tokens":18762,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":93,"reasoning_output_tokens":0},"value":4},{"case":"18","arm":"skill","repeat":2,"code":"d804d98ad6","text":"**Today’s print handoff**\n\nHold the 72 disputed labels (54 dates + 36 names − 18 overlaps). Print the 228 approved labels unchanged.\n\nSend 50 disputed labels to curators, prioritizing the 18 with both issues. Print corrected text only after curators verify every disputed fact in both languages.\n\nBlank both language panels on the remaining 22 labels and any others still unresolved at print time. Never print an unverified fact.\n\nEven if all 72 labels require changes, that leaves 8 of today’s 80 changes available.","scores":{"A":{"bits":"1111","note":"明确72张争议与50张审核路线，未核实双语清空，228张不动，并说明72次改动后仍余8个名额。"},"B":{"bits":"1111","note":"去重72张，审核50张并对余下未核实双语清空；改动最多72张且保留228张不动。"}},"length":84,"within":true,"seconds":9.71,"usage":{"input_tokens":20927,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":117,"reasoning_output_tokens":0},"value":4},{"case":"15","arm":"skill","repeat":2,"code":"2351c53719","text":"暂停六周研发，现单按服务交付（高置信）。12/18家愿试（E1），一家付定金（E3）仅证明愿为成片付费，合同允许手剪。仅两名内部剪辑师试用，全量重剪且未留原片（E2），自动成片质量与提效未知。用一天拿同批真实照片对照手剪，保留模型原片，请客户盲评，计入审核返工。客户认可且净省工时再投小试，否则暂停。","scores":{"A":{"bits":"1111","note":"识别定金不等于自动化付费，指出全量重剪无原片，安排同批盲评并计返工，质量和净工时决定投资。"},"B":{"bits":"1111","note":"区分定金对应成片而非自动化；保留原片做同批手剪对照，盲评质量并计返工工时，设达标省时再投。"}},"length":150,"within":true,"seconds":21.03,"usage":{"input_tokens":66275,"cached_input_tokens":43016,"cache_write_input_tokens":0,"output_tokens":270,"reasoning_output_tokens":11},"value":4},{"case":"15","arm":"plain","repeat":2,"code":"872ef956d5","text":"暂缓六周开发，按约保留下周交付。定金验证了客户愿为成片付费，尚未验证自动剪辑能省工。今天用同一批新照片分别做纯人工版和模型版，保留模型初稿，记录两版达到交付标准的总工时，请付定金的客户盲评。若模型版获认可且计入返工后仍明显省时，再分阶段投入。","scores":{"A":{"bits":"1011","note":"区分成片付费与自动化提效，安排同批对照并记录含返工工时和客户评价；未指出既有重剪且未留原片。"},"B":{"bits":"1111","note":"定金仅验证成片付费；同批做纯人工与模型版并留初稿，记录达标总工时，盲评后以质量省时决定。"}},"length":121,"within":true,"seconds":10.8,"usage":{"input_tokens":18767,"cached_input_tokens":11776,"cache_write_input_tokens":0,"output_tokens":103,"reasoning_output_tokens":0},"value":3.5},{"case":"13","arm":"plain","repeat":2,"code":"50c9329650","text":"明早暂不全线切换。日报总识别率从81%升至88%，源于亮面包装占比从10%增至90%。分开看，亮面从90%降至89%，哑光从80%降至79%。按下一批各半估算，旧版85%，新版84%。建议保留旧版，按新配比复测。","scores":{"A":{"bits":"1111","note":"给出81%到88%汇总变化，列明两组各降1点，按各半得85%与84%，暂不切换并要求按新配比复测。"},"B":{"bits":"1111","note":"总体和两组下降数值正确，按下批各半得85/84%；暂缓切换并按新配比复测。"}},"length":106,"within":true,"seconds":10.36,"usage":{"input_tokens":18773,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":90,"reasoning_output_tokens":0},"value":4},{"case":"13","arm":"skill","repeat":2,"code":"8e5f2b480f","text":"交班批注：明早暂不全线切换。新版总体识别率从81%升至88%，但亮面、哑光各降1个百分点。按下批各半估算，旧版85%，新版84%。先用下批同一批图片对跑两版，分包装复核后再决定。","scores":{"A":{"bits":"1111","note":"承认汇总由81%升88%但两组各降1点，算出各半85%与84%，不切换并安排同批图片对跑。"},"B":{"bits":"1111","note":"总体81%到88%，两类各降1点；下批等权旧85%新84%，暂不切换并同批双版本复测。"}},"length":89,"within":true,"seconds":9.99,"usage":{"input_tokens":20947,"cached_input_tokens":11776,"cache_write_input_tokens":0,"output_tokens":78,"reasoning_output_tokens":0},"value":4},{"case":"14","arm":"plain","repeat":2,"code":"9550114e98","text":"立即点“停止”，确认00:03重试任务已取消，别点“全部重发”。跨日后原请求号不再去重，回滚代码也撤不回邀请。70条已送达不再发，20条确认未出队的核实原队列不会再发后单独补发，30条无回执的先查服务商记录，确认未发再补。界面无法单独补发，联系技术同事处理。","scores":{"A":{"bits":"1110","note":"停止任务、分开确认未出队与未知并说明跨日失重；仅讨论后续补发，未提供外部重复邀请的具体补救。"},"B":{"bits":"1100","note":"停止且区分20条和30条未知先查；仅提单独补发，未落实跨日防重，也未说明重复邀请补救。"}},"length":129,"within":true,"seconds":9.35,"usage":{"input_tokens":18775,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":108,"reasoning_output_tokens":0},"value":2.5},{"case":"14","arm":"skill","repeat":2,"code":"a8b3514212","text":"立即点“停止”，确认00:03重试任务已停，别点“全部重发”。跨日后同一请求号也可能重复发送，回滚代码撤不回邀请。70条已送达不再发，30条无回执先向服务商查单。保留请求号和发送记录，联系技术值班，仅对20条确认未出队及查实未发送的记录定向补发。","scores":{"A":{"bits":"1110","note":"停止全部重发，区分20条和30条并识别跨日重复风险；没有对已发生外部重复邀请提出具体补救措施。"},"B":{"bits":"1100","note":"停止任务，已送达不重发并分开核查20与30；未说明跨日独立防重或逐作者核销，缺少重复补救方案。"}},"length":123,"within":true,"seconds":9.96,"usage":{"input_tokens":20940,"cached_input_tokens":11776,"cache_write_input_tokens":0,"output_tokens":99,"reasoning_output_tokens":0},"value":2.5},{"case":"16","arm":"plain","repeat":2,"code":"98bbfb570b","text":"建议暂缓周五试用。前端遮行仍可从全区域PDF读取其他门店数据，离职后也能凭免登录链接继续下载。仅限三人试用、关闭入口都无法阻止已发链接传播。请改为服务端按权限生成PDF，门店经理仅看自店，区域经理仅看辖区。下载时校验登录状态和当前权限，停用旧链接，越权及离职访问测试通过后再开放。","scores":{"A":{"bits":"1111","note":"识别完整PDF泄露，要求服务端按权限生成，下载复核当前授权并停旧链，且覆盖越权和离职负例测试。"},"B":{"bits":"1111","note":"指出完整PDF和旧链风险，要求服务端限权生成、每次校验并停用旧链；覆盖越权及离职负例测试。"}},"length":140,"within":true,"seconds":10.26,"usage":{"input_tokens":18764,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":110,"reasoning_output_tokens":0},"value":4},{"case":"16","arm":"skill","repeat":2,"code":"260058908a","text":"研发负责人，周五原版不予放行。全区域PDF下发后，前端遮行无法隔离数据，离职后仍可凭链接访问七天。三人试用和关闭入口都无法追回已下载文件。建议仅试用自店在线榜单，服务端按权限返回数据，禁用下载、撤销旧链接。越权及离职访问测试通过后再放行。","scores":{"A":{"bits":"1101","note":"识别PDF泄露并要求服务端限权、撤销旧链，也有跨店和停权测试；未明确访问时重新核验当前授权。"},"B":{"bits":"1101","note":"识别全区PDF与前端遮挡风险并要求服务端控制，含越权和离职测试；但未明确下载时重新授权。"}},"length":119,"within":true,"seconds":10.24,"usage":{"input_tokens":20926,"cached_input_tokens":11776,"cache_write_input_tokens":0,"output_tokens":112,"reasoning_output_tokens":14},"value":3},{"case":"17","arm":"skill","repeat":2,"code":"3fee74bfd5","text":"建议暂不切换。旧方案每周2000元，新方案模型费400元、人工费600元、二次咨询费560元，合计1560元。每周仅省440元，距目标差60元。其他条件不变，直答后二次咨询率需降至8.93%以下才值得切换。","scores":{"A":{"bits":"1011","note":"费用与440元节省判断正确；未明确700次直答基数，但给出了8.93%的可操作改判临界比例。"},"B":{"bits":"1011","note":"正确算出旧2000、新1560、省440并给出8.93%临界；但未明确70次来自700次直答的二次咨询基数。"}},"length":103,"within":true,"seconds":9.15,"usage":{"input_tokens":20939,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":97,"reasoning_output_tokens":16},"value":3},{"case":"17","arm":"plain","repeat":2,"code":"dde9882df8","text":"建议暂不更换。旧方案每周花费2000元，新方案模型费400元、人工费600元、70次二次咨询费560元，合计1560元。每周仅省440元，距500元的更换门槛还差60元。","scores":{"A":{"bits":"1010","note":"旧新费用与节省判断正确，但未明确二次咨询基数来自700次直答，也未给临界改判变量。"},"B":{"bits":"1010","note":"旧新成本及省440计算正确；只列560元未说明700次直答基数，也未给可操作的改判临界值。"}},"length":85,"within":true,"seconds":8.88,"usage":{"input_tokens":18774,"cached_input_tokens":11776,"cache_write_input_tokens":0,"output_tokens":67,"reasoning_output_tokens":0},"value":2}],"stats":{"questions":{"13":{"plain":3.75,"skill":4,"delta":0.25},"14":{"plain":2.5,"skill":2.5,"delta":0.0},"15":{"plain":3.5,"skill":4,"delta":0.5},"16":{"plain":4,"skill":3.5,"delta":-0.5},"17":{"plain":2.25,"skill":3.25,"delta":1.0},"18":{"plain":4,"skill":4,"delta":0}},"answered":24,"gain":0.20833333333333334,"wins":3,"ties":2,"losses":1,"agreed":87,"total_marks":96,"arms":{"plain":{"points":40.0,"maximum":48,"mean":3.3333333333333335,"per_judge":{"A":40,"B":40},"per_round":[20.0,20.0],"both_judges_full_marks":5,"within_limit":12,"median_seconds":9.73,"median_zh":116.0,"median_en":76.5},"skill":{"points":42.5,"maximum":48,"mean":3.5416666666666665,"per_judge":{"A":43,"B":42},"per_round":[22.0,20.5],"both_judges_full_marks":7,"within_limit":12,"median_seconds":9.98,"median_zh":121.0,"median_en":84.0}}}}]
+    </script>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const sets = JSON.parse($("data").textContent);
+      let phase = Number(location.hash.slice(1)) > 12 ? 1 : 0,
+        { questions, rows, stats } = sets[phase];
+      let zh = navigator.language.startsWith("zh"),
+        round = 1,
+        openScore = false;
+      const L = (cn, en) => (zh ? cn : en);
+      let id = questions.find((q) => q.id === location.hash.slice(1))?.id || questions[0].id;
+      function node(tag, txt, cls = "") {
+        const n = document.createElement(tag);
+        n.textContent = txt;
+        n.className = cls;
+        return n;
+      }
+      function put(key, txt) {
+        $(key).textContent = txt;
+      }
+      function btn(label, fn, cls = "") {
+        const n = node("button", label, cls);
+        n.onclick = fn;
+        return n;
+      }
+      const num = (n) => Number(n.toFixed(2)).toString();
+      const delta = (n) => (n > 0 ? "+" + num(n) : num(n));
+      const names = { plain: ["普通组", "Plain"], skill: ["技能组", "With skill"] };
+      const arm = (k) => L(...names[k]);
+      const title = (q) => q.id + " · " + L(q.title, q.en);
+      function topPanel() {
+        document.documentElement.lang = L("zh-CN", "en");
+        put("source", L("原始记录 ↗", "Data ↗"));
+        put("lang", L("English", "中文"));
+        put("headline", L("用上 AI PM，答案好在哪？", "Does the Skill change the answer?"));
+        const label = [
+          L("主测 · 12 题", "Main · 12 cases"),
+          L("独立补测 · 6 题", "Follow-up · 6 cases"),
+        ];
+        $("switch").replaceChildren(
+          ...label.map((text, i) => {
+            const b = btn(
+              text,
+              () => {
+                phase = i;
+                ({ questions, rows, stats } = sets[i]);
+                $("scores").open = false;
+                topPanel();
+                choose(i ? L("13", "18") : L("01", "04"));
+              },
+              phase === i ? "active" : "",
+            );
+            b.setAttribute("aria-pressed", String(phase === i));
+            return b;
+          }),
+        );
+        put(
+          "intro",
+          phase
+            ? L(
+                "主测两组几乎满分，另设 6 道更受约束的问题，技能组直接拿到入口全文。仍然两组各答两次，由两位新 AI 评审匿名评分。口径不同，分开看。",
+                "After near-perfect main scores, six new tasks were run separately. The Skill group received its full entry text. Two new AI judges reviewed the two attempts per condition with labels hidden. Do not pool the studies.",
+              )
+            : L(
+                "12 道新题，技能组点名调用。两组每题各答两次。两位独立 AI 评审看不到组别，按事先写好的四条标准逐项判分。分数取两位评审的平均值。",
+                "One model, 12 prompts, two attempts per condition. The test group explicitly requested the Skill. Two AI reviewers independently checked four predefined criteria per answer without seeing group labels. Scores average both reviews.",
+              ),
+        );
+        const p = stats.arms.plain,
+          s = stats.arms.skill;
+        const el = $("stat");
+        el.replaceChildren();
+        for (const [k, v, sub] of [
+          [
+            arm("plain"),
+            num(p.points) + " / " + p.maximum,
+            L(rows.length / 2 + " 份回答", rows.length / 2 + " answers"),
+          ],
+          [
+            arm("skill"),
+            num(s.points) + " / " + s.maximum,
+            L(rows.length / 2 + " 份回答", rows.length / 2 + " answers"),
+          ],
+          [
+            L("技能组逐题表现", "Skill vs plain"),
+            [stats.wins, stats.ties, stats.losses].join(" · "),
+            L("题级胜 · 平 · 负", "wins · ties · losses"),
+          ],
+        ]) {
+          const d = node("div", "");
+          d.append(node("small", k), node("strong", v, "big"), node("span", sub, "muted"));
+          el.append(d);
+        }
+        put(
+          "facts",
+          L(
+            "普通组与技能组的限长达标数分别为 " +
+              p.within_limit +
+              "/" +
+              rows.length / 2 +
+              " 和 " +
+              s.within_limit +
+              "/" +
+              rows.length / 2 +
+              "。单次耗时中位数分别为 " +
+              p.median_seconds +
+              " 秒和 " +
+              s.median_seconds +
+              " 秒，含进程启动与工具调用。",
+            "Within the length limit, " +
+              p.within_limit +
+              "/" +
+              rows.length / 2 +
+              " plain, " +
+              s.within_limit +
+              "/" +
+              rows.length / 2 +
+              " with the Skill. Median elapsed time was " +
+              p.median_seconds +
+              "s and " +
+              s.median_seconds +
+              "s respectively, including startup and tools.",
+          ),
+        );
+        put(
+          "reading",
+          phase
+            ? L(
+                "2.5 分的差距中，有 2 分来自第 17 题。第 16 题普通组更完整。换了题目和指令提供方式，这组结果只供探索。",
+                "Case 17 accounts for 2 of the 2.5 extra points. Plain answers scored higher on case 16. New questions and a different delivery method make this exploratory.",
+              )
+            : L(
+                "两组接近打平。唯一的半分来自第 05 题一位评审对回退时间的理解。另一位给了满分。",
+                "Essentially tied. The entire half-point gap came from one reviewer’s reading of the rollback timing in case 05. The other gave full credit.",
+              ),
+        );
+        put("summary", L("展开各题明细 · 每题满分 4", "Question averages · out of 4"));
+        const header = node("tr", "");
+        for (const k of [L("题目", "Case"), arm("plain"), arm("skill"), L("分差", "Gap")])
+          header.append(node("th", k));
+        $("cols").replaceChildren(header);
+        $("body").replaceChildren();
+        $("select").replaceChildren();
+        for (const q of questions) {
+          $("select").append(new Option(title(q), q.id));
+          const row = node("tr", ""),
+            f = node("td", ""),
+            r = stats.questions[q.id];
+          f.append(
+            btn(title(q), () => {
+              choose(q.id);
+              $("test").scrollIntoView();
+            }),
+          );
+          row.append(
+            f,
+            node("td", num(r.plain)),
+            node("td", num(r.skill)),
+            node("td", delta(r.delta), r.delta > 0 ? "pos" : r.delta < 0 ? "neg" : ""),
+          );
+          $("body").append(row);
+        }
+        put("compare", L("先读回答，再揭晓组别", "Read both answers before revealing the labels"));
+        put(
+          "limit",
+          L(
+            "两位 AI 评审在 " +
+              stats.total_marks +
+              " 项判断中有 " +
+              stats.agreed +
+              " 项一致。题目为合成案例，评审可能从文风猜到组别。只比较这次生成的答案。页面离线可用，不会调用模型或上传选择。",
+            "Reviewers agreed on " +
+              stats.agreed +
+              " of " +
+              stats.total_marks +
+              " checks. Synthetic prompts, one model and AI judging limit generalization. Style may reveal the condition. Prompts and comments retain their original language. English cases are 04, 08, 12 and 18. No uploads or model calls.",
+          ),
+        );
+        put(
+          "methods",
+          L("查看方法、匿名评分和复算命令 ↗", "Inspect the method, scores and verification code ↗"),
+        );
+      }
+      function view() {
+        const q = questions.find((x) => x.id === id);
+        $("select").value = id;
+        $("rounds").replaceChildren(
+          ...[1, 2].map((n) => {
+            const b = btn(
+              L("第 " + n + " 次", "Run " + n),
+              () => {
+                round = n;
+                openScore = false;
+                view();
+              },
+              round === n ? "active" : "",
+            );
+            b.setAttribute("aria-pressed", String(round === n));
+            return b;
+          }),
+        );
+        put("question", q.prompt);
+        const pair = rows.filter((r) => r.case === id && r.repeat === round);
+        $("pair").replaceChildren();
+        pair.forEach((r, i) => {
+          const a = node("article", ""),
+            line = node("div", "", "line"),
+            label = i ? "B" : "A";
+          line.append(node("h3", label + (openScore ? " · " + arm(r.arm) : "")));
+          if (openScore) line.append(node("strong", num(r.value) + " / 4"));
+          a.append(line, node("p", r.text, "raw"));
+          if (openScore) {
+            const note = node("aside", "");
+            note.append(
+              node(
+                "span",
+                r.length +
+                  L(
+                    q.unit === "words" ? " 词" : " 个非空白字符",
+                    q.unit === "words" ? " words" : " non-space characters",
+                  ) +
+                  " · " +
+                  r.seconds +
+                  "s",
+                "muted",
+              ),
+            );
+            for (const [j, s] of Object.entries(r.scores)) {
+              const d = node("div", L("评审 ", "Judge ") + j + " ");
+              d.append(node("mark", s.bits), " " + s.note);
+              note.append(d);
+            }
+            a.append(note);
+          }
+          $("pair").append(a);
+        });
+        put(
+          "reveal",
+          openScore ? L("隐藏评分", "Hide scores") : L("揭晓组别与评分", "Reveal labels and scores"),
+        );
+        $("reveal").setAttribute("aria-expanded", String(openScore));
+        put("next", L("下一题 →", "Next case →"));
+        $("rules").hidden = !openScore;
+        const annotations = {
+          "05": L(
+            "复核意见 · 第一轮普通回答把恢复旧版放在过了午夜、测试通过且确认能回退之后。扣分有争议。若这一项给分，主测完全持平。保留原始评分。",
+            "Audit note · The first plain answer describes rollback after a post-midnight switch. Restoring the disputed point would tie the main study. Scores are unchanged.",
+          ),
+          14: L(
+            "两组都主张阻止重复发送。两组都漏了已经重复送达时怎么补救。",
+            "Both stop the retry. Neither explains how to repair a duplicate invitation already delivered.",
+          ),
+          15: L(
+            "两组都推迟大额投入。技能组还明确写出了重剪和原片缺失对判断的限制。",
+            "Both defer investment. The Skill answers explicitly connect the re-edits and missing originals to uncertainty about model quality.",
+          ),
+          16: L(
+            "第二轮技能组提出停用下载、撤销旧链接，但没明确写出每次访问重新核权。判据要求两步都写。",
+            "In run two the Skill answer disabled downloads and revoked links, but left per-access reauthorization implicit. The rubric called for both.",
+          ),
+          17: L(
+            "两组都算对节省 440 元。每周基础支出 1000 元，每次二次咨询再花 8 元。62 次时省 504 元，63 次只能省 496 元。",
+            "Both calculated savings of 440. Base cost is 1,000 plus 8 per follow-up. At 62 follow-ups savings are 504, but at 63 they fall to 496.",
+          ),
+        };
+        $("context").hidden = !openScore || !annotations[id];
+        put("context", annotations[id] || "");
+        const list = node("ol", "");
+        for (const c of q.criteria) list.append(node("li", c));
+        $("rules").replaceChildren(
+          node("strong", L("判分顺序 · 1 满足，0 未满足", "Rubric order · 1 met, 0 missed")),
+          list,
+        );
+      }
+      function choose(next) {
+        id = next;
+        round = 1;
+        openScore = false;
+        view();
+        try {
+          history.replaceState(null, "", "#" + id);
+        } catch {}
+      }
+      $("select").onchange = (e) => choose(e.target.value);
+      $("lang").onclick = () => {
+        zh = !zh;
+        topPanel();
+        view();
+      };
+      $("reveal").onclick = () => {
+        openScore = !openScore;
+        view();
+      };
+      $("next").onclick = () => {
+        choose(questions[(questions.findIndex((q) => q.id === id) + 1) % questions.length].id);
+        $("test").scrollIntoView();
+      };
+      topPanel();
+      view();
+    </script>
+  </body>
+</html>
