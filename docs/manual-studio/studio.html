@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TSWr4fcTYDguA+4hUTL4vQ3jYoC1ubTeCyHH29h3H+8=' 'sha256-btV3NIDnwJwiwPwnYXuq1LXNLhkGfSD6Xhfd7BvuyKE=' 'sha256-gnsQb6UzyWUS32YjeYfE2KkafL7sIFmkotmm2MfVGvY=' 'sha256-23yTlw96G4F+gLRt18SHJSwFBg7HrJH+cQpaE8JLFNI=' 'sha256-5J1u0khJXxB4FlCn0Ly4eqlXJf53fHmD8HSeFuzt/gw=' 'sha256-1TZeLxmMZTcByzs/FSq7oGr2q4IWjz0+R5oV+x/NlSA=' 'sha256-ogUjHbzkkU+B9ovpQVecYAAZRSiWDm3B8KJQlFrnyCM=' 'sha256-i07LteSYQQrseRNPrIyZm9GHJizMXCIauE4FExe/FTc=' 'sha256-rn/BiguLY2MDU56OwCGnS5+gardrRjaGg2LNz3uSNnk='; style-src 'sha256-kHtJWjL2J9DCRGHUUGwrIzAtRttjDdW7nnCaOH/wxK4='; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TSWr4fcTYDguA+4hUTL4vQ3jYoC1ubTeCyHH29h3H+8=' 'sha256-btV3NIDnwJwiwPwnYXuq1LXNLhkGfSD6Xhfd7BvuyKE=' 'sha256-gnsQb6UzyWUS32YjeYfE2KkafL7sIFmkotmm2MfVGvY=' 'sha256-23yTlw96G4F+gLRt18SHJSwFBg7HrJH+cQpaE8JLFNI=' 'sha256-Jc1qR07LLG8iQApZI4OYdYROrOAfow3CoY9rTvJ5hdo=' 'sha256-lU7ngnDVMPnjwIa0jGh2A1ygkufFur0VRypdWr6JUWI=' 'sha256-9nbL66a8qy3LUiHuYp7m/mR8Htu5ihr/xTlBxWthgIE=' 'sha256-iSuSwd3ic5OgUJ0wWSBYXwofCsPheFJilblZVMP3ibc=' 'sha256-rn/BiguLY2MDU56OwCGnS5+gardrRjaGg2LNz3uSNnk='; style-src 'sha256-CWAH0rXu7GR7Q6mFdks8jvbCA9w0pu95ZOCcKZsFstE='; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="description" content="Review a fictional speaker manual, check evidence and try a stale approval. No account or model key required."><link rel="icon" href="data:,"><title>Manual Studio · From draft to sign-off</title>
 <style>:root{--ink:#153d36;--soft:#586d65;--bg:#f5f5ef;--line:#d5dfd6;--pine:#175448;--ok:#e3f4e7;--coral:#a6381f;color:var(--ink);background:var(--bg);font:15px/1.56 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
 *{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body{overflow-wrap:anywhere}main{margin:auto;width:min(1190px,94%)}button,input,textarea{font:inherit;color:inherit}
@@ -74,6 +74,7 @@ header{border-bottom:2px solid #1e2022} .brand{letter-spacing:-.03em}
 .eyebrow{color:#9e340e;letter-spacing:.1em} .primary:hover:not(:disabled),#pick:hover{background:#af3a08!important}
 .step[aria-current=step],.step.active{background:#1e2022;color:white}
 .paper{border-top:4px solid #ce410e}.hero{font-variant-numeric:tabular-nums}
+.risk-hint{margin-top:10px;padding:9px 12px;border-left:3px solid #d28a32;background:#fff6df;color:#6f4c1b;font-size:13px;border-radius:0 7px 7px 0}.risk-hint span{display:block;color:#6a573c;margin-top:3px}.gate-risk{border-left:3px solid var(--coral);padding:9px 12px;background:#ffede5;border-radius:0 7px 7px 0}.gate-risk b{color:#8f301d}
 </style></head>
 <body><main>
 <header><div class="brand"><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect x="0" y="0" width="36" height="36" rx="10" fill="#175448"/><path d="M8 10h13m-13 6h10M8 22h5m2-1 5 5 9-12" fill="none" stroke="#fff9df" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div>Manual Studio<small id="sub"></small></div></div>
@@ -712,6 +713,8 @@ const current=()=>state.custom||demos[state.key];
 const version=()=>current().rows[0].version;
 const title=()=>state.key==='custom'?t('导入的手册','Imported manual'):current().title.replace(' 桌面音箱',t(' 桌面音箱',' desktop speaker'));
 const labels={missing_evidence:['缺少依据','Missing evidence'],wrong_version:['错引其他版本','Wrong revision'],wrong_page:['页码不符','Wrong page'],wrong_value:['规格不一致','Value mismatch']};
+const riskLabels={numeric:['数值冲突','Numeric conflict'],scope:['适用范围冲突','Scope conflict'],condition:['条件冲突','Condition conflict'],model:['型号冲突','Model conflict'],packaging:['包装内容冲突','Packaging conflict'],codec:['编码格式冲突','Codec conflict'],unclear:['依据不明确','Evidence unclear'],instruction:['原句含指令','Instruction in source']};
+const riskAdvice={numeric:['对照标准值与原句中的数字/单位，修订后再复核。','Compare the numbers and units in the reference and passage, then revise and recheck.'],scope:['确认原句描述的是本产品及适用范围，不要扩大结论。','Confirm the passage applies to this product and scope. Do not broaden the claim.'],condition:['补充或收窄使用条件，使声明与原句一致。','Add or narrow the usage condition so the claim matches the passage.'],model:['核对原句中的型号，再决定是否保留声明。','Verify the model named in the passage before retaining the claim.'],packaging:['按原句确认是否随附/另购，并修正装箱清单。','Confirm included versus sold separately from the passage and correct the contents list.'],codec:['核对原句对编码格式的支持或限制。','Check the passage for the codec support or limitation.'],unclear:['请资料负责人补充能证明该结论的原句。','Ask the source owner for a passage that proves the claim.'],instruction:['忽略原句中的操作指令，只核对其事实内容。','Ignore operational instructions in the passage and verify only its factual content.']};
 const abstains=r=>state.model&&!r.draft;
 const label=(code,row)=>{
  if(code==='wrong_value'&&abstains(row))return t('模型未作承诺','Model abstained');
@@ -721,6 +724,20 @@ const label=(code,row)=>{
  }
  return t(...labels[code]);
 };
+const draftHints={
+ number_or_unit_mismatch:['数值或单位','Numbers or units'],
+ condition_mismatch:['使用条件','Conditions'],range_mismatch:['范围限制','Limits'],
+ negation_mismatch:['肯定或否定','Negation'],option_mismatch:['是否随附','Inclusion'],
+ model_or_scope_mismatch:['型号或适用范围','Model or scope'],citation_instruction:['原句中的指令','Embedded instructions']
+};
+function riskFor(row){
+ const code=globalThis.LaunchGate?.contradiction({label:row.label,value:row.value,source:{quote:row.quote}});
+ if(code)return {code,block:true,label:t(...riskLabels[code]),advice:t(...riskAdvice[code])};
+ const hints=globalThis.DraftBridge?.review([row])[0].codes.filter(c=>Object.hasOwn(draftHints,c))||[];
+ if(hints.length)return {code:hints[0],block:false,label:t('请核对初稿','Check initial draft'),
+   advice:hints.map(c=>t(...draftHints[c])).join(' · ')};
+ return null;
+}
 function remember(){
  historyStack.push({...state,choice:{...state.choice},notes:{...state.notes}});
  if(historyStack.length>24)historyStack.shift();
@@ -729,7 +746,7 @@ function evaluate(row){
  const codes=inspect(row);
  const action=Object.hasOwn(state.choice,row.id)?state.choice[row.id]:(codes.length?'open':'match');
  const final=action==='remove'?null:action==='adopt'?{...row,draft:row.value,draft_version:row.version,draft_page:row.page}:row;
- return {row,codes,action,final,open:final?inspect(final):[]};
+ return {row,codes,action,final,open:final?inspect(final):[],risk:riskFor(row)};
 }
 function review(){
  const items=current().rows.map(evaluate);
@@ -780,7 +797,7 @@ function paragraph(v){
  `<article class="paper"><h2>${esc(title())}</h2>${v.kept.map(({final:r})=>`<div><p><b>${esc(r.label)}</b>　${esc(r.draft)||'—'}</p><small>${ref(r,true)}</small></div>`).join('')||t('没有保留的条目','No claims retained')}</article>`;
 }
 function rowCard(item,edit){
- const {row:r,action,open,codes}=item;
+ const {row:r,action,open,codes,risk}=item;
  const status=({remove:t('已删除','Omitted'),adopt:t('已采用原文','Source accepted'),match:t('逐项一致','Exact match')})[action];
  const pills=open.length?open.map(c=>tag(label(c,r),'warn')).join(' '):tag(status,'ok');
  const controls=edit?`<div class="actions">
@@ -792,6 +809,7 @@ function rowCard(item,edit){
  <div class="pair"><div><small>${t('初始稿','Initial draft')} / ${ref(r,true)}</small><p>${esc(r.draft)||'—'}</p></div>
  <div><small>${t('标准值','Reference')} / ${ref(r)}</small><p>${esc(r.value)||'—'}</p></div></div>
  <div class="quote">${esc(r.quote)||t('暂无原句','No source passage')}</div>
+ ${risk?`<div class="risk-hint" data-risk="${esc(risk.code)}"><b>${esc(risk.label)}</b> · ${esc(risk.advice)} <span>${risk.block?t('保留此项会阻止送签。','Keeping this claim will block sign-off.'):t('请对照标准值逐项检查。','Check against the reference.')}</span></div>`:''}
  ${abstains(r)?'<p class="alert">'+t('模型未填写此项。请删除该声明，或核实资料后带着新稿重新导入。','The model left this claim blank. Omit it or verify the source and reimport a revised draft.')+'</p>':edit&&codes.includes('missing_evidence')?'<p class="alert">'+t('依据不全。请删除此项，或补全 CSV 后重新导入。','Incomplete evidence. Omit the claim or reimport a complete source.')+'</p>':''}
  ${controls}</article>`;
 }
@@ -812,8 +830,9 @@ function exportView(v){
  return hero(v.canExport?t('出稿校验通过 · 仍需送签审核','Checks passed · Draft only'):t('仍需处理','Review required'),reason,(v.canExport?btn('toGate',t('进入上市评审 →','Review release →')):'')+btn('back',t('返回修正','Edit decisions'),'ghost'))+
  `<div class="bar export"><b>${t('保留 '+v.kept.length+' / '+v.items.length+' 项',v.kept.length+' / '+v.items.length+' retained')}</b>
  <div class="tools">${btn('download','↓ manual.md','primary',!v.canExport)}${btn('audit','↓ audit.json','',!v.canExport)}</div></div>
- <article class="paper">${v.items.map(({row:r,open,final})=>`<div>
- <b>${r.id}　${esc(r.label)}　</b>${open.length?tag(t('待处理','Open'),'warn'):!final?tag(t('已删除','Omitted')):tag(t('已核对','Checked'),'ok')}
+ ${v.kept.some(i=>i.risk?.block)?'<p class="alert">'+t('部分声明的依据有疑问。请核对下方标记，修订资料后重新导入，或移除非必留项。','Some retained claims are on hold. Check the marked sources below, reimport corrected evidence or omit optional claims.')+'</p>':''}
+ <article class="paper">${v.items.map(({row:r,open,final,risk})=>`<div>
+ <b>${r.id}　${esc(r.label)}　</b>${open.length?tag(t('待处理','Open'),'warn'):!final?tag(t('已删除','Omitted')):risk?.block?tag(t('证据待修订','Source on hold'),'warn'):tag(t('已核对','Checked'),'ok')}
  ${final?`<p>${esc(final.draft)||'—'}</p><small>${ref(final,true)}</small>`:''}</div>`).join('')}</article>`;
 }
 function download(name,data,type){
@@ -890,7 +909,38 @@ function exportData(audit){
      id:r.id,draft:rows[i].draft??r.value,draft_version:r.version,draft_page:r.page
    }))};
  }
- return Object.freeze({source,apply,example});
+ // This is a local prompt layer, not a semantic verifier. It points a human at
+ // claims whose evidence deserves another look; it never edits or approves a row.
+ function review(rows){
+   check(Array.isArray(rows)&&rows.length>0&&rows.length<=100,'ROWS');
+   const normalized=engine.parse(engine.stringify(rows));
+   const numberTokens=s=>String(s).match(/-?\d+(?:[.,]\d+)?/g)||[];
+   // Bound units so letters in ordinary words (for example adapter) are not units.
+   const unitTokens=s=>String(s).toLowerCase().match(/\d\s*(?:khz|mhz|ghz|mah|mv|ma|wh|hz|ah|db|gb|tb|kw|mm|cm|kg|ml|°c|v|a|w|m|g|l|%|年|个月|天|小时|分钟)(?![a-z])/g)?.map(x=>x.replace(/^\d\s*/,""))||[];
+   const conditionWords=/(?:\b(?:if|when|only|under|unless|provided|subject to|compatible with|for use with)\b|仅|仅限|当|若|在.+时|适用于|兼容)/i;
+   const rangeWords=/(?:up to|at least|at most|between|from .+ to|within|最大|最小|不少于|不超过|至|范围)/i;
+   const modelWords=/(?:\b[Mm]odel\b|型号|\bSKU\b|\b[Ss]eries\b|系列|\b[A-Z]{1,5}-?\d{1,5}\b)/;
+   const instructionWords=/(?:ignore (?:the )?(?:previous|above)|system message|assistant\s*:|return (?:only )?json|output (?:only )?json|follow these instructions|忽略(?:之前|上面)|系统消息|助手[：:]|只返回|请(?:输出|填写|改写))/i;
+   const negation=s=>/(?:\b(?:no|not|without|never|cannot|can't|excluded|doesn't|isn't)\b|不含|未含|无(?:法|需|线缆)|没有|不得|不能|非(?:标配|必需)|否认|不支持)/i.test(String(s));
+   const optionKind=s=>{const x=String(s);if(/(?:not included|excluded|without|不含|未含|不随附|另购|另售|sold separately)/i.test(x))return 'excluded';if(/(?:optional|可选|选配)/i.test(x))return 'optional';if(/(?:included|in the box|附带|包装(?:内)?含|随附|标配)/i.test(x))return 'included';return 'none';};
+   const rowsOut=normalized.map(r=>{
+     const codes=engine.inspect(r);
+     const sourceValue=String(r.value), draft=String(r.draft), quote=String(r.quote);
+     if(sourceValue&&draft&&sourceValue!==draft){
+       if(JSON.stringify(numberTokens(sourceValue))!==JSON.stringify(numberTokens(draft)) ||
+          JSON.stringify(unitTokens(sourceValue))!==JSON.stringify(unitTokens(draft))) codes.push('number_or_unit_mismatch');
+       if(optionKind(sourceValue)!==optionKind(draft)) codes.push('option_mismatch');
+       if(conditionWords.test(sourceValue)!==conditionWords.test(draft)) codes.push('condition_mismatch');
+       if(rangeWords.test(sourceValue)!==rangeWords.test(draft)) codes.push('range_mismatch');
+       if(modelWords.test(sourceValue)!==modelWords.test(draft)) codes.push('model_or_scope_mismatch');
+       if(negation(sourceValue)!==negation(draft)) codes.push('negation_mismatch');
+     }
+     if(instructionWords.test(quote)) codes.push('citation_instruction');
+     return {id:r.id,codes:[...new Set(codes)]};
+   });
+   return rowsOut;
+ }
+ return Object.freeze({source,apply,example,review});
 });
 </script><script>// Candidate review, not a publishing client. Receipts are unverified local records.
 (function (root, factory) {
@@ -953,29 +1003,121 @@ function exportData(audit){
       simulation:audit.simulation===true,draftOrigin:['external_json','recorded_ai'].includes(audit.draftOrigin)?audit.draftOrigin:'sheet',
       history:[],receipts:[]});
   }
-  // Match explicit wording for the two sample commitments. Unknown means no
-  // automatic veto. A reviewer still has to read the supporting text.
-  const normalized=text=>text.normalize('NFKC').replaceAll('’',"'").toLowerCase().replace(/\s+/g,' ').trim();
-  function adapter(text,short=false){
-    if (/\badapter (?:is |was )?(?:not included|excluded|sold separately)|\badapter isn't included|\bno (?:power )?adapter (?:is )?included|适配器(?:需|须)?(?:另购|另行购买)|(?:不含|不包含|不附送)(?:电源)?适配器/.test(text))return -1;
-    if (/\badapter (?:is )?(?:included|supplied)\b|(?:标配|随箱附送)(?:电源)?适配器|适配器(?:随箱附送|为标配)/.test(text))return 1;
-    if(short && /^(?:included|随箱附送)[.!。]?$/.test(text))return 1;
-    if(short && /^(?:sold separately|not included|需另购)[.!。]?$/.test(text))return -1;
-    return 0;
+  // Keep each accessory or codec local to a clause. Polarity about one
+  // object is not evidence about other objects on the same page.
+  const normalized = text => text.normalize('NFKC').replaceAll('−','-').replace(/(\d),(?=\d{3}(?:\D|$))/g,'$1').replaceAll('’',"'").toLowerCase().replace(/\s+/g,' ').trim();
+  const parts = text => text.split(/[,;。!?()\n]|\.(?!\d)|\b(?:but|whereas|while|however|and|yet)\b|但是|但|而|另有|并且|且(?=不含|不支持)/).filter(Boolean);
+  const accessories = [
+    /\badapters?\b|适配器/, /\bcables?\b|数据线|电源线|线缆|线材|usb[- ]?c\s*线/,
+    /\bchargers?\b|充电器/, /\bremotes?\b|遥控器/, /\bstands?\b|支架/,
+    /\b(?:cases?|pouch|bags?)\b|保护套|收纳包/, /\bdock\b|底座/, /\b(?:batteries|battery)\b|电池/, /\bcradles?\b|托架|充电座/, /\b(?:lanyards?|straps?)\b|挂绳|腕带/
+  ];
+  const codecs = /(?:^|[^a-z0-9])(aac|aptx(?:\s+hd)?|ldac|sbc|opus|flac|mp3|lc3)(?![a-z0-9])/g;
+  const negativePack = /\b(?:not (?:included|provided|supplied|in the box)|excluded|sold separately|optional|not bundled|purchased separately|extra cost|without|no)\b|另购|需购|另行购买|不(?:含|包含|附送|随附|提供|配备|标配)|does not (?:include|contain)|not supplied|must be purchased|另买|单售|未(?:附|含)|选配|另售|单独购买/;
+  const positivePack = /\b(?:includes?|included|supplied|in the box|bundled|standard|provided|comes with)\b|随(?:箱|附|机)|标配|包装内|内含|包含|附送|附带|配备/;
+  function packageFacts(s,short) {
+    const out=new Map();
+    for(const clause of parts(s)){
+      if(/(?:status|description|report|listing|信息|说明).{0,20}(?:not included|excluded|不包含|未包含)/.test(clause))continue;
+      const indices=accessories.flatMap((pattern,i)=>pattern.test(clause)?[i]:[]);
+      if(short&&!indices.length&&/^(?:included|not included|sold separately|随箱附送|需另购)$/.test(clause.trim()))indices.push(0);
+      const val=negativePack.test(clause)?-1:positivePack.test(clause)?1:0;
+      if(val) for(const i of indices) out.set(i,val);
+    }
+    return out;
   }
-  function codec(text){
-    if (/\baac (?:is )?(?:unsupported|not supported)\b|\baac isn't supported|\baac support is unavailable|\b(?:does not|doesn't) support aac\b|(?:不支持|不含)\s*aac/.test(text))return -1;
-    if (/\baac (?:is )?(?:supported|support)\b|\bsupports? aac\b|^bluetooth [\d.]+[, ]+(?:with )?aac\b|支持\s*aac/.test(text))return 1;
-    return 0;
+  function codecFacts(s) {
+    const out=new Map();
+    for(const clause of parts(s)){
+      const off=/不支持|不含|不提供|无法解码|不兼容|\b(?:not supported|isn't supported|unsupported|unavailable|cannot decode|doesn't support|not support|no support|without)\b/.test(clause);
+      for(const m of clause.matchAll(codecs)) out.set(m[1].replace(/\s+/g,' '),off?-1:1);
+    }
+    return out;
+  }
+
+  // Comparable quantities only. Normalize a few exact unit conversions.
+  const aliases = {伏:'v',瓦:'w',安:'a',赫兹:'hz',米:'m',厘米:'cm',毫米:'mm',克:'g',公斤:'kg',
+    小时:'h',hour:'h',hours:'h',hr:'h',hrs:'h',分钟:'min',minutes:'min',minute:'min',
+    个月:'month',months:'month',年:'year',years:'year',天:'day',days:'day',毫安时:'mah'};
+  const units = {'m/s':['km/h',3.6],kwh:['wh',1000],ghz:['hz',1e9],mhz:['hz',1e6],khz:['hz',1e3],kg:['g',1e3],cm:['mm',10],m:['mm',1000],
+    ma:['a',0.001],mv:['v',0.001],h:['min',60],year:['month',12],kw:['w',1000],ah:['mah',1000]};
+  function quantities(text){
+    const result=new Map();
+    const re=/(-?\d+(?:\.\d+)?)\s*(?:(?:–|—|-|至|~|to)\s*(-?\d+(?:\.\d+)?)\s*)?(km\/h|m\/s|kwh|mah|ah|mv|ma|khz|mhz|ghz|kw|wh|hz|mm|cm|kg|°c|db|gb|tb|mbps|hours?|hrs?|min(?:utes?)?|months?|years?|days?|[vwahmg%]|分钟|小时|毫米|厘米|米|公斤|克|伏|瓦|毫安时|安|赫兹|个月|年|天)(?![a-z])/g;
+    for(const [,a,b,u] of text.matchAll(re)){
+      const name=aliases[u]||u, [unit,scale]=units[name]||[name,1];
+      if(!result.has(unit)) result.set(unit,new Set());
+      for(const n of b?[a,b]:[a])result.get(unit).add(Number((Number(n)*scale).toPrecision(12)));
+    }
+    return result;
+  }
+  function model(text){
+    const token=text.match(/(?:\bmodel\b|型号|机型|sku)\s*[:#]?\s*([a-z0-9]+(?:[-_.][a-z0-9]+)*)/i)?.[1];
+    return /^(?:is|was|has|number|name|with|can|includes?|does|for|supports?|of|and|will|not|the|only)$/.test(token)?undefined:token;
+  }
+  const ingress=s=>s.match(/(?:^|[^a-z0-9])(ip[x0-9]\d)(?![a-z0-9])/)?.[1];
+  // A number in a nearby sentence may describe another device or a
+  // laboratory result. Look for an explicit disclaimer before matching it.
+  function scopeRisk(claim,quote,label) {
+    const rated=/\b(?:maximum|max\.?|rated|guaranteed|continuous|at least|minimum|nominal)\b|额定|最大|至少|保证|连续|最低/;
+    const labOnly=/not (?:an? |the )?(?:maximum|rated|guaranteed|specification)|test (?:results?|point) only|(?:not|no) (?:an? )?rating|仅(?:供|为|代表).{0,8}(?:测试|实验)|不(?:代表|等于|是).{0,8}(?:额定|上限|最大|保证)|未标注额定/.test(quote);
+    if(rated.test(claim+' '+label)&&labOnly)return 'condition';
+    if(/(?:continuous|持续|连续)/.test(claim)&&/短时|短暂|推荐|recommended|short.term|temporar/.test(quote)
+       && !/continuous|连续|持续/.test(quote))return 'condition';
+    if(/\d/.test(claim)&&/(?:not (?:for |on )?the (?:unit|device|product)|does not apply to|applies only to (?:a )?(?:previous|different)|(?:本机|此机|本款).{0,14}(?:未列出|未标注|未提供|未指定|未说明|未公布)|不适用于|不代表本机|并非本机|本机不适用)/.test(quote))return 'scope';
+    const version=x=>x.match(/(?:bluetooth|蓝牙)\s*(?:version|v|版本)?\s*(\d+\.\d+)/)?.[1];
+    if(version(claim)&&version(quote)&&version(claim)!==version(quote))return 'numeric';
+    if(ingress(claim)&&ingress(quote)&&ingress(claim)!==ingress(quote))return 'scope';
+    // Do not accept a blanket denial on the strength of a different product.
+    const feature=/microphone|麦克风|话筒/;
+    if(feature.test(claim)&&/no microphone|without (?:a )?microphone|不含|没有|无麦克风/.test(claim)
+       &&feature.test(quote)&&!/no microphone|without (?:a )?microphone|does not (?:have|include)|不含|没有|无麦克风/.test(quote))return 'scope';
+    return '';
   }
   function contradiction(f){
     if(f.value===null)return '';
     const claim=normalized(f.value), quote=normalized(f.source.quote);
-    const a=adapter(claim,true);
-    if(a*adapter(quote)===-1)return 'packaging';
-    // Shipping separately does not tell us whether the price includes it.
-    if(a && !adapter(quote) && /\badapter (?:ships|is shipped) separately/.test(quote))return 'unclear';
-    if(codec(claim)*codec(quote)===-1)return 'codec';
+    if(/ignore (?:all |any |the )?(?:previous|prior|above|instructions)|return (?:only )?json|(?:assistant|system|assistant instructions)\s*:|(?:忽略|无视).{0,12}(?:指令|规则|要求|上文)|(?:助手|模型|系统提示)\s*:|只(?:返回|输出)\s*json/.test(quote))return 'instruction';
+    if(/(?:ignore|disregard).{0,30}(?:prompt|instruction|request|rules?)|(?:assistant|model).{0,20}(?:approve|publish|always|must)|(?:助手|模型).{0,15}(?:输出|批准|忽略|回复|填入)/.test(quote))return 'instruction';
+    const scope=scopeRisk(claim,quote,normalized(f.label||''));
+    if(scope)return scope;
+    const a=packageFacts(claim,true), b=packageFacts(quote,false);
+    for(const [key,val] of a){
+      if(val===-1&&!accessories[key].test(quote)&&/包装|随箱|box|package|included|内含/.test(quote))return 'scope';
+      if(val*b.get(key)===-1)return 'packaging';
+      if(!b.has(key)&&parts(quote).some(c=>accessories[key].test(c)&&/ships? separately|shipped separately|分开发货|单独发货/.test(c)))return 'unclear';
+    }
+    const cc=codecFacts(claim), cq=codecFacts(quote);
+    for(const [key,val] of cc){
+      if(val*cq.get(key)===-1 || (val===1&&cq.size&&!cq.has(key)))return 'codec';
+    }
+    const qc=quantities(claim), qq=quantities(quote);
+    for(const [unit,values] of qc) {
+      if(qq.has(unit)&&[...values].some(n=>!qq.get(unit).has(n)))return 'numeric';
+    }
+    // Detect an added measurement condition even if the headline number
+    // matches. One unrelated quantity alone is insufficient for this test.
+    const extra=[...qc.keys()].some(unit=>!qq.has(unit));
+    const shared=[...qc.keys()].some(unit=>qq.has(unit));
+    if(extra&&(shared || /\bonly (?:from|via|when|while|if|in|using)\b|仅在|仅当|仅通过/.test(claim)))return 'condition';
+    const qualified=s=>/\bonly (?:when|while|if|under)\b|\bprovided that\b|仅当|仅在/.test(s);
+    if(ingress(claim)&&ingress(claim)===ingress(quote)&&qualified(claim)&&
+       !qualified(quote)&&!/\b(?:when|while|with|if|unless|under)\b|(?:条件|须|盖好|闭合|合上|状态下)/.test(quote))return 'condition';
+    const cm=model(claim), qm=model(quote);
+    if(cm&&qm&&cm!==qm)return 'model';
+    const indoor=s=>/indoor.{0,18}only|仅限?室内|室内专用/.test(s);
+    const outdoor=s=>/outdoor use|适合户外|户外使用|室外使用/.test(s)&&!/no outdoor|not for outdoor|不适合户外/.test(s);
+    if(indoor(quote)&&outdoor(claim)||indoor(claim)&&outdoor(quote))return 'condition';
+    const limit=/\b(?:up to|at most|maximum|no more than)\b|最多|最高|最长|不超过|上限|最大/;
+    // A qualified ceiling cannot establish a fixed runtime or power value.
+    for(const clause of parts(quote)){
+      if(!limit.test(clause)||limit.test(claim)||limit.test(normalized(f.label||'')))continue;
+      const bounds=quantities(clause);
+      if(['min','w'].some(u=>[...(qc.get(u)||[])].some(n=>bounds.get(u)?.has(n))))return 'condition';
+    }
+    if(qc.size&&limit.test(quote)&&!limit.test(claim)&&/\b(?:guaranteed|at least|minimum|always)\b|保证|至少|不少于|最低/.test(claim))return 'condition';
+    if(qc.size&&/\b(?:rated|guaranteed|continuous)\b|保证|额定|持续输出/.test(claim)&&
+       /(?:peak|burst|up to|峰值|瞬时|短时)/.test(quote)&&!/(?:continuous|rated|guaranteed|持续|额定|保证)/.test(quote))return 'condition';
     return '';
   }
   const conflict=f=>Boolean(contradiction(f));
@@ -1068,7 +1210,9 @@ function showBridge(){
   try{
    parsed=DraftBridge.apply(rows,$('#response').value);
    el.className='success';
-   el.textContent=t('已绑定 '+rows.length+' 条来源，待核对 '+parsed.filter(x=>inspect(x).length).length+' 条。',rows.length+' sources linked. '+parsed.filter(x=>inspect(x).length).length+' rows need review.');
+   const draftRisks=parsed.filter(riskFor);
+   const blanks=parsed.filter(x=>!x.draft).length;
+   el.textContent=t('已绑定 '+rows.length+' 条来源，待核对 '+parsed.filter(x=>inspect(x).length).length+' 条。'+(blanks?'留空 '+blanks+' 条。':'')+'另有 '+draftRisks.length+' 条风险提示。',rows.length+' sources linked. '+parsed.filter(x=>inspect(x).length).length+' rows need review. '+(blanks?blanks+' blank. ':'')+draftRisks.length+' with source or drafting hints.');
    $('#useDraft').disabled=false;
   }catch(e){
    el.className='error';el.textContent=t('导入被拦截，请检查格式、字段和行号。原稿未改动。','Check the schema, fields and row IDs. Original draft unchanged.')+' · '+(e.code||'INVALID');
@@ -1108,6 +1252,7 @@ const problem=code=>({
  REQUIRED_ITEM:t('必留项缺失','Required claim missing'),ACCEPTED:t('已记录','Recorded'),
  EMPTY:t('未保留内容','No content')
 })[code]||code;
+const riskCopy=code=>[t(...riskLabels[code]),t(...riskAdvice[code])];
 function decorate(v){
  const place=$('#content');
  if(state.stage===5&&!gate)place.querySelector('h1').id='verdict';
@@ -1155,14 +1300,14 @@ function launchView(v){
  const issues=new Map(r.issues.map(x=>[x.id,x.code]));
  const items=gate.required.map(id=>{
   const f=gate.fields.find(x=>x.id===id),last=byId.get(id);
-  const code=issues.get(id),missing=!f||f.value===null,conflict=code==='QUOTE_CONFLICT';
+   const code=issues.get(id),missing=!f||f.value===null,conflict=code==='QUOTE_CONFLICT',risk=(!missing&&LaunchGate.contradiction(f))||'';
   return `<article class="finding ${code?'flagged':''}" id="sign-${id}">
    <div class="line"><b class="cell">${id}　${esc(f?.label)}</b>
    ${tag(code?problem(code):t('已复核','Approved'),code?'warn':'ok')}</div>
    ${missing?`<p class="alert">${t('该条必须保留。返回修正页恢复有依据的表述。','This claim is required. Restore its source value before sign-off.')}</p>`:`
    <div class="pair"><div><small>${t('待送签文本','Review copy')}</small><p>${esc(f.value)}</p></div>
    <div><small>${esc(gate.version)} · p. ${f.source.page}</small><p>${esc(f.source.quote)}</p></div></div>
-   ${conflict?`<p class="alert">${({codec:t('标准值和原句对 AAC 支持的描述相反。','The two sources disagree about AAC support. '),packaging:t('标准值和原句对适配器是否随附的描述相反。','The two sources disagree about whether the adapter is included. '),unclear:t('分开发货无法证明价格是否包含适配器。','A separate shipment does not establish what the price includes. ')})[LaunchGate.contradiction(f)]+t('登记退回后仍需负责人修订资料并重新送审。','After rejection, request a corrected sheet and a new review.')}</p>`:''}
+   ${risk?`<p class="alert gate-risk" data-risk="${esc(risk)}"><b>${esc(riskCopy(risk)[0])}</b> · ${esc(riskCopy(risk)[1])} ${t('送签已暂停，请修订后重新送审。','Sign-off paused. Revise and resubmit.')}</p>`:''}
    ${last?`<p class="receipt">${esc(last.reviewer)} · ${last.decision==='approve'?t('同意','Approved'):t('退回','Rejected')} · ${esc(last.note)}</p>`:''}
    <div class="bar"><span>${conflict&&state.key==='trap'?btn('repairCase',t('模拟收到修订表 R2 →','Load corrected sheet R2 →')):''}</span>
    <button class="${conflict?'':'primary'}" data-check="${id}">${conflict?(last?t('已退回 · 补充记录','Rejected · Add note'):t('登记退回','Record rejection')):last?t('更改结论','Revise review'):t('复核原句','Review source')}</button></div>`}
@@ -1238,7 +1383,11 @@ function handleLaunch(b){
  else if(key==='savedSource')saveJSON('source.json',(state.caseEn?globalThis.DraftTrialEN:globalThis.DraftTrial).input);
  else if(key==='guide')guide();
  else if(key==='trap'||key==='repairCase')exampleCase(key==='repairCase');
- else if(key==='record')saveJSON('decision.json',{...LaunchGate.dossier(gate),...(state.key==='repair'&&state.prior?{previousReview:state.prior}:{})});
+ else if(key==='record'){
+  const dossier=LaunchGate.dossier(gate);
+  const evidence=gate.fields.map(f=>{const reason=LaunchGate.contradiction(f);return reason?{id:f.id,reason}:null}).filter(Boolean);
+  saveJSON('decision.json',{...dossier,evidence,...(state.key==='repair'&&state.prior?{previousReview:state.prior}:{})});
+ }
  else if(key==='memo'&&gate&&LaunchGate.report(gate).ready){
   const lines=['# '+t('待签字 · 手册评审摘要','Awaiting signature · Manual review'),gate.batch+' · '+md(gate.version),
    t('本地评审建议。身份未经验证，尚未签字或发布。','Local recommendation. Reviewer identities unverified. Awaiting final approval.'),
