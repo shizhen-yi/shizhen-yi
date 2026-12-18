@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Switch the reader on a knowledge lookup or trace a handoff through five meeting turns. Two open-source Agent Skills with offline checks.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Before You Act · Zack Shi</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="desk.css">
+<script src="cases.js" defer></script>
+<script src="desk.js" defer></script>
+</head>
+<body>
+<main>
+<header><a id="home" href="../en/"><svg aria-hidden="true" width="28" height="26" viewBox="0 0 28 26" fill="none" stroke-width="3"><path stroke="#79beff" d="M1 4H12V22H1M26 4H18V22H26"/><path stroke="#ffc064" d="M3 13H24"/></svg>Before You Act</a><nav><a href="https://github.com/shizhen-yi/before-you-act">GitHub ↗</a><a id="locale" href="?lang=zh">中文</a></nav></header>
+<noscript>This walkthrough needs JavaScript. <a href="https://github.com/shizhen-yi/before-you-act">Read the examples on GitHub.</a></noscript>
+<div class="intro"><h1 id="title"></h1><p id="hint"></p></div>
+<div class="tabs"><button id="scope"><i>01</i><span></span></button><button id="meeting"><i>02</i><span></span></button></div>
+<div class="desk">
+<section class="input">
+<div class="stamp"><span id="source"></span><span id="meta"></span></div>
+<div id="lookup">
+<blockquote id="question"></blockquote>
+<fieldset><legend id="reader"></legend><div class="switch" id="readers"><button></button><button></button></div></fieldset>
+<fieldset><legend id="domain"></legend><div class="switch" id="domains"><button></button><button></button><button></button></div></fieldset>
+</div>
+<div id="transcript" hidden>
+<div id="action"></div>
+<div id="steps" class="switch"><button></button><button></button><button></button><button></button><button></button></div>
+<blockquote id="quote"></blockquote>
+<div class="advance"><button id="prev"></button><button id="next"></button></div>
+</div>
+</section>
+<section class="receipt" aria-live="polite" aria-atomic="true">
+<div class="stamp"><span id="output"></span><span id="code"></span></div>
+<h2 id="state"></h2><div id="answer"></div>
+<p id="why"></p>
+<div class="evidence"><span id="label"></span><div id="refs"></div></div>
+</section>
+</div>
+<div class="foot"><p id="limit"></p><div class="links"><a id="guide"></a><a id="download" download></a></div></div>
+<aside id="probe" hidden>
+<h3 id="challenge"></h3><p id="original" lang="en"></p>
+<div class="switch" id="claims"><button></button><button></button><button></button></div>
+<p id="finding" aria-live="polite"></p></aside>
+<details><summary id="under"></summary><p id="note"></p><pre id="json"></pre><div class="links"><a id="audit"></a><a href="SHA256SUMS.txt">SHA-256</a></div></details>
+</main></body></html>

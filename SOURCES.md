@@ -42,3 +42,5 @@ The hosted Zhiji, FrameLog and Paper Receipts walkthroughs use fixed examples. T
 The [regression set](workshop/decision-review-cases/README.md) contains synthetic examples of the eight review tasks. Codex assisted with implementation and example preparation. Neon reviewed layouts and copy. The reference checks test the stated rules for these cases. They do not measure model accuracy or external usage.
 
 - [Evidence Skills](https://github.com/shizhen-yi/evidence-skills) · [MIT](https://github.com/shizhen-yi/evidence-skills/blob/main/LICENSE). The interactive proof uses fictional examples and precomputed checks. No user files are processed in the browser.
+
+- [Before You Act](https://github.com/shizhen-yi/before-you-act) · [MIT](https://github.com/shizhen-yi/before-you-act/blob/main/LICENSE). The lookup replays a local filter over fictional records. Meeting readings were annotated step by step and checked for citation structure. Neon advised on the bilingual layout and opening copy.

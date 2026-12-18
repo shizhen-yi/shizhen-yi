@@ -19,7 +19,14 @@ I build tools for the moment someone has to sign off on AI work. Pick a case, ch
 
 ## Agent Skills
 
-Three skills you can use separately, with local Python checks and fictional examples. [中文使用说明](https://github.com/shizhen-yi/evidence-skills/blob/main/README.zh-CN.md)
+Five independent skills with local Python checks and fictional examples.
+
+**[Before You Act](https://github.com/shizhen-yi/before-you-act)** · [中文使用说明](https://github.com/shizhen-yi/before-you-act/blob/main/README.zh-CN.md)
+
+- [Scope before search](https://shizhen-yi.github.io/shizhen-yi/before-you-act/#scope) · Switch a support reply to public. Which source can you still cite? [切换读者](https://shizhen-yi.github.io/shizhen-yi/before-you-act/?lang=zh#scope)
+- [Meeting ownership](https://shizhen-yi.github.io/shizhen-yi/before-you-act/#meeting) · Jo backs out and Mina changes the deadline. Which two lines matter? [回放五句发言](https://shizhen-yi.github.io/shizhen-yi/before-you-act/?lang=zh#meeting)
+
+**[Evidence Skills](https://github.com/shizhen-yi/evidence-skills)** · [中文使用说明](https://github.com/shizhen-yi/evidence-skills/blob/main/README.zh-CN.md)
 
 - [Trace a weekly report](https://github.com/shizhen-yi/evidence-skills/tree/main/skills/trace-weekly-report) · Recalculate net sales and growth from the underlying rows.
 - [Review an interview](https://github.com/shizhen-yi/evidence-skills/tree/main/skills/interview-evidence) · Separate your contribution from the team's result.
