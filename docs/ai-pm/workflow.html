@@ -323,6 +323,26 @@
         flex: 1;
         min-width: min(100%, 210px);
       }
+      .boundary-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 4px 0 8px;
+      }
+      .boundary-actions button {
+        border-color: var(--accent);
+        color: var(--accent);
+        font-weight: 650;
+      }
+      .boundary-actions button[aria-pressed="true"] {
+        background: var(--accent);
+        color: white;
+      }
+      .boundary-result {
+        margin: 5px 0 8px;
+        color: var(--slate);
+        font-weight: 650;
+      }
       @media (max-width: 800px) {
         header,
         .pair {
@@ -408,6 +428,8 @@
         </div>
         <p id="explain"></p>
         <div class="equation" id="fields"></div>
+        <div class="boundary-actions" id="boundary-actions" role="group" aria-label="Boundary comparison"></div>
+        <p class="boundary-result" id="boundary-result" aria-live="polite"></p>
         <output id="out" aria-live="polite"></output>
         <div id="formula" class="quiet"></div>
       </section>
@@ -430,7 +452,8 @@
           return e;
         };
         const put = (id, t) => ($(id).textContent = t);
-        let zh = navigator.language.startsWith("zh"),
+        const requestedLanguage = new URLSearchParams(location.search).get("lang");
+        let zh = requestedLanguage === "zh" || (requestedLanguage !== "en" && navigator.language.startsWith("zh")),
           round = 1,
           open = false;
         let key = cases.find((q) => q.id === location.hash.slice(1))?.id || (zh ? "07" : "08");
@@ -671,7 +694,22 @@
           );
         }
         const initial = ["3690", "1230", "9.50", "950"];
+        let boundaryCount = 158;
+        function renderBoundary(old, fixed, rate, target, money) {
+          const amount = old - fixed - BigInt(boundaryCount) * rate;
+          put(
+            "boundary-result",
+            L(
+              boundaryCount + " 件复校 → 节省 " + money(amount) + " 元。" + (amount >= target ? " 达到 " : " 低于 ") + money(target) + " 元目标。",
+              boundaryCount + " reviews → " + money(amount) + " currency units saved. " + (amount >= target ? "Meets the target of " : "Below the target of ") + money(target) + ".",
+            ),
+          );
+
+        }
         function calc() {
+          document.querySelectorAll("#boundary-actions button").forEach((button) =>
+            button.setAttribute("aria-pressed", String(Number(button.dataset.count) === boundaryCount)),
+          );
           const inputs = [...document.querySelectorAll("input")].map((e) => e.value.trim()),
             o = $("out");
           if (!inputs.every((t) => /^\d{1,10}(\.\d{1,2})?$/.test(t))) {
@@ -679,6 +717,7 @@
               "请输入非负金额，最多两位小数。",
               "Use nonnegative amounts with up to two decimal places.",
             );
+            $("boundary-result").textContent = L("请输入有效金额后再看边界。", "Enter valid amounts to compare the boundary.");
             return;
           }
           const [old, fixed, rate, target] = inputs.map((t) => {
@@ -696,6 +735,7 @@
               "即使没有复校，仍差 " + money(-room) + " 元。",
               "Even at zero reviews the shortfall is " + money(-room) + ".",
             );
+            $("boundary-result").textContent = L("当前成本已超过目标，158/159 件均不适用。", "Current costs already miss the target. The 158/159 comparison is unavailable.");
             return;
           }
           if (!rate) {
@@ -703,6 +743,7 @@
               "单次成本为零，此项不限制件数。",
               "Zero unit cost. No upper bound from this expense.",
             );
+            $("boundary-result").textContent = L("单次成本为零，158/159 件不会改变节省额。", "With zero unit cost, 158 and 159 reviews have the same saving.");
             return;
           }
           const n = room / rate;
@@ -721,6 +762,7 @@
               ),
             ),
           );
+          renderBoundary(old, fixed, rate, target, money);
         }
         function labels() {
           put("jump", L("试算上限 ↓", "Try the math ↓"));
@@ -728,8 +770,8 @@
           put(
             "explain",
             L(
-              "把稿件初筛交给模型，仍有部分需要人工复校。试着改动一项成本，看何时达不到节省目标。",
-              "A first pass by a model still leaves some items for a person to review. Adjust any amount to see where the savings disappear.",
+              "把稿件初筛交给模型，仍有部分需要人工复校。对比 158 件和 159 件的节省额，再改一项成本，看看决策是否改变。",
+              "How many drafts still need a human review after an AI pass? Compare 158 with 159, then change one cost and check the decision again.",
             ),
           );
           put("reset", L("重置", "Reset"));
@@ -745,6 +787,20 @@
               "Floor of (old cost − fixed cost − savings goal) ÷ unit cost. Calculated locally, without saving inputs.",
             ),
           );
+          const actions = $("boundary-actions");
+          actions.replaceChildren();
+          actions.setAttribute("aria-label", L("边界对照", "Boundary comparison"));
+          [158, 159].forEach((count) => {
+            const button = el("button", L("选 " + count + " 件", "Show " + count + " reviews"));
+            button.type = "button";
+            button.dataset.count = String(count);
+            button.setAttribute("aria-pressed", String(count === boundaryCount));
+            button.onclick = () => {
+              boundaryCount = count;
+              calc();
+            };
+            actions.append(button);
+          });
           calc();
         }
         initial.forEach((v, i) => {
@@ -762,6 +818,7 @@
         });
         $("reset").onclick = () => {
           initial.forEach((v, i) => ($("v" + i).value = v));
+          boundaryCount = 158;
           calc();
         };
         $("select").onchange = (e) => choose(e.target.value);

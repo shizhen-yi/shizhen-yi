@@ -1,0 +1,40 @@
+/* Keep sample comparisons separate from the editable text below. */
+.entry-check {
+  --ink-sample: #1d5147;
+  --sample: #efece0;
+  background: var(--sample);
+  color: var(--ink-sample);
+  border-bottom: 1px solid #28312824;
+  font: 15px/1.5 system-ui, sans-serif;
+  padding: 0 max(4%, (100% - 1050px) / 2);
+}
+body[data-project="creator"] .entry-check {
+  --ink-sample: #173e60;
+  --sample: #e7eff5;
+}
+.entry-check summary {
+  font-weight: 650;
+  padding: 11px 0;
+  cursor: pointer;
+}
+.entry-check summary:hover { text-decoration: underline; }
+.entry-proof {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 8px;
+}
+.entry-proof > div {
+  background: #fffdf8;
+  border-left: 3px solid var(--ink-sample);
+  padding: 10px;
+  font-family: Georgia, "Songti SC", serif;
+}
+.entry-proof mark { color: inherit; background: #ffe3a4; }
+.entry-check p { font: 14px/1.5 system-ui, sans-serif; margin: 8px 0 14px; color: inherit; }
+html:lang(zh) .entry-check[data-version="en"],
+html:lang(en) .entry-check[data-version="zh"] { display: none; }
+body.demo iframe { flex: 1; min-height: 390px; }
+@media (max-width: 600px) {
+  .entry-proof { grid-template-columns: 1fr; }
+  .entry-check { font-size: 14px; }
+}

@@ -30,7 +30,7 @@ h1 em{color:#176653}h2{font-size:clamp(33px,3.4vw,51px);margin:12px 0 19px}
 .device small{color:#c4dbd3;font-size:11px}
 .sheet{background:#fcfcf6;color:var(--ink);border-radius:12px;padding:9px 21px 17px}
 .line{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:1px solid var(--rule);padding:13px 0;font-size:16px}
-.line span{color:var(--secondary);font-size:14px}.line b{text-align:right;font-weight:620}
+.line span{color:var(--secondary);font-size:14px}.line b{text-align:right;font-weight:620}.source-conflict{color:#9d411f;background:#fff0e8;margin-inline:-21px;padding-inline:21px;border-bottom-color:#d87540}.source-conflict b{color:#b33709}
 .sheet .row{font-size:14px;margin-top:13px;gap:6px}
 .badge{color:#27573b;background:#e4f2ce;border-radius:5px;padding:4px 7px;letter-spacing:0}
 .choice{display:flex;gap:10px;margin-top:20px}.choice button{flex:1;border-color:#95b0a7;font-size:15px;padding:12px;color:white;background:transparent}

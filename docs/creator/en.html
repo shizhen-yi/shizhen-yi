@@ -8,20 +8,21 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'"
     />
-    <title>Quote Check · Creator</title>
+    <title>Creator · Which word changed?</title>
     <meta
       name="description"
       content="Compare an original with an AI-edited draft. Find the first changed character and check a required quote locally."
     />
-    <link rel="stylesheet" href="en.css" />
-  </head>
-  <body>
+    <link rel="stylesheet" href="en.css" /><link rel="stylesheet" href="../entry.css" />
+  <meta property="og:image" content="https://shizhen-yi.github.io/shizhen-yi/creator/marketing-en.png"><meta name="twitter:card" content="summary_large_image">
+</head>
+  <body data-project="creator">
     <header class="mast">
       <nav class="nav">
         <a class="mark" href="../en/"><i aria-hidden="true"></i> Creator</a
         ><span class="edition">COPY DESK · QUOTE CHECK</span>
         <div class="links">
-          <a href="../en/">All projects</a><a href="app.html" lang="zh-CN">中文</a
+          <a href="../en/">All projects</a><a href="./" lang="zh-CN">中文</a
           ><a
             href="https://github.com/shizhen-yi/wechat-official-account-creator"
             target="_blank"
@@ -30,12 +31,21 @@
           ><a href="../feedback/?project=P03&amp;lang=en">Feedback</a>
         </div>
       </nav>
+<details class="entry-check" data-entry-check>
+  <summary>What does removing “his” change?</summary>
+  <div class="entry-proof">
+    <div>Original　I wanted to wait for <mark>his</mark> stone to cross the river.</div>
+    <div>Draft　I wanted to wait for stone to cross the river.</div>
+  </div>
+  <p>Select Remove “his”, then Compare texts. Restore “his” to check again. You still need to decide whose stone it was.</p>
+</details>
+
     </header>
     <main class="page">
       <section class="headline">
         <div>
           <div class="kicker">CREATOR　/　PROOF DESK</div>
-          <h1>Did the edit<br />change the quote?</h1>
+          <h1>Which word<br />changed?</h1>
         </div>
         <p>
           Compare two versions and see the first changed character. You can also check whether a quote still

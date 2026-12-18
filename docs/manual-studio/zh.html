@@ -14,17 +14,24 @@
 <section class="intro">
 <div><div class="kicker">AI 产品案例　/　技术文档</div>
 <h1>你会把<em>「随箱附送」</em>印进手册吗？</h1>
-<p>草稿和配置表都说音箱附送电源适配器。今天轮到你复核，签字前还要看什么？</p>
-<div class="buttons"><a class="btn" href="studio.html#zh-case">亲自复核 →</a><a href="studio.html#zh">打开完整工作台</a><a href="evidence.html?lang=zh#T11">试做 40 题 →</a></div>
+<p>草稿和配置表都说音箱附送电源适配器。送印前，先找出两份材料共同漏掉的那一页。</p>
+<div class="buttons"><a class="btn" href="#check">先做送印判断 →</a><a href="evidence.html?lang=zh#T11">先判 #T11</a><a href="studio.html#zh-case">打开完整工作台</a></div>
 <div class="quiet">四步体验 · 无需登录 · 文件仅在浏览器中处理</div></div>
 <div class="panel"><div class="stamp"><span>PACK-R1</span> B5　/　装箱清单</div>
 <div class="device"><div><small>虚构音箱</small><strong>Luma Dock</strong></div><img src="speaker.svg" alt=""></div>
 <div class="sheet">
 <div class="line"><span>标准表</span><b>标配电源适配器</b></div>
 <div class="line"><span>手册草稿</span><b>标配电源适配器</b></div>
-<div class="row"><span class="badge">逐字一致</span><span>引用 · 第 2 页</span></div></div>
-<div class="choice"><button type="button" class="btn" data-response="先别送印。草稿和标准表把同一处错误抄了两遍。">送去印刷</button><button type="button" class="btn" data-response="原句和两份材料都对不上，先请负责人修订标准表。">翻到第 2 页</button></div>
-<div class="answer" id="answer" role="status" hidden><q lang="en">A power adapter is sold separately.</q><span id="feedback"></span><br><a href="studio.html#zh-case">进入评审，处理这次冲突 →</a></div>
+<div class="row"><span class="badge">两份材料一致</span><span>原句仍未核对</span></div></div>
+<div id="check" class="choice-label" tabindex="-1"><span>能送印吗？</span><small>选一项，查看装箱单原文。</small></div>
+<div class="choice"><button type="button" class="btn" data-path="direct" data-response="先别送印。草稿和标准表把同一处错误抄了两遍。">送去印刷</button><button type="button" class="btn" data-path="evidence" data-response="原句和两份材料都对不上，先请负责人修订标准表。">翻到第 2 页</button></div>
+<div class="answer" id="answer" hidden><div class="stop-sign">暂缓送印　/　装箱单第 2 页</div><q lang="en">A power adapter is sold separately.</q><span id="feedback" role="status"></span><br><a href="studio.html#zh-case">进入评审，处理这次冲突 →</a>
+<section class="review" id="review" hidden>
+ <div class="review-head"><b>审查记录</b><small>草稿 · 未签发</small></div>
+ <pre tabindex="0" id="review-record"></pre>
+ <div class="review-actions"><button type="button" id="copy-review">复制记录</button><button type="button" id="download-review">下载 .txt</button></div>
+ <small id="review-status" role="status"></small>
+</section></div>
 </div></section>
 <section class="band wide">
 <div><div class="ref">01　/　产品取舍</div><h2>送审稿可以带着问题走。签字得等一等。</h2>
