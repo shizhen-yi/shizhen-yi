@@ -498,3 +498,20 @@ footer a {
     font-size: 18px;
   }
 }
+
+.proof {
+  display:flex; gap:8px 20px; align-items:baseline; flex-wrap:wrap;
+  border-top:1px solid var(--line);
+  padding:14px 0;
+}
+.proof b {font: bold 21px Georgia, serif}
+.proof span {color:var(--soft); font-size:15px}
+.proof strong {margin-left:auto; color:var(--accent); font-size:15px}
+.proof:hover strong {text-decoration:underline}
+@media (max-width:750px) {
+  .proof {display:grid;gap:4px}
+  .proof strong {margin:0}
+}
+
+.pm .art {background:#173d42;padding:3%}
+.pm .art img {object-fit:contain;object-position:center;background:#fbf9f3;aspect-ratio:16/10}

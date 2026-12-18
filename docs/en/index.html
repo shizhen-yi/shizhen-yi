@@ -11,7 +11,7 @@
     <title>AI product tools and interactive cases · Zack Shi</title>
     <meta
       name="description"
-      content="Eight interactive cases and two Python tools by Zack Shi. Check an AI draft, review an interrupted handoff or roll back a Skill."
+      content="Eight interactive cases, three evidence skills and two Python tools by Zack Shi. Check an AI draft, review an interrupted handoff or roll back a Skill."
     />
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="../index.css" />
@@ -30,18 +30,48 @@
         </div>
         <a class="lab" href="../lab/">Play all eight decisions <span>↗</span></a>
       </div>
+      <a class="proof" href="../evidence-skills/"><b>Evidence Skills</b><span>Three skills for a weekly report, an interview and a draft</span><strong>Find the wrong baseline ↗</strong></a>
       <div class="spread">
         <section aria-label="Product experiments">
+          <article id="ai-pm" class="pm">
+            <button type="button" class="pick" id="select-ai-pm" aria-controls="view-ai-pm">
+              <span class="number">01</span
+              ><span class="name"><b>AI PM Skill</b><span>Pilot budget</span></span>
+              <i aria-hidden="true"></i><span class="arrow" aria-hidden="true"></span>
+            </button>
+            <div class="panel pm" id="view-ai-pm" aria-labelledby="select-ai-pm">
+              <div class="plate"><span>01 / 08　AI PM Skill</span><span>LOCAL TOOL</span></div>
+              <a class="art" href="../ai-pm/workflow.html?lang=en#lab" tabindex="-1" aria-hidden="true"
+                ><img loading="eager" src="../specimens/threshold-en.png" alt="AI PM Skill demo"
+              /></a>
+              <div class="caption">
+                <div>
+                  <h2>Can one more review sink the pilot?</h2>
+                  <p>Switch from 158 to 159 reviews. Watch the savings cross the 950 target.</p>
+                </div>
+                <a class="cta" href="../ai-pm/workflow.html?lang=en#lab"
+                  >Try 159 reviews <span aria-hidden="true">→</span></a
+                >
+              </div>
+              <div class="links">
+                <a href="../ai-pm/en.html#own-title">Write a memo</a>
+                <a href="../offline/decision-memo.html" download>Save offline</a>
+                <a href="https://github.com/shizhen-yi/ai-pm-skill/blob/main/README.en.md">English guide</a
+                ><a href="https://github.com/shizhen-yi/ai-pm-skill">GitHub ↗</a
+                ><a href="../feedback/?project=P02&amp;lang=en">Got stuck?</a>
+              </div>
+            </div>
+          </article>
           <article id="manual-studio" class="manual">
             <button type="button" class="pick" id="select-manual-studio" aria-controls="view-manual-studio">
-              <span class="number">01</span
+              <span class="number">02</span
               ><span class="name"><b>Manual Studio</b><span>Review a claim</span></span>
               <i aria-hidden="true"></i><span class="arrow" aria-hidden="true"></span>
             </button>
             <div class="panel manual" id="view-manual-studio" aria-labelledby="select-manual-studio">
-              <div class="plate"><span>01 / 08　Manual Studio</span><span>BROWSER DEMO</span></div>
+              <div class="plate"><span>02 / 08　Manual Studio</span><span>BROWSER DEMO</span></div>
               <a class="art" href="../manual-studio/index.html" tabindex="-1" aria-hidden="true"
-                ><img loading="eager" src="../specimens/manual-alt.png" alt="Manual Studio demo"
+                ><img loading="lazy" src="../specimens/manual-alt.png" alt="Manual Studio demo"
               /></a>
               <div class="caption">
                 <div>
@@ -61,90 +91,39 @@
               </div>
             </div>
           </article>
-          <article id="batch-proof" class="batch">
-            <button type="button" class="pick" id="select-batch-proof" aria-controls="view-batch-proof">
-              <span class="number">02</span
-              ><span class="name"><b>Batch Proof</b><span>Trace a date</span></span> <i aria-hidden="true"></i
-              ><span class="arrow" aria-hidden="true"></span>
-            </button>
-            <div class="panel batch" id="view-batch-proof" aria-labelledby="select-batch-proof">
-              <div class="plate"><span>02 / 08　Batch Proof</span><span>BROWSER DEMO</span></div>
-              <a class="art" href="../batch-proof/" tabindex="-1" aria-hidden="true"
-                ><img loading="lazy" src="../specimens/batch.png" alt="Batch Proof demo"
-              /></a>
-              <div class="caption">
-                <div>
-                  <h2>Two labels share a year. Which one borrowed it?</h2>
-                  <p>Trace two exhibition labels back to the catalogue. Retry only the faulty record.</p>
-                </div>
-                <a class="cta" href="../batch-proof/">Try the case <span aria-hidden="true">→</span></a>
-              </div>
-              <div class="links">
-                <a href="https://github.com/shizhen-yi/batch-proof">GitHub ↗</a
-                ><a href="../feedback/?project=P07&amp;lang=en">Got stuck?</a>
-              </div>
-            </div>
-          </article>
-          <article id="signal-cube" class="cube">
-            <button type="button" class="pick" id="select-signal-cube" aria-controls="view-signal-cube">
+          <article id="receipts" class="receipts">
+            <button type="button" class="pick" id="select-receipts" aria-controls="view-receipts">
               <span class="number">03</span
-              ><span class="name"><b>Signal Cube</b><span>Compare readings</span></span>
+              ><span class="name"><b>Paper Receipts</b><span>Recover a queue</span></span>
               <i aria-hidden="true"></i><span class="arrow" aria-hidden="true"></span>
             </button>
-            <div class="panel cube" id="view-signal-cube" aria-labelledby="select-signal-cube">
-              <div class="plate"><span>03 / 08　Signal Cube</span><span>BROWSER DEMO</span></div>
-              <a class="art" href="../signal-cube/?lang=en" tabindex="-1" aria-hidden="true"
-                ><img loading="lazy" src="../specimens/cube-alt.png" alt="Signal Cube demo"
+            <div class="panel receipts" id="view-receipts" aria-labelledby="select-receipts">
+              <div class="plate"><span>03 / 08　Paper Receipts</span><span>BROWSER DEMO</span></div>
+              <a class="art" href="../receipts/en.html" tabindex="-1" aria-hidden="true"
+                ><img loading="lazy" src="../specimens/receipts-alt.png" alt="Paper Receipts demo"
               /></a>
               <div class="caption">
                 <div>
-                  <h2>Two arcs. Two different scores. What changed?</h2>
-                  <p>Compare two frames from a simulated signal display. Look beyond the arc count.</p>
+                  <h2>The printer stopped halfway. Send the next letter?</h2>
+                  <p>Interrupt a simulated print job, then decide when to release the queue.</p>
                 </div>
-                <a class="cta" href="../signal-cube/?lang=en"
-                  >Try the case <span aria-hidden="true">→</span></a
-                >
+                <a class="cta" href="../receipts/en.html">Try the case <span aria-hidden="true">→</span></a>
               </div>
               <div class="links">
-                <a href="https://github.com/shizhen-yi/signal-cube">GitHub ↗</a
-                ><a href="../feedback/?project=P08&amp;lang=en">Got stuck?</a>
-              </div>
-            </div>
-          </article>
-          <article id="framelog" class="framelog">
-            <button type="button" class="pick" id="select-framelog" aria-controls="view-framelog">
-              <span class="number">04</span
-              ><span class="name"><b>FrameLog</b><span>Reconcile credits</span></span>
-              <i aria-hidden="true"></i><span class="arrow" aria-hidden="true"></span>
-            </button>
-            <div class="panel framelog" id="view-framelog" aria-labelledby="select-framelog">
-              <div class="plate"><span>04 / 08　FrameLog</span><span>BROWSER DEMO</span></div>
-              <a class="art" href="../framelog/en.html" tabindex="-1" aria-hidden="true"
-                ><img loading="lazy" src="../specimens/framelog-alt.png" alt="FrameLog demo"
-              /></a>
-              <div class="caption">
-                <div>
-                  <h2>A shot changed. Whose name comes off the credits?</h2>
-                  <p>Follow a shot replacement from the file name to the final credit roll.</p>
-                </div>
-                <a class="cta" href="../framelog/en.html">Try the case <span aria-hidden="true">→</span></a>
-              </div>
-              <div class="links">
-                <a href="../framelog/watch.html">Watch 22s</a
-                ><a href="https://github.com/shizhen-yi/framelog/blob/main/README.en.md">English guide</a
-                ><a href="https://github.com/shizhen-yi/framelog">GitHub ↗</a
-                ><a href="../feedback/?project=P16&amp;lang=en">Got stuck?</a>
+                <a href="https://github.com/shizhen-yi/paper-receipts/blob/main/README.en.md">English guide</a
+                ><a href="https://github.com/shizhen-yi/paper-receipts">GitHub ↗</a
+                ><a href="../feedback/?project=P09&amp;lang=en">Got stuck?</a>
               </div>
             </div>
           </article>
           <article id="creator" class="creator">
             <button type="button" class="pick" id="select-creator" aria-controls="view-creator">
-              <span class="number">05</span
+              <span class="number">04</span
               ><span class="name"><b>Creator</b><span>Check a quotation</span></span>
               <i aria-hidden="true"></i><span class="arrow" aria-hidden="true"></span>
             </button>
             <div class="panel creator" id="view-creator" aria-labelledby="select-creator">
-              <div class="plate"><span>05 / 08　Creator</span><span>LOCAL TOOL</span></div>
+              <div class="plate"><span>04 / 08　Creator</span><span>LOCAL TOOL</span></div>
               <a class="art" href="../creator/en.html" tabindex="-1" aria-hidden="true"
                 ><img loading="lazy" src="../specimens/creator-en.png" alt="Creator demo"
               /></a>
@@ -167,42 +146,14 @@
               </div>
             </div>
           </article>
-          <article id="ai-pm" class="pm">
-            <button type="button" class="pick" id="select-ai-pm" aria-controls="view-ai-pm">
-              <span class="number">06</span
-              ><span class="name"><b>AI PM Skill</b><span>Choose a pilot</span></span>
-              <i aria-hidden="true"></i><span class="arrow" aria-hidden="true"></span>
-            </button>
-            <div class="panel pm" id="view-ai-pm" aria-labelledby="select-ai-pm">
-              <div class="plate"><span>06 / 08　AI PM Skill</span><span>LOCAL TOOL</span></div>
-              <a class="art" href="../ai-pm/en.html" tabindex="-1" aria-hidden="true"
-                ><img loading="lazy" src="../specimens/ai-pm-en.png" alt="AI PM Skill demo"
-              /></a>
-              <div class="caption">
-                <div>
-                  <h2>Should an AI turn a meeting note into a ticket?</h2>
-                  <p>Explore the meeting record or write a decision memo for your own workflow.</p>
-                </div>
-                <a class="cta" href="../ai-pm/en.html#own-title"
-                  >Write a memo <span aria-hidden="true">→</span></a
-                >
-              </div>
-              <div class="links">
-                <a href="../offline/decision-memo.html" download>Save offline</a>
-                <a href="https://github.com/shizhen-yi/ai-pm-skill/blob/main/README.en.md">English guide</a
-                ><a href="https://github.com/shizhen-yi/ai-pm-skill">GitHub ↗</a
-                ><a href="../feedback/?project=P02&amp;lang=en">Got stuck?</a>
-              </div>
-            </div>
-          </article>
           <article id="zhiji" class="zhiji">
             <button type="button" class="pick" id="select-zhiji" aria-controls="view-zhiji">
-              <span class="number">07</span
+              <span class="number">05</span
               ><span class="name"><b>Zhiji</b><span>Amend a reminder</span></span> <i aria-hidden="true"></i
               ><span class="arrow" aria-hidden="true"></span>
             </button>
             <div class="panel zhiji" id="view-zhiji" aria-labelledby="select-zhiji">
-              <div class="plate"><span>07 / 08　Zhiji</span><span>BROWSER DEMO</span></div>
+              <div class="plate"><span>05 / 08　Zhiji</span><span>BROWSER DEMO</span></div>
               <a class="art" href="../zhiji/en.html" tabindex="-1" aria-hidden="true"
                 ><img loading="lazy" src="../specimens/zhiji-en.png" alt="Zhiji demo"
               /></a>
@@ -220,28 +171,79 @@
               </div>
             </div>
           </article>
-          <article id="receipts" class="receipts">
-            <button type="button" class="pick" id="select-receipts" aria-controls="view-receipts">
-              <span class="number">08</span
-              ><span class="name"><b>Paper Receipts</b><span>Recover a queue</span></span>
-              <i aria-hidden="true"></i><span class="arrow" aria-hidden="true"></span>
+          <article id="batch-proof" class="batch">
+            <button type="button" class="pick" id="select-batch-proof" aria-controls="view-batch-proof">
+              <span class="number">06</span
+              ><span class="name"><b>Batch Proof</b><span>Trace a date</span></span> <i aria-hidden="true"></i
+              ><span class="arrow" aria-hidden="true"></span>
             </button>
-            <div class="panel receipts" id="view-receipts" aria-labelledby="select-receipts">
-              <div class="plate"><span>08 / 08　Paper Receipts</span><span>BROWSER DEMO</span></div>
-              <a class="art" href="../receipts/en.html" tabindex="-1" aria-hidden="true"
-                ><img loading="lazy" src="../specimens/receipts-alt.png" alt="Paper Receipts demo"
+            <div class="panel batch" id="view-batch-proof" aria-labelledby="select-batch-proof">
+              <div class="plate"><span>06 / 08　Batch Proof</span><span>BROWSER DEMO</span></div>
+              <a class="art" href="../batch-proof/" tabindex="-1" aria-hidden="true"
+                ><img loading="lazy" src="../specimens/batch.png" alt="Batch Proof demo"
               /></a>
               <div class="caption">
                 <div>
-                  <h2>The printer stopped halfway. Send the next letter?</h2>
-                  <p>Interrupt a simulated print job, then decide when to release the queue.</p>
+                  <h2>Two labels share a year. Which one borrowed it?</h2>
+                  <p>Trace two exhibition labels back to the catalogue. Retry only the faulty record.</p>
                 </div>
-                <a class="cta" href="../receipts/en.html">Try the case <span aria-hidden="true">→</span></a>
+                <a class="cta" href="../batch-proof/">Try the case <span aria-hidden="true">→</span></a>
               </div>
               <div class="links">
-                <a href="https://github.com/shizhen-yi/paper-receipts/blob/main/README.en.md">English guide</a
-                ><a href="https://github.com/shizhen-yi/paper-receipts">GitHub ↗</a
-                ><a href="../feedback/?project=P09&amp;lang=en">Got stuck?</a>
+                <a href="https://github.com/shizhen-yi/batch-proof">GitHub ↗</a
+                ><a href="../feedback/?project=P07&amp;lang=en">Got stuck?</a>
+              </div>
+            </div>
+          </article>
+          <article id="framelog" class="framelog">
+            <button type="button" class="pick" id="select-framelog" aria-controls="view-framelog">
+              <span class="number">07</span
+              ><span class="name"><b>FrameLog</b><span>Reconcile credits</span></span>
+              <i aria-hidden="true"></i><span class="arrow" aria-hidden="true"></span>
+            </button>
+            <div class="panel framelog" id="view-framelog" aria-labelledby="select-framelog">
+              <div class="plate"><span>07 / 08　FrameLog</span><span>BROWSER DEMO</span></div>
+              <a class="art" href="../framelog/en.html" tabindex="-1" aria-hidden="true"
+                ><img loading="lazy" src="../specimens/framelog-alt.png" alt="FrameLog demo"
+              /></a>
+              <div class="caption">
+                <div>
+                  <h2>A shot changed. Whose name comes off the credits?</h2>
+                  <p>Follow a shot replacement from the file name to the final credit roll.</p>
+                </div>
+                <a class="cta" href="../framelog/en.html">Try the case <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="links">
+                <a href="../framelog/watch.html">Watch 22s</a
+                ><a href="https://github.com/shizhen-yi/framelog/blob/main/README.en.md">English guide</a
+                ><a href="https://github.com/shizhen-yi/framelog">GitHub ↗</a
+                ><a href="../feedback/?project=P16&amp;lang=en">Got stuck?</a>
+              </div>
+            </div>
+          </article>
+          <article id="signal-cube" class="cube">
+            <button type="button" class="pick" id="select-signal-cube" aria-controls="view-signal-cube">
+              <span class="number">08</span
+              ><span class="name"><b>Signal Cube</b><span>Compare readings</span></span>
+              <i aria-hidden="true"></i><span class="arrow" aria-hidden="true"></span>
+            </button>
+            <div class="panel cube" id="view-signal-cube" aria-labelledby="select-signal-cube">
+              <div class="plate"><span>08 / 08　Signal Cube</span><span>BROWSER DEMO</span></div>
+              <a class="art" href="../signal-cube/?lang=en" tabindex="-1" aria-hidden="true"
+                ><img loading="lazy" src="../specimens/cube-alt.png" alt="Signal Cube demo"
+              /></a>
+              <div class="caption">
+                <div>
+                  <h2>Two arcs. Two different scores. What changed?</h2>
+                  <p>Compare two frames from a simulated signal display. Look beyond the arc count.</p>
+                </div>
+                <a class="cta" href="../signal-cube/?lang=en"
+                  >Try the case <span aria-hidden="true">→</span></a
+                >
+              </div>
+              <div class="links">
+                <a href="https://github.com/shizhen-yi/signal-cube">GitHub ↗</a
+                ><a href="../feedback/?project=P08&amp;lang=en">Got stuck?</a>
               </div>
             </div>
           </article>

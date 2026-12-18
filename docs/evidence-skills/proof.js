@@ -1,0 +1,131 @@
+"use strict";
+const $ = selector => document.querySelector(selector);
+const zh = new URLSearchParams(location.search).get("lang") === "zh";
+const t = (en, cn) => zh ? cn : en;
+const repo = "https://github.com/shizhen-yi/evidence-skills";
+const pages = [
+  {
+    id: "report", name: "trace-weekly-report", file: "wrong-base.json",
+    label: t("Weekly report", "周报溯源"),
+    title: t("The total checks out. Would you send this?", "净额算对了，这份周报能发吗？"),
+    statement: t("Net sales reached <strong>281</strong>, up <mark>40.5%</mark>.",
+      "本周净销售额 <strong>281</strong>，增长 <mark>40.5%</mark>。"),
+    source: t("Sales 300 − returns 19 · Prior net in draft <mark>200</mark>",
+      "销售 300 − 退货 19 · 原稿上期净额 <mark>200</mark>"),
+    ask: t("Where did 200 come from?", "上期的 200 从哪儿来？"),
+    hint: t("The draft’s math works if you use its own baseline. Try adding last week’s two rows.",
+      "用原稿的上期数字验算，增幅恰好能对上。试着把上周的两行明细加起来。"),
+    reveal: t("Check prior rows", "翻开上周明细"),
+    result: "130 + 120 = 250",
+    detail: t("North　140 − 10 = 130<br>South　130 − 10 = 120", "北店　140 − 10 = 130<br>南店　130 − 10 = 120"),
+    math: "(281 − 250) ÷ 250 = 12.4%",
+    keep: t("Keep 40.5%", "保留 40.5%"), change: t("Use 12.4%", "改成 12.4%"),
+    feedback:[
+      t("Hold the report. A base of 200 gives 40.5%, but the prior rows add up to 250. Which row would you exclude, and why?",
+        "先别发。用 200 才能算出 40.5%，可两行合计是 250。需要说明剔除了哪笔数据、为什么剔除。"),
+      t("The arithmetic works. Before sending, confirm the dates and stores cover comparable periods. The report includes an extra day for North.",
+        "按现有数据算对了。发出前还要核对日期和门店范围，本期北店比上期多列了一天。")],
+  },
+  {
+    id:"interview", name:"interview-evidence", file:"demo.json",
+    label:t("Interview","面试复盘"),
+    title:t("Who found the duplicates?", "谁更早发现了重复工单？"),
+    statement:t("“I introduced a small triage sheet and <mark>the team</mark> found duplicate tickets sooner.”",
+      "“我做了一张简单的分诊表，<mark>团队</mark>更早发现了重复工单。”"),
+    source:t("Answer 01 · Support operations","回答 01 · 客服运营（译文）"),
+    ask:t("Would you lead with a number?", "该加一个数字吗？"),
+    hint:t("A suggested rewrite says “I cut response time by 30%.” Find what the speaker actually said.",
+      "有人建议改成“我将响应时间缩短了 30%”。先看看回答里有哪些依据。"),
+    reveal:t("Locate excerpts","定位原话"),
+    result:t("Two excerpts. No metric.","两段原话，缺少指标。"),
+    detail:t("Individual · I introduced a small triage sheet<br>Team · the team found duplicate tickets sooner",
+      "个人 · 我做了一张简单的分诊表<br>团队 · 团队更早发现了重复工单"),
+    math:t("The proposed 30% has no source in this answer.", "回答里找不到 30% 的出处。"),
+    keep:t("Use 30%","写上 30%"),change:t("Ask first","先追问"),
+    feedback:[
+      t("Leave that number out. Finding duplicates sooner is different from a shorter response time. Neither change is quantified.",
+      "删掉这个数字。更早发现重复工单和缩短响应时间是两件事，回答里也没有量化结果。"),
+      t("Ask “How did you measure sooner?” Until then, keep the team as the subject and describe the sheet you made.",
+      "先问“你们是怎么衡量更早的？” 目前可以讲自己做的分诊表，把发现重复工单归给团队。")],
+  },
+  {
+    id:"edit", name:"edit-with-voice", file:"fictional-bilingual-draft.txt",
+    label:t("Draft","改稿保真"),
+    title:t("Same number. Same promise?", "数字没变，意思也没变吗？"),
+    statement:t("“It cut rework by <mark>12.5%</mark>.”","“它省了 <mark>12.5%</mark> 的返工。”"),
+    source:t("Proposed edit · First-person draft","改后建议稿 · 第一人称自述"),
+    ask:t("What got cut?", "删掉了哪层意思？"),
+    hint:t("The shorter sentence still has the percentage. Read the line the author wrote.",
+      "缩句后百分比还在。对照原话，看看作者原本有多大把握。"),
+    reveal:t("Read the original","查看原句"),
+    result:t("“It cut rework by about 12.5%, but I have not finished the sample run.”","“它大约省了 12.5% 的返工，但我还没有把样本跑完。”"),
+    detail:t("Sentence 4 · The helper flags the number for review.","第 2 句 · 脚本将百分比标记为待核。"),
+    math:t("Only the reader can judge the lost qualifiers.","限定条件是否丢失，需要人看。"),
+    keep:t("Keep short edit","用短句"), change:t("Restore context","恢复原意"),
+    feedback:[
+      t("The edit makes an estimate sound final. Put back “about” and the unfinished run.",
+        "短句把阶段性估算写成了定论。应保留“大约”和“样本还没跑完”。"),
+      t("Try “So far, I’ve seen about 12.5% less rework. I’m still testing.”",
+        "可以写成“大概少了 12.5% 的返工，样本我还没跑完。”")],
+  }
+];
+let selected, showing;
+document.documentElement.lang=t("en","zh-CN");
+$("#back").href=t("../en/","../");
+$("nav").setAttribute("aria-label", t("Cases","样例"));
+$("#locale").textContent=t("中文","English");
+$("#example").textContent=t("Input ↗","输入 ↗");
+$("#guide").textContent=t("Read the Skill ↗","阅读 Skill ↗");
+$("#limit").textContent=t("Fictional samples. This page replays prepared results. Download the Python helper to check your own files locally.",
+  "这是虚构样例的结果回放。下载后可用 Python 脚本在本机检查自己的文件。");
+function display(open) {
+  showing=open;
+  const item=selected;
+  $("#check").textContent=open?t("Reset","重置"):item.reveal;
+  $("#check").setAttribute("aria-expanded",String(open));
+  $("#extract").classList.toggle("show",open);
+  $("#decision").hidden=!open;
+  $("#out").textContent="";
+  $("#margin").innerHTML='<span class="label">'+(open?(item.id==="report"?t("Prior week","上期实算"):t("Source check","对照原文")):t("Margin note","页边批注"))+
+    '</span><b>'+(open?item.result:item.ask)+'</b><p>'+(open?item.detail:item.hint)+'</p>'+
+    (open?'<p><small>'+item.math+'</small></p>':'');
+  for (const [i,button] of [...document.querySelectorAll("#decision button")].entries()){
+    button.textContent=i?item.change:item.keep;
+    button.setAttribute("aria-pressed","false");
+    button.onclick=()=>{
+      $("#out").textContent=item.feedback[i];
+      $("#out").scrollIntoView({block:"nearest"});
+      for (const el of document.querySelectorAll("#decision button")) el.setAttribute("aria-pressed",String(el===button));
+    };
+  }
+}
+function select(){
+  const idx=Math.max(0,pages.findIndex(p=>"#"+p.id===location.hash));
+  selected=pages[idx];
+  const root=repo+"/blob/main/skills/"+selected.name+"/";
+  $("#locale").href=t("?lang=zh","?lang=en")+"#"+selected.id;
+  document.querySelectorAll("nav button").forEach((b,i)=>b.setAttribute("aria-pressed", String(i===idx)));
+  $("#slug").textContent="0"+(idx+1)+"  /  "+selected.label;
+  $("h2").textContent=selected.title;
+  $("#extract").innerHTML="<blockquote>"+selected.statement+"</blockquote><p>"+selected.source+"</p>";
+  $("#example").href=root+"examples/"+selected.file;
+  $("#guide").href=root+"SKILL.md";
+  $("#download").href=selected.name+".zip";
+  $("#download").textContent=t("Download ZIP ↓","下载 ZIP ↓");
+  display(false);
+}
+pages.forEach(item=>{
+  const button=document.createElement("button");
+  button.textContent=item.label;
+  button.onclick=()=>{
+    if(location.hash==="#"+item.id)select();
+    else location.hash=item.id;
+  };
+  $("nav").append(button);
+});
+$("#check").onclick=()=>{
+  display(!showing);
+  if(showing)$("#decision").scrollIntoView({block:"nearest"});
+};
+window.addEventListener("hashchange",select);
+select();

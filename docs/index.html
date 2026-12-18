@@ -9,7 +9,7 @@
     />
     <meta name="referrer" content="no-referrer" />
     <title>产品实验室 · Zack Shi</title>
-    <meta name="description" content="八个交互案例和两款本地工具。试着核对装箱单、接手中断的任务，或给一个 Skill 回退版本。" />
+    <meta name="description" content="八个交互案例、三个证据复核 Skill 和两款本地工具。试着核对装箱单、接手中断的任务，或给一个 Skill 回退版本。" />
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="index.css" />
     <script src="catalog.js" defer></script>
@@ -27,18 +27,44 @@
         </div>
         <a class="lab" href="lab/">挑战八道判断题 · EN <span>↗</span></a>
       </div>
+      <a class="proof" href="evidence-skills/?lang=zh"><b>Evidence Skills</b><span>三个 Skill，复核周报、面试回答和改稿</span><strong>找出周报里用错的基数 ↗</strong></a>
       <div class="spread">
         <section aria-label="产品实验室">
+          <article id="ai-pm" class="pm">
+            <button type="button" class="pick" id="select-ai-pm" aria-controls="view-ai-pm">
+              <span class="number">01</span><span class="name"><b>AI PM Skill</b><span>试点预算</span></span>
+              <i aria-hidden="true"></i><span class="arrow" aria-hidden="true"></span>
+            </button>
+            <div class="panel pm" id="view-ai-pm" aria-labelledby="select-ai-pm">
+              <div class="plate"><span>01 / 08　AI PM Skill</span><span>在线试用</span></div>
+              <a class="art" href="ai-pm/workflow.html?lang=zh#lab" tabindex="-1" aria-hidden="true"
+                ><img loading="eager" src="specimens/threshold-zh.png" alt="AI PM Skill 试用画面"
+              /></a>
+              <div class="caption">
+                <div>
+                  <h2>只多复核一件，试点还划算吗？</h2>
+                  <p>从 158 件改到 159 件，看每月节省的金额能否达到 950 元。</p>
+                </div>
+                <a class="cta" href="ai-pm/workflow.html?lang=zh#lab">动手试一试 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="links">
+                <a href="ai-pm/">会议决策</a>
+                <a href="offline/decision-memo.html" download>保存英文离线版</a>
+                <a href="https://github.com/shizhen-yi/ai-pm-skill">GitHub ↗</a
+                ><a href="feedback/?project=P02">反馈</a>
+              </div>
+            </div>
+          </article>
           <article id="manual-studio" class="manual">
             <button type="button" class="pick" id="select-manual-studio" aria-controls="view-manual-studio">
-              <span class="number">01</span
+              <span class="number">02</span
               ><span class="name"><b>Manual Studio</b><span>文档审校</span></span> <i aria-hidden="true"></i
               ><span class="arrow" aria-hidden="true"></span>
             </button>
             <div class="panel manual" id="view-manual-studio" aria-labelledby="select-manual-studio">
-              <div class="plate"><span>01 / 08　Manual Studio</span><span>在线试用</span></div>
+              <div class="plate"><span>02 / 08　Manual Studio</span><span>在线试用</span></div>
               <a class="art" href="manual-studio/zh.html" tabindex="-1" aria-hidden="true"
-                ><img loading="eager" src="specimens/manual.png" alt="Manual Studio 试用画面"
+                ><img loading="lazy" src="specimens/manual.png" alt="Manual Studio 试用画面"
               /></a>
               <div class="caption">
                 <div>
@@ -55,83 +81,37 @@
               </div>
             </div>
           </article>
-          <article id="batch-proof" class="batch">
-            <button type="button" class="pick" id="select-batch-proof" aria-controls="view-batch-proof">
-              <span class="number">02</span><span class="name"><b>Batch Proof</b><span>批次对账</span></span>
+          <article id="receipts" class="receipts">
+            <button type="button" class="pick" id="select-receipts" aria-controls="view-receipts">
+              <span class="number">03</span
+              ><span class="name"><b>Paper Receipts</b><span>回执与重试</span></span>
               <i aria-hidden="true"></i><span class="arrow" aria-hidden="true"></span>
             </button>
-            <div class="panel batch" id="view-batch-proof" aria-labelledby="select-batch-proof">
-              <div class="plate"><span>02 / 08　Batch Proof</span><span>在线试用</span></div>
-              <a class="art" href="batch-proof/?lang=zh" tabindex="-1" aria-hidden="true"
-                ><img loading="lazy" src="specimens/batch-alt.png" alt="Batch Proof 试用画面"
+            <div class="panel receipts" id="view-receipts" aria-labelledby="select-receipts">
+              <div class="plate"><span>03 / 08　Paper Receipts</span><span>在线试用</span></div>
+              <a class="art" href="receipts/" tabindex="-1" aria-hidden="true"
+                ><img loading="lazy" src="specimens/receipts.png" alt="Paper Receipts 试用画面"
               /></a>
               <div class="caption">
                 <div>
-                  <h2>四张展签，两处年份一样。哪一张错了？</h2>
-                  <p>对照原始目录，只让出错的展签重跑一次。</p>
+                  <h2>第一张纸只打了一半，还发第二封吗？</h2>
+                  <p>模拟打印意外中断，决定什么时候恢复发送。</p>
                 </div>
-                <a class="cta" href="batch-proof/?lang=zh">动手试一试 <span aria-hidden="true">→</span></a>
+                <a class="cta" href="receipts/">动手试一试 <span aria-hidden="true">→</span></a>
               </div>
               <div class="links">
-                <a href="https://github.com/shizhen-yi/batch-proof">GitHub ↗</a
-                ><a href="feedback/?project=P07">反馈</a>
-              </div>
-            </div>
-          </article>
-          <article id="signal-cube" class="cube">
-            <button type="button" class="pick" id="select-signal-cube" aria-controls="view-signal-cube">
-              <span class="number">03</span><span class="name"><b>Signal Cube</b><span>像素硬件</span></span>
-              <i aria-hidden="true"></i><span class="arrow" aria-hidden="true"></span>
-            </button>
-            <div class="panel cube" id="view-signal-cube" aria-labelledby="select-signal-cube">
-              <div class="plate"><span>03 / 08　Signal Cube</span><span>在线试用</span></div>
-              <a class="art" href="signal-cube/" tabindex="-1" aria-hidden="true"
-                ><img loading="lazy" src="specimens/cube.png" alt="Signal Cube 试用画面"
-              /></a>
-              <div class="caption">
-                <div>
-                  <h2>信号图标都是两格，体验也相同吗？</h2>
-                  <p>比较两帧模拟信号，看看弧线之外还有哪些变化。</p>
-                </div>
-                <a class="cta" href="signal-cube/">动手试一试 <span aria-hidden="true">→</span></a>
-              </div>
-              <div class="links">
-                <a href="https://github.com/shizhen-yi/signal-cube">GitHub ↗</a
-                ><a href="feedback/?project=P08">反馈</a>
-              </div>
-            </div>
-          </article>
-          <article id="framelog" class="framelog">
-            <button type="button" class="pick" id="select-framelog" aria-controls="view-framelog">
-              <span class="number">04</span><span class="name"><b>FrameLog</b><span>视频交接</span></span>
-              <i aria-hidden="true"></i><span class="arrow" aria-hidden="true"></span>
-            </button>
-            <div class="panel framelog" id="view-framelog" aria-labelledby="select-framelog">
-              <div class="plate"><span>04 / 08　FrameLog</span><span>在线试用</span></div>
-              <a class="art" href="framelog/" tabindex="-1" aria-hidden="true"
-                ><img loading="lazy" src="specimens/framelog.png" alt="FrameLog 试用画面"
-              /></a>
-              <div class="caption">
-                <div>
-                  <h2>第二镜换了，片尾该删掉谁？</h2>
-                  <p>跟着一次换镜，从文件名核对到片尾字幕。</p>
-                </div>
-                <a class="cta" href="framelog/">动手试一试 <span aria-hidden="true">→</span></a>
-              </div>
-              <div class="links">
-                <a href="framelog/watch.html">看 22 秒演示</a
-                ><a href="https://github.com/shizhen-yi/framelog">GitHub ↗</a
-                ><a href="feedback/?project=P16">反馈</a>
+                <a href="https://github.com/shizhen-yi/paper-receipts">GitHub ↗</a
+                ><a href="feedback/?project=P09">反馈</a>
               </div>
             </div>
           </article>
           <article id="creator" class="creator">
             <button type="button" class="pick" id="select-creator" aria-controls="view-creator">
-              <span class="number">05</span><span class="name"><b>Creator</b><span>原话核对</span></span>
+              <span class="number">04</span><span class="name"><b>Creator</b><span>原话核对</span></span>
               <i aria-hidden="true"></i><span class="arrow" aria-hidden="true"></span>
             </button>
             <div class="panel creator" id="view-creator" aria-labelledby="select-creator">
-              <div class="plate"><span>05 / 08　Creator</span><span>在线试用</span></div>
+              <div class="plate"><span>04 / 08　Creator</span><span>在线试用</span></div>
               <a class="art" href="creator/" tabindex="-1" aria-hidden="true"
                 ><img loading="lazy" src="specimens/creator.png" alt="Creator 试用画面"
               /></a>
@@ -150,38 +130,13 @@
               </div>
             </div>
           </article>
-          <article id="ai-pm" class="pm">
-            <button type="button" class="pick" id="select-ai-pm" aria-controls="view-ai-pm">
-              <span class="number">06</span><span class="name"><b>AI PM Skill</b><span>会议决策</span></span>
-              <i aria-hidden="true"></i><span class="arrow" aria-hidden="true"></span>
-            </button>
-            <div class="panel pm" id="view-ai-pm" aria-labelledby="select-ai-pm">
-              <div class="plate"><span>06 / 08　AI PM Skill</span><span>在线试用</span></div>
-              <a class="art" href="ai-pm/" tabindex="-1" aria-hidden="true"
-                ><img loading="lazy" src="specimens/pm.png" alt="AI PM Skill 试用画面"
-              /></a>
-              <div class="caption">
-                <div>
-                  <h2>需求会上提了一嘴，AI 就能建单吗？</h2>
-                  <p>先确定试点范围，再根据会议记录检验判断。</p>
-                </div>
-                <a class="cta" href="ai-pm/">动手试一试 <span aria-hidden="true">→</span></a>
-              </div>
-              <div class="links">
-                <a href="ai-pm/en.html">英文工具</a
-                ><a href="offline/decision-memo.html" download>保存英文离线版</a>
-                <a href="https://github.com/shizhen-yi/ai-pm-skill">GitHub ↗</a
-                ><a href="feedback/?project=P02">反馈</a>
-              </div>
-            </div>
-          </article>
           <article id="zhiji" class="zhiji">
             <button type="button" class="pick" id="select-zhiji" aria-controls="view-zhiji">
-              <span class="number">07</span><span class="name"><b>Zhiji</b><span>智记便签</span></span>
+              <span class="number">05</span><span class="name"><b>Zhiji</b><span>智记便签</span></span>
               <i aria-hidden="true"></i><span class="arrow" aria-hidden="true"></span>
             </button>
             <div class="panel zhiji" id="view-zhiji" aria-labelledby="select-zhiji">
-              <div class="plate"><span>07 / 08　Zhiji</span><span>在线试用</span></div>
+              <div class="plate"><span>05 / 08　Zhiji</span><span>在线试用</span></div>
               <a class="art" href="zhiji/" tabindex="-1" aria-hidden="true"
                 ><img loading="lazy" src="specimens/zhiji.png" alt="Zhiji 试用画面"
               /></a>
@@ -198,27 +153,73 @@
               </div>
             </div>
           </article>
-          <article id="receipts" class="receipts">
-            <button type="button" class="pick" id="select-receipts" aria-controls="view-receipts">
-              <span class="number">08</span
-              ><span class="name"><b>Paper Receipts</b><span>回执与重试</span></span>
+          <article id="batch-proof" class="batch">
+            <button type="button" class="pick" id="select-batch-proof" aria-controls="view-batch-proof">
+              <span class="number">06</span><span class="name"><b>Batch Proof</b><span>批次对账</span></span>
               <i aria-hidden="true"></i><span class="arrow" aria-hidden="true"></span>
             </button>
-            <div class="panel receipts" id="view-receipts" aria-labelledby="select-receipts">
-              <div class="plate"><span>08 / 08　Paper Receipts</span><span>在线试用</span></div>
-              <a class="art" href="receipts/" tabindex="-1" aria-hidden="true"
-                ><img loading="lazy" src="specimens/receipts.png" alt="Paper Receipts 试用画面"
+            <div class="panel batch" id="view-batch-proof" aria-labelledby="select-batch-proof">
+              <div class="plate"><span>06 / 08　Batch Proof</span><span>在线试用</span></div>
+              <a class="art" href="batch-proof/?lang=zh" tabindex="-1" aria-hidden="true"
+                ><img loading="lazy" src="specimens/batch-alt.png" alt="Batch Proof 试用画面"
               /></a>
               <div class="caption">
                 <div>
-                  <h2>第一张纸只打了一半，还发第二封吗？</h2>
-                  <p>模拟打印意外中断，决定什么时候恢复发送。</p>
+                  <h2>四张展签，两处年份一样。哪一张错了？</h2>
+                  <p>对照原始目录，只让出错的展签重跑一次。</p>
                 </div>
-                <a class="cta" href="receipts/">动手试一试 <span aria-hidden="true">→</span></a>
+                <a class="cta" href="batch-proof/?lang=zh">动手试一试 <span aria-hidden="true">→</span></a>
               </div>
               <div class="links">
-                <a href="https://github.com/shizhen-yi/paper-receipts">GitHub ↗</a
-                ><a href="feedback/?project=P09">反馈</a>
+                <a href="https://github.com/shizhen-yi/batch-proof">GitHub ↗</a
+                ><a href="feedback/?project=P07">反馈</a>
+              </div>
+            </div>
+          </article>
+          <article id="framelog" class="framelog">
+            <button type="button" class="pick" id="select-framelog" aria-controls="view-framelog">
+              <span class="number">07</span><span class="name"><b>FrameLog</b><span>视频交接</span></span>
+              <i aria-hidden="true"></i><span class="arrow" aria-hidden="true"></span>
+            </button>
+            <div class="panel framelog" id="view-framelog" aria-labelledby="select-framelog">
+              <div class="plate"><span>07 / 08　FrameLog</span><span>在线试用</span></div>
+              <a class="art" href="framelog/" tabindex="-1" aria-hidden="true"
+                ><img loading="lazy" src="specimens/framelog.png" alt="FrameLog 试用画面"
+              /></a>
+              <div class="caption">
+                <div>
+                  <h2>第二镜换了，片尾该删掉谁？</h2>
+                  <p>跟着一次换镜，从文件名核对到片尾字幕。</p>
+                </div>
+                <a class="cta" href="framelog/">动手试一试 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="links">
+                <a href="framelog/watch.html">看 22 秒演示</a
+                ><a href="https://github.com/shizhen-yi/framelog">GitHub ↗</a
+                ><a href="feedback/?project=P16">反馈</a>
+              </div>
+            </div>
+          </article>
+          <article id="signal-cube" class="cube">
+            <button type="button" class="pick" id="select-signal-cube" aria-controls="view-signal-cube">
+              <span class="number">08</span><span class="name"><b>Signal Cube</b><span>像素硬件</span></span>
+              <i aria-hidden="true"></i><span class="arrow" aria-hidden="true"></span>
+            </button>
+            <div class="panel cube" id="view-signal-cube" aria-labelledby="select-signal-cube">
+              <div class="plate"><span>08 / 08　Signal Cube</span><span>在线试用</span></div>
+              <a class="art" href="signal-cube/" tabindex="-1" aria-hidden="true"
+                ><img loading="lazy" src="specimens/cube.png" alt="Signal Cube 试用画面"
+              /></a>
+              <div class="caption">
+                <div>
+                  <h2>信号图标都是两格，体验也相同吗？</h2>
+                  <p>比较两帧模拟信号，看看弧线之外还有哪些变化。</p>
+                </div>
+                <a class="cta" href="signal-cube/">动手试一试 <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="links">
+                <a href="https://github.com/shizhen-yi/signal-cube">GitHub ↗</a
+                ><a href="feedback/?project=P08">反馈</a>
               </div>
             </div>
           </article>

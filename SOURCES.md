@@ -40,3 +40,5 @@ The English Manual Studio exercise records a fictional choice. Its review notes 
 The hosted Zhiji, FrameLog and Paper Receipts walkthroughs use fixed examples. The Chinese apps remain available from those pages. Batch Proof works on a fictional catalogue. Signal Cube replays simulated input captured on the host. It makes no live radio measurements.
 
 The [regression set](workshop/decision-review-cases/README.md) contains synthetic examples of the eight review tasks. Codex assisted with implementation and example preparation. Neon reviewed layouts and copy. The reference checks test the stated rules for these cases. They do not measure model accuracy or external usage.
+
+- [Evidence Skills](https://github.com/shizhen-yi/evidence-skills) · [MIT](https://github.com/shizhen-yi/evidence-skills/blob/main/LICENSE). The interactive proof uses fictional examples and precomputed checks. No user files are processed in the browser.

@@ -1,37 +1,44 @@
 # Zack Shi · AI Product Manager
 
-*A fictional print job.* The draft says the adapter is included. So does the spec. **Would you print it?** [Check page 2 of the packing list first.](https://shizhen-yi.github.io/shizhen-yi/manual-studio/)
+I build tools for the moment someone has to sign off on AI work. Pick a case, change one detail and see which decision holds up.
 
-I build tools for checking AI work before it goes to a customer. The demos use fictional records and simulated readings.
+[English portfolio](https://shizhen-yi.github.io/shizhen-yi/en/) · [中文作品集](https://shizhen-yi.github.io/shizhen-yi/) · [Agent Skills](#agent-skills)
 
-[Explore eight browser cases](https://shizhen-yi.github.io/shizhen-yi/en/) · [中文作品集](https://shizhen-yi.github.io/shizhen-yi/) · [Two local Python tools](#local-tools)
+**01　[AI PM Skill](https://github.com/shizhen-yi/ai-pm-skill)**　One more manual review takes monthly savings from 959 to 949.50. The target is 950.<br>
+[Try 159 reviews →](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#lab) · [多复核一件，还能达标吗？](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=zh#lab)
 
-## What would you check?
+**02　[Evidence Skills](https://github.com/shizhen-yi/evidence-skills)**　The report got net sales right. Growth is off by 28.1 percentage points.<br>
+[Find the wrong baseline →](https://shizhen-yi.github.io/shizhen-yi/evidence-skills/) · [净额对了，增幅错在哪？](https://shizhen-yi.github.io/shizhen-yi/evidence-skills/?lang=zh)
 
-| Project | Try a decision · 中文体验 |
-| --- | --- |
-| [AI PM Skill](https://github.com/shizhen-yi/ai-pm-skill/blob/main/README.en.md) | [Would you fund an AI search pilot?](https://shizhen-yi.github.io/shizhen-yi/ai-pm/field-test.html#03)<br>[散会就能建单吗？](https://shizhen-yi.github.io/shizhen-yi/ai-pm/) |
-| [Manual Studio](https://github.com/shizhen-yi/manual-studio) | [Which source settles a disputed claim?](https://shizhen-yi.github.io/shizhen-yi/manual-studio/)<br>[装箱单怎么写？](https://shizhen-yi.github.io/shizhen-yi/manual-studio/zh.html) |
-| [Creator](https://github.com/shizhen-yi/wechat-official-account-creator) | [Did a rewrite change a protected quote?](https://shizhen-yi.github.io/shizhen-yi/creator/en.html)<br>[哪一个字改了？](https://shizhen-yi.github.io/shizhen-yi/creator/) |
-| [Zhiji](https://github.com/shizhen-yi/zhiji-public) | [Can a task move to Wednesday and keep its attachment?](https://shizhen-yi.github.io/shizhen-yi/zhiji/en.html)<br>[改期后附件还在吗？](https://shizhen-yi.github.io/shizhen-yi/zhiji/) |
-| [Batch Proof](https://github.com/shizhen-yi/batch-proof) | [Did the clock inherit the lamp’s date?](https://shizhen-yi.github.io/shizhen-yi/batch-proof/)<br>[年份串到哪张展签了？](https://shizhen-yi.github.io/shizhen-yi/batch-proof/?lang=zh) |
-| [FrameLog](https://github.com/shizhen-yi/framelog) | [Who leaves the credits when shot 2 changes?](https://shizhen-yi.github.io/shizhen-yi/framelog/en.html)<br>[换个镜头，谁还署名？](https://shizhen-yi.github.io/shizhen-yi/framelog/) |
-| [Paper Receipts](https://github.com/shizhen-yi/paper-receipts) | [The printer stopped halfway. Send the next letter?](https://shizhen-yi.github.io/shizhen-yi/receipts/en.html)<br>[只印出一半，还发第二封吗？](https://shizhen-yi.github.io/shizhen-yi/receipts/) |
-| [Signal Cube](https://github.com/shizhen-yi/signal-cube) | [Same signal bars, different scores?](https://shizhen-yi.github.io/shizhen-yi/signal-cube/?lang=en)<br>[格数相同，分数呢？](https://shizhen-yi.github.io/shizhen-yi/signal-cube/) |
+## More decisions to try
 
-## Local tools
+- **[Agent Handoff Check](https://github.com/shizhen-yi/agent-handoff-check)** · The connection dropped after the last byte. A second send could create a duplicate. [Review the handoff](https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/#T02) · [断线后能重发吗？](https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/?lang=zh#T02)
+- **[Manual Studio](https://github.com/shizhen-yi/manual-studio)** · The draft and spec both say the adapter is included. The packing list disagrees. [Check page 2](https://shizhen-yi.github.io/shizhen-yi/manual-studio/) · [这一版能送印吗？](https://shizhen-yi.github.io/shizhen-yi/manual-studio/zh.html)
+- **[Skillpack](https://github.com/shizhen-yi/skillpack)** · A Skill update removed a reference file. Can a rollback recover the original output too? [Inspect the rollback](https://shizhen-yi.github.io/shizhen-yi/skillpack/#upgrade) · [核对回退前后](https://shizhen-yi.github.io/shizhen-yi/skillpack/?lang=zh#upgrade)
+- **[Paper Receipts](https://github.com/shizhen-yi/paper-receipts)** · Half the letter came out before the printer stopped. [Decide what prints next](https://shizhen-yi.github.io/shizhen-yi/receipts/en.html) · [还能发第二封吗？](https://shizhen-yi.github.io/shizhen-yi/receipts/)
 
-**[Agent Handoff Check](https://github.com/shizhen-yi/agent-handoff-check)** · The connection dropped after the last byte. The local copy still opens. [Would you send it again?](https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/#T02) · [换你会重发吗？](https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/?lang=zh#T02)
+## Agent Skills
 
-**[Skillpack](https://github.com/shizhen-yi/skillpack)** · A Skill upgrade replaced the reference document. [Watch the old file and output come back.](https://shizhen-yi.github.io/shizhen-yi/skillpack/#upgrade) · [旧文件回来了吗？](https://shizhen-yi.github.io/shizhen-yi/skillpack/?lang=zh#upgrade)
+Three skills you can use separately, with local Python checks and fictional examples. [中文使用说明](https://github.com/shizhen-yi/evidence-skills/blob/main/README.zh-CN.md)
 
-Both tools run locally with Python 3.9+ and the standard library. The demos use fictional records.
+- [Trace a weekly report](https://github.com/shizhen-yi/evidence-skills/tree/main/skills/trace-weekly-report) · Recalculate net sales and growth from the underlying rows.
+- [Review an interview](https://github.com/shizhen-yi/evidence-skills/tree/main/skills/interview-evidence) · Separate your contribution from the team's result.
+- [Edit with voice](https://github.com/shizhen-yi/evidence-skills/tree/main/skills/edit-with-voice) · Keep the author's hesitation when an edit makes a claim sound certain.
 
-## Agent skills · 可直接阅读的指令
+<details>
+<summary>Seven more skills and four demos · 更多技能与演示</summary>
 
 [AI PM](https://github.com/shizhen-yi/ai-pm-skill/blob/main/SKILL.md) · [Manual Studio](https://github.com/shizhen-yi/manual-studio/tree/main/skills/manual-draft) · [Creator (MIT)](https://github.com/shizhen-yi/wechat-official-account-creator/tree/main/skills/wechat-official-account-creator) · [Zhiji (MIT)](https://github.com/shizhen-yi/zhiji-public/tree/main/skills/zhiji-chinese-planner)
 
 [Handoff review](https://github.com/shizhen-yi/agent-handoff-check/tree/main/skills/my-team) · [Prepare a Skill](https://github.com/shizhen-yi/skillpack/tree/main/skills/skillpack-prepare) · [Release and roll back](https://github.com/shizhen-yi/skillpack/tree/main/skills/skillpack-release)
+
+- [Creator](https://github.com/shizhen-yi/wechat-official-account-creator) · [Did a rewrite change a protected quote?](https://shizhen-yi.github.io/shizhen-yi/creator/en.html) · [哪一个字改了？](https://shizhen-yi.github.io/shizhen-yi/creator/)
+- [Zhiji](https://github.com/shizhen-yi/zhiji-public) · [Can a task move to Wednesday and keep its attachment?](https://shizhen-yi.github.io/shizhen-yi/zhiji/en.html) · [改期后附件还在吗？](https://shizhen-yi.github.io/shizhen-yi/zhiji/)
+- [Batch Proof](https://github.com/shizhen-yi/batch-proof) · [Did the clock inherit the lamp’s date?](https://shizhen-yi.github.io/shizhen-yi/batch-proof/) · [年份串到哪张展签了？](https://shizhen-yi.github.io/shizhen-yi/batch-proof/?lang=zh)
+- [FrameLog](https://github.com/shizhen-yi/framelog) · [Who leaves the credits when shot 2 changes?](https://shizhen-yi.github.io/shizhen-yi/framelog/en.html) · [换个镜头，谁还署名？](https://shizhen-yi.github.io/shizhen-yi/framelog/)
+- [Signal Cube](https://github.com/shizhen-yi/signal-cube) · [Same signal bars, different scores?](https://shizhen-yi.github.io/shizhen-yi/signal-cube/?lang=en) · [格数相同，分数呢？](https://shizhen-yi.github.io/shizhen-yi/signal-cube/)
+
+</details>
 
 <details>
 <summary>Field notes, videos and evaluation data · 复盘、视频与评测</summary>
