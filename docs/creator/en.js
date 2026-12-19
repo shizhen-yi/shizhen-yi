@@ -80,7 +80,84 @@ function display(state, title, summary) {
           .filter(Boolean)
           .join("\n");
 }
+let pendingRepair = null;
+let undoEdit = null;
+
+function resetRepair() {
+  pendingRepair = undoEdit = null;
+  $("repairPreview").hidden = $("repairDone").hidden = true;
+  $("proposal").replaceChildren();
+  $("insertLocation").textContent = "";
+}
+function unchanged(edit) {
+  return edit && !fold.checked && source.value === edit.source &&
+    draft.value === edit.draft && quote.value === edit.quote;
+}
+function proposeRepair(s, d, q) {
+  const note = $("quoteStatus");
+  if (fold.checked) {
+    note.textContent += " Switch to exact text to look for a gap.";
+    return;
+  }
+  if (!s.includes(q)) {
+    note.textContent += " Check the wording against the original first.";
+    return;
+  }
+  if (typeof findQuoteInsertion !== "function") return;
+  const [hit] = findQuoteInsertion(d, q);
+  // A blank or invisible edit cannot be reviewed from a highlight alone.
+  if (!hit || !/[^\s\p{C}\p{M}]/u.test(hit.text) || /\p{Bidi_Control}/u.test(q)) {
+    note.textContent += " No unique insertion found. Review the draft by hand.";
+    return;
+  }
+
+  // The editor uses UTF-16 offsets. Locate the matching phrase at that offset
+  // before previewing it, even when the draft contains unrelated edits.
+  const start = d.indexOf(hit.before, Math.max(0, hit.at - hit.before.length));
+  const offset = hit.at - start;
+  if (start < 0 || offset > hit.before.length ||
+      hit.before.slice(0, offset) + hit.text + hit.before.slice(offset) !== q) return;
+  const mark = document.createElement("mark");
+  mark.textContent = hit.text;
+  $("proposal").replaceChildren(q.slice(0, offset), mark, q.slice(offset + hit.text.length));
+  const where = position(d, Array.from(d.slice(0, hit.at)).length);
+  $("insertLocation").textContent = "Draft, " + where + ". Only the highlighted text will be inserted.";
+  pendingRepair = { source: s, draft: d, quote: q, at: hit.at, text: hit.text };
+  $("repairPreview").hidden = false;
+}
+$("cancelRepair").onclick = () => {
+  resetRepair();
+  $("runAudit").focus();
+};
+$("applyRepair").onclick = () => {
+  const edit = pendingRepair;
+  if (!unchanged(edit)) return invalidate();
+  draft.setRangeText(edit.text, edit.at, edit.at, "select");
+  if (sample) {
+    $("deleteHis").disabled = false;
+    $("restoreHis").disabled = true;
+  }
+  count();
+  check();
+  undoEdit = { ...edit, draft: draft.value, before: edit.draft };
+  $("repairDone").hidden = false;
+  $("undoRepair").focus();
+};
+$("undoRepair").onclick = () => {
+  const edit = undoEdit;
+  if (!unchanged(edit)) return invalidate();
+  draft.value = edit.before;
+  if (sample) {
+    $("deleteHis").disabled = true;
+    $("restoreHis").disabled = false;
+  }
+  count();
+  check();
+  $("runAudit").focus();
+};
+
 function invalidate() {
+  resetRepair();
   $("diff").replaceChildren();
   $("quoteStatus").hidden = true;
   $("quoteStatus").textContent = "";
@@ -110,6 +187,7 @@ function check() {
       ? "Required quote found in draft."
       : "Required quote missing from draft.";
   }
+  if (!found) proposeRepair(s, d, q);
   if (a === b) {
     if (!found) display("REVIEW", "Required quote missing", "Both versions match each other. " + rule);
     else

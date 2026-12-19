@@ -46,7 +46,7 @@
     <div>Original　I wanted to wait for <mark>his</mark> stone to cross the river.</div>
     <div>Draft　I wanted to wait for stone to cross the river.</div>
   </div>
-  <p>Select Remove “his”, then Compare texts. Restore “his” to check again. You still need to decide whose stone it was.</p>
+  <p>Select Remove “his”, then Compare texts. Review the highlight, insert it and try Undo. You still need to decide whose stone it was.</p>
 </details>
 
     </header>
@@ -57,8 +57,7 @@
           <h1>Which word<br />changed?</h1>
         </div>
         <p>
-          Compare two versions and see the first changed character. You can also check whether a quote still
-          appears in the draft.
+          Find the first change in an edited draft. If a quote has a single clear gap, review the missing text before inserting it.
         </p>
       </section>
       <div class="tools">
@@ -127,8 +126,7 @@
             spellcheck="false"
           ></textarea>
           <p class="hint">
-            Enter the exact wording to locate in the draft. A preserved phrase can still be misleading in
-            context.
+            Paste one exact sentence from the original. In exact mode, you can preview a single missing span before changing your draft.
           </p>
           <label class="toggle"
             ><input id="ignoreWhitespace" type="checkbox" /> Treat runs of whitespace as one space
@@ -149,6 +147,19 @@
           </div>
           <p id="resultSummary" class="summary">Paste or load a sample, then run the check.</p>
           <p id="quoteStatus" hidden></p>
+          <div id="repairPreview" class="proof" hidden>
+            <h3>Proposed insertion</h3>
+            <p id="proposal" dir="auto"></p>
+            <p class="hint" id="insertLocation"></p>
+            <div class="actions">
+              <button id="cancelRepair">Cancel</button>
+              <button id="applyRepair" class="primary">Insert highlighted text</button>
+            </div>
+          </div>
+          <div id="repairDone" class="proof" hidden>
+            <span>Text inserted in the draft.</span>
+            <button id="undoRepair">Undo</button>
+          </div>
           <div id="diff" class="diff">
             <span class="placeholder">The first difference will appear here.</span>
           </div>
@@ -171,6 +182,7 @@
       </footer>
     </main>
     <div id="toast" role="status" aria-live="polite"></div>
+    <script src="quote-engine.js" defer></script>
     <script src="en.js" defer></script>
   </body>
 </html>

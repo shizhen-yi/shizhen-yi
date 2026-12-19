@@ -4,10 +4,12 @@ Choose a file and use **Download raw file** on GitHub. Open the saved HTML file 
 
 | Download | Try it | Result |
 | --- | --- | --- |
-| [Quote Check](quote-check.html) | Compare an original with an edited draft and optionally protect a quote. | The first changed character and a separate phrase check. |
+| [Quote Check](quote-check.html) | Compare an original with an edited draft and optionally protect a quote. | The first change and a quote check. Preview a unique insertion and undo it. |
 | [Decision Memo](decision-memo.html) | Try the meeting example. The team mentioned a name but never agreed who owns the ticket. Edit the proposal or write your own. | A local Markdown draft with missing evidence marked unknown. |
 | [FrameLog](framelog.html) | In shot S02, choose Take B. Write a reason and open Handoff. | A read-only cut sheet. Contributor C replaces B in the credits. |
 | [Manual Review](manual-review.html) | Inspect two matching documents and a conflicting packing list. | A text record of a fictional decision. |
+
+In Quote Check, remove “his” from the sample. Confirm the highlighted insertion, then choose **Undo**. With your own text, paste an exact sentence from the original into **Must-keep quote**. A preview needs a single identifiable gap, exact spacing mode, and a browser with `Intl.Segmenter`. Without a safe match the draft stays unchanged. The tool cannot judge intent, context or attribution.
 
 FrameLog starts in English. Select **中文** to switch languages. Keep the JSON backup private and download one before moving or renaming the file. Your browser may stop finding the original project at the new location. Send the selected media separately. [Tell us where the edit got stuck](https://shizhen-yi.github.io/shizhen-yi/feedback/?project=P16&lang=en) with a fictional example.
 
