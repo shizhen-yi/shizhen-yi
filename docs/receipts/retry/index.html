@@ -1,6 +1,20 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://shizhen-yi.github.io/shizhen-yi/receipts/retry/">
+<meta name="description" content="用 Python 和 SQLite 模拟回执丢失和进程退出。对照发送记录，看看什么时候可以重试回执，什么时候要先核对纸张。">
+<meta property="og:description" content="用 Python 和 SQLite 模拟回执丢失和进程退出。对照发送记录，看看什么时候可以重试回执，什么时候要先核对纸张。">
+<meta property="og:image" content="https://shizhen-yi.github.io/shizhen-yi/previews/retry-zh.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shizhen-yi.github.io/shizhen-yi/receipts/retry/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="zh-CN" href="https://shizhen-yi.github.io/shizhen-yi/receipts/retry/">
+<link rel="alternate" hreflang="en" href="https://shizhen-yi.github.io/shizhen-yi/receipts/retry/en.html">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="模拟在设备调用前后分别退出，发送次数为零或一次，重启后结果都未知，第二封仍在排队。">
+<meta name="twitter:image:alt" content="模拟在设备调用前后分别退出，发送次数为零或一次，重启后结果都未知，第二封仍在排队。">
 <title>回执重试了，纸会再打一张吗？ · 纸上见</title><meta property="og:title" content="回执重试了，纸会再打一张吗？"><link rel="stylesheet" href="story.css">
 </head><body><main><header><a href="https://shizhen-yi.github.io/shizhen-yi/">← shizhen-yi</a> <a href="en.html">English</a></header>
 <p class="eyebrow">PYTHON　 /　 SQLITE　 /　 2026.12.19</p><h1>回执重试了，纸会再打一张吗？</h1><p class="intro">两封信排在一台打印机前。程序发送了 A，信箱也记下了结果，可答复丢了。B 还在排队，该重试哪一步？</p>

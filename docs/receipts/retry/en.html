@@ -1,6 +1,20 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://shizhen-yi.github.io/shizhen-yi/receipts/retry/en.html">
+<meta name="description" content="Reproduce a lost receipt and a process exit in Python and SQLite. See when to retry the receipt and when to check the paper first.">
+<meta property="og:description" content="Reproduce a lost receipt and a process exit in Python and SQLite. See when to retry the receipt and when to check the paper first.">
+<meta property="og:image" content="https://shizhen-yi.github.io/shizhen-yi/previews/retry-en.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shizhen-yi.github.io/shizhen-yi/receipts/retry/en.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="zh-CN" href="https://shizhen-yi.github.io/shizhen-yi/receipts/retry/">
+<link rel="alternate" hreflang="en" href="https://shizhen-yi.github.io/shizhen-yi/receipts/retry/en.html">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simulated exits before and after a printer call leave the same unknown result. Job B stays queued.">
+<meta name="twitter:image:alt" content="Simulated exits before and after a printer call leave the same unknown result. Job B stays queued.">
 <title>If a receipt times out, should you print again? · Paper Receipts</title><meta property="og:title" content="If a receipt times out, should you print again?"><link rel="stylesheet" href="story.css">
 </head><body><main><header><a href="https://shizhen-yi.github.io/shizhen-yi/en/">← shizhen-yi</a> <a href="index.html">简体中文</a></header>
 <p class="eyebrow">PYTHON　 /　 SQLITE　 /　 2026.12.19</p><h1>If a receipt times out, should you print again?</h1><p class="intro">Two letters are waiting for one printer. The worker sends A once. The mailbox saves the record, but its reply never arrives. What should the worker retry while B waits?</p>

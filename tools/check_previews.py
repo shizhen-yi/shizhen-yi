@@ -63,7 +63,12 @@ def check(url):
     for key in ("description", "og:title", "og:description", "og:image:alt", "twitter:image:alt"):
         if not fields[key].strip():
             raise ValueError(f"Missing {key} on {url}")
-    if fields["og:type"] != "website" or fields["twitter:card"] != "summary_large_image":
+    articles = {
+        SITE + "manual-studio/retro.html", SITE + "manual-studio/retro-en.html",
+        SITE + "receipts/retry/", SITE + "receipts/retry/en.html",
+    }
+    expected_type = "article" if url in articles else "website"
+    if fields["og:type"] != expected_type or fields["twitter:card"] != "summary_large_image":
         raise ValueError(f"Unexpected card type on {url}")
     image = local(fields["og:image"])
     with image.open("rb") as stream:
@@ -98,13 +103,17 @@ def main():
             "agent-handoff-check/", "before-you-act/", "before-you-act/pairs.html", "before-you-act/compare.html",
             "evidence-skills/", "field-checks/", "skillpack/",
             "scope-memory/", "batch-proof/", "signal-cube/", "signal-cube/en.html", "creator/en.html", "zhiji/en.html",
-            "manual-studio/", "framelog/en.html", "receipts/en.html",
+            "creator/", "zhiji/", "framelog/", "framelog/en.html",
+            "manual-studio/", "manual-studio/zh.html", "manual-studio/retro.html",
+            "manual-studio/retro-en.html", "receipts/", "receipts/en.html",
+            "receipts/retry/", "receipts/retry/en.html",
             "field-checks/copy-review/", "field-checks/copy-review/zh.html",
             "field-checks/offer/", "field-checks/offer/zh.html",
         )
     }
-    if required - previews:
-        raise ValueError(f"Missing previews: {sorted(required - previews)}")
+    missing = (required | set(urls)) - previews
+    if missing:
+        raise ValueError(f"Missing previews: {sorted(missing)}")
     print(f"{len(urls)} sitemap entries, {len(previews)} complete static previews")
 
 
