@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TSWr4fcTYDguA+4hUTL4vQ3jYoC1ubTeCyHH29h3H+8=' 'sha256-btV3NIDnwJwiwPwnYXuq1LXNLhkGfSD6Xhfd7BvuyKE=' 'sha256-gnsQb6UzyWUS32YjeYfE2KkafL7sIFmkotmm2MfVGvY=' 'sha256-23yTlw96G4F+gLRt18SHJSwFBg7HrJH+cQpaE8JLFNI=' 'sha256-Jc1qR07LLG8iQApZI4OYdYROrOAfow3CoY9rTvJ5hdo=' 'sha256-lU7ngnDVMPnjwIa0jGh2A1ygkufFur0VRypdWr6JUWI=' 'sha256-9nbL66a8qy3LUiHuYp7m/mR8Htu5ihr/xTlBxWthgIE=' 'sha256-iSuSwd3ic5OgUJ0wWSBYXwofCsPheFJilblZVMP3ibc=' 'sha256-rn/BiguLY2MDU56OwCGnS5+gardrRjaGg2LNz3uSNnk='; style-src 'sha256-CWAH0rXu7GR7Q6mFdks8jvbCA9w0pu95ZOCcKZsFstE='; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TSWr4fcTYDguA+4hUTL4vQ3jYoC1ubTeCyHH29h3H+8=' 'sha256-btV3NIDnwJwiwPwnYXuq1LXNLhkGfSD6Xhfd7BvuyKE=' 'sha256-gnsQb6UzyWUS32YjeYfE2KkafL7sIFmkotmm2MfVGvY=' 'sha256-23yTlw96G4F+gLRt18SHJSwFBg7HrJH+cQpaE8JLFNI=' 'sha256-Jc1qR07LLG8iQApZI4OYdYROrOAfow3CoY9rTvJ5hdo=' 'sha256-lU7ngnDVMPnjwIa0jGh2A1ygkufFur0VRypdWr6JUWI=' 'sha256-m5FIHuUlemU51eWKTJ3uy7CZ3rYcUJqmNBr+F964jzk=' 'sha256-flg86JXvAGc6jchpd8G/Cahn20rYTGttwf8wIeGWWKM=' 'sha256-rn/BiguLY2MDU56OwCGnS5+gardrRjaGg2LNz3uSNnk='; style-src 'sha256-luEyR+5fHderuMRi1BlKkZtYYXSGjHZWxpy+jrx78Io='; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="description" content="Review a fictional speaker manual, check evidence and try a stale approval. No account or model key required."><link rel="icon" href="data:,"><title>Manual Studio · From draft to sign-off</title>
 <style>:root{--ink:#153d36;--soft:#586d65;--bg:#f5f5ef;--line:#d5dfd6;--pine:#175448;--ok:#e3f4e7;--coral:#a6381f;color:var(--ink);background:var(--bg);font:15px/1.56 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
 *{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body{overflow-wrap:anywhere}main{margin:auto;width:min(1190px,94%)}button,input,textarea{font:inherit;color:inherit}
@@ -48,6 +48,7 @@ footer{padding:18px 0 32px;border-top:1px solid var(--line);margin-top:28px}
 .step:last-child[aria-current=step]{background:var(--pine);color:#fff}.step:last-child[aria-current=step] span{color:#fff}
 .imports{display:flex;gap:6px}.upload{padding:11px 4px;font-size:13px}
 .gateTop{padding:26px 30px;border-radius:16px;background:#e1f0d7;border:1px solid #bdceae}.hold{background:#fff1df;border-color:#edceac}
+.gateTop.go{background:#edf3f6;border-color:#b1c9d5}.gateTop.go em{display:block;color:#22556d;margin-top:8px}
 .gateTop h1{font:650 clamp(32px,4vw,50px)/1.2 Georgia,serif;margin:18px 0 6px}
 .hold h1{color:#93371b}.gateTop em{font:550 clamp(17px,2.3vw,24px)/1.45 -apple-system,sans-serif;letter-spacing:0}
 .gateTop .tools{margin-top:20px}.gateTop p{max-width:67ch}
@@ -1152,12 +1153,14 @@ function exportData(audit){
     }
     for(const id of pending)issues.push({code:'REQUIRED_ITEM',id});
     if(!state.fields.some(f=>f.value!==null))issues.push({code:'EMPTY',id:''});
+    // "ready" only unlocks the local brief. A receipt cannot grant release authority.
     return {ready:issues.length===0,issues,batch:state.batch,version:state.version,
+      identityVerified:false,authorizationRequired:true,releaseAuthorized:false,
       processed:state.required.filter(id=>latest.get(id)?.decision==='approve').length,
       total:state.required.length,conclusion:issues.length?'No-Go':'Go'};
   }
   function dossier(state){
-    return {schema:'manual-studio/review-1',scope:'local recommendation for sign-off',identityVerified:false,
+    return {schema:'manual-studio/review-1',scope:'local recommendation for sign-off',
       ...state,...report(state)};
   }
   return Object.freeze({create,receive,report,dossier,contradiction});
@@ -1263,7 +1266,7 @@ function decorate(v){
   const done=gate&&LaunchGate.report(gate).ready;
   if(state.stage===4 && isR2)messages[step-1]=t('新版送审稿已就绪。点击进入上市评审。','Check the revised draft, then choose Review release.');
   if(!isR2 && state.stage===3)messages[step-1]=t('表格与原句冲突。返回出稿页，进入上市评审。','Return to Export, then choose Review release.');
-  place.insertAdjacentHTML('afterbegin',`<div class="walk"><strong>${t('引导演示','Walkthrough')}　${step}/4</strong><span>${done?t('复核完成。可下载摘要，或更改结论。','Review complete. Save the brief or revise your decision.'):messages[step-1]}</span></div>`);
+  place.insertAdjacentHTML('afterbegin',`<div class="walk"><strong>${t('引导演示','Walkthrough')}　${step}/4</strong><span>${done?t('本地复核完成。下载摘要交授权人审阅，或更改结论。','Local review complete. Save the brief for sign-off or revise your decision.'):messages[step-1]}</span></div>`);
  }
  if(state.stage===0){
   if(state.model)place.querySelector('.hero p').textContent=t('当前稿由外部 JSON 导入。标准值、版本和引文保留原样。','The draft came from imported JSON. Source values, revisions and citations are unchanged.');
@@ -1303,7 +1306,7 @@ function launchView(v){
    const code=issues.get(id),missing=!f||f.value===null,conflict=code==='QUOTE_CONFLICT',risk=(!missing&&LaunchGate.contradiction(f))||'';
   return `<article class="finding ${code?'flagged':''}" id="sign-${id}">
    <div class="line"><b class="cell">${id}　${esc(f?.label)}</b>
-   ${tag(code?problem(code):t('已复核','Approved'),code?'warn':'ok')}</div>
+   ${tag(code?problem(code):t('已复核','Reviewed'),code?'warn':'ok')}</div>
    ${missing?`<p class="alert">${t('该条必须保留。返回修正页恢复有依据的表述。','This claim is required. Restore its source value before sign-off.')}</p>`:`
    <div class="pair"><div><small>${t('待送签文本','Review copy')}</small><p>${esc(f.value)}</p></div>
    <div><small>${esc(gate.version)} · p. ${f.source.page}</small><p>${esc(f.source.quote)}</p></div></div>
@@ -1316,8 +1319,8 @@ function launchView(v){
  const log=gate.history.slice().reverse().map(x=>`<li><b>${x.sequence.toString().padStart(2,'0')}　${esc(x.reply?.id)}　${problem(x.code)}</b> ${x.reply?esc([x.reply.batch,x.reply.version,'p. '+x.reply.page,x.reply.decision,x.reply.reviewer,x.reply.note].join(' · ')):''}</li>`).join('');
  return `<div class="gateTop ${r.ready?'go':'hold'}">
  <div class="line"><span class="eyebrow">REVIEW　/　${gate.batch}　·　${esc(gate.version)}</span>${tag(t('本地演练','Local exercise'))}</div>
- <h1 id="verdict">${r.conclusion} <em>${r.ready?t('可提交签字','Ready for sign-off'):t('暂缓送签','Hold for review')}</em></h1>
- <p>${r.ready?t('请由最终负责人核对整份手册并签字。本页不会对外发布。','Send the full manual to its owner for a final decision. Nothing is published here.'):
+ <h1 id="verdict">${r.ready?t('本地检查完成','Local checks complete'):'No-Go'} <em>${r.ready?t('仍需授权人签字','Authorized sign-off required'):t('暂缓送签','Hold for review')}</em></h1>
+ <p>${r.ready?t('回执未核验身份。请将整份手册和评审摘要交给有签字权限的负责人。本地记录不能授权送印。','Reviewer identities are unverified. Send the manual and brief to the authorized reviewer. This record cannot authorize printing.'):
  t(r.issues.length+' 项仍需处理。核对原句含义，证据不足就退回。',r.issues.length+' open. Check meaning against the passage. Reject unsupported claims.')}</p>
  <div class="tools">${btn('record',t('↓ 决策记录','↓ Decision JSON'),'')}${btn('memo',t('↓ 送签摘要','↓ Sign-off brief'),'primary',!r.ready)}${btn('back',t('返回修正','Edit draft'),'quiet')}</div></div>
  <div class="line intro"><h2>${t('关键条款','Required checks')}　${r.processed} / ${r.total}</h2>${btn('stale',t('模拟旧批次回复','Try a stale reply'),'quiet',!gate.fields.some(x=>x.value!==null))}</div>
@@ -1389,8 +1392,8 @@ function handleLaunch(b){
   saveJSON('decision.json',{...dossier,evidence,...(state.key==='repair'&&state.prior?{previousReview:state.prior}:{})});
  }
  else if(key==='memo'&&gate&&LaunchGate.report(gate).ready){
-  const lines=['# '+t('待签字 · 手册评审摘要','Awaiting signature · Manual review'),gate.batch+' · '+md(gate.version),
-   t('本地评审建议。身份未经验证，尚未签字或发布。','Local recommendation. Reviewer identities unverified. Awaiting final approval.'),
+  const lines=['# '+t('本地评审摘要 · 等待授权人签字','Local review brief · Authorized sign-off required'),gate.batch+' · '+md(gate.version),
+   t('本地评审建议。身份未经验证，尚未签字或发布。本记录不能授权送印。','Local recommendation. Reviewer identities unverified. Awaiting final approval. This brief cannot authorize printing.'),
    ...gate.fields.map(f=>{
     const last=gate.receipts.filter(r=>r.id===f.id).at(-1);
     const claim=f.value===null?t('已删除','Omitted'):md(f.value)+' · p. '+f.source.page;
