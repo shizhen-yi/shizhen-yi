@@ -65,6 +65,12 @@ function render(){
   const m=location.hash==='#meeting'
   $('probe').hidden=!m
   const mode=m?'meeting':'scope'
+  const feedbackLink = document.getElementById('trial-feedback');
+  if (location.protocol !== 'file:') {
+    feedbackLink.hidden = false;
+    feedbackLink.textContent = zh ? '反馈这次试用' : 'Share feedback';
+    feedbackLink.href = '../feedback/?project=before-you-act&lang=' + (zh ? 'zh' : 'en') + '&task=' + mode;
+  }
   const name=m?'meeting-ownership':'scope-before-search'
   $('guide').href=repo+'/blob/main/skills/'+name+'/SKILL.md'
   $('download').href=name+'.zip'

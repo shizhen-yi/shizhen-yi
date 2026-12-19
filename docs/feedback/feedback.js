@@ -1,6 +1,12 @@
 (() => {
   "use strict";
   const projects = {
+    "agent-handoff-check": ["Agent Handoff Check", "agent-handoff-check"],
+    "skillpack": ["Skillpack", "skillpack"],
+    "evidence-skills": ["Evidence Skills", "evidence-skills"],
+    "before-you-act": ["Before You Act", "before-you-act"],
+    "scope-memory": ["Scope Memory", "scope-memory"],
+    "agent-field-checks": ["Agent Field Checks", "agent-field-checks"],
     P01: ["Zhiji / 智记", "zhiji-public"],
     P02: ["AI PM Skill / AI PM 产品总监", "ai-pm-skill"],
     P03: ["Creator / 公众号 Creator", "wechat-official-account-creator"],
@@ -12,6 +18,12 @@
   };
   // Shortcuts describe tasks only. The visitor supplies the outcome.
   const examples = {
+    "agent-handoff-check": [["Review an interrupted task", "复核中断的任务"]],
+    "skillpack": [["Verify a fresh install", "核对首次安装"], ["Check the upgraded label", "检查升级后的展签"], ["Restore the previous label", "回退到原展签"]],
+    "evidence-skills": [["Check the growth baseline", "核对增长基数"], ["Check an interview claim", "核对面试陈述"], ["Check a qualification in an edit", "核对改稿中的限定条件"]],
+    "before-you-act": [["Check source visibility", "核对来源可见范围"], ["Identify the meeting owner", "核对会议责任人"]],
+    "scope-memory": [["Try a one-time exception", "试一次临时例外"], ["Try a lasting preference", "试一项长期偏好"]],
+    "agent-field-checks": [["Check a restored workspace", "核验恢复工作区"], ["Review a product claim", "核对商品卖点"], ["Check credits after a shot change", "换镜后核对署名"], ["Review a trial decision", "复核创意去留"], ["Replay a simulated press", "回放模拟按压"]],
     "P04+P05": [
       ["Check the packing list", "核对装箱单"],
       ["Export a review record", "导出审查记录"],
@@ -44,6 +56,14 @@
       ["Find the new shot", "定位替换镜头"],
       ["Check the credits", "核对署名"],
     ],
+  };
+  const trialTasks = {
+    "agent-handoff-check": ["handoff"],
+    "skillpack": ["install", "upgrade", "rollback"],
+    "evidence-skills": ["report", "interview", "edit"],
+    "before-you-act": ["scope", "meeting"],
+    "scope-memory": ["once", "set"],
+    "agent-field-checks": ["restore-drill", "claim-match", "cut-credits", "idea-gate", "signal-panel"],
   };
   const c = {
     en: {
@@ -100,6 +120,9 @@
       github: "确认后打开 GitHub 草稿",
       githubNote: "不会自动打开。只有明确确认后才会打开 GitHub；请在那里复核未提交的草稿。",
       owner: "维护者：shizhen-yi",
+      required: "请选作品、填任务，选择进度或补充结果，再确认隐私选项。",
+      copied: "已复制到剪贴板。",
+      resultPh: "我试了……，结果……",
 
       copyManual: "剪贴板不可用，请手动复制预览。",
       open: "即将打开未提交草稿，请复核后再决定是否公开。",
@@ -109,7 +132,15 @@
   };
   const q = new URLSearchParams(location.search);
   let lang = q.get("lang") === "en" ? "en" : "zh",
-    selected = Object.hasOwn(projects, q.get("project")) ? q.get("project") : "P04+P05";
+    selected = Object.hasOwn(projects, q.get("project")) ? q.get("project") : "";
+  // Resolve only known public demo IDs. Never paste arbitrary query text into a draft.
+  const incoming = q.get("task");
+  const ids = trialTasks[selected] || [];
+  const example = selected === "agent-handoff-check" && /^T(0[1-9]|1[0-9]|2[0-4])$/.test(incoming) ? incoming : "";
+  const initial = ids.indexOf(example ? "handoff" : incoming);
+  let context = initial >= 0 ? example || ids[initial] : "";
+  if (selected === "agent-field-checks" && context && ["demo","ready","other"].includes(q.get("mode"))) context += " / " + q.get("mode") + ".json";
+  const choices = () => examples[selected] || [];
   const $ = (id) => document.getElementById(id),
     tr = () => c[lang];
   function text() {
@@ -134,15 +165,16 @@
     $("task").placeholder = lang === "en" ? "Choose below or type your own" : "可选下方任务或自行填写";
     area.setAttribute("aria-label", lang === "en" ? "Suggested tasks" : "可选任务");
     area.replaceChildren(
-      ...examples[selected].map((labels) => {
+      ...choices().map((labels) => {
         const b = document.createElement("button");
         b.type = "button";
         b.textContent = labels[lang === "en" ? 0 : 1];
         b.addEventListener("click", () => {
           const task = $("task");
-          if (task.value.trim() && !examples[selected].flat().includes(task.value)) {
+          if (task.value.trim() && !choices().flat().includes(task.value)) {
             if (!confirm(lang === "en" ? "Replace the task you wrote?" : "替换已填写的任务？")) return;
           }
+          if (labels !== choices()[initial]) context = "";
           task.value = b.textContent;
           task.setCustomValidity("");
           $("publicOnly").checked = false;
@@ -157,7 +189,8 @@
     suggest();
     const signals = [chosen("status"), chosen("reuse")];
     text();
-    $("project-name").textContent = projects[selected][0];
+    $("project-name").textContent = selected ? projects[selected][0] : (lang === "en" ? "Choose a project" : "请选择作品");
+    if (!selected) $("project-picker").hidden = false;
     $("project-value").value = selected;
     $("project").replaceChildren(
       ...Object.entries(projects).map(([id, p]) => radio("project-choice", id, p[0], id === selected)),
@@ -190,6 +223,7 @@
       lang === "en"
         ? `## Public field note\n\n- Project: ${p[0]} (${selected})\n- Task: ${value("task")}${note ? `\n- What happened: ${note}` : ""}${s ? `\n- Signal: ${tr().status[s]}` : ""}${r ? `\n- Try again: ${tr().reuse[r]}` : ""}\n\n`
         : `## 公开现场笔记\n\n- 作品：${p[0]}（${selected}）\n- 任务：${value("task")}${note ? `\n- 操作与结果：${note}` : ""}${s ? `\n- 状态：${tr().status[s]}` : ""}${r ? `\n- 再次试用：${tr().reuse[r]}` : ""}\n\n`;
+    if (context) body += (lang === "en" ? "- Example: " : "- 示例：") + context + "\n";
     let title = lang === "en" ? `[Feedback] ${p[0]}` : `【使用反馈】${p[0]}`;
     return {
       body,
@@ -202,7 +236,7 @@
     if (!$("project-picker").hidden) $("project").querySelector("input")?.focus();
   };
   $("project").onchange = (e) => {
-    const wasSuggested = examples[selected].flat().includes(value("task"));
+    const wasSuggested = choices().flat().includes(value("task"));
     const fields = $("feedback-form").elements;
     if (
       (value("result") || (!wasSuggested && value("task")) || chosen("status") || chosen("reuse")) &&
@@ -216,6 +250,7 @@
       return;
     }
     selected = e.target.value;
+    context = "";
     $("result").value = "";
     for (const radio of document.querySelectorAll(".chips input")) radio.checked = false;
     $("task").setCustomValidity("");
@@ -231,6 +266,7 @@
   $("feedback-form").addEventListener("input", (e) => {
     if (e.target.name === "project-choice") return;
     if (["status", "reuse"].includes(e.target.name)) $("publicOnly").checked = false;
+    if (e.target.id === "task") context = "";
     if (["task", "result"].includes(e.target.id)) {
       $("publicOnly").checked = false;
       e.target.setCustomValidity("");
@@ -241,7 +277,7 @@
     if (e.target.name !== "project-choice") reset();
   });
   $("lang").onclick = () => {
-    const picked = examples[selected].find((labels) => labels.includes(value("task")));
+    const picked = choices().find((labels) => labels.includes(value("task")));
     $("publicOnly").checked = false;
     lang = lang === "en" ? "zh" : "en";
     if (picked) $("task").value = picked[lang === "en" ? 0 : 1];
@@ -250,6 +286,12 @@
   };
   $("feedback-form").onsubmit = (e) => {
     e.preventDefault();
+    if (!selected) {
+      $("project-picker").hidden = false;
+      $("status").textContent = lang === "en" ? "Choose a project first." : "请先选择作品。";
+      $("project").querySelector("input")?.focus();
+      return;
+    }
     $("task").setCustomValidity(value("task") ? "" : tr().required);
     if (!chosen("status") && !value("result")) {
       $("status").textContent = tr().required;
@@ -297,4 +339,5 @@
     }
   };
   render();
+  if (initial >= 0) $("task").value = choices()[initial][lang === "en" ? 0 : 1];
 })();

@@ -74,6 +74,12 @@ function renderSignal(result){
 }
 function render(){
  const key=keys[i],kind=kinds[j],data=samples[key][kind],r=data.result;
+  const feedbackLink = document.getElementById('trial-feedback');
+  if (location.protocol !== 'file:') {
+    feedbackLink.hidden = false;
+    feedbackLink.textContent = zh ? '反馈这次试用' : 'Share feedback';
+    feedbackLink.href = '../feedback/?project=agent-field-checks&lang=' + (zh ? 'zh' : 'en') + '&task=' + key + '&mode=' + kind;
+  }
  const query=lang=>"?lang="+lang+"&case="+key+"&mode="+kind;
  const file=location.protocol==="file:"?"index.html":"";
  if(!file)history.replaceState(null,"",query(t("en","zh")));

@@ -102,6 +102,12 @@ function display(open) {
 function select(){
   const idx=Math.max(0,pages.findIndex(p=>"#"+p.id===location.hash));
   selected=pages[idx];
+  const feedbackLink = document.getElementById('trial-feedback');
+  if (location.protocol !== 'file:') {
+    feedbackLink.hidden = false;
+    feedbackLink.textContent = zh ? '反馈这次试用' : 'Share feedback';
+    feedbackLink.href = '../feedback/?project=evidence-skills&lang=' + (zh ? 'zh' : 'en') + '&task=' + selected.id;
+  }
   const root=repo+"/blob/main/skills/"+selected.name+"/";
   $("#locale").href=t("?lang=zh","?lang=en")+"#"+selected.id;
   document.querySelectorAll("nav button").forEach((b,i)=>b.setAttribute("aria-pressed", String(i===idx)));

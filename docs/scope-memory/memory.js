@@ -41,6 +41,12 @@ function render(){
   const current=memorySteps[mode][index]
   const r=current.result
   const once=mode==='once'
+  const feedbackLink = document.getElementById('trial-feedback');
+  if (location.protocol !== 'file:') {
+    feedbackLink.hidden = false;
+    feedbackLink.textContent = zh ? '反馈这次试用' : 'Share feedback';
+    feedbackLink.href = '../feedback/?project=scope-memory&lang=' + (zh ? 'zh' : 'en') + '&task=' + mode;
+  }
   const branch=once?t('“English for this report only.”','“只有这份周报用英文。”'):t('“English for all Studio reports from now on.”','“以后工作室的周报都用英文。”')
   const request=[
     t('“Use Chinese for my weekly reports.”','“周报默认写中文。”'),

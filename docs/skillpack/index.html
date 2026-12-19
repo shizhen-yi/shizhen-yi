@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-phKldU1/B15Kx4HTXb9hAh0Mm/h6iVBVScNBYT+4cbY='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8bggx5S7/2Poc3tQWKghOpJSIZSl909/KMJ4Kl7usiE='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Skillpack · Gallery Label</title>
 <link rel="icon" href="data:,">
 <style>
@@ -63,7 +63,7 @@ section{margin-top:30px}footer{margin-top:28px;padding-top:20px;border-top:1px s
 </div>
 <section><div class="row"><h2 id="try"></h2><a id="kit" class="download" download href="skillpack-kit.zip"></a></div>
 <p id="how"></p><pre id="example"></pre><button id="copy" type="button"></button><small id="digest"></small></section>
-<footer><small id="limits"></small><a id="docs" href="https://github.com/shizhen-yi/skillpack/tree/main/examples"></a></footer>
+<footer><small id="limits"></small><a id="docs" href="https://github.com/shizhen-yi/skillpack/tree/main/examples"></a><a id="trial-feedback" hidden></a></footer>
 </main>
 <script>
 const data={"artifacts": {"gallery-label-v1.zip": "f155bf2cc3334d4e7894366599151d146a9912f1f1adabe451e0ec947df896ec", "gallery-label-v2.zip": "0cb04472670c57be3ed7cdaac7bd161cfe69cabfabe8ef89d44677c11da86f0e", "receipt.json": "f34a476964434bddcb8c9b1d6fd4fd530c7d5e4883fbc7ca1d6d6d44cd4bc418", "skillpack-kit.zip": "4c760a8891c6a0a072b27e936d9bf52edd6a5a7bedabc902b8387c4be53aaaa1", "skillpack-prepare.zip": "adeb40466b417916ec9ad0803e38952f986d3cd818cfa1d172107f36843fcb2a", "skillpack-release.zip": "ef89c8d10918d8eda8141e44f5ed9c3ca586574f6fa1c56479995335ed08c51a", "skillpack.pyz": "0330a71a1b61b89e9ab28c55bf71a4fb1df29cab8a853cb9a8da45969082c4b2"}, "packages": [{"files": ["SKILL.md", "data/item.json", "data/list.csv", "label.txt", "probe.json", "references/legacy.md"], "mapped": 4, "replaced": 2, "residuals": 0, "sha256": "f155bf2cc3334d4e7894366599151d146a9912f1f1adabe451e0ec947df896ec", "version": "1.0.0"}, {"files": ["SKILL.md", "data/item.json", "data/list.csv", "label.txt", "probe.json", "references/style.md"], "mapped": 4, "replaced": 2, "residuals": 0, "sha256": "0cb04472670c57be3ed7cdaac7bd161cfe69cabfabe8ef89d44677c11da86f0e", "version": "1.1.0"}], "skills": [{"name": "skillpack-prepare", "sha256": "adeb40466b417916ec9ad0803e38952f986d3cd818cfa1d172107f36843fcb2a"}, {"name": "skillpack-release", "sha256": "ef89c8d10918d8eda8141e44f5ed9c3ca586574f6fa1c56479995335ed08c51a"}], "steps": [{"history": [], "op": "install", "output": "Sample Vessel — 1888\nBy Taylor Reed", "package": 0, "version": "1.0.0"}, {"history": ["1.0.0"], "op": "upgrade", "output": "Sample Vessel (1888) — Taylor Reed\nExhibit label | English", "package": 1, "version": "1.1.0"}, {"history": [], "op": "rollback", "output": "Sample Vessel — 1888\nBy Taylor Reed", "package": 0, "version": "1.0.0"}]};
@@ -100,6 +100,12 @@ async function copyText(button,block){
 function render(){
   document.documentElement.lang=tr('en','zh-CN');
   const n=active(), row=data.steps[n], pkg=data.packages[row.package];
+  const feedbackLink = document.getElementById('trial-feedback');
+  if (location.protocol !== 'file:') {
+    feedbackLink.hidden = false;
+    feedbackLink.textContent = zh ? '反馈这次试用' : 'Share feedback';
+    feedbackLink.href = '../feedback/?project=skillpack&lang=' + (zh ? 'zh' : 'en') + '&task=' + row.op;
+  }
   set('lang',tr('中文','English'));
   set('title',tr('Can you get the old label back?','升级之后，能换回旧展签吗？'));
   set('intro',tr('Four identifiers were replaced and two datasets swapped for fictional samples. Follow the same exhibit through an upgrade and a rollback.','先替换 4 处标记、换入 2 份虚构样本。再看同一件展品升级和回退后，展签与引用文件发生了什么变化。'));
