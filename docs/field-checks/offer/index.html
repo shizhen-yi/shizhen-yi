@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Does the lid come with the cup? · Claim Match</title>
+  <meta name="description" content="One SKU and seven records. Change the market, bundle or date and see which lines still belong in the listing.">
+  <link rel="canonical" href="https://shizhen-yi.github.io/shizhen-yi/field-checks/offer/">
+  <link rel="alternate" hreflang="en" href="https://shizhen-yi.github.io/shizhen-yi/field-checks/offer/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://shizhen-yi.github.io/shizhen-yi/field-checks/offer/zh.html">
+  <link rel="alternate" hreflang="x-default" href="https://shizhen-yi.github.io/shizhen-yi/field-checks/offer/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shizhen-yi.github.io/shizhen-yi/field-checks/offer/">
+  <meta property="og:title" content="Does the lid come with the cup?">
+  <meta property="og:description" content="One SKU and seven records. Change the market, bundle or date and see which lines still belong in the listing.">
+  <meta property="og:image" content="https://shizhen-yi.github.io/shizhen-yi/previews/offer-en.png">
+  <meta property="og:image:alt" content="A packing slip checks three claims for a travel cup.">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="A packing slip checks three claims for a travel cup.">
+  <link rel="stylesheet" href="docket.css">
+  <script defer src="data.js"></script>
+  <script defer src="docket.js"></script>
+</head>
+<body>
+<header><a href="../index.html?lang=en&amp;case=claim-match">← Field Checks</a>
+<span>CLAIM MATCH</span><a id="lang" href="zh.html" hreflang="zh-Hans">简体中文</a></header>
+<main>
+<article>
+<div class="mast">
+  <div>
+    <p class="ref">PACKING SLIP　/　MUG-12　/　2026</p>
+    <h1>Does the lid come with the cup?</h1>
+    <p class="sub">Change Japan to Canada. Which claims can you keep?</p>
+  </div>
+  <svg viewBox="0 0 178 136" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-8 80 68)">
+      <path d="M51 36Q81 49 111 36L104 115Q82 125 59 115Z"/>
+      <ellipse cx="81" cy="36" rx="30" ry="7"/>
+      <path d="M55 69Q82 79 107 69M57 93Q82 103 106 93M62 48L65 63M66 102L67 111"/>
+      <g data-part="lid"><ellipse cx="81" cy="13" rx="31" ry="7"/><path d="M50 13v8q30 14 62 0v-8M70 11h22"/></g>
+      <g data-part="strap"><path d="M112 43c57 5 42 68 6 43q-7-6-9-17M113 49c45 6 34 51 11 33q-6-5-10-18"/></g>
+      <g stroke-width="1.4"><path d="M49 70H31M111 16h22m3 25 8-12"/></g>
+    </g>
+    <g stroke="none" fill="currentColor" font-size="13" font-family="monospace" font-weight="bold"><text x="6" y="81">01</text><text x="131" y="13">02</text><text x="149" y="30">03</text></g>
+  </svg>
+</div>
+<section id="switches" hidden aria-label="Select one order">
+ <fieldset><legend>Market</legend><div><label><input type="radio" name="market" value="JP" checked><span>Japan</span></label><label><input type="radio" name="market" value="CA"><span>Canada</span></label></div></fieldset>
+ <fieldset><legend>Pack</legend><div><label><input type="radio" name="offer" value="standard" checked><span>Standard</span></label><label><input type="radio" name="offer" value="gift"><span>Gift</span></label></div></fieldset>
+ <fieldset><legend>Order date</legend><div><label><input type="radio" name="as_of" value="2026-07-01" checked><span>Jul 1</span></label><label><input type="radio" name="as_of" value="2026-06-30"><span>Jun 30</span></label></div></fieldset>
+</section>
+<div id="live" role="status" aria-live="polite" aria-atomic="true">
+ <div class="rubric"><span>Draft claims</span><span id="order">JP · Standard · 2026-07-01</span></div>
+ <div class="line" data-id="size"><b class="no">01</b><span class="claim">450 mL capacity</span><strong data-v="keep">Keep</strong><span class="why">SPEC-1 confirms 450 mL.</span></div>
+ <div class="line" data-id="lid"><b class="no">02</b><span class="claim">Lid included</span><strong data-v="remove">Remove</strong><span class="why">PACK-1 excludes the lid.</span></div>
+ <div class="line" data-id="strap"><b class="no">03</b><span class="claim">Carry strap included</span><strong data-v="hold">Hold</strong><span class="why">BOX-1 includes it. BOX-2 excludes it.</span></div>
+</div>
+<details hidden id="records"><summary>Inspect all seven records</summary>
+<p>Each row covers MUG-12. Both dates are inclusive.</p>
+<ol></ol></details>
+<div class="utility">
+ <a id="download" hidden>Download this input ↓</a>
+ <a href="https://github.com/shizhen-yi/agent-field-checks/releases/tag/v1.3.0">Get the Python checker ↗</a>
+ <button id="reset" type="button" hidden>Reset</button>
+</div>
+<noscript>The default order is shown above. Enable JavaScript to change the order or <a href="https://github.com/shizhen-yi/agent-field-checks/blob/v1.3.0/skills/claim-match/examples/offer.json">read the seven records</a>.</noscript>
+</article>
+<footer>
+ <section><h2>Check the result yourself</h2>
+ <p>Eight saved Python results use fictional records. Unzip Claim Match 1.2.0, place the input beside SKILL.md and run</p>
+ <code>python3 scripts/offer.py offer.json</code>
+ <p>Exit 1 means a claim needs attention. Check approval before using your own records.</p></section>
+ <section><h2>Would you edit it differently?</h2>
+ <p>Use fictional examples only. Keep customer details and supplier records private. Review your draft before posting.</p>
+ <a id="feedback" href="https://github.com/shizhen-yi/agent-field-checks/issues/new">Draft a counterexample on GitHub ↗</a></section>
+</footer>
+</main>
+</body>
+</html>

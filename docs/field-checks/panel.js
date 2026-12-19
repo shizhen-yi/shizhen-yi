@@ -145,6 +145,10 @@ function render(){
   challenge.hidden = key !== "claim-match";
   challenge.href = "copy-review/" + (zh ? "zh.html" : "");
   challenge.textContent = t("Edit three listings →", "试改三条商品标题 →");
+  const offerLink = $("offerLink");
+  offerLink.hidden = key !== "claim-match";
+  offerLink.href = "offer/" + (zh ? "zh.html" : "index.html");
+  offerLink.textContent = t("Does this order include a lid? →", "今天这单带杯盖吗？ →");
   const feedbackLink = document.getElementById('trial-feedback');
   if (location.protocol !== 'file:') {
     feedbackLink.hidden = false;

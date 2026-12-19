@@ -99,6 +99,7 @@ def main():
             "scope-memory/", "batch-proof/", "signal-cube/", "signal-cube/en.html", "creator/en.html", "zhiji/en.html",
             "manual-studio/", "framelog/en.html", "receipts/en.html",
             "field-checks/copy-review/", "field-checks/copy-review/zh.html",
+            "field-checks/offer/", "field-checks/offer/zh.html",
         )
     }
     if required - previews:
