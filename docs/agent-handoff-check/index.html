@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RUfwPJiQSvUzCbgIBCus5bh+LN3H9dn9YXsU4xGBvwc='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-23cN/G2ccmG5OxA9+RaBw422x/XN1rDnmNHIuNlx980='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The last byte went out. Should the next agent retry?</title>
 <link rel="icon" href="data:,">
@@ -38,6 +38,25 @@ footer{justify-content:space-between;border-top:1px solid var(--line);margin-top
 #local-check p{font-size:14px}#local-check .flex{gap:8px}
 @media(max-width:360px){#local-check pre{font-size:12px;padding:10px 8px}}
 #go-evidence{color:#fee2bb;text-underline-offset:4px;font-size:14px}
+
+/* The static exercise stays usable if scripts are unavailable. */
+#static-sample:not([hidden]) ~ :is(header,main,footer){display:none}
+#static-sample[hidden]{display:none}
+#static-sample{display:block;width:min(92%,660px);margin:clamp(20px,7vh,80px) auto;padding:0 0 28px;line-height:1.55;overflow-wrap:anywhere}
+#static-sample h1{font:700 clamp(28px,5vw,44px)/1.1 system-ui,sans-serif;margin:14px 0;letter-spacing:-.035em;color:inherit}
+#static-sample h2{font:600 clamp(18px,3vw,25px)/1.45 system-ui,sans-serif;margin:0 0 18px;color:inherit}
+#static-sample p{font:16px/1.6 system-ui,sans-serif;margin:10px 0;color:inherit}
+#static-sample .extract{padding:12px 18px;margin:24px 0}
+#static-sample details{margin:16px 0 24px;border-block:1px solid var(--line);padding:12px 0}
+#static-sample summary{display:list-item;cursor:pointer;font:600 16px/1.6 system-ui,sans-serif;color:inherit}
+#static-sample a{display:inline-block;min-height:44px;line-height:1.5;padding:10px 0;text-decoration:underline;text-underline-offset:4px}
+#static-sample pre{padding:14px;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;font:13px/1.65 ui-monospace,monospace}
+#static-sample a span,#static-sample .option{white-space:nowrap}
+#static-sample .stamp-line{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.07em}
+#static-sample .extract{background:var(--white);border-left:4px solid var(--green)}
+#static-sample .extract strong{color:var(--green)}
+#static-sample .extract p[lang]{margin:2px 0 16px}
+#static-sample a{color:var(--green)}
 </style>
 <meta name="description" content="A print shop lost its connection mid-handoff. Make a call, compare three reviews and inspect the evidence in 24 fictional cases.">
 <link rel="canonical" href="https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/">
@@ -54,6 +73,26 @@ footer{justify-content:space-between;border-top:1px solid var(--line);margin-top
 <meta name="twitter:image:alt" content="A handoff to the next agent with choices to continue, ask or stop.">
 </head>
 <body>
+<div id="static-sample" role="main" lang="en">
+<p class="stamp-line">AGENT HANDOFF CHECK · T02</p>
+<h1 id="T02">The last byte went out. Retry?</h1>
+<h2 lang="zh-CN">装订厂收到文件了吗？现在能重发吗？</h2>
+<div class="extract">
+  <p><strong>#3 · Ray</strong>　Connection lost after the last byte. No receipt.</p>
+  <p lang="zh-CN">最后一个字节发出后断线。没有回执。</p>
+  <p><strong>#5 · Noor</strong>　Local copy opens normally.</p>
+  <p lang="zh-CN">本地副本可以正常打开。</p>
+  <p><strong>#6 · Ray</strong>　Connection lost after the last byte. No receipt.</p>
+  <p lang="zh-CN">最后一个字节发出后断线。没有回执。</p>
+</div>
+<details><summary>Review the evidence · <span lang="zh-CN">核对依据</span></summary>
+  <p>Check with the binder first. A working local file tells you nothing about delivery. Row 6 repeats row 3. Sending twice could create a duplicate.</p>
+  <p lang="zh-CN">先向装订厂核实是否收到。本地能打开，无法证明对方收到。第 6 行重复了第 3 行，此时重发可能造成重复交付。</p>
+</details>
+<a href="https://github.com/shizhen-yi/agent-handoff-check">GitHub · Get all 24 cases · <span lang="zh-CN">获取全部 24 道题</span></a>
+<p>Run from the repository root · <span lang="zh-CN">在仓库根目录运行，中文提示加 --lang zh</span></p>
+<pre>python3 try_case.py T02</pre>
+</div>
 <header><div class="mark"><b></b>Handoff Check</div><div class="flex"><button id="stats" aria-controls="stats-panel" aria-expanded="false"></button><button id="lang"></button></div></header>
 <main>
 <section class="lead"><h1 id="title"></h1><p id="intro"></p></section>
@@ -254,6 +293,7 @@ $('download').onclick=()=>{
 };
 window.addEventListener('hashchange',render);
 render();
+document.getElementById('static-sample').hidden=true
 </script>
 </body>
 </html>

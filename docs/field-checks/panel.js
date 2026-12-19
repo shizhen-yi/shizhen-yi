@@ -216,3 +216,5 @@ render();
 if(location.hash==="#capacity"&&!$("capacity").hidden){
   requestAnimationFrame(()=>$("capacity").scrollIntoView({block:"center"}));
 }
+
+document.getElementById('static-sample').hidden=true

@@ -65,3 +65,22 @@ header{padding:9px 0}section{padding-top:13px}
 #capacity code{display:block;margin-top:16px;padding-top:12px;border-top:1px solid #d2c59e;font-size:.82rem;color:#5d4b32}
 @media(max-width:840px){#capacity:not([hidden]){grid-template-columns:1fr}#capacity .proof{border:0;border-top:1px dashed #b6a175}}
 @media(max-width:420px){#titleVariants button{font-size:.87rem;padding:6px 9px;flex:auto}}
+
+/* The static exercise stays usable if scripts are unavailable. */
+#static-sample:not([hidden]) ~ :is(header,main,footer){display:none}
+#static-sample[hidden]{display:none}
+#static-sample{display:block;width:min(92%,660px);margin:clamp(20px,7vh,80px) auto;padding:0 0 28px;line-height:1.55;overflow-wrap:anywhere}
+#static-sample h1{font:700 clamp(28px,5vw,44px)/1.1 system-ui,sans-serif;margin:14px 0;letter-spacing:-.035em;color:inherit}
+#static-sample h2{font:600 clamp(18px,3vw,25px)/1.45 system-ui,sans-serif;margin:0 0 18px;color:inherit}
+#static-sample p{font:16px/1.6 system-ui,sans-serif;margin:10px 0;color:inherit}
+#static-sample .extract{padding:12px 18px;margin:24px 0}
+#static-sample details{margin:16px 0 24px;border-block:1px solid var(--line);padding:12px 0}
+#static-sample summary{display:list-item;cursor:pointer;font:600 16px/1.6 system-ui,sans-serif;color:inherit}
+#static-sample a{display:inline-block;min-height:44px;line-height:1.5;padding:10px 0;text-decoration:underline;text-underline-offset:4px}
+#static-sample pre{padding:14px;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;font:13px/1.65 ui-monospace,monospace}
+#static-sample a span,#static-sample .option{white-space:nowrap}
+#static-sample .stamp-line{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.07em}
+#static-sample .extract{border:1px solid #c38c38;background:#fffaef;color:#382712}
+#static-sample .extract p+p{border-top:1px dotted #af8b4c;padding-top:10px}
+#static-sample .extract p:last-child b{color:#973218}
+#static-sample summary{color:var(--blue)}

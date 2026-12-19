@@ -24,6 +24,24 @@
 <meta name="twitter:image:alt" content="Restore Drill shows two matching files and one missing cover.">
 </head>
 <body>
+<div id="static-sample" role="main" lang="en">
+<p class="stamp-line">FIELD CHECKS · CLAIM MATCH</p>
+<h1>Would you publish a 450 L travel cup?</h1>
+<h2 lang="zh-CN">资料和录入值都对，标题能发吗？</h2>
+<div class="extract">
+  <p>01 · Source / <span lang="zh-CN">商品原始资料</span>　<b>450 mL</b></p>
+  <p>02 · <code>capacity_ml</code>　<b>450</b></p>
+  <p>03 · Title / <span lang="zh-CN">标题</span>　<b>Travel cup, 450 L</b></p>
+</div>
+<details><summary>Compare the units · <span lang="zh-CN">核对单位</span></summary>
+  <p>The field matches the source. The title says litres, so hold the draft and check the original. The optional wording check flags this title for review.</p>
+  <p lang="zh-CN">参数表填对了，但标题把毫升写成了升。先暂停发布并核对原始资料。加上文案检查后，这条标题会转人工复核。</p>
+</details>
+<a href="claim-match.zip" download>Download Claim Match · <span lang="zh-CN">下载核对工具</span></a>
+<p>Unzip, then run from the Skill folder · <span lang="zh-CN">解压后在 Skill 目录运行</span></p>
+<pre>python3 scripts/check.py <span class="option">--review-copy</span> examples/capacity.json</pre>
+<a href="https://github.com/shizhen-yi/agent-field-checks">GitHub · 5 offline checks · <span lang="zh-CN">五个离线工具</span></a>
+</div>
   <header><a id="home" href="../en/">← Zack Shi</a><b>FIELD CHECKS</b><a id="locale" href="?lang=zh">简体中文</a></header>
   <main>
     <nav id="cases" aria-label="Skills"></nav>
@@ -67,7 +85,7 @@
       <details><summary id="inspect"></summary><pre id="record"></pre></details>
     </section>
     <footer><span id="scope"></span><a id="sum" href="SHA256SUMS.txt">SHA-256</a></footer>
-    <noscript>Enable JavaScript to compare the cases, or read the <a href="https://github.com/shizhen-yi/agent-field-checks">offline instructions</a>.</noscript>
+
   </main>
 </body>
 </html>

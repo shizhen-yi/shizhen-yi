@@ -181,3 +181,5 @@ function render(){
   }
 }
 render()
+
+document.getElementById('static-sample').hidden=true
