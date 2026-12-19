@@ -19,7 +19,7 @@
 
 The catalogue uses captures of the interactive demos. The hosted editions have their own typography, navigation and presentation layers. Historical walkthrough videos can show earlier layouts. Feedback goes to the selected project's GitHub issue composer after an explicit click. The gallery has no analytics scripts.
 
-- [batch-proof · a3749e8d](https://github.com/shizhen-yi/batch-proof/tree/a3749e8d80c4bdd9f423b258186b31ed827306f2) A fictional exhibition and synthetic packets. The gallery also keeps the current language in its URL.
+- [batch-proof · 72e88f1a](https://github.com/shizhen-yi/batch-proof/tree/72e88f1a7e825e900d4f4c3a807847b7339a2207) A fictional exhibition and synthetic packets. The gallery also keeps the current language in its URL.
 
 - [signal-cube · 417ff605](https://github.com/shizhen-yi/signal-cube/tree/417ff6059c4a94d7016fd65e2634541b58ed1d89) Host-rendered frames and simulated readings. No live Wi-Fi data.
 
