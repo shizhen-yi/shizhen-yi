@@ -61,7 +61,7 @@ I contributed [SKU Claim Review](https://github.com/sickn33/agentic-awesome-skil
 
 - [Zhiji](https://github.com/shizhen-yi/zhiji-public) · [Can a task move to Wednesday and keep its attachment?](https://shizhen-yi.github.io/shizhen-yi/zhiji/en.html) · [改期后附件还在吗？](https://shizhen-yi.github.io/shizhen-yi/zhiji/)
 - [Batch Proof](https://github.com/shizhen-yi/batch-proof) · [Did the clock inherit the lamp’s date?](https://shizhen-yi.github.io/shizhen-yi/batch-proof/) · [年份串到哪张展签了？](https://shizhen-yi.github.io/shizhen-yi/batch-proof/?lang=zh)
-- [FrameLog](https://github.com/shizhen-yi/framelog) · [Swap shot 2 and check the credits](https://shizhen-yi.github.io/shizhen-yi/framelog/studio.html?lang=en) · [换个镜头，谁还署名？](https://shizhen-yi.github.io/shizhen-yi/framelog/)
+- [FrameLog](https://github.com/shizhen-yi/framelog) · [Whose credit changes in a 12-second film?](https://shizhen-yi.github.io/shizhen-yi/framelog/en.html) · [Swap shot 2](https://shizhen-yi.github.io/shizhen-yi/framelog/studio.html?lang=en) · [换个镜头，谁还署名？](https://shizhen-yi.github.io/shizhen-yi/framelog/)
 - [Signal Cube](https://github.com/shizhen-yi/signal-cube) · [Same signal bars, different scores?](https://shizhen-yi.github.io/shizhen-yi/signal-cube/en.html) · [格数相同，分数呢？](https://shizhen-yi.github.io/shizhen-yi/signal-cube/)
 
 </details>
