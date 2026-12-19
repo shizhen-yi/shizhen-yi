@@ -72,6 +72,36 @@ function renderSignal(result){
  events.forEach((e,n)=>pick(ticks,e.seq,false,()=>step(n)));
  cap(t("● Online   ○ Offline   ◆ Held   ! Touch fault","● 在线  ○ 离线  ◆ 按住  ! 触摸故障"));step(events.length-1)
 }
+function setup(key,kind,decision){
+ const folder=".agents/skills/"+key;
+ set("setup-title",t("Use "+key+" in a Codex project","在 Codex 项目里用 "+key));
+ set("setup-note",t(
+  "Use a POSIX shell in an empty project with Node.js, Git and Python 3.9+. The first command downloads the Skill, creates a lockfile and may replace a copy with the same name. Review the files before running the second command.",
+  "用兼容 POSIX 的终端，在空项目里准备好 Node.js、Git 和 Python 3.9+。第一条命令联网下载 Skill，生成锁文件，可能覆盖同名目录。检查文件后，再运行第二条命令。"
+ ));
+ set("install-cmd","DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 npx skills@1.11.0 add shizhen-yi/agent-field-checks --skill "+key+" --agent codex --copy");
+ set("test-cmd","python3 "+folder+"/scripts/check.py "+folder+"/examples/"+kind+".json");
+ set("expect",t("Expected decision for this example","当前样例的预期 decision")+" · "+decision);
+ set("copy-status","");
+}
+for(const type of ["install","test"]){
+ const button=$("copy-"+type);
+ set(button.id,type==="install"?t("Copy install","复制安装命令"):t("Copy check","复制自测命令"));
+ button.onclick=async()=>{
+  const code=$(type+"-cmd"),text=code.textContent;
+  try{
+   await navigator.clipboard.writeText(text);
+   if(code.textContent===text)set("copy-status",type==="install"?t("Install command copied.","已复制安装命令。"):t("Check command copied.","已复制自测命令。"));
+  }catch{
+   if(code.textContent!==text)return;
+   const range=document.createRange();
+   range.selectNodeContents(code);
+   const selection=window.getSelection();
+   if(selection){selection.removeAllRanges();selection.addRange(range)}
+   set("copy-status",t("Copy the selected command manually.","请手动复制选中的命令。"));
+  }
+ };
+}
 function render(){
  const key=keys[i],kind=kinds[j],data=samples[key][kind],r=data.result;
   const feedbackLink = document.getElementById('trial-feedback');
@@ -110,6 +140,7 @@ function render(){
    }
    el(scene,"div",r.selected.map(s=>s.file).join("   /   "),"small")
  }else if(i===3)renderIdea(r);else renderSignal(r);
+ setup(key,kind,r.decision);
  set("record",JSON.stringify(data,null,2));
  set("run",t("Unzip, then run offline with Python 3.9+","解压后在目录内用 Python 3.9+ 离线运行"));
  el($("run"),"code","python3 scripts/check.py examples/"+kind+".json");

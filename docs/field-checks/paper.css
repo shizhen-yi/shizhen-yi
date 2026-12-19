@@ -36,3 +36,12 @@ header{padding:9px 0}section{padding-top:13px}
 .slots{display:grid;grid-template-columns:repeat(3,1fr)}.slots span{white-space:nowrap}
 .ticks{gap:5px}.ticks button{min-width:30px;padding:0 4px}
 }
+
+#setup{border-bottom:0}
+#setup p,#copy-status{font-size:.86rem;color:var(--muted);margin:12px 0 4px}
+#setup .command{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0;background:#e8ecfa;padding:11px}
+.command code{font-size:.85rem;line-height:1.5;overflow-wrap:anywhere;user-select:all}
+.command button{flex:none;min-height:42px;font-weight:600;color:var(--blue);padding:6px 10px;border:1px solid var(--line);font-size:.84rem}
+#setup #expect{font:600 .86rem/1.5 ui-monospace,monospace;color:var(--ink)}
+#copy-status:empty{display:block;margin:0}
+@media(max-width:640px){#setup .command{display:grid;grid-template-columns:minmax(0,1fr)}.command button{justify-self:start}}

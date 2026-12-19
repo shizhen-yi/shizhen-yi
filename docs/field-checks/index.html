@@ -26,6 +26,14 @@
       </div>
       <div class="actions"><a id="download" download></a><a id="format"></a><a id="code"></a><a id="trial-feedback" hidden></a></div>
       <p id="run"></p>
+      <details id="setup">
+        <summary id="setup-title"></summary>
+        <p id="setup-note"></p>
+        <div class="command"><code id="install-cmd" dir="ltr"></code><button type="button" id="copy-install"></button></div>
+        <div class="command"><code id="test-cmd" dir="ltr"></code><button type="button" id="copy-test"></button></div>
+        <p id="expect"></p>
+        <span role="status" id="copy-status"></span>
+      </details>
       <details><summary id="inspect"></summary><pre id="record"></pre></details>
     </section>
     <footer><span id="scope"></span><a id="sum" href="SHA256SUMS.txt">SHA-256</a></footer>
