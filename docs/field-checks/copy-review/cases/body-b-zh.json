@@ -1,0 +1,30 @@
+{
+  "products": [
+    {
+      "sku": "A17",
+      "attributes": {
+        "capacity_ml": "750",
+        "cap_style": "flip"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "A17-1",
+      "sku": "A17",
+      "field": "capacity_ml",
+      "value": "750",
+      "text": "750 毫升翻盖水瓶",
+      "lang": "zh"
+    },
+    {
+      "id": "A17-2",
+      "sku": "A17",
+      "field": "cap_style",
+      "value": "flip",
+      "text": "750 毫升翻盖水瓶",
+      "lang": "zh"
+    }
+  ],
+  "images": []
+}

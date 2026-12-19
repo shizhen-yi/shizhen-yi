@@ -104,6 +104,10 @@ for(const type of ["install","test"]){
 }
 function render(){
  const key=keys[i],kind=kinds[j],data=samples[key][kind],r=data.result;
+  const challenge = $("challenge");
+  challenge.hidden = key !== "claim-match";
+  challenge.href = "copy-review/" + (zh ? "zh.html" : "");
+  challenge.textContent = t("Edit three listings →", "试改三条商品标题 →");
   const feedbackLink = document.getElementById('trial-feedback');
   if (location.protocol !== 'file:') {
     feedbackLink.hidden = false;

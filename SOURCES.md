@@ -49,6 +49,8 @@ The [regression set](workshop/decision-review-cases/README.md) contains syntheti
 
 - [Agent Field Checks](https://github.com/shizhen-yi/agent-field-checks) · [MIT](https://github.com/shizhen-yi/agent-field-checks/blob/main/LICENSE). The five independent examples use fictional inputs and saved results from [the Python checks](https://github.com/shizhen-yi/agent-field-checks/blob/main/docs/results.json). The budget slider illustrates a counterfactual. Signal Panel replays synthetic events without device interaction. No private workspaces, media, firmware or hardware validation are included. Neon advised on the visual direction and bilingual opening.
 
+The [copy editing exercise](https://shizhen-yi.github.io/shizhen-yi/field-checks/copy-review/) adapts a material conflict from a synthetic AI comparison. The new products, wording, illustration and case files were made for this article. The two evaluators were AI sessions. The examples document one failure, without an accuracy or user adoption claim. Neon advised on the layout and exercise ideas. Use `python3 tools/check_copy_examples.py` to replay the 12 prepared inputs against the bundled Claim Match script.
+
 ## Link previews
 
 The [preview images](docs/previews/) are 1200 × 630 captures of the public examples with fictional data. The [sitemap](docs/sitemap.xml) points to public pages and omits feedback drafts. Run `python3 tools/check_previews.py` to check page metadata, image sizes and the two gallery language links without executing JavaScript. This check cannot establish whether a search engine indexed a page or a social platform refreshed its cache.

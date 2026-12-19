@@ -1,0 +1,32 @@
+{
+  "products": [
+    {
+      "sku": "B42",
+      "attributes": {
+        "capacity_ml": "600",
+        "shell": "stainless steel",
+        "liner": "polypropylene",
+        "cap_construction": "mixed"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "B42-1",
+      "sku": "B42",
+      "field": "capacity_ml",
+      "value": "600",
+      "text": "600 毫升水瓶，配全钢瓶盖",
+      "lang": "zh"
+    },
+    {
+      "id": "B42-2",
+      "sku": "B42",
+      "field": "cap_construction",
+      "value": "all steel",
+      "text": "600 毫升水瓶，配全钢瓶盖",
+      "lang": "zh"
+    }
+  ],
+  "images": []
+}

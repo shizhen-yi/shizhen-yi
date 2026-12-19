@@ -1,0 +1,69 @@
+{
+  "products": [
+    {
+      "sku": "C08",
+      "attributes": {
+        "capacity_ml": "1000",
+        "lid": "included",
+        "spare_cap": "no"
+      }
+    },
+    {
+      "sku": "C08-K",
+      "attributes": {
+        "capacity_ml": "1000",
+        "lid": "included",
+        "spare_cap": "yes"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "C08-1",
+      "sku": "C08",
+      "field": "capacity_ml",
+      "value": "1000",
+      "text": "1 升水瓶，含原装盖和备用盖",
+      "lang": "zh"
+    },
+    {
+      "id": "C08-2",
+      "sku": "C08",
+      "field": "lid",
+      "value": "included",
+      "text": "1 升水瓶，含原装盖和备用盖",
+      "lang": "zh"
+    },
+    {
+      "id": "C08-3",
+      "sku": "C08",
+      "field": "spare_cap",
+      "value": "yes",
+      "text": "1 升水瓶，含原装盖和备用盖",
+      "lang": "zh"
+    }
+  ],
+  "images": [
+    {
+      "id": "list-C08",
+      "sku": "C08",
+      "visible": [
+        "spare cap"
+      ],
+      "packaging": [
+        "lid"
+      ]
+    },
+    {
+      "id": "list-C08-K",
+      "sku": "C08-K",
+      "visible": [
+        "spare cap"
+      ],
+      "packaging": [
+        "lid",
+        "spare cap"
+      ]
+    }
+  ]
+}

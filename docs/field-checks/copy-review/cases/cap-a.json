@@ -1,0 +1,32 @@
+{
+  "products": [
+    {
+      "sku": "B42",
+      "attributes": {
+        "capacity_ml": "600",
+        "shell": "stainless steel",
+        "liner": "polypropylene",
+        "cap_construction": "mixed"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "B42-1",
+      "sku": "B42",
+      "field": "capacity_ml",
+      "value": "600",
+      "text": "600 ml bottle with a stainless steel cap shell",
+      "lang": "en"
+    },
+    {
+      "id": "B42-2",
+      "sku": "B42",
+      "field": "shell",
+      "value": "stainless steel",
+      "text": "600 ml bottle with a stainless steel cap shell",
+      "lang": "en"
+    }
+  ],
+  "images": []
+}

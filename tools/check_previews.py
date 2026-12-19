@@ -91,6 +91,7 @@ def main():
             "agent-handoff-check/", "before-you-act/", "evidence-skills/", "field-checks/", "skillpack/",
             "scope-memory/", "batch-proof/", "signal-cube/", "creator/en.html", "zhiji/en.html",
             "manual-studio/", "framelog/en.html", "receipts/en.html",
+            "field-checks/copy-review/", "field-checks/copy-review/zh.html",
         )
     }
     if required - previews:

@@ -23,7 +23,7 @@
     "evidence-skills": [["Check the growth baseline", "核对增长基数"], ["Check an interview claim", "核对面试陈述"], ["Check a qualification in an edit", "核对改稿中的限定条件"]],
     "before-you-act": [["Check source visibility", "核对来源可见范围"], ["Identify the meeting owner", "核对会议责任人"]],
     "scope-memory": [["Try a one-time exception", "试一次临时例外"], ["Try a lasting preference", "试一项长期偏好"]],
-    "agent-field-checks": [["Check a restored workspace", "核验恢复工作区"], ["Review a product claim", "核对商品卖点"], ["Check credits after a shot change", "换镜后核对署名"], ["Review a trial decision", "复核创意去留"], ["Replay a simulated press", "回放模拟按压"]],
+    "agent-field-checks": [["Check a restored workspace", "核验恢复工作区"], ["Review a product claim", "核对商品卖点"], ["Check credits after a shot change", "换镜后核对署名"], ["Review a trial decision", "复核创意去留"], ["Replay a simulated press", "回放模拟按压"], ["Edit three product titles", "核对三条商品标题"]],
     "P04+P05": [
       ["Check the packing list", "核对装箱单"],
       ["Export a review record", "导出审查记录"],
@@ -66,7 +66,7 @@
     "evidence-skills": ["report", "interview", "edit"],
     "before-you-act": ["scope", "meeting"],
     "scope-memory": ["once", "set"],
-    "agent-field-checks": ["restore-drill", "claim-match", "cut-credits", "idea-gate", "signal-panel"],
+    "agent-field-checks": ["restore-drill", "claim-match", "cut-credits", "idea-gate", "signal-panel", "copy-review"],
   };
   const c = {
     en: {
@@ -142,7 +142,7 @@
   const example = selected === "agent-handoff-check" && /^T(0[1-9]|1[0-9]|2[0-4])$/.test(incoming) ? incoming : "";
   const initial = ids.indexOf(example ? "handoff" : incoming);
   let context = initial >= 0 ? example || ids[initial] : "";
-  if (selected === "agent-field-checks" && context && ["demo","ready","other"].includes(q.get("mode"))) context += " / " + q.get("mode") + ".json";
+  if (selected === "agent-field-checks" && context && context !== "copy-review" && ["demo","ready","other"].includes(q.get("mode"))) context += " / " + q.get("mode") + ".json";
   if (selected === "P02" && context === "field-test" && /^0[1-8]$/.test(q.get("case"))) context += " / " + q.get("case");
   const choices = () => examples[selected] || [];
   const $ = (id) => document.getElementById(id),

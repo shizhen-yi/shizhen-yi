@@ -1,0 +1,61 @@
+{
+  "products": [
+    {
+      "sku": "C08",
+      "attributes": {
+        "capacity_ml": "1000",
+        "lid": "included",
+        "spare_cap": "no"
+      }
+    },
+    {
+      "sku": "C08-K",
+      "attributes": {
+        "capacity_ml": "1000",
+        "lid": "included",
+        "spare_cap": "yes"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "C08-1",
+      "sku": "C08",
+      "field": "capacity_ml",
+      "value": "1000",
+      "text": "1 L bottle with fitted cap",
+      "lang": "en"
+    },
+    {
+      "id": "C08-2",
+      "sku": "C08",
+      "field": "lid",
+      "value": "included",
+      "text": "1 L bottle with fitted cap",
+      "lang": "en"
+    }
+  ],
+  "images": [
+    {
+      "id": "list-C08",
+      "sku": "C08",
+      "visible": [
+        "spare cap"
+      ],
+      "packaging": [
+        "lid"
+      ]
+    },
+    {
+      "id": "list-C08-K",
+      "sku": "C08-K",
+      "visible": [
+        "spare cap"
+      ],
+      "packaging": [
+        "lid",
+        "spare cap"
+      ]
+    }
+  ]
+}
