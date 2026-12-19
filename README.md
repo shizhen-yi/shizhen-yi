@@ -10,6 +10,9 @@ I build tools for the moment someone has to sign off on AI work. Pick a case, ch
 **02　[Evidence Skills](https://github.com/shizhen-yi/evidence-skills)**　The report got net sales right. Growth is off by 28.1 percentage points.<br>
 [Find the wrong baseline →](https://shizhen-yi.github.io/shizhen-yi/evidence-skills/) · [净额对了，增幅错在哪？](https://shizhen-yi.github.io/shizhen-yi/evidence-skills/?lang=zh)
 
+**Upstream contribution**　The photo shows a straw. Does it come with the cup?<br>
+I contributed [SKU Claim Review](https://github.com/sickn33/agentic-awesome-skills/blob/6a1a33247b4915ee3dee12beba648536c99e4ea4/skills/sku-claim-review/SKILL.md) to Agentic Awesome Skills. [Merged in #3387](https://github.com/sickn33/agentic-awesome-skills/pull/3387) · [查看共同作者署名](https://github.com/sickn33/agentic-awesome-skills/commit/6a1a33247b4915ee3dee12beba648536c99e4ea4)
+
 ## More decisions to try
 
 - **[Creator](https://github.com/shizhen-yi/wechat-official-account-creator)** · “I wanted to wait for his stone to cross the river.” [Remove *his*, preview the fix and undo it](https://shizhen-yi.github.io/shizhen-yi/creator/en.html) · [Try on Hugging Face](https://huggingface.co/spaces/zackshizhenyi/quote-check) · [哪一个字改了？](https://shizhen-yi.github.io/shizhen-yi/creator/)
@@ -40,6 +43,7 @@ I build tools for the moment someone has to sign off on AI work. Pick a case, ch
 
 - [Scope before search](https://shizhen-yi.github.io/shizhen-yi/before-you-act/#scope) · Switch a support reply to public. Which source can you still cite? [切换读者](https://shizhen-yi.github.io/shizhen-yi/before-you-act/?lang=zh#scope)
 - [Meeting ownership](https://shizhen-yi.github.io/shizhen-yi/before-you-act/#meeting) · Jo backs out and Mina changes the deadline. Which two lines matter? [回放五句发言](https://shizhen-yi.github.io/shizhen-yi/before-you-act/?lang=zh#meeting)
+- Jordan speaks last in both meetings. [Who posts the report?](https://shizhen-yi.github.io/shizhen-yi/before-you-act/pairs.html) · [谁来校对退款说明？](https://shizhen-yi.github.io/shizhen-yi/before-you-act/pairs.html?lang=zh) · [16 fictional transcripts and scorer](https://huggingface.co/datasets/zackshizhenyi/meeting-owner-pairs)
 - [Test a meeting extractor on six pairs](https://gist.github.com/shizhen-yi/56221611bfd6f88f6d2a22fc09f97fa3) · Two runs can score 11/12 for different reasons. [谁答应周五发纪要？](https://shizhen-yi.github.io/shizhen-yi/before-you-act/?lang=zh#caution)
 
 **[Evidence Skills](https://github.com/shizhen-yi/evidence-skills)** · [中文使用说明](https://github.com/shizhen-yi/evidence-skills/blob/main/README.zh-CN.md)
