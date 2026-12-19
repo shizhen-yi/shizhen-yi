@@ -80,6 +80,7 @@ function display(state, title, summary) {
           .filter(Boolean)
           .join("\n");
 }
+let copyRequest = 0;
 let pendingRepair = null;
 let undoEdit = null;
 
@@ -157,6 +158,7 @@ $("undoRepair").onclick = () => {
 };
 
 function invalidate() {
+  copyRequest++;
   resetRepair();
   $("diff").replaceChildren();
   $("quoteStatus").hidden = true;
@@ -209,9 +211,11 @@ function check() {
     "Original at " + position(s, i) + ". Draft at " + position(d, i) + ". " + rule,
   );
 }
-function personal() {
+function personal(changedField) {
   if (sample) {
-    if (quote.value === QUOTE) quote.value = "";
+    // Keep a quote the user has just re-entered. Clear the fictional quote
+    // only when the source or draft is the field that starts a new document.
+    if (changedField !== quote && quote.value === QUOTE) quote.value = "";
   }
   sample = false;
   $("mode").textContent = "Your text";
@@ -259,7 +263,7 @@ $("clearDraft").onclick = () => {
   personal();
   draft.focus();
 };
-fields.forEach((el) => el.addEventListener("input", personal));
+fields.forEach((el) => el.addEventListener("input", () => personal(el)));
 $("deleteHis").onclick = () => {
   if (!sample) return;
   draft.value = SAMPLE.replace("his stone", "stone");
@@ -281,13 +285,20 @@ fold.onchange = () => {
 };
 $("copyResult").onclick = async () => {
   if (!lastResult) return;
+  // A clipboard permission prompt can outlive the result that opened it.
+  const request = ++copyRequest;
+  const result = lastResult;
+  $("diff").querySelector("textarea")?.remove();
+  $("copyResult").textContent = "Copy result";
   try {
-    await navigator.clipboard.writeText(lastResult);
+    await navigator.clipboard.writeText(result);
+    if (request !== copyRequest) return;
     $("copyResult").textContent = "Copied";
   } catch {
+    if (request !== copyRequest) return;
     const text = document.createElement("textarea");
     text.readOnly = true;
-    text.value = lastResult;
+    text.value = result;
     text.setAttribute("aria-label", "Result to copy manually");
     $("diff").append(text);
     text.select();
