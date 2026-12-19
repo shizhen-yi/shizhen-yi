@@ -6,7 +6,7 @@ const sibling = language.getAttribute("href");
 const sections = Array.from(document.querySelectorAll("section[data-answer]"));
 function keepTarget() {
   const section = sections.find(s => "#" + s.id === location.hash);
-  const id = section?.id || (["#checklist", "#run"].includes(location.hash) ? location.hash.slice(1) : "");
+  const id = section?.id || (["#checklist", "#run", "#sku-review"].includes(location.hash) ? location.hash.slice(1) : "");
   language.setAttribute("href", sibling + (id ? "#" + id : ""));
 }
 window.addEventListener("hashchange", keepTarget);
@@ -33,30 +33,35 @@ for (const section of sections) {
     });
   }
 }
-const copy = document.getElementById("copy");
-copy.hidden = false;
-copy.addEventListener("click", async () => {
-  const prompt = document.getElementById("prompt");
-  const status = document.getElementById("copied");
-  try {
-    await navigator.clipboard.writeText(prompt.textContent);
-    status.textContent = label("Prompt copied.", "提示词已复制。");
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(prompt);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    status.textContent = label("Text selected. Use your device’s Copy command.", "内容已选中，请使用系统复制功能。");
-  }
-});
+function enableCopy(prefix) {
+  const copy = document.getElementById(prefix + "copy");
+  const prompt = document.getElementById(prefix + "prompt");
+  const status = document.getElementById(prefix + "copied");
+  if (!copy || !prompt || !status) return;
+  copy.hidden = false;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(prompt.textContent);
+      status.textContent = label("Prompt copied.", "提示词已复制。");
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(prompt);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = label("Text selected. Use your device’s Copy command.", "内容已选中，请使用系统复制功能。");
+    }
+  });
+}
+enableCopy("");
+enableCopy("sku-");
 const printButton = document.getElementById("print");
 printButton.hidden = false;
 printButton.addEventListener("click", () => window.print());
 let folded;
 window.addEventListener("beforeprint", () => {
   if (folded) return;
-  folded = sections.map(section => section.querySelector(".key")).filter(key => !key.open);
+  folded = Array.from(document.querySelectorAll("details.key")).filter(key => !key.open);
   for (const key of folded) key.open = true;
 });
 window.addEventListener("afterprint", () => {

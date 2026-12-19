@@ -115,6 +115,23 @@
   <p>I entered the fields and photo labels by hand. The checker compares fields exactly and does not read pixels. A human still has to resolve the source conflict, interpret photos and check the complete sentence before publication.</p>
   <p><a href="../?case=claim-match&amp;lang=en">Try the cup example →</a> · <a href="https://github.com/shizhen-yi/agent-field-checks/tree/main/skills/claim-match">Inspect the checker ↗</a></p>
 </article>
+  <article id="sku-review">
+  <p class="kicker">LINE EDIT　/　SKU Claim Review</p>
+  <h2>Does the second battery come in the box?</h2>
+  <p>Try this fictional listing as plain text. Write your own title and caption before you open the edit.</p>
+  <blockquote id="sku-prompt">Edit this US base package listing for F7 revision 4. Give a title, a one-line photo caption and a short reason citing the source IDs. The draft reads “F7 clicker, spare battery and walnut shell”.
+C1 is a quick card confirming one installed battery. It omits the full packing list and shell material.
+C2 says “walnut finish”.
+C3 is a photo showing another battery beside the clicker.</blockquote>
+  <div class="buttons"><button id="sku-copy" hidden type="button">Copy exercise</button></div>
+  <div role="status" id="sku-copied"></div>
+  <details class="key" id="battery-answer">
+    <summary>Compare with a sample edit</summary>
+    <p class="keeper">F7 clicker with one installed battery</p>
+    <p>Caption the photo “Second battery shown. Inclusion unconfirmed.” C1 leaves the box contents open. C3 shows the cell beside the clicker. C2 describes a finish and leaves the shell material unspecified.</p>
+  </details>
+  <p>To try this with an agent, use <a href="https://github.com/sickn33/agentic-awesome-skills/blob/v22.8.0/skills/sku-claim-review/SKILL.md">SKU Claim Review · v22.8.0</a>, my contribution to Agentic Awesome Skills. Claim Match above checks prepared fields. You can use either independently. <a href="https://github.com/shizhen-yi/agent-field-checks/blob/main/README.md#sku-claim-review">Installation steps ↗</a></p>
+</article>
 </main>
 <footer><div><strong>Which word would you change?</strong><p>Tell me the case number and a clearer wording. Use invented examples only.</p></div><a href="../../feedback/?project=agent-field-checks&amp;lang=en&amp;task=copy-review">Draft feedback →</a></footer>
 </body></html>

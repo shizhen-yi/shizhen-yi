@@ -115,6 +115,25 @@
   <p>字段和照片标注由人工整理。脚本只精确比对字段，不读取照片像素。资料冲突、照片含义和整句文案仍需人工核实。</p>
   <p><a href="../?case=claim-match&amp;lang=zh">试试另一道杯子例题 →</a> · <a href="https://github.com/shizhen-yi/agent-field-checks/tree/main/skills/claim-match">查看检查脚本 ↗</a></p>
 </article>
+  <article id="sku-review">
+  <p class="kicker">逐句审稿　/　SKU Claim Review</p>
+  <h2>还送一节电池吗？</h2>
+  <p>这次直接审一段商品文字。先写下你会保留的卖点，再打开下面的示例核对。练习数据为虚构内容。</p>
+  <blockquote id="sku-prompt">请给美国版 F7 标准装第 4 版改标题，写一句图注，简述判断依据。初稿“F7 翻页器，含备用电池，胡桃木外壳”。
+C1 说明卡只确认机内装有一节电池，未列完整装箱单和外壳材质。
+C2 供应商只写了胡桃木饰面。
+C3 图片里翻页器旁还有一节电池。</blockquote>
+  <div class="buttons"><button id="sku-copy" hidden type="button">复制练习</button></div>
+  <div role="status" id="sku-copied"></div>
+  <details class="key" id="battery-answer">
+    <summary>对照编辑稿</summary>
+    <p class="keeper">F7 翻页器，已装入一节电池</p>
+    <p>图注可以写“图中另有一节电池，是否随附待确认”。
+C1 的清单不完整，C3 只说明照片里能看到它。
+C2 描述的是饰面，不能据此认定整个外壳是胡桃木。</p>
+  </details>
+  <p>如果使用 Agent，可把练习交给我贡献的 <a href="https://github.com/sickn33/agentic-awesome-skills/blob/v22.8.0/skills/sku-claim-review/SKILL.md">SKU Claim Review · v22.8.0</a>。上面的 Claim Match 需要结构化字段。这两个工具可以分别使用。<a href="https://github.com/shizhen-yi/agent-field-checks/blob/main/README.zh-CN.md#sku-claim-review">查看安装步骤 ↗</a></p>
+</article>
 </main>
 <footer><div><strong>哪一个词还需要改？</strong><p>告诉我题号和更清楚的写法。请只用虚构例子。</p></div><a href="../../feedback/?project=agent-field-checks&amp;lang=zh&amp;task=copy-review">起草反馈 →</a></footer>
 </body></html>
