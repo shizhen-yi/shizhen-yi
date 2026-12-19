@@ -69,6 +69,31 @@ const pages = [
         "可以写成“大概少了 12.5% 的返工，样本我还没跑完。”")],
   }
 ];
+const total = {
+  id:"total", name:pages[0].name, file:"mixed-currency.json", label:pages[0].label,
+  title:t("Can we report USD 100?", "合计是 100 美元吗？"),
+  statement:t("Net sales rose <mark>25%</mark> to <strong class='amount'>USD 100</strong>.",
+    "净销售额增长 <mark>25%</mark>，达到 <strong class='amount'>100 美元</strong>。"),
+  source:t("This week　80 + 20<br>Last week　USD 80", "本周　80 + 20<br>上周　80 美元"),
+  ask:t("Can we add these two rows?", "这两笔能直接相加吗？"),
+  hint:t("Last week’s figure is confirmed. Look at what the draft left out of this week’s breakdown.",
+    "上周的数字已经核实。看看原稿省去了本周明细中的什么信息。"),
+  reveal:t("Read both rows", "查看两笔明细"),
+  result:t("Two currencies", "币种不同"),
+  detail:t("L1　USD 80<br>L2　EUR 20", "L1　80 美元<br>L2　20 欧元"),
+  math:t("No exchange rate is given. The total and growth are on hold.",
+    "没有换算依据。合计与增幅均待核。"),
+  keep:t("Use USD 100", "写 100 美元"), change:t("Hold the total", "暂缓汇总"),
+  feedback:[
+    t("That treats EUR 20 as USD 20. Check the original currency on L2 before reporting a total.",
+      "这相当于把 20 欧元直接当成了 20 美元。先回看 L2 的原始币种。"),
+    t("Keep the two amounts separate. If you need one total, confirm a conversion method and rate first. The helper checks labels and performs no conversion.",
+      "先按币种分列。需要合计时，先确认换算方法与汇率。脚本只核对标签，不做换汇。")
+  ]
+};
+$("#reports").setAttribute("aria-label",t("Weekly report examples","周报样例"));
+$("#growth").textContent=t("A · Growth","A · 增幅");
+$("#case-total").textContent=t("B · Total","B · 合计");
 let selected, showing;
 document.documentElement.lang=t("en","zh-CN");
 $("#back").href=t("../en/","../");
@@ -86,7 +111,7 @@ function display(open) {
   $("#extract").classList.toggle("show",open);
   $("#decision").hidden=!open;
   $("#out").textContent="";
-  $("#margin").innerHTML='<span class="label">'+(open?(item.id==="report"?t("Prior week","上期实算"):t("Source check","对照原文")):t("Margin note","页边批注"))+
+  $("#margin").innerHTML='<span class="label">'+(open?(item.id==="report"?t("Prior week","上期实算"):item.id==="total"?t("Source rows","明细"):t("Source check","对照原文")):t("Margin note","页边批注"))+
     '</span><b>'+(open?item.result:item.ask)+'</b><p>'+(open?item.detail:item.hint)+'</p>'+
     (open?'<p><small>'+item.math+'</small></p>':'');
   for (const [i,button] of [...document.querySelectorAll("#decision button")].entries()){
@@ -101,7 +126,10 @@ function display(open) {
 }
 function select(){
   const idx=Math.max(0,pages.findIndex(p=>"#"+p.id===location.hash));
-  selected=pages[idx];
+  selected=location.hash==="#total"?total:pages[idx];
+  $("#reports").hidden=idx!==0;
+  $("#growth").setAttribute("aria-pressed",String(selected.id==="report"));
+  $("#case-total").setAttribute("aria-pressed",String(selected.id==="total"));
   const feedbackLink = document.getElementById('trial-feedback');
   if (location.protocol !== 'file:') {
     feedbackLink.hidden = false;
@@ -118,16 +146,25 @@ function select(){
   $("#guide").href=root+"SKILL.md";
   $("#download").href=selected.name+".zip";
   $("#download").textContent=t("Download ZIP ↓","下载 ZIP ↓");
+  if(location.protocol==="file:"){
+    $("#limit").textContent=t(
+      "Fictional replay. For local checks, open "+selected.name+".zip beside this page.",
+      "这是虚构样例回放。如需本地脚本，请打开网页同目录下的 "+selected.name+".zip。"
+    );
+  }
   display(false);
 }
+function openCase(id){
+  if(location.hash!=="#"+id)location.hash=id;
+  // Update copyable links before the deferred hashchange.
+  select();
+}
+$("#growth").onclick=()=>openCase("report");
+$("#case-total").onclick=()=>openCase("total");
 pages.forEach(item=>{
   const button=document.createElement("button");
   button.textContent=item.label;
-  button.onclick=()=>{
-    if(location.hash!=="#"+item.id)location.hash=item.id;
-    // Update copyable links in this click, before the deferred hashchange.
-    select();
-  };
+  button.onclick=()=>openCase(item.id);
   $("nav").append(button);
 });
 $("#check").onclick=()=>{

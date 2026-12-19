@@ -20,7 +20,7 @@
   const examples = {
     "agent-handoff-check": [["Review an interrupted task", "复核中断的任务"]],
     "skillpack": [["Verify a fresh install", "核对首次安装"], ["Check the upgraded label", "检查升级后的展签"], ["Restore the previous label", "回退到原展签"]],
-    "evidence-skills": [["Check the growth baseline", "核对增长基数"], ["Check an interview claim", "核对面试陈述"], ["Check a qualification in an edit", "核对改稿中的限定条件"]],
+    "evidence-skills": [["Check the growth baseline", "核对增长基数"], ["Check an interview claim", "核对面试陈述"], ["Check a qualification in an edit", "核对改稿中的限定条件"], ["Check currency labels before adding rows", "汇总前核对币种"]],
     "before-you-act": [["Check source visibility", "核对来源可见范围"], ["Identify the meeting owner", "核对会议责任人"]],
     "scope-memory": [["Try a one-time exception", "试一次临时例外"], ["Try a lasting preference", "试一项长期偏好"]],
     "agent-field-checks": [["Check a restored workspace", "核验恢复工作区"], ["Review a product claim", "核对商品卖点"], ["Check credits after a shot change", "换镜后核对署名"], ["Review a trial decision", "复核创意去留"], ["Replay a simulated press", "回放模拟按压"], ["Edit three product titles", "核对三条商品标题"]],
@@ -63,7 +63,7 @@
     P02: ["pilot", "memo", "budget", "field-test"],
     "agent-handoff-check": ["handoff"],
     "skillpack": ["install", "upgrade", "rollback"],
-    "evidence-skills": ["report", "interview", "edit"],
+    "evidence-skills": ["report", "interview", "edit", "total"],
     "before-you-act": ["scope", "meeting"],
     "scope-memory": ["once", "set"],
     "agent-field-checks": ["restore-drill", "claim-match", "cut-credits", "idea-gate", "signal-panel", "copy-review"],
