@@ -1,0 +1,83 @@
+'use strict'
+const $=id=>document.getElementById(id)
+const params=new URLSearchParams(location.search)
+const zh=params.get('lang')==='zh'
+const t=(en,cn)=>zh?cn:en
+const label=(id,en,cn)=>$(id).textContent=t(en,cn)
+const titles=t(['Default','An exception','The next draft','Other project','Conflict','Withdraw','Forget'],['默认','临时要求','下一份','切换项目','冲突','撤回','忘记'])
+let mode=params.get('mode')==='set'?'set':'once'
+let index=/^[1-7]$/.test(params.get('step')) ? Number(params.get('step'))-1:2
+document.documentElement.lang=t('en','zh-CN')
+$('home').href=t('../en/','../')
+label('locale','中文','English')
+label('title','Does “just this once” stick?','“就这一次”，AI 会记多久？')
+label('hint','Change one instruction. See what the next report remembers.','只改一句要求，看看下一份周报会用哪种语言。')
+label('once','Just this once','只改这一次')
+label('set','From now on','以后都改')
+$('toggle').setAttribute('aria-label',t('Change the scope of the request','修改要求的适用时间'))
+$('back').setAttribute('aria-label',t('Previous step','上一步'))
+label('conflict','Try a conflict','遇到冲突')
+label('withdraw','Withdraw a setting','撤回设置')
+label('forget','Forget & restart','忘记后重启')
+label('inspect','Inspect events and the local result','展开事件和本地运行结果')
+label('desc','Each event ran in a fresh process. Read IDs advance the clock too. The active list shows surviving IDs. The full example script stays visible even after a simulated deletion.','每个事件都在新进程中运行。读取也会推进时钟。active 列出本次读取后仍然保留的设置编号。虚构的演示剧本始终可见，不属于本地存储。')
+label('boundary','A fictional replay from the offline Python tool. No personal preferences are stored. Forgetting affects only the tool’s live store.','虚构案例，回放离线 Python 脚本的运行结果。页面不保存你的偏好。删除仅作用于工具管理的当前存储。')
+label('report','See the study ↗','查看盲测 ↗')
+label('download','Download Skill ↓','下载 Skill ↓')
+const step=n=>{index=n;render()}
+for(const m of ['once','set'])$(m).onclick=()=>{mode=m;step(2)}
+for(const [id,n] of [['conflict',4],['withdraw',5],['forget',6]])$(id).onclick=()=>step(n)
+$('back').onclick=()=>step(Math.max(index-1,0))
+$('next').onclick=()=>step((index+1)%7)
+titles.forEach((title,i)=>{
+  const b=document.createElement('button')
+  b.textContent=i+1
+  b.title=title
+  b.setAttribute('aria-label',(i+1)+' · '+title)
+  b.onclick=()=>step(i)
+  $('track').append(b)
+})
+function render(){
+  const current=memorySteps[mode][index]
+  const r=current.result
+  const once=mode==='once'
+  const branch=once?t('“English for this report only.”','“只有这份周报用英文。”'):t('“English for all Studio reports from now on.”','“以后工作室的周报都用英文。”')
+  const request=[
+    t('“Use Chinese for my weekly reports.”','“周报默认写中文。”'),
+    branch,t('Last time you said ','上份周报你说了')+branch,
+    t('Open a report in the News project.','切到新闻组，写一份周报。'),
+    t('Two instructions disagree. English or Spanish?','工作室有两条要求，英文还是西班牙文？'),
+    t('“Withdraw the Studio override.”','“撤回工作室的单独设置。”'),
+    t('“Forget my report language everywhere.”','“忘记所有项目的周报语言。”')
+  ]
+  const reasons=[
+    t('A global setting applies unless a more specific preference takes precedence.','工作室没有单独设置，沿用全局偏好。'),
+    once?t('English is used for this report. The one-time setting is now consumed.','这份报告用英文，一次性设置已用完。'):t('This project keeps English for future reports too.','这份用英文，工作室以后也沿用英文。'),
+    once?t('The exception was used on the last report. This one goes back to the global default.','上份周报用掉了这次例外。这一份回到默认的中文。'):t('English is still active for Studio. The global default remains Chinese.','工作室的长期设置依然生效，其他项目的默认语言仍是中文。'),
+    t('News has no setting of its own. A Studio instruction cannot change this report.','新闻组没有单独设置。工作室的要求不会影响这份周报。'),
+    t('Two live settings at the same scope disagree. Ask which one to keep before drafting.','同一范围有两个有效值，先确认保留哪个，再动笔。'),
+    t('Both Studio entries were removed. The earlier global default still applies.','工作室的两条设置都已撤回，更早的全局默认值仍然有效。'),
+    t('A new process reopened the store. No language survived. Ask if a language is required.','新进程重新打开存储后，没读到语言偏好。任务需要指定语言时再问。')
+  ]
+  const project=index===3?t('News','新闻组'):index===4?t('Studio / Digest','工作室 / 摘要'):t('Studio','工作室')
+  $('place').textContent=project+'  ·  '+(index===2?t('Next report','下一份周报'):titles[index])
+  $('number').textContent='0'+(index+1)+' / 07'
+  $('request').textContent=request[index]
+  $('value').textContent=r.decision==='use'?t(r.value,r.value==='English'?'英文':'中文'):r.decision==='clarify'?t('Check with me','先问清楚'):t('No preference','没有保留偏好')
+  $('value').classList.toggle('pause',r.decision!=='use')
+  $('reason').textContent=reasons[index]
+  $('proof').textContent=r.evidence.length?t('Source  ','依据  ')+r.evidence.map(n=>'#'+n).join(' + '):t('Live settings · 0','有效设置 · 0')
+  if (r.evidence.length===1) {
+    const source=memorySteps[mode].flatMap(x=>x.events).find(x=>x.id===r.evidence[0])
+    const scope=source.op==='once'?t('one time','仅一次'):source.scope.length?t('Studio','工作室'):t('default','默认')
+    $('proof').textContent+=' · '+scope+' '+t(source.value,source.value==='Chinese'?'中文':'英文')
+  }
+  $('record').textContent=JSON.stringify({events:memorySteps[mode].slice(0,index+1).flatMap(x=>x.events),result:r,active:current.active},null,2)
+  $('back').disabled=index===0
+  $('next').textContent=index===6?t('Replay ↺','从头回放 ↺'):t('Next →','下一步 →')
+  Array.from($('track').children).forEach((b,i)=>b.setAttribute('aria-current',i===index?'step':'false'))
+  for(const m of ['once','set'])$(m).setAttribute('aria-pressed',String(m===mode))
+  $('locale').href=t('?lang=zh','?lang=en')+'&mode='+mode+'&step='+(index+1)
+  if(location.protocol.startsWith('http'))history.replaceState(null,'','?lang='+t('en','zh')+'&mode='+mode+'&step='+(index+1))
+}
+render()

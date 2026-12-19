@@ -19,7 +19,11 @@ I build tools for the moment someone has to sign off on AI work. Pick a case, ch
 
 ## Agent Skills
 
-Five independent skills with local Python checks and fictional examples.
+Six independent skills with local Python checks and fictional examples.
+
+**[Scope Memory](https://github.com/shizhen-yi/scope-memory)** · [中文使用说明](https://github.com/shizhen-yi/scope-memory/blob/main/README.zh-CN.md)
+
+- [Change one instruction](https://shizhen-yi.github.io/shizhen-yi/scope-memory/) · “English just this once.” What language should next week's report use? [只改这一次，会记多久？](https://shizhen-yi.github.io/shizhen-yi/scope-memory/?lang=zh)
 
 **[Before You Act](https://github.com/shizhen-yi/before-you-act)** · [中文使用说明](https://github.com/shizhen-yi/before-you-act/blob/main/README.zh-CN.md)
 

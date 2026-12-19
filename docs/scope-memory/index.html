@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Try a seven-step memory experiment. Change a one-time request into a lasting preference, switch projects and forget it.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="memory.css">
+<script src="stages.js" defer></script>
+<script src="memory.js" defer></script>
+<title>Scope Memory · Zack Shi</title>
+</head>
+<body><header>
+<a id="home" href="../en/"><svg role="presentation" aria-hidden="true" viewBox="0 0 32 32" width="33" height="33"><rect x="3" y="10" width="22" height="19" rx="5" transform="rotate(-12 14 19)" fill="#078678"/><rect x="8" y="4" width="21" height="19" rx="5" transform="rotate(8 18 14)" fill="#5753d9" stroke="#eff4fa" stroke-width="2"/><path d="M14 10L23 11.4M13.3 15L20 16" stroke="white" stroke-width="2"/></svg>Scope Memory</a>
+<nav><a href="https://github.com/shizhen-yi/scope-memory">GitHub ↗</a><a id="locale" href="?lang=zh">中文</a></nav>
+</header>
+<main><noscript>Enable JavaScript for the demo or visit GitHub for the offline CLI.</noscript>
+<div class="lead"><h1 id="title"></h1><p id="hint"></p></div>
+<div class="choice" role="group" id="toggle"><button id="once"></button><button id="set"></button></div>
+<section class="stack">
+<div class="card">
+<div class="bar"><span id="place"></span><span id="number"></span></div>
+<div aria-live="polite" aria-atomic="true">
+<div id="request"></div>
+<h2 id="value"></h2>
+<p id="reason"></p>
+<div id="proof"></div>
+</div>
+<div class="controls"><button id="back">←</button><div id="track"></div><button id="next"></button></div>
+</div>
+</section>
+<div id="shortcuts"><button id="conflict"></button><button id="withdraw"></button><button id="forget"></button></div>
+<details id="detail"><summary id="inspect"></summary><p id="desc"></p><pre id="record"></pre></details>
+<footer><p id="boundary"></p><div><a id="report" href="https://github.com/shizhen-yi/scope-memory/blob/main/eval/RESULTS.md"></a><a id="download" href="scope-memory.zip" download></a></div></footer>
+</main></body></html>
