@@ -84,7 +84,9 @@ async function compare(){
   feedback.hidden=false;
   feedback.href='../feedback/?project=P08'+(en?'&lang=en':'');
  }catch{
-  if(view===pairTicket)grid.textContent=local('读取对照帧失败|Unable to read these frames');
+  if(view===pairTicket)grid.textContent=location.protocol==='file:'?
+   local('请将 captures.js 与页面放在同一个文件夹，重新打开页面后再试。|Keep captures.js beside index.html. Reopen the complete folder and try again.'):
+   local('对照帧读取失败，请检查连接后重试。|Unable to read these frames. Check the connection and try again.');
  }finally{
   if(view===pairTicket)grid.setAttribute('aria-busy','false');
  }

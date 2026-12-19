@@ -19,6 +19,40 @@ let lastTick=0, tickCarry=0, displayed=null;
 const local=s=>s.split('|')[+en], put=(id,t)=>$(id).textContent=t;
 const bytes=new Map(),packets=new Map();
 let waiting=0;
+// file: cannot fetch sibling .bin files in a typical browser. The same
+// compressed parts are bundled in captures.js for local copies of the site.
+let offlineFrames;
+function loadLocalFrames(){
+ if(offlineFrames)return offlineFrames;
+ const manifest=globalThis.captures;
+ offlineFrames=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.src='captures.js';
+  const done=()=>{
+   const full=globalThis.captures;
+   globalThis.captures=manifest;
+   script.remove();
+   const ok=full!==manifest&&Object.keys(manifest).every(k=>
+    full?.[k]?.sha256===manifest[k].sha256&&
+    full[k].parts?.length===manifest[k].parts.length);
+   if(ok)resolve(full);
+   else reject(Error('Open the complete folder with the matching captures.js.'));
+  };
+  script.onload=script.onerror=done;
+  document.head.append(script);
+ }).catch(err=>{offlineFrames=null;throw err});
+ return offlineFrames;
+}
+async function packedPart(k,num){
+ const source=captures[k].parts[num];
+ if(location.protocol==='file:'&&source.startsWith('frames/')){
+  const full=await loadLocalFrames();
+  const data=full[k].parts[num];
+  if(typeof data!=='string'||data.startsWith('frames/'))throw Error('Missing offline frame data');
+  return pullPart(data);
+ }
+ return pullPart(source);
+}
 async function pullPart(source){
  if(!source.startsWith('frames/'))return Uint8Array.from(atob(source),c=>c.charCodeAt(0));
  if(!packets.has(source)){
@@ -41,7 +75,7 @@ async function openChunk(k,num){
  const id=k+num;
  if(bytes.has(id))return bytes.get(id);
  const source=captures[k].parts[num];
- const inflating=pullPart(source).then(packed=>new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()).then(buf=>{
+ const inflating=packedPart(k,num).then(packed=>new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()).then(buf=>{
    if(buf.byteLength!==frameBytes*25)throw Error('Invalid capture size');
    return new DataView(buf);
  });
