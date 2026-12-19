@@ -75,3 +75,15 @@ footer{gap:18px;margin-top:18px}footer p{font-size:14px;max-width:53%}
 #clock #effect{margin:5px 0 0}
 #clock code{display:block;font-size:14px;overflow-wrap:anywhere}
 #usage{display:inline-block;margin-top:12px;font-size:14px}
+#clock .impact{margin-top:18px;border-block:1px solid var(--edge);padding:16px 0}
+#clock .impact h3{font-size:16px;margin:0 0 12px;letter-spacing:0}
+#clock .impact dl{display:grid;grid-template-columns:minmax(122px,29%) 1fr;gap:8px 14px;font-size:15px;margin:0}
+#clock .impact dt{font-weight:650}
+#clock .impact dd{margin:0;color:var(--soft)}
+#clock .impact details{padding:0;border:none;margin:12px 0 0}
+#clock .impact summary{font-size:14px;color:var(--purple)}
+#clock .impact pre{max-height:17em;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:510px){
+ #clock .impact dl{grid-template-columns:1fr;gap:2px}
+ #clock .impact dd+dt{margin-top:8px}
+}

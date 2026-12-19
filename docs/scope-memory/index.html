@@ -67,6 +67,15 @@
       <div id="receipt"></div>
       <p id="effect"></p>
     </div>
+    <section class="impact" aria-labelledby="impactTitle">
+      <h3 id="impactTitle"></h3>
+      <dl>
+        <dt id="trialRead"></dt><dd id="readImpact"></dd>
+        <dt id="trialWithdraw"></dt><dd id="withdrawImpact"></dd>
+        <dt id="trialForget"></dt><dd id="forgetImpact"></dd>
+      </dl>
+      <details><summary id="rawTitle"></summary><pre id="rawImpact"></pre></details>
+    </section>
     <p id="caveat"></p>
     <code>python3 scripts/scope_memory.py clock "$store"</code>
     <a id="usage"></a>

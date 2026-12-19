@@ -150,7 +150,7 @@ const savedClock = {
 }
 const sample = savedClock[zh?'zh':'en']
 let reads=0, peeks=0
-label('clockHeading','Does checking the ID use up a one-time preference?','查一次编号，就会用掉临时设置吗？')
+label('clockHeading','Which settings would a read or deletion affect?','读一次或删一次，会影响哪些设置？')
 label('setup','Separate example · #1 Keep drafts brief. #2 Make just the next draft detailed. Try checking the ID twice, then read the preference.','独立练习 · #1 默认写简短版。#2 只把下一份写详细。先查两次编号，再读取偏好。')
 label('peek','Check ID','查编号')
 label('read','Read preference','读取偏好')
@@ -164,7 +164,24 @@ function updateAddress(){
   $('locale').href=url(t('zh','en'))
   if(location.protocol.startsWith('http'))history.replaceState(null,'',url(t('en','zh')))
 }
+const previews=[{"read":{"clock":2,"id":3,"op":"read","decision":"use","evidence":[2],"consume_once":true,"expired":0,"removed":0,"scopes":0},"withdraw":{"clock":2,"id":3,"op":"withdraw","decision":null,"evidence":[],"consume_once":false,"expired":0,"removed":1,"scopes":1},"forget":{"clock":2,"id":3,"op":"forget","decision":null,"evidence":[],"consume_once":false,"expired":0,"removed":2,"scopes":2}},{"read":{"clock":3,"id":4,"op":"read","decision":"use","evidence":[1],"consume_once":false,"expired":0,"removed":0,"scopes":0},"withdraw":{"clock":3,"id":4,"op":"withdraw","decision":null,"evidence":[],"consume_once":false,"expired":0,"removed":0,"scopes":0},"forget":{"clock":3,"id":4,"op":"forget","decision":null,"evidence":[],"consume_once":false,"expired":0,"removed":1,"scopes":1}},{"read":{"clock":4,"id":5,"op":"read","decision":"use","evidence":[1],"consume_once":false,"expired":0,"removed":0,"scopes":0},"withdraw":{"clock":4,"id":5,"op":"withdraw","decision":null,"evidence":[],"consume_once":false,"expired":0,"removed":0,"scopes":0},"forget":{"clock":4,"id":5,"op":"forget","decision":null,"evidence":[],"consume_once":false,"expired":0,"removed":1,"scopes":1}}]
+label('trialRead','Read this draft','读取草稿偏好')
+label('trialWithdraw','Withdraw for drafts','撤销草稿设置')
+label('trialForget','Forget this key','全范围忘记此项')
+label('rawTitle','Show the three preview reports','查看三份预览结果')
+function updatePreview(){
+  const {read,withdraw,forget}=previews[reads]
+  label('impactTitle','Preview event #'+read.id+' · No changes saved','试算第 '+read.id+' 步 · 预览不改变记录')
+  label('readImpact',read.consume_once?'Would use up the one-time setting.':'Would use the default.',
+    read.consume_once?'会用掉一次性设置。':'会使用全局默认。')
+  label('withdrawImpact',withdraw.removed?'Would clear the one-time setting only.':'Nothing left at this scope.',
+    withdraw.removed?'只清掉这条一次性设置。':'当前范围已没有设置可撤销。')
+  label('forgetImpact',forget.scopes===2?'Would clear both settings, including the default.':'Would clear the remaining default.',
+    forget.scopes===2?'会清掉两条，包含全局默认。':'会清掉剩下的全局默认。')
+  $('rawImpact').textContent=Object.values(previews[reads]).map(x=>JSON.stringify(x,null,2)).join('\n\n')
+}
 function receipt(header,message){
+  updatePreview()
   $('receipt').textContent=header
   $('effect').textContent=message
   $('read').disabled=reads===sample.read.length
