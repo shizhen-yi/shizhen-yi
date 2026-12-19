@@ -7,6 +7,11 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
     />
+    <noscript>
+      <style>
+        nav a, button, main > header, #qualify, #matrix, #reader, #lab > :not(noscript), footer { display: none; }
+      </style>
+    </noscript>
     <title>AI PM · Would one more review break the budget?</title>
     <style>
       * {
@@ -435,6 +440,20 @@
         <div class="pair" id="pair"></div>
       </section>
       <section id="lab">
+        <noscript>
+          <h1>Would one more review break the budget?</h1>
+          <p>159 reviews save <strong>949.50</strong> a month, 0.50 below the 950 target.
+            At 158 reviews the saving is <strong>959.00</strong>, 9.00 above target.</p>
+          <p>3,690 − 1,230 − 159 × 9.50 = 949.50</p>
+          <p><a href="https://github.com/shizhen-yi/ai-pm-skill/blob/main/README.en.md">Recalculate with Python</a>
+            or enable JavaScript to change the figures here.</p>
+          <div lang="zh">
+            <h2>多复校一件，还能达标吗？</h2>
+            <p>每月复校 159 件节省 <strong>949.50 元</strong>，比目标少 0.50 元。复校 158 件节省
+              <strong>959.00 元</strong>，比目标多 9 元。</p>
+            <p>可以<a href="https://github.com/shizhen-yi/ai-pm-skill/blob/main/README.md">用 Python 复算</a>，或启用 JavaScript 在这里修改数字。</p>
+          </div>
+        </noscript>
         <div class="bar">
           <h2 id="lab-title"></h2>
           <button id="reset"></button>
@@ -722,7 +741,8 @@
           );
         }
         const initial = ["3690", "1230", "9.50", "950"];
-        let boundaryCount = 158;
+        const initialReviewCount = 159;
+        let boundaryCount = initialReviewCount;
         function renderBoundary(old, fixed, rate, target, money) {
           const amount = old - fixed - BigInt(boundaryCount) * rate;
           put(
@@ -846,7 +866,7 @@
         });
         $("reset").onclick = () => {
           initial.forEach((v, i) => ($("v" + i).value = v));
-          boundaryCount = 158;
+          boundaryCount = initialReviewCount;
           calc();
         };
         $("select").onchange = (e) => choose(e.target.value);
