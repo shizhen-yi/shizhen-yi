@@ -13,6 +13,8 @@ I build tools for the moment someone has to sign off on AI work. Pick a case, ch
 **Upstream contribution**　The photo shows a straw. Does it come with the cup?<br>
 I contributed [SKU Claim Review](https://github.com/sickn33/agentic-awesome-skills/blob/6a1a33247b4915ee3dee12beba648536c99e4ea4/skills/sku-claim-review/SKILL.md) to Agentic Awesome Skills. [Merged in #3387](https://github.com/sickn33/agentic-awesome-skills/pull/3387) · [查看共同作者署名](https://github.com/sickn33/agentic-awesome-skills/commit/6a1a33247b4915ee3dee12beba648536c99e4ea4)
 
+**Try in your browser**　[Find a missing receipt](https://shizhen-yi.github.io/shizhen-yi/batch-proof/receipts.html) · [Who got assigned by mistake?](https://shizhen-yi.github.io/shizhen-yi/before-you-act/compare.html) · [哪条请求没回执？](https://shizhen-yi.github.io/shizhen-yi/batch-proof/receipts.html?lang=zh) · [谁被误列为负责人？](https://shizhen-yi.github.io/shizhen-yi/before-you-act/compare.html?lang=zh)
+
 ## More decisions to try
 
 - **[Creator](https://github.com/shizhen-yi/wechat-official-account-creator)** · “I wanted to wait for his stone to cross the river.” [Remove *his*, preview the fix and undo it](https://shizhen-yi.github.io/shizhen-yi/creator/en.html) · [Try on Hugging Face](https://huggingface.co/spaces/zackshizhenyi/quote-check) · [哪一个字改了？](https://shizhen-yi.github.io/shizhen-yi/creator/)
@@ -60,7 +62,7 @@ I contributed [SKU Claim Review](https://github.com/sickn33/agentic-awesome-skil
 [Handoff review](https://github.com/shizhen-yi/agent-handoff-check/tree/main/skills/my-team) · [Prepare a Skill](https://github.com/shizhen-yi/skillpack/tree/main/skills/skillpack-prepare) · [Release and roll back](https://github.com/shizhen-yi/skillpack/tree/main/skills/skillpack-release)
 
 - [Zhiji](https://github.com/shizhen-yi/zhiji-public) · [Can a task move to Wednesday and keep its attachment?](https://shizhen-yi.github.io/shizhen-yi/zhiji/en.html) · [改期后附件还在吗？](https://shizhen-yi.github.io/shizhen-yi/zhiji/)
-- [Batch Proof](https://github.com/shizhen-yi/batch-proof) · [Which request is missing?](https://shizhen-yi.github.io/shizhen-yi/batch-proof/receipts.html) · [离线核对回执](https://shizhen-yi.github.io/shizhen-yi/batch-proof/receipts.html?lang=zh) · [Check the clock’s date](https://shizhen-yi.github.io/shizhen-yi/batch-proof/) · [年份串到哪张展签了？](https://shizhen-yi.github.io/shizhen-yi/batch-proof/?lang=zh)
+- [Batch Proof](https://github.com/shizhen-yi/batch-proof) · [Try a mixed batch offline](https://github.com/shizhen-yi/batch-proof/releases/tag/v0.5.0) · [用四条请求核对错批](https://github.com/shizhen-yi/batch-proof/blob/v0.5.0/examples/receipts/TRY.md#中文) · [Check the clock’s date](https://shizhen-yi.github.io/shizhen-yi/batch-proof/) · [年份串到哪张展签了？](https://shizhen-yi.github.io/shizhen-yi/batch-proof/?lang=zh)
 - [FrameLog](https://github.com/shizhen-yi/framelog) · [Whose credit changes in a 12-second film?](https://shizhen-yi.github.io/shizhen-yi/framelog/en.html) · [Swap shot 2](https://shizhen-yi.github.io/shizhen-yi/framelog/studio.html?lang=en) · [换个镜头，谁还署名？](https://shizhen-yi.github.io/shizhen-yi/framelog/)
 - [Signal Cube](https://github.com/shizhen-yi/signal-cube) · [Same signal bars, different scores?](https://shizhen-yi.github.io/shizhen-yi/signal-cube/en.html) · [格数相同，分数呢？](https://shizhen-yi.github.io/shizhen-yi/signal-cube/)
 
