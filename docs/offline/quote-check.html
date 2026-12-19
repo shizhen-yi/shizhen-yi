@@ -6,7 +6,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; style-src 'sha256-qEBul7GqE50wWJWeshPtzG6mqxk4MsxCdmpxVP8kbKg='; script-src 'sha256-SeAtJGNq0jar5xvS7XfiUSrxjlJ5xdHDVX1nbYptUTA='; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'"
+      content="default-src 'none'; style-src 'sha256-qEBul7GqE50wWJWeshPtzG6mqxk4MsxCdmpxVP8kbKg='; script-src 'sha256-wWMU4zDypExX86WVi4c70TnKo70J7hoqlMwXb2F3h5E='; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'"
     />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%231d4f80%22/%3E%3Cpath%20fill%3D%22%23efd95f%22%20d%3D%22M5%2024v-8Q5%208%2014%206v4q-5%202-5%206h5v8zm13%200v-8q0-8%209-10v4q-5%202-5%206h5v8z%22/%3E%3C/svg%3E" />
     <title>Which word changed? · Creator</title>
@@ -801,6 +801,7 @@ body.demo iframe { flex: 1; min-height: 390px; }
               <li>
                 The optional whitespace rule treats each run of spaces, tabs or line breaks as one space.
               </li>
+              <li>If a quote starts or ends with a digit, check the full number. “5 dollars” can also appear inside “−5 dollars” or “15 dollars”.</li>
               <li>Review meaning and attribution separately. Positions count Unicode code points.</li>
             </ul>
           </div>
@@ -967,6 +968,28 @@ function count() {
 function normalize(s) {
   return fold.checked ? s.replace(/\s+/gu, " ") : s;
 }
+// "5 dollars" is present inside "-5 dollars" and "15 dollars". Look at
+// both edges of each occurrence. No parsing, rounding or sign conversion.
+function quoteMatch(text, phrase) {
+  let at = text.indexOf(phrase);
+  if (at < 0) return "missing";
+  const starts = /^\p{Nd}/u.test(phrase);
+  const ends = /\p{Nd}$/u.test(phrase);
+  if (!starts && !ends) return "found";
+  let partial = false, clear = false;
+  while (at !== -1) {
+    const end = at + phrase.length;
+    const before = text.slice(Math.max(0, at - 4), at);
+    const after = text.slice(end, end + 4);
+    const joinedLeft = starts && /(?:[\p{Nd}+＋−－.\u066b-]|\p{Nd}[,，\u066c])$/u.test(before);
+    const joinedRight = ends && /^(?:\p{Nd}|[.,，\u066b\u066c]\p{Nd})/u.test(after);
+    if (joinedLeft || joinedRight) partial = true;
+    else clear = true;
+    if (clear && partial) return "mixed";
+    at = text.indexOf(phrase, at + 1);
+  }
+  return clear ? "found" : "partial";
+}
 // Return the physical line and Unicode code-point column, including after collapsed whitespace.
 function position(raw, wanted) {
   let line = 1,
@@ -1040,7 +1063,7 @@ function proposeRepair(s, d, q) {
     note.textContent += " Switch to exact text to look for a gap.";
     return;
   }
-  if (!s.includes(q)) {
+  if (["missing", "partial"].includes(quoteMatch(s, q))) {
     note.textContent += " Check the wording against the original first.";
     return;
   }
@@ -1119,19 +1142,25 @@ function check() {
   const a = normalize(s),
     b = normalize(d),
     q = normalize(quote.value);
-  const required = !!q.trim(),
-    found = !required || b.includes(q);
+  const match = q.trim() ? quoteMatch(b, q) : null;
   const rule = fold.checked ? "Whitespace runs count as one space." : "Spaces and punctuation count.";
-  if (required) {
-    $("quoteStatus").hidden = false;
-    $("quoteStatus").classList.toggle("missing", !found);
-    $("quoteStatus").textContent = found
-      ? "Required quote found in draft."
-      : "Required quote missing from draft.";
+  if (match) {
+    const note = $("quoteStatus");
+    note.hidden = false;
+    note.classList.toggle("missing", match === "missing" || match === "partial");
+    note.textContent = {
+      found: "Required quote found in draft.",
+      missing: "Required quote missing from draft.",
+      partial: "Every match touches a sign or more digits. Include the full number or more context.",
+      mixed: "Quote found. Another match touches a sign or more digits. Check the intended occurrence.",
+    }[match];
   }
-  if (!found) proposeRepair(s, d, q);
+  if (match === "missing") proposeRepair(s, d, q);
   if (a === b) {
-    if (!found) display("REVIEW", "Required quote missing", "Both versions match each other. " + rule);
+    if (match === "partial")
+      display("REVIEW", "Check the full number", "The texts match. The quote may capture only part of a number.");
+    else if (match === "missing")
+      display("REVIEW", "Required quote missing", "Both versions match each other. " + rule);
     else
       display(
         "PASS",

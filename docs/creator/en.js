@@ -27,6 +27,28 @@ function count() {
 function normalize(s) {
   return fold.checked ? s.replace(/\s+/gu, " ") : s;
 }
+// "5 dollars" is present inside "-5 dollars" and "15 dollars". Look at
+// both edges of each occurrence. No parsing, rounding or sign conversion.
+function quoteMatch(text, phrase) {
+  let at = text.indexOf(phrase);
+  if (at < 0) return "missing";
+  const starts = /^\p{Nd}/u.test(phrase);
+  const ends = /\p{Nd}$/u.test(phrase);
+  if (!starts && !ends) return "found";
+  let partial = false, clear = false;
+  while (at !== -1) {
+    const end = at + phrase.length;
+    const before = text.slice(Math.max(0, at - 4), at);
+    const after = text.slice(end, end + 4);
+    const joinedLeft = starts && /(?:[\p{Nd}+＋−－.\u066b-]|\p{Nd}[,，\u066c])$/u.test(before);
+    const joinedRight = ends && /^(?:\p{Nd}|[.,，\u066b\u066c]\p{Nd})/u.test(after);
+    if (joinedLeft || joinedRight) partial = true;
+    else clear = true;
+    if (clear && partial) return "mixed";
+    at = text.indexOf(phrase, at + 1);
+  }
+  return clear ? "found" : "partial";
+}
 // Return the physical line and Unicode code-point column, including after collapsed whitespace.
 function position(raw, wanted) {
   let line = 1,
@@ -100,7 +122,7 @@ function proposeRepair(s, d, q) {
     note.textContent += " Switch to exact text to look for a gap.";
     return;
   }
-  if (!s.includes(q)) {
+  if (["missing", "partial"].includes(quoteMatch(s, q))) {
     note.textContent += " Check the wording against the original first.";
     return;
   }
@@ -179,19 +201,25 @@ function check() {
   const a = normalize(s),
     b = normalize(d),
     q = normalize(quote.value);
-  const required = !!q.trim(),
-    found = !required || b.includes(q);
+  const match = q.trim() ? quoteMatch(b, q) : null;
   const rule = fold.checked ? "Whitespace runs count as one space." : "Spaces and punctuation count.";
-  if (required) {
-    $("quoteStatus").hidden = false;
-    $("quoteStatus").classList.toggle("missing", !found);
-    $("quoteStatus").textContent = found
-      ? "Required quote found in draft."
-      : "Required quote missing from draft.";
+  if (match) {
+    const note = $("quoteStatus");
+    note.hidden = false;
+    note.classList.toggle("missing", match === "missing" || match === "partial");
+    note.textContent = {
+      found: "Required quote found in draft.",
+      missing: "Required quote missing from draft.",
+      partial: "Every match touches a sign or more digits. Include the full number or more context.",
+      mixed: "Quote found. Another match touches a sign or more digits. Check the intended occurrence.",
+    }[match];
   }
-  if (!found) proposeRepair(s, d, q);
+  if (match === "missing") proposeRepair(s, d, q);
   if (a === b) {
-    if (!found) display("REVIEW", "Required quote missing", "Both versions match each other. " + rule);
+    if (match === "partial")
+      display("REVIEW", "Check the full number", "The texts match. The quote may capture only part of a number.");
+    else if (match === "missing")
+      display("REVIEW", "Required quote missing", "Both versions match each other. " + rule);
     else
       display(
         "PASS",
