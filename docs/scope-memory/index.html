@@ -28,7 +28,21 @@
 <a id="home" href="../en/"><svg role="presentation" aria-hidden="true" viewBox="0 0 32 32" width="33" height="33"><rect x="3" y="10" width="22" height="19" rx="5" transform="rotate(-12 14 19)" fill="#078678"/><rect x="8" y="4" width="21" height="19" rx="5" transform="rotate(8 18 14)" fill="#5753d9" stroke="#eff4fa" stroke-width="2"/><path d="M14 10L23 11.4M13.3 15L20 16" stroke="white" stroke-width="2"/></svg>Scope Memory</a>
 <nav><a href="https://github.com/shizhen-yi/scope-memory">GitHub ↗</a><a id="locale" href="?lang=zh">中文</a></nav>
 </header>
-<main><noscript>Enable JavaScript for the demo or visit GitHub for the offline CLI.</noscript>
+<main>
+<article id="static-sample">
+  <h1>Does “just this once” stick?</h1>
+  <p>Studio normally writes weekly reports in Chinese. An editor asks for English on this draft only. What happens next week?</p>
+  <details><summary>Check the next report</summary><p>It goes back to Chinese. Reading the first draft used up the English exception. Checking the event ID alone leaves that exception in place.</p></details>
+  <section lang="zh-CN">
+    <h2>只改这一次，下周还算数吗？</h2>
+    <p>周报默认用中文，编辑要求只有这份改成英文。下一份应该用什么语言？</p>
+    <details><summary>查看下一份周报</summary><p>恢复中文。第一次读取已经用掉了例外。只查看事件编号不会消耗它。</p></details>
+  </section>
+  <p><a href="scope-memory.zip" download>Download Skill · 下载离线包</a> · <a href="https://github.com/shizhen-yi/scope-memory/blob/main/README.zh-CN.md">中文说明</a></p>
+  <p>Unzip and run in the Skill folder with Python 3.9+ · 解压后在 Skill 目录运行</p>
+  <pre>python3 scripts/scope_memory.py replay examples/demo.json</pre>
+</article>
+<div id="interactive" hidden>
 <div class="lead"><h1 id="title"></h1><p id="hint"></p></div>
 <div class="choice" role="group" id="toggle"><button id="once"></button><button id="set"></button></div>
 <section class="stack">
@@ -44,6 +58,21 @@
 </div>
 </section>
 <div id="shortcuts"><button id="conflict"></button><button id="withdraw"></button><button id="forget"></button></div>
+<details id="clock">
+  <summary id="clockHeading"></summary>
+  <div class="experiment">
+    <p id="setup"></p>
+    <div class="actions"><button id="peek"></button><button id="read"></button><button id="reset"></button></div>
+    <div role="status" aria-live="polite" aria-atomic="true">
+      <div id="receipt"></div>
+      <p id="effect"></p>
+    </div>
+    <p id="caveat"></p>
+    <code>python3 scripts/scope_memory.py clock "$store"</code>
+    <a id="usage"></a>
+  </div>
+</details>
 <details id="detail"><summary id="inspect"></summary><p id="desc"></p><pre id="record"></pre></details>
 <footer><p id="boundary"></p><div><a id="report" href="https://github.com/shizhen-yi/scope-memory/blob/main/eval/RESULTS.md"></a><a id="download" href="scope-memory.zip" download></a><a id="trial-feedback" hidden></a></div></footer>
+</div>
 </main></body></html>

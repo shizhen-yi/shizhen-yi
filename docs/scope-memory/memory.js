@@ -83,7 +83,118 @@ function render(){
   $('next').textContent=index===6?t('Replay ↺','从头回放 ↺'):t('Next →','下一步 →')
   Array.from($('track').children).forEach((b,i)=>b.setAttribute('aria-current',i===index?'step':'false'))
   for(const m of ['once','set'])$(m).setAttribute('aria-pressed',String(m===mode))
-  $('locale').href=t('?lang=zh','?lang=en')+'&mode='+mode+'&step='+(index+1)
-  if(location.protocol.startsWith('http'))history.replaceState(null,'','?lang='+t('en','zh')+'&mode='+mode+'&step='+(index+1))
+  updateAddress()
+
 }
+
+// Replay a separate fictional store. These responses came from the CLI.
+const savedClock = {
+  "en": {
+    "peek": [
+      {
+        "clock": 2
+      },
+      {
+        "clock": 3
+      },
+      {
+        "clock": 4
+      }
+    ],
+    "read": [
+      {
+        "decision": "use",
+        "value": "detailed",
+        "evidence": [
+          2
+        ]
+      },
+      {
+        "decision": "use",
+        "value": "brief",
+        "evidence": [
+          1
+        ]
+      }
+    ]
+  },
+  "zh": {
+    "peek": [
+      {
+        "clock": 2
+      },
+      {
+        "clock": 3
+      },
+      {
+        "clock": 4
+      }
+    ],
+    "read": [
+      {
+        "decision": "use",
+        "value": "详细",
+        "evidence": [
+          2
+        ]
+      },
+      {
+        "decision": "use",
+        "value": "简短",
+        "evidence": [
+          1
+        ]
+      }
+    ]
+  }
+}
+const sample = savedClock[zh?'zh':'en']
+let reads=0, peeks=0
+label('clockHeading','Does checking the ID use up a one-time preference?','查一次编号，就会用掉临时设置吗？')
+label('setup','Separate example · #1 Keep drafts brief. #2 Make just the next draft detailed. Try checking the ID twice, then read the preference.','独立练习 · #1 默认写简短版。#2 只把下一份写详细。先查两次编号，再读取偏好。')
+label('peek','Check ID','查编号')
+label('read','Read preference','读取偏好')
+label('reset','Reset','重置')
+label('caveat','Saved results from a fictional store. An ID alone cannot prove which action ran or recover a lost reply.','回放虚构存储的运行结果。仅凭编号无法证明具体执行了哪一步，也找不回丢失的回复。')
+label('usage','Set up a practice store ↗','在本地新建练习存储 ↗')
+$('usage').href='https://github.com/shizhen-yi/scope-memory/blob/main/'+t('README.md#start-with-a-disposable-store','README.zh-CN.md#换进程再读一次')
+
+function updateAddress(){
+  const url=lang=>'?lang='+lang+'&mode='+mode+'&step='+(index+1)+($('clock').open?'#clock':'')
+  $('locale').href=url(t('zh','en'))
+  if(location.protocol.startsWith('http'))history.replaceState(null,'',url(t('en','zh')))
+}
+function receipt(header,message){
+  $('receipt').textContent=header
+  $('effect').textContent=message
+  $('read').disabled=reads===sample.read.length
+}
+function resetTrial(){
+  reads=0
+  peeks=0
+  receipt(t('Waiting for a read','等待第一次读取'),t('The exception is still available.','一次性设置还在。'))
+}
+$('peek').onclick=()=>{
+  const id=sample.peek[reads]
+  peeks+=1
+  receipt(t('Check ','第 ')+peeks+t(' · ',' 次查询 · ')+JSON.stringify(id),
+    reads===0?t('No read yet. The detailed draft is still available.','还没读取，下一份仍然会写详细。'):
+    t('No event added. The one-time setting was already used.','没有增加事件。之前的一次性设置已经用过了。'))
+}
+$('read').onclick=()=>{
+  if(reads===sample.read.length)return
+  const answer=sample.read[reads++]
+  const id=sample.peek[reads].clock
+  peeks=0
+  receipt('#'+id+' · '+answer.value+t(' · from #',' · 依据 #')+answer.evidence[0],
+    reads===1?t('This read used the exception. Read again to see the default.','本次读取用掉了临时设置。再读一次，看看默认值。'):
+    t('The original default is back. Reset to try again.','恢复了原来的默认值。重置后可以重试。'))
+}
+$('reset').onclick=resetTrial
+$('clock').open=location.hash==='#clock'
+$('clock').ontoggle=updateAddress
+resetTrial()
 render()
+$('static-sample').hidden=true
+$('interactive').hidden=false
+if($('clock').open)requestAnimationFrame(()=>$('clock').scrollIntoView({block:'center'}))
