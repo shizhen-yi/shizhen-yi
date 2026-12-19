@@ -62,7 +62,10 @@ entries.forEach((entry, i) => {
     }
   });
 });
-window.addEventListener("hashchange", () => choose(fromHash()));
+window.addEventListener("hashchange", () => {
+  // Jumping to the tools below the gallery should preserve the selected case.
+  if (location.hash !== "#tools") choose(fromHash());
+});
 desktop.addEventListener("change", layout);
 layout();
 document.documentElement.classList.add("js");
