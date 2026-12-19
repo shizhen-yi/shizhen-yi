@@ -79,6 +79,7 @@ li span{font:14px/1.5 var(--mono);overflow-wrap:anywhere}
 details{border-block:1px solid;padding:6px 0}
 details p{margin:0 0 14px}
 summary{padding:12px 0;font-weight:650;min-height:46px}
+footer a{color:inherit;text-underline-offset:3px}
 footer{justify-content:space-between;margin-top:18px;font-size:12px}
 @media(max-width:820px){
   .bench{grid-template-columns:1fr;gap:26px;padding:26px 0}
@@ -152,7 +153,7 @@ footer{justify-content:space-between;margin-top:18px;font-size:12px}
     <summary data-text="help"></summary>
     <p data-text="help1"></p><p data-text="help2"></p><p data-text="help3"></p>
   </details>
-  <footer><span data-text="footer"></span><span>Batch Proof / JSONL</span></footer>
+  <footer><span data-text="footer"></span><a id="feedbackLink" target="_blank" rel="noopener noreferrer"></a></footer>
 </main>
 <script id="receipt-core">
 /* Offline Batch JSONL receipt reconciliation. No I/O, network, or dependencies. */
@@ -599,6 +600,8 @@ footer{justify-content:space-between;margin-top:18px;font-size:12px}
     ? t(row.source) + (row.line ? ' · ' + count(row.line) : '') : '';
   function render() {
     document.documentElement.lang = zh ? 'zh-CN' : 'en';
+    id('feedbackLink').href = '../feedback/index.html?project=P07&task=receipts&lang=' + (zh ? 'zh' : 'en');
+    put('feedbackLink', zh ? '写反馈草稿（新标签页，不带入文件或结果）' : 'Draft feedback in a new tab · No files or results copied');
     id('lang').lang = zh ? 'en' : 'zh-CN';
     document.title = zh ? 'Batch Proof · 批量回执核对' : 'Batch Proof · Check OpenAI Batch receipts';
     put('lang', zh ? 'English' : '中文');

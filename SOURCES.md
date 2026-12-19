@@ -77,3 +77,7 @@ From the gallery root, run `python3 tools/check_sources.py .` to compare the pro
 ## Link previews
 
 The [preview images](docs/previews/) are 1200 × 630 captures of the public examples with fictional data. The [sitemap](docs/sitemap.xml) points to public pages and omits feedback drafts. Run `python3 tools/check_previews.py` to check page metadata, image sizes and the two gallery language links without executing JavaScript. This check cannot establish whether a search engine indexed a page or a social platform refreshed its cache.
+
+### Feedback on two hosted tools
+
+The gallery adds an optional [feedback draft](docs/feedback/index.html) to [Batch receipts](docs/batch-proof/receipts.html) and [Meeting Owner Pairs comparison](docs/before-you-act/compare.html). The links carry only a fixed project and task plus the display language. Neither tool attaches files, scores or predictions. The new tab starts with a blank outcome. A visitor can review a note locally, then choose whether to open a public GitHub issue draft. The standalone release and the Hugging Face Space keep their own footers.

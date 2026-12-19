@@ -181,6 +181,7 @@ details{margin-top:14px}pre{white-space:pre-wrap;margin:12px 0;overflow-wrap:any
     <a id="scorer" href="https://github.com/shizhen-yi/before-you-act/tree/main/eval/owner-pairs"></a>
     <a id="dataset" href="https://huggingface.co/datasets/zackshizhenyi/meeting-owner-pairs"></a>
     <a id="quiz"></a>
+    <a id="feedbackLink" target="_blank" rel="noopener noreferrer"></a>
     <button id="reset" class="quiet"></button>
   </div>
   <details><summary id="licenseLabel"></summary><pre>MIT License
@@ -630,6 +631,8 @@ function render() {
   put('reset',t('Clear runs & reload example','清除两份结果并还原示例'));
   put('scorer', t('Python scorer ↗','Python 评分器 ↗'));
   put('dataset',t('Dataset ↗','数据集 ↗'));
+  $('feedbackLink').href = '../feedback/index.html?project=before-you-act&task=compare&lang='+t('en','zh');
+  put('feedbackLink',t('Draft feedback in a new tab · No files or results copied','写反馈草稿（新标签页，不带入文件或结果）'));
   put('quiz',t('Try a pair ↗','自己做一组 ↗'));
   $('quiz').href = 'https://shizhen-yi.github.io/shizhen-yi/before-you-act/pairs.html?lang='+t('en','zh');
   put('licenseLabel', t('MIT license','MIT 许可'));

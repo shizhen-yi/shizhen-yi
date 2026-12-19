@@ -18,10 +18,10 @@
   };
   // Shortcuts describe tasks only. The visitor supplies the outcome.
   const examples = {
-    "agent-handoff-check": [["Review an interrupted task", "复核中断的任务"]],
+    "agent-handoff-check": [["Review an interrupted task", "复核中断的任务"], ["Trace a circular reference", "追踪循环引用"]],
     "skillpack": [["Verify a fresh install", "核对首次安装"], ["Check the upgraded label", "检查升级后的展签"], ["Restore the previous label", "回退到原展签"]],
     "evidence-skills": [["Check the growth baseline", "核对增长基数"], ["Check an interview claim", "核对面试陈述"], ["Check a qualification in an edit", "核对改稿中的限定条件"], ["Check currency labels before adding rows", "汇总前核对币种"], ["Read the full turn behind a quote", "回读引语所在的完整发言"]],
-    "before-you-act": [["Check source visibility", "核对来源可见范围"], ["Identify the meeting owner", "核对会议责任人"]],
+    "before-you-act": [["Check source visibility", "核对来源可见范围"], ["Identify the meeting owner", "核对会议责任人"], ["Compare two sets of meeting owners", "对比两次会议责任人预测"]],
     "scope-memory": [["Try a one-time exception", "试一次临时例外"], ["Try a lasting preference", "试一项长期偏好"]],
     "agent-field-checks": [["Check a restored workspace", "核验恢复工作区"], ["Review a product claim", "核对商品卖点"], ["Check credits after a shot change", "换镜后核对署名"], ["Review a trial decision", "复核创意去留"], ["Replay a simulated press", "回放模拟按压"], ["Edit three product titles", "核对三条商品标题"]],
     "P04+P05": [
@@ -45,6 +45,8 @@
     P07: [
       ["Find the wrong year", "查出错误年份"],
       ["Retry one label", "重试一张展签"],
+      ["Check batch receipts", "核对批处理回执"],
+      ["Prepare IDs for a new batch", "为新批次准备独立编号"],
     ],
     P08: [
       ["Compare two frames", "对比两帧"],
@@ -60,11 +62,12 @@
     ],
   };
   const trialTasks = {
+    P07: ["year", "retry", "receipts", "prepare"],
     P02: ["pilot", "memo", "budget", "field-test"],
-    "agent-handoff-check": ["handoff"],
+    "agent-handoff-check": ["handoff", "trace"],
     "skillpack": ["install", "upgrade", "rollback"],
     "evidence-skills": ["report", "interview", "edit", "total", "quote"],
-    "before-you-act": ["scope", "meeting"],
+    "before-you-act": ["scope", "meeting", "compare"],
     "scope-memory": ["once", "set"],
     "agent-field-checks": ["restore-drill", "claim-match", "cut-credits", "idea-gate", "signal-panel", "copy-review"],
   };
@@ -212,7 +215,10 @@
   function chosen(name) {
     return document.querySelector('input[name="' + name + '"]:checked')?.value || "";
   }
+  // Ignore pending clipboard callbacks after edits, new drafts or a later copy.
+  let copyAttempt = 0;
   function reset() {
+    copyAttempt++;
     $("preview").hidden = true;
     $("draft").textContent = "";
     $("status").textContent = "";
@@ -307,6 +313,8 @@
       e.target.reportValidity();
       return;
     }
+    copyAttempt++;
+    $("copy-result").textContent = "";
     let d = makeDraft();
     $("draft").textContent = d.body;
     $("preview").hidden = false;
@@ -316,10 +324,14 @@
     });
   };
   $("copy").onclick = async () => {
+    const attempt = ++copyAttempt;
+    $("copy-result").textContent = "";
     try {
       await navigator.clipboard.writeText($("draft").textContent);
+      if (attempt !== copyAttempt) return;
       $("copy-result").textContent = tr().copied;
     } catch {
+      if (attempt !== copyAttempt) return;
       const r = document.createRange();
       r.selectNodeContents($("draft"));
       const selection = window.getSelection();
