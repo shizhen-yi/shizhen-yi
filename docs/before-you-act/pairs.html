@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <link
+      rel="canonical"
+      href="https://shizhen-yi.github.io/shizhen-yi/before-you-act/pairs.html"
+    />
+    <title>Meeting Owner Pairs · Before You Act</title>
+    <meta
+      name="description"
+      content="Compare two fictional meeting transcripts that differ by one utterance. Pick both owners before revealing the answer."
+    />
+    <link rel="stylesheet" href="pairs.css" />
+    <script src="pairs-data.js" defer></script>
+    <script src="pairs.js" defer></script>
+  </head>
+  <body>
+    <noscript
+      ><main class="no-script">
+        <p class="eyebrow">MEETING OWNER PAIRS</p>
+        <h1>Who posts the report?</h1>
+        <p>
+          Jordan has agreed to post it. Riley offers to take over if Jordan
+          hands it off. Jordan replies, “Thanks, Riley. I’m keeping it.”
+        </p>
+        <details>
+          <summary>Check the owner</summary>
+          <p>Jordan keeps the task. Riley’s offer was conditional.</p>
+        </details>
+        <p>
+          Enable JavaScript for all eight fictional pairs, or try the
+          <a
+            href="https://github.com/shizhen-yi/before-you-act/tree/main/eval/owner-pairs"
+            >offline Python scorer</a
+          >.
+        </p>
+        <p lang="zh-CN">
+          开启脚本可做八组虚构会议练习，也可以看<a
+            href="https://github.com/shizhen-yi/before-you-act/blob/main/eval/owner-pairs/README.zh-CN.md"
+            >中文评分说明</a
+          >。
+        </p>
+      </main></noscript
+    >
+    <main id="app" hidden>
+      <header class="masthead">
+        <a class="back" href="./?lang=en#meeting" id="backLink"
+          >← Before You Act</a
+        >
+        <span id="mast" class="headerTitle">MEETING OWNER PAIRS</span>
+        <nav id="utility" class="utility" aria-label="Page utilities">
+          <a id="localeLink" href="pairs.html?lang=zh" lang="zh-CN">中文</a>
+          <a
+            id="topData"
+            href="https://huggingface.co/datasets/zackshizhenyi/meeting-owner-pairs"
+            >Dataset ↗</a
+          >
+        </nav>
+      </header>
+
+      <section class="intro" aria-labelledby="pageTitle">
+        <div>
+          <p class="eyebrow" id="eyebrow">
+            BEFORE YOU ACT · A FICTIONAL EXERCISE
+          </p>
+          <h1 id="pageTitle">Who took the task?</h1>
+          <p class="lede" id="lede">
+            Only one line changes. Does the work change hands?
+          </p>
+        </div>
+        <div class="progress" aria-live="polite">
+          <span id="progressLabel">PAIR</span
+          ><strong id="progress">03 / 04</strong>
+        </div>
+      </section>
+
+      <nav
+        class="pairNav"
+        aria-label="Choose a transcript pair"
+        id="pairNav"
+      ></nav>
+
+      <section class="pairSheet" aria-labelledby="pairHeading">
+        <div class="pairMeta">
+          <span id="pairHeading">PAIR 03</span><span id="taskLabel">TASK</span>
+        </div>
+        <p class="task" id="task" tabindex="-1"></p>
+        <div class="columns" id="columns"></div>
+        <div class="decisionBar">
+          <p class="decisionHint" id="decisionHint" role="status"></p>
+          <button
+            class="reveal"
+            aria-controls="evidence"
+            aria-expanded="false"
+            id="reveal"
+            type="button"
+            disabled
+          >
+            Check both answers
+          </button>
+        </div>
+        <section
+          class="evidence"
+          id="evidence"
+          hidden
+          aria-live="polite"
+          aria-labelledby="evidenceTitle"
+        >
+          <div class="evidenceHead">
+            <span class="eyebrow" id="evidenceKicker">Changed line</span
+            ><span id="resultMark"></span>
+          </div>
+          <h2 id="evidenceTitle" tabindex="-1"></h2>
+          <div class="changedTurn" id="changedTurn"></div>
+          <div class="reasons" id="reasons"></div>
+          <button type="button" class="reveal" id="advance">Next pair →</button>
+        </section>
+      </section>
+
+      <footer>
+        <p id="disclaimer">
+          Fictional transcripts, public labels. This exercise does not assign
+          real work or measure model accuracy.
+        </p>
+        <div class="footerLinks">
+          <a id="guideLink"></a><a id="download"></a><a id="feedback"></a>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

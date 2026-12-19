@@ -103,6 +103,12 @@ function render(){
   $('tryCaution').hidden=caution||!m
   $('returnMeeting').hidden=$('reviewDesk').hidden=!caution
   $('walkthrough').hidden=caution
+  const pairLink=$('pairLink')
+  if(pairLink){
+    pairLink.hidden=!m
+    pairLink.href=t('pairs.html','pairs.html?lang=zh')
+    pairLink.textContent=t('Try four meeting pairs →','试做四组会议题 →')
+  }
   const mode=m?'meeting':'scope'
   const feedbackLink = document.getElementById('trial-feedback');
   if (location.protocol !== 'file:') {
