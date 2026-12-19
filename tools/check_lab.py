@@ -17,7 +17,10 @@ def check(path):
         raise ValueError("Expected one embedded dataset")
     data, end, _ = pieces[1].partition("    </script>")
     if not end or hashlib.sha256(data.encode()).hexdigest() != EXPECTED:
-        raise ValueError("The embedded data differs from Decision Review Cases 2ee6eba6")
+        raise ValueError("The embedded data differs from Decision Review Cases 7e71a02e")
+
+    if 'const version = "7e71a02e0ed6cce00ff14ca4604b9751ca3d0b46"' not in page:
+        raise ValueError("Wrong data or verifier link")
 
     sections = page.split("const cases = [", 1)[1].split("const $", 1)[0]
     projects = re.findall(r'^          "([^"]+)",\n          "([^"]+)",\n          \[$', sections, re.M)

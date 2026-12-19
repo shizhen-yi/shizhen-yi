@@ -623,7 +623,7 @@
       // Keep the examples local. Only the case number appears in a shared link.
       const rows = $("#regression").textContent.trim().split("\n").map((line) => JSON.parse(line));
       const source = "https://huggingface.co/datasets/zackshizhenyi/decision-review-cases";
-      const version = "2ee6eba68f20b9f385f8fa6d682f40b62898c92c";
+      const version = "7e71a02e0ed6cce00ff14ca4604b9751ca3d0b46";
       function external(label, href) {
         const a = el("a", label + " ↗");
         a.href = href;
@@ -638,7 +638,7 @@
         }
         return block;
       }
-      function checks(name) {
+      function checks(name, number) {
         const items = rows.filter((row) => row.project === name);
         const drawer = el("details", "", "samples");
         drawer.append(
@@ -656,11 +656,14 @@
           );
           drawer.append(section);
         }
+        const prompt = el("p", "Save one input as sample.json beside verify.py and try changing a field.");
+        prompt.append(el("code", "python3 verify.py --case " + number + " < sample.json"));
+        drawer.append(prompt);
         const sources = el("div", "", "sources");
         sources.append(
           external("All 32 rows", source + "/blob/" + version + "/data.jsonl"),
           external("Python verifier", source + "/blob/" + version + "/verify.py"),
-          external("Reproduce locally", source),
+          external("Try your own input", source + "#try-your-own-counterexample"),
         );
         drawer.append(sources);
         return drawer;
@@ -744,7 +747,7 @@
           body.append(
             el("p", (a === key ? "Agreed" : "Different call") + " · You chose “" + options[a] + "”", "my"),
             v,
-            checks(name),
+            checks(name, idx(i)),
             actions,
             extras,
           );

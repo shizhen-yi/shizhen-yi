@@ -13,7 +13,7 @@ The test for the clock passes with `{ id: 'E3', year: 1884 }`. Now try 1886. It 
 
 ## Try the review
 
-1. Make a decision in [case 02 of Decision Lab](https://shizhen-yi.github.io/shizhen-yi/lab/) using the numbered tabs. Check the explanation after you choose.
+1. Make a decision in [case 02 of Decision Lab](https://shizhen-yi.github.io/shizhen-yi/lab/#case-02). Check the explanation after you choose.
 2. Inspect [review.mjs](review.mjs). Save this one file and run the commands below in its directory with Node.js 20 or later. There are no packages to install. The script uses synthetic data, makes no network requests and writes no files.
 3. Run the weaker check, propose a fix and compare it with the reference. A nonzero exit on the first command is intentional.
 
@@ -24,6 +24,18 @@ node review.mjs check
 ```
 
 The first command accepts the wrong year and an unknown object, so only **1/3** checks pass. The reference requires an own property for the object ID and compares its year directly. It passes **3/3**. The last command checks all eight scenarios.
+
+## Test a different label in Python
+
+Download [verify.py](decision-review-cases/verify.py) or use the copy in `decision-review-cases/`. Run this command from the directory containing the script.
+
+```sh
+printf '%s\n' '{"id":"E3","year":1886}' | python3 verify.py --case 02
+```
+
+Change only the object ID to `E4`. See which answer changes. [All eight cases and JSON input rules](decision-review-cases/README.md#try-your-own-counterexample) are available in the companion. Node uses three examples per case. The Python companion uses four and accepts one additional synthetic input at a time. Some input shapes differ, so use each exercise’s own examples.
+
+**中文试用**　[打开第 2 题](https://shizhen-yi.github.io/shizhen-yi/lab/#case-02)，在上面的命令中把 `E3` 改成 `E4`。同一年份为什么能给灯，不能给钟？对比 `weak` 和 `strict` 两项结果，再试一个虚构的展品编号。
 
 ## Try this with a coding assistant
 
@@ -44,7 +56,9 @@ Insert the proposed function into a local copy as `check`. Run the three checks 
 | 07 · Zhiji | The corrected task exists alongside a stale duplicate. | Lose the attachment during the update. |
 | 08 · Paper Receipts | Sending a job says nothing about its completion. | Set the receipt to unknown. |
 
-The functions assume the small input shapes shown and encode the rules of these fictional cases. They are teaching examples. Real integrations need schema checks, provenance, permission enforcement and domain-specific recovery. The results describe these fixed examples only. They do not measure model accuracy or production reliability.
+Run `node --test tests/test_types.mjs` and `python3 -B -m unittest discover -s tests` from this directory to check boundary inputs, including a boolean task ID and numeric approval flags.
+
+The functions check the rules of these fictional cases. They are teaching examples. Real integrations need schema checks, provenance, permission enforcement and domain-specific recovery. The results describe these fixed examples only. They do not measure model accuracy or production reliability.
 
 Found a counterexample? [Share the case number and a synthetic input](https://huggingface.co/spaces/zackshizhenyi/decision-lab/discussions/1). Please omit real records and credentials.
 
