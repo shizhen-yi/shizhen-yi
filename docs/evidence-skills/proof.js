@@ -124,8 +124,9 @@ pages.forEach(item=>{
   const button=document.createElement("button");
   button.textContent=item.label;
   button.onclick=()=>{
-    if(location.hash==="#"+item.id)select();
-    else location.hash=item.id;
+    if(location.hash!=="#"+item.id)location.hash=item.id;
+    // Update copyable links in this click, before the deferred hashchange.
+    select();
   };
   $("nav").append(button);
 });
@@ -133,5 +134,7 @@ $("#check").onclick=()=>{
   display(!showing);
   if(showing)$("#decision").scrollIntoView({block:"nearest"});
 };
-window.addEventListener("hashchange",select);
+window.addEventListener("hashchange",()=>{
+  if(location.hash!=="#"+selected.id)select();
+});
 select();
