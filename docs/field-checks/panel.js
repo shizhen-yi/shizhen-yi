@@ -102,6 +102,43 @@ for(const type of ["install","test"]){
   }
  };
 }
+// Compare one saved field decision with three independent title readings.
+const titleCases=capacityExample.items.filter(item=>item.lang===(zh?"zh":"en"));
+let selectedTitle=0;
+set("tryCapacity",t("What if the field is right but the title says 450 L? →","容量字段正确，标题却写了 450 升？ →"));
+set("capacityHeading",t("PROOFREAD THE CAPACITY","校样 · 核对标题里的容量"));
+set("capacityFact",t("Source and entered value","资料与录入值")+" · "+capacityExample.value+" mL · "+capacityExample.decision);
+set("enableTitle",t("Check the title too","同时核对标题"));
+$("titleVariants").setAttribute("aria-label",t("Choose a title","选择标题"));
+function reviewTitle(){
+  const item=titleCases[selectedTitle], enabled=$("checkTitle").checked;
+  Array.from($("titleVariants").children).forEach((b,n)=>b.setAttribute("aria-pressed",String(n===selectedTitle)));
+  set("printedTitle",item.text);
+  const matched=item.result==="surface_match";
+  $("verdict").className=enabled?(matched?"literal":"verify"):"";
+  if(!enabled){
+    set("verdict",t("Title unchecked","未核对标题"));
+    set("whyTitle",t("All three drafts have 450 in the field. Compare the actual titles before publishing.","三份草稿录入的都是 450。上架前还要核对标题里写的数字和单位。"));
+    return;
+  }
+  set("verdict",matched?t("Capacity matches","容量字面一致"):t("Check before publishing","需要人工复核"));
+  const reasons=t([
+    "The title says litres. The product record says millilitres.",
+    "A minus sign changes the quantity. Check the source before editing.",
+    "The number and unit match this field. Other wording still needs review."
+  ],[
+    "标题写的是升，商品资料写的是毫升。",
+    "数字前多了一个负号。修改前先核对原始资料。",
+    "数字和单位与容量字段一致。标题其余内容仍需人工复核。"
+  ]);
+  set("whyTitle",reasons[selectedTitle]);
+}
+titleCases.forEach((item,n)=>{
+  const label=item.text.replace(/^(Travel cup, |随行杯，容量)/,"");
+  pick($("titleVariants"),label,n===0,()=>{selectedTitle=n;reviewTitle()});
+});
+$("checkTitle").onchange=reviewTitle;
+reviewTitle();
 function render(){
  const key=keys[i],kind=kinds[j],data=samples[key][kind],r=data.result;
   const challenge = $("challenge");
@@ -116,8 +153,13 @@ function render(){
   }
  const query=lang=>"?lang="+lang+"&case="+key+"&mode="+kind;
  const file=location.protocol==="file:"?"index.html":"";
- if(!file)history.replaceState(null,"",query(t("en","zh")));
- $("locale").href=file+query(t("zh","en"));
+ const isClaim=key==="claim-match", showProof=isClaim&&kind==="ready";
+ $("tryCapacity").hidden=!isClaim||showProof;
+ $("tryCapacity").href=file+"?lang="+t("en","zh")+"&case=claim-match&mode=ready#capacity";
+ $("capacity").hidden=!showProof;
+ const anchor=showProof&&location.hash==="#capacity"?"#capacity":"";
+ if(!file)history.replaceState(null,"",query(t("en","zh"))+anchor);
+ $("locale").href=file+query(t("zh","en"))+anchor;
  document.title=titles[i]+" · Agent Field Checks";
  set("title",questions[i]);set("tag","0"+(i+1)+" / 05   —   "+key.toUpperCase());
  Array.from($("cases").children).forEach((b,n)=>b.setAttribute("aria-pressed",String(n===i)));
@@ -158,4 +200,19 @@ set("format",t("Input ↗","输入格式 ↗"));set("code",t("View source ↗","
 set("inspect",t("Inspect the example input and saved Python output","查看样例输入和 Python 原始输出"));
 set("scope",t("Fictional examples · Saved Python results · Local interaction only","虚构样例 · 回放 Python 实际输出 · 操作仅在本页生效"));
 titles.forEach((s,n)=>{const b=pick($("cases"),s,i===n,()=>{i=n;j=0;render()});const number=document.createElement("span");number.textContent="0"+(n+1);b.prepend(number)});
+// A file URL can still contain mode=ready after switching panels in place.
+// Following the same fragment again would leave the proof hidden.
+if(location.protocol==="file:"){
+ $("tryCapacity").addEventListener("click",event=>{
+  if(event.metaKey||event.altKey||event.ctrlKey||event.shiftKey||event.button!==0)return;
+  event.preventDefault();
+  j=kinds.indexOf("ready");
+  render();
+  $("checkTitle").focus({preventScroll:true});
+  $("capacity").scrollIntoView({block:"center"});
+ });
+}
 render();
+if(location.hash==="#capacity"&&!$("capacity").hidden){
+  requestAnimationFrame(()=>$("capacity").scrollIntoView({block:"center"}));
+}

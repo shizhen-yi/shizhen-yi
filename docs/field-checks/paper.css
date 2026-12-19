@@ -45,3 +45,23 @@ header{padding:9px 0}section{padding-top:13px}
 #setup #expect{font:600 .86rem/1.5 ui-monospace,monospace;color:var(--ink)}
 #copy-status:empty{display:block;margin:0}
 @media(max-width:640px){#setup .command{display:grid;grid-template-columns:minmax(0,1fr)}.command button{justify-self:start}}
+
+#tryCapacity:not([hidden]){display:inline-block;margin-top:16px;font-weight:600}
+#capacity:not([hidden]){display:grid;grid-template-columns:1.1fr 1fr;margin-top:20px;background:#fffaf0;border:1px solid #a4874e;color:#302719}
+#capacity>div{padding:clamp(17px,2.5vw,30px);min-width:0;overflow-wrap:anywhere}
+#capacityHeading{color:#775926}
+#capacityFact{font-size:.95rem;margin:10px 0 15px}
+#titleVariants{display:flex;gap:5px;flex-wrap:wrap}
+#titleVariants button{font-size:.96rem;min-height:44px;padding:6px 12px;background:white;border:1px solid #a4874e}
+#titleVariants button[aria-pressed=true]{color:#fff;background:#5d461c;border-color:#5d461c}
+#printedTitle{font:600 clamp(1.38rem,2.5vw,2rem)/1.35 Georgia,"Songti SC",serif;margin-top:16px}
+#capacity .proof{border-left:1px dashed #b6a175}
+#capacity label{display:inline-flex;align-items:center;gap:10px;cursor:pointer;min-height:44px}
+#capacity input{width:20px;height:20px;margin:0;accent-color:#5d461c}
+#verdict{display:block;margin:9px 0 5px;font-size:1.15rem}
+#verdict.literal{color:#116249}
+#verdict.verify{color:#a13924}
+#whyTitle{line-height:1.5}
+#capacity code{display:block;margin-top:16px;padding-top:12px;border-top:1px solid #d2c59e;font-size:.82rem;color:#5d4b32}
+@media(max-width:840px){#capacity:not([hidden]){grid-template-columns:1fr}#capacity .proof{border:0;border-top:1px dashed #b6a175}}
+@media(max-width:420px){#titleVariants button{font-size:.87rem;padding:6px 9px;flex:auto}}

@@ -8,7 +8,7 @@
   <title>Every listed file matches. Why does the export fail?</title>
 
   <link rel="stylesheet" href="paper.css">
-  <script src="cases.js" defer></script><script src="panel.js" defer></script>
+  <script src="cases.js" defer></script><script src="capacity.js" defer></script><script src="panel.js" defer></script>
 <meta name="description" content="Look for the missing cover, then try four more checks for product claims, film credits, pilot evidence and reconnects. Each has a local Python example.">
 <link rel="canonical" href="https://shizhen-yi.github.io/shizhen-yi/field-checks/">
 <meta property="og:type" content="website">
@@ -37,6 +37,23 @@
           <small id="result"></small><h2 id="decision"></h2><p id="explain"></p><div id="more"></div>
         </div>
       </div>
+      <a id="tryCapacity" hidden></a>
+      <aside id="capacity" aria-labelledby="capacityHeading" hidden>
+        <div class="slip">
+          <small id="capacityHeading"></small>
+          <p id="capacityFact"></p>
+          <div id="titleVariants" role="group"></div>
+          <p id="printedTitle"></p>
+        </div>
+        <div class="proof">
+          <label><input id="checkTitle" type="checkbox" checked><span id="enableTitle"></span></label>
+          <div aria-live="polite" aria-atomic="true">
+            <strong id="verdict"></strong>
+            <p id="whyTitle"></p>
+          </div>
+          <code>python3 scripts/check.py --review-copy examples/capacity.json</code>
+        </div>
+      </aside>
       <div class="actions"><a id="download" download></a><a id="format"></a><a id="code"></a><a id="challenge" hidden></a><a id="trial-feedback" hidden></a></div>
       <p id="run"></p>
       <details id="setup">
