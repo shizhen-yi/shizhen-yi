@@ -2,7 +2,7 @@
 
 I build tools for the moment someone has to sign off on AI work. Pick a case, change one detail and see which decision holds up.
 
-[English portfolio](https://shizhen-yi.github.io/shizhen-yi/en/) · [中文作品集](https://shizhen-yi.github.io/shizhen-yi/) · [Agent Skills](#agent-skills)
+[English portfolio](https://shizhen-yi.github.io/shizhen-yi/en/) · [中文作品集](https://shizhen-yi.github.io/shizhen-yi/) · [Agent Skills](#agent-skills) · [Install one Skill](SKILLS.md)
 
 **01　[AI PM Skill](https://github.com/shizhen-yi/ai-pm-skill)**　One more manual review takes monthly savings from 959 to 949.50. The target is 950.<br>
 [Try 159 reviews →](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#lab) · [多复核一件，还能达标吗？](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=zh#lab)
@@ -19,7 +19,7 @@ I build tools for the moment someone has to sign off on AI work. Pick a case, ch
 
 ## Agent Skills
 
-Eleven independent skills with local Python checks and fictional examples.
+[Run one of seven Skills in a fresh project](SKILLS.md) · [选一个 Skill，跑一份本地样例](SKILLS.zh-CN.md)
 
 **[Agent Field Checks](https://github.com/shizhen-yi/agent-field-checks)** · [Try 15 cases](https://shizhen-yi.github.io/shizhen-yi/field-checks/) · [中文使用说明](https://github.com/shizhen-yi/agent-field-checks/blob/main/README.zh-CN.md)
 
