@@ -64,6 +64,11 @@
     $("feedback").href = dataset + "/discussions";
     $("download").textContent = t("Get all 16 cases ↗", "下载全部 16 题 ↗");
     $("download").href = dataset;
+    const compare = $("compareLink");
+    if (compare) {
+      compare.textContent = t("Compare two runs", "对比两次结果");
+      compare.href = "compare.html?lang=" + t("en", "zh");
+    }
     $("reveal").textContent = t("Check both answers", "核对两份答案");
     $("evidenceKicker").textContent = t("Changed line", "变化的发言");
     $("reveal").onclick = () => {
