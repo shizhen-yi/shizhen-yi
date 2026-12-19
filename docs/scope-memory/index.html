@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="memory.css">
 <script src="stages.js" defer></script>
 <script src="memory.js" defer></script>
+<script src="intent-data.js" defer></script>
+<script src="intent.js" defer></script>
 <title>Does “just this once” stick? · Scope Memory</title>
 <meta name="description" content="Change a one-time language request into a standing preference. Switch projects, withdraw the instruction and check the next report.">
 <link rel="canonical" href="https://shizhen-yi.github.io/shizhen-yi/scope-memory/">
@@ -58,6 +60,21 @@
 </div>
 </section>
 <div id="shortcuts"><button id="conflict"></button><button id="withdraw"></button><button id="forget"></button></div>
+<details id="intent">
+  <summary id="intentHead"></summary>
+  <p id="intentIntro"></p>
+  <div class="options">
+    <a id="taskFile" href="scope-task.txt" download="scope-task.txt"></a>
+    <a id="intentGuide" rel="noopener noreferrer" target="_blank"></a>
+  </div>
+  <label for="answerLabels" id="intentLabel"></label>
+  <textarea id="answerLabels" rows="4" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" aria-describedby="intentIntro intentSummary"></textarea>
+  <div class="options">
+    <button id="scoreAnswers"></button><button id="exampleAnswers"></button><button id="resetAnswers"></button>
+  </div>
+  <p id="intentSummary" role="status" aria-live="polite" aria-atomic="true"></p>
+  <ul id="intentReview"></ul>
+</details>
 <details id="clock">
   <summary id="clockHeading"></summary>
   <div class="experiment">

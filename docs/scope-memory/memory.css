@@ -87,3 +87,21 @@ footer{gap:18px;margin-top:18px}footer p{font-size:14px;max-width:53%}
  #clock .impact dl{grid-template-columns:1fr;gap:2px}
  #clock .impact dd+dt{margin-top:8px}
 }
+#intent{border-bottom:0;padding-bottom:0;scroll-margin-top:14px}
+#intent summary,#intent a{color:var(--purple)}
+#intent a{text-decoration:underline;text-underline-offset:3px}
+#intent .options{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;font-size:14px}
+#intent label{display:block;margin:14px 0 5px;font-weight:600;font-size:14px}
+#answerLabels{display:block;resize:vertical;width:100%;max-width:100%;border:1px solid #94a3b8;background:white;border-radius:9px;padding:10px;font:16px/1.4 ui-monospace,monospace;color:var(--ink);margin-bottom:10px}
+#answerLabels:focus{outline:2px solid var(--purple);outline-offset:2px}
+#intent button{padding:6px 10px;border-radius:8px}
+#scoreAnswers{background:var(--ink);color:white}
+#exampleAnswers{border:1px solid #96a3b8}
+#intent #exampleAnswers:disabled{opacity:1;color:var(--soft);background:#e7eaf0}
+#resetAnswers{color:var(--purple)}
+#intentSummary:not(:empty){background:#ecf8f4;border-left:4px solid var(--green);padding:12px;font-weight:600}
+#answerLabels[aria-invalid]+div+#intentSummary{background:#fff5e3;border-color:#96430e}
+#intentReview{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,325px),1fr));gap:12px;padding:0;font-size:14px;overflow-wrap:anywhere}
+#intentReview li{border-top:1px solid var(--edge);padding-top:10px}
+#intentReview p{color:var(--purple);font:14px/1.5 ui-monospace,monospace}
+#intentReview:empty,#intentSummary:empty{display:none}

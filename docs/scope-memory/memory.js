@@ -41,12 +41,7 @@ function render(){
   const current=memorySteps[mode][index]
   const r=current.result
   const once=mode==='once'
-  const feedbackLink = document.getElementById('trial-feedback');
-  if (location.protocol !== 'file:') {
-    feedbackLink.hidden = false;
-    feedbackLink.textContent = zh ? '反馈这次试用' : 'Share feedback';
-    feedbackLink.href = '../feedback/?project=scope-memory&lang=' + (zh ? 'zh' : 'en') + '&task=' + mode;
-  }
+
   const branch=once?t('“English for this report only.”','“只有这份周报用英文。”'):t('“English for all Studio reports from now on.”','“以后工作室的周报都用英文。”')
   const request=[
     t('“Use Chinese for my weekly reports.”','“周报默认写中文。”'),
@@ -160,7 +155,15 @@ label('usage','Set up a practice store ↗','在本地新建练习存储 ↗')
 $('usage').href='https://github.com/shizhen-yi/scope-memory/blob/main/'+t('README.md#start-with-a-disposable-store','README.zh-CN.md#换进程再读一次')
 
 function updateAddress(){
-  const url=lang=>'?lang='+lang+'&mode='+mode+'&step='+(index+1)+($('clock').open?'#clock':'')
+  const feedbackLink = document.getElementById('trial-feedback');
+  if (location.protocol !== 'file:') {
+    feedbackLink.hidden = false;
+    feedbackLink.target = $('intent').open ? '_blank' : '_self';
+    feedbackLink.rel = 'noopener noreferrer';
+    feedbackLink.textContent = zh ? '反馈这次试用' : 'Share feedback';
+    feedbackLink.href = '../feedback/?project=scope-memory&lang=' + (zh ? 'zh' : 'en') + '&task=' + ($('intent').open ? 'intent' : mode);
+  }
+  const url=lang=>'?lang='+lang+'&mode='+mode+'&step='+(index+1)+($('intent').open?'#intent':$('clock').open?'#clock':'')
   $('locale').href=url(t('zh','en'))
   if(location.protocol.startsWith('http'))history.replaceState(null,'',url(t('en','zh')))
 }
@@ -208,6 +211,8 @@ $('read').onclick=()=>{
     t('The original default is back. Reset to try again.','恢复了原来的默认值。重置后可以重试。'))
 }
 $('reset').onclick=resetTrial
+$('intent').open=location.hash==='#intent'
+$('intent').ontoggle=updateAddress
 $('clock').open=location.hash==='#clock'
 $('clock').ontoggle=updateAddress
 resetTrial()
@@ -215,3 +220,4 @@ render()
 $('static-sample').hidden=true
 $('interactive').hidden=false
 if($('clock').open)requestAnimationFrame(()=>$('clock').scrollIntoView({block:'center'}))
+if($('intent').open)requestAnimationFrame(()=>$('intent').scrollIntoView({block:'start'}))

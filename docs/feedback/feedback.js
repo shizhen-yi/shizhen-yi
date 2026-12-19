@@ -22,7 +22,7 @@
     "skillpack": [["Verify a fresh install", "核对首次安装"], ["Check the upgraded label", "检查升级后的展签"], ["Restore the previous label", "回退到原展签"]],
     "evidence-skills": [["Check the growth baseline", "核对增长基数"], ["Check an interview claim", "核对面试陈述"], ["Check a qualification in an edit", "核对改稿中的限定条件"], ["Check currency labels before adding rows", "汇总前核对币种"], ["Read the full turn behind a quote", "回读引语所在的完整发言"]],
     "before-you-act": [["Check source visibility", "核对来源可见范围"], ["Identify the meeting owner", "核对会议责任人"], ["Compare two sets of meeting owners", "对比两次会议责任人预测"]],
-    "scope-memory": [["Try a one-time exception", "试一次临时例外"], ["Try a lasting preference", "试一项长期偏好"]],
+    "scope-memory": [["Try a one-time exception", "试一次临时例外"], ["Try a lasting preference", "试一项长期偏好"], ["Check 16 preference decisions", "核对 16 条偏好决策"]],
     "agent-field-checks": [["Check a restored workspace", "核验恢复工作区"], ["Review a product claim", "核对商品卖点"], ["Check credits after a shot change", "换镜后核对署名"], ["Review a trial decision", "复核创意去留"], ["Replay a simulated press", "回放模拟按压"], ["Edit three product titles", "核对三条商品标题"]],
     "P04+P05": [
       ["Check the packing list", "核对装箱单"],
@@ -68,7 +68,7 @@
     "skillpack": ["install", "upgrade", "rollback"],
     "evidence-skills": ["report", "interview", "edit", "total", "quote"],
     "before-you-act": ["scope", "meeting", "compare"],
-    "scope-memory": ["once", "set"],
+    "scope-memory": ["once", "set", "intent"],
     "agent-field-checks": ["restore-drill", "claim-match", "cut-credits", "idea-gate", "signal-panel", "copy-review"],
   };
   const c = {
