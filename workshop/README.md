@@ -2,6 +2,8 @@
 
 [Run the Python companion](decision-review-cases/README.md) · Check 32 synthetic examples offline, or [browse the rows on Hugging Face](https://huggingface.co/datasets/zackshizhenyi/decision-review-cases).
 
+[Fix a rule that reports an unconfirmed print job as complete](decision-review-cases/REPLAY.md) · Python exercise with optional Promptfoo replay. [中文练习](decision-review-cases/REPLAY.md#中文练习)
+
 A coding assistant proposes this check for an exhibition label.
 
 ```js

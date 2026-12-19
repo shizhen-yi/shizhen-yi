@@ -28,6 +28,8 @@ This dataset contains **32 synthetic regression cases** for people writing tests
 
 [Save data.jsonl](data.jsonl) and [save verify.py](verify.py) in the same folder. Run `python3 verify.py` there to check the 32 labels offline. The examples use the Python standard library.
 
+[Repair the printer rule](REPLAY.md) · Two records were sent to a printer. Neither confirms completion. Catch both with Python or replay all 32 cases in Promptfoo. [中文练习](REPLAY.md#中文练习)
+
 ## Try your own counterexample
 
 Take the same year and change only the object. In a terminal beside `verify.py`, run these commands. They use the shell’s `printf` and Python 3.9 or later.
