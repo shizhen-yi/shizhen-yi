@@ -23,6 +23,8 @@ The catalogue uses captures of the interactive demos. The hosted editions have t
 
 - [signal-cube · 417ff605](https://github.com/shizhen-yi/signal-cube/tree/417ff6059c4a94d7016fd65e2634541b58ed1d89) Host-rendered frames and simulated readings. No live Wi-Fi data.
 
+The [English Signal Cube entry](docs/signal-cube/en.html) shares the player, frames and controls with the [Chinese page](docs/signal-cube/index.html). Run `python3 tools/signal_english.py` after changing that markup. Run `python3 tools/check_previews.py` to verify both share cards and catch a stale entry.
+
 For a local copy of the [Signal Cube gallery](docs/signal-cube/index.html), keep `captures.js` beside the page. It supplies the local frame data when the browser cannot fetch individual files via `file:`. The hosted player loads individual segments only as needed. Run `python3 tools/check_signal_frames.py` to compare both versions offline and verify both full RGB565 recordings.
 
 本地打开作品页时请保留同目录的 `captures.js`。本地版从该文件读取画面，网页版按需读取片段。两种方式使用相同的模拟数据。

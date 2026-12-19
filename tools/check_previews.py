@@ -80,6 +80,13 @@ def check(url):
 
 
 def main():
+    import signal_english
+
+    gallery = ROOT / "signal-cube"
+    if signal_english.english((gallery / "index.html").read_text(encoding="utf-8")) != (
+        gallery / "en.html"
+    ).read_text(encoding="utf-8"):
+        raise ValueError("Regenerate Signal Cube with tools/signal_english.py")
     tree = ElementTree.parse(ROOT / "sitemap.xml")
     urls = [e.text for e in tree.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
     if not urls or len(set(urls)) != len(urls):
@@ -89,7 +96,7 @@ def main():
         SITE + suffix for suffix in (
             "", "en/", "lab/", "ai-pm/", "ai-pm/workflow.html", "ai-pm/en.html", "ai-pm/field-test.html",
             "agent-handoff-check/", "before-you-act/", "evidence-skills/", "field-checks/", "skillpack/",
-            "scope-memory/", "batch-proof/", "signal-cube/", "creator/en.html", "zhiji/en.html",
+            "scope-memory/", "batch-proof/", "signal-cube/", "signal-cube/en.html", "creator/en.html", "zhiji/en.html",
             "manual-studio/", "framelog/en.html", "receipts/en.html",
             "field-checks/copy-review/", "field-checks/copy-review/zh.html",
         )

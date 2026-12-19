@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<title>Signal Cube · Same two arcs, different scores</title>
+<link rel="stylesheet" href="studio.css">
+<script defer src="manifest.js"></script><script defer src="player.js"></script><script defer src="replay.js"></script>
+<meta name="description" content="Compare two simulated signals scoring 77 and 55. Explore 2,400 captured frames in your browser without measuring your network.">
+<link rel="canonical" href="https://shizhen-yi.github.io/shizhen-yi/signal-cube/en.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://shizhen-yi.github.io/shizhen-yi/signal-cube/">
+<link rel="alternate" hreflang="en" href="https://shizhen-yi.github.io/shizhen-yi/signal-cube/en.html">
+<link rel="alternate" hreflang="x-default" href="https://shizhen-yi.github.io/shizhen-yi/signal-cube/en.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shizhen-yi.github.io/shizhen-yi/signal-cube/en.html">
+<meta property="og:title" content="Signal Cube · Same two arcs, different scores">
+<meta property="og:description" content="Compare two simulated signals scoring 77 and 55. Explore 2,400 captured frames in your browser without measuring your network.">
+<meta property="og:image" content="https://shizhen-yi.github.io/shizhen-yi/signal-cube/arcs-en.png">
+<meta property="og:image:alt" content="Two simulated signals with two arcs each and quality scores of 77 and 55.">
+<meta property="og:image:width" content="1620">
+<meta property="og:image:height" content="586">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Two simulated signals with two arcs each and quality scores of 77 and 55.">
+<noscript><style>html,body{min-height:100vh;background:#0c1013}.signal-deck,header #lang{display:none}.static-pair{max-width:900px;margin:3rem auto;padding:1rem}.static-pair img{display:block;width:100%;height:auto}.static-pair p{font-size:1.05rem;color:#cbd7df;line-height:1.6;margin:1rem 0}.static-pair h1{text-wrap:balance;margin-bottom:1rem}.static-pair a{color:inherit}</style></noscript>
+</head><body>
+<header><div><svg viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 10 18 2l15 8v16L18 34 3 26Z M3 10l15 8 15-8M18 18v16"/></svg> Signal Cube <small>0.3.0</small></div><button id="lang">中文</button></header>
+<noscript><main class="static-pair">
+<h1 data-text="同样两格，为什么分数不同？|Same two arcs. Why 77 and 55?">Same two arcs. Why 77 and 55?</h1>
+<img src="arcs-en.png" width="1620" height="586" alt="77 / 55">
+<p data-text="弧线表示接收强度，分数表示质量。两帧都显示两道弧线，一帧得 77 分，另一帧得 55 分。|The arcs show reception. The scores describe quality. Both frames show two arcs, yet one scores 77 and the other 55.">The arcs show reception. The scores describe quality. Both frames show two arcs, yet one scores 77 and the other 55.</p>
+<p data-text="这是模拟数据。启用 JavaScript 可对比 2,400 帧，不读取你的网络。|Enable JavaScript to explore 2,400 simulated frames. The demo does not measure your network.">Enable JavaScript to explore 2,400 simulated frames. The demo does not measure your network.</p>
+<a href="en.html" lang="en">English</a> · <a href="index.html" lang="zh-CN">中文</a>
+</main></noscript>
+<main class="signal-deck">
+<div class="heading"><div><h1 data-text="格数相同，质量呢？|Same arcs. Same quality?">Same arcs. Same quality?</h1><p data-text="主机模拟 · 点一帧，查看 240 × 240 原始画面。|Host simulation · Select a frame to inspect the 240 × 240 capture.">Host simulation · Select a frame to inspect the 240 × 240 capture.</p></div><div class="switch"><button id="pilot" data-text="火星小信使|Mars pilot">Mars pilot</button><button id="cat" data-text="像素胖橘|Ginger cat">Ginger cat</button></div></div>
+<section class="compare" id="pair">
+<div class="row"><strong data-text="信号对照|Compare signals">Compare signals</strong><div class="compareButtons">
+<button id="compareQuality" data-text="同样两道弧线|Two arcs">Two arcs</button>
+<button id="compareOffline" data-text="都没有弧线|No arcs">No arcs</button></div></div>
+<p id="why"></p><div id="compareGrid"></div><div class="pair-tools">
+<button id="nativeSize" aria-pressed="false" data-text="1:1 原尺寸|1:1 size">1:1 size</button>
+<button id="restorePair" data-text="锁定这两帧 ↓|Pin this pair ↓">Pin this pair ↓</button>
+<button id="copyPair" data-text="复制对比链接|Copy pair link">Copy pair link</button>
+<span id="pairNotice" role="status"></span>
+<a id="compareFeedback" class="compare-feedback" hidden href="../feedback/?project=P08&amp;lang=en" data-text="反馈这次比较 ↗|Tell us about this comparison ↗">Tell us about this comparison ↗</a></div>
+<input id="pairValue" hidden readonly aria-label="对比链接或代码 / Pair link or code">
+</section>
+<div class="layout">
+<section class="preview monitor-bay">
+<div class="screen"><div class="edge"><span><i></i> <span data-text="主机模拟回放|HOST SIMULATION">HOST SIMULATION</span></span><span id="frame"></span></div><div class="signal-readout"><span>SIG</span><i></i><i></i><i></i><i></i><i></i><i></i><b id="signalLive">SIM</b></div><canvas width="240" height="240" aria-label="240 × 240 RGB565"></canvas><b id="captureCue" data-text="开始下载|DOWNLOAD STARTED">DOWNLOAD STARTED</b><div class="edge bottom"><span id="view"></span><span>240 × 240 / RGB565</span></div></div>
+<div class="deck"><div class="timeline"><div id="rail"></div><input type="range" min="0" max="1599" id="scrub" step="1" aria-label="帧 Frame"></div>
+<div class="controls"><button id="play"></button><button id="prev" aria-label="上一帧 Previous frame">❮</button><button id="next" aria-label="下一帧 Next frame">❯</button><output id="time"></output><button id="speed">1×</button><button id="flip" data-text="镜像|Mirror">Mirror</button></div></div>
+<div class="hardware-keys" role="group" aria-label="Hardware scene keys"><span data-text="快速切换|SCENE KEYS">SCENE KEYS</span><button id="keyIdle" data-text="待机|Idle">Idle</button><button id="keySignal" data-text="信号|Signal">Signal</button><button id="keyWave" data-text="挥手|Wave">Wave</button></div>
+
+</section>
+<section class="panel"><div class="row"><strong data-text="模拟信号|Simulated signal">Simulated signal</strong></div>
+<div id="status"><b id="mood"></b><div id="score"></div></div>
+<p id="hint"></p><div id="chips"></div>
+<div class="row line"><strong data-text="动作与镜头|Motion & camera">Motion & camera</strong><small>25 FPS</small></div>
+<div id="moves"><span id="move"></span><span id="shot"></span></div>
+<div class="stats"><div><small data-text="投影宽度|Projected width">Projected width</small><b id="wide"></b></div><div><small data-text="模型面数|Model faces">Model faces</small><b id="faces"></b></div><div><small data-text="相机距离|Distance">Distance</small><b id="dist"></b></div></div>
+<div class="row line"><strong data-text="保存这一帧|Save this frame">Save this frame</strong><div id="save"><button id="png">↓ PNG</button> <button id="json">↓ JSON</button></div></div>
+<div class="replay"><button id="share" data-text="复制复现码|Copy code">Copy code</button><input id="replayInput" aria-label="复现码 / Replay code" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="SC1-pilot-45-M"><button id="applyReplay" data-text="定位|Go">Go</button></div>
+<div id="replayStatus" role="status"></div>
+</section>
+</div>
+
+<section class="ab-compare">
+<div class="row"><strong data-text="A/B 帧收藏对照|A/B frame pins">A/B frame pins</strong><div class="ab-actions"><button id="pinA" data-text="锁定 A|Pin A">Pin A</button><button id="pinB" data-text="锁定 B|Pin B">Pin B</button><button id="clearPins" data-text="清空|Clear">Clear</button></div></div>
+<p id="pinHint" data-text="锁定当前帧（含角色和镜像），再比较原始 RGB565 采样。|Pin the current frame, including character and mirror, then compare raw RGB565 samples.">Pin the current frame, including character and mirror, then compare raw RGB565 samples.</p>
+<div id="pinGrid"><div class="pin-empty" data-text="还没有锁定帧|No pinned frames yet">No pinned frames yet</div></div>
+<div class="replay pin-replay"><button id="sharePins" data-text="复制 A/B 分享码|Copy A/B code">Copy A/B code</button><input id="pinCode" aria-label="A/B 分享码 / A/B share code" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="600" placeholder="SC2-..."><button id="applyPins" data-text="还原|Restore">Restore</button><button id="downloadPins" data-text="下载对照 JSON|Download compare JSON">Download compare JSON</button></div>
+<div id="pinStatus" role="status"></div>
+</section>
+<section class="actions"><div class="row"><strong data-text="动作索引|Motion index">Motion index</strong><small id="total"></small></div><div id="clips"></div></section>
+<footer><p data-text="主机逐帧回放 · 图标颜色代表网络质量，弧线数量代表接收强度。蓝色斜杠表示离线。|Host capture · Color indicates connection quality. Arcs show reception. A blue slash means offline.">Host capture · Color indicates connection quality. Arcs show reception. A blue slash means offline.</p><p data-text="没有连接硬件或测量当前网络。相机距离以焦距为单位，投影宽度包括画面以外的模型。|No device or live network is sampled. Distance is in focal lengths. Width includes geometry outside the frame.">No device or live network is sampled. Distance is in focal lengths. Width includes geometry outside the frame.</p></footer>
+</main>
+<nav class="catalogue"><a lang="zh-CN" href="../">作品目录</a><a lang="en" href="../en/">All projects</a><a lang="zh-CN" href="../feedback/?project=P08">反馈</a><a lang="en" href="../feedback/?project=P08&amp;lang=en">Feedback</a><a href="https://github.com/shizhen-yi/signal-cube">GitHub ↗</a></nav></body></html>

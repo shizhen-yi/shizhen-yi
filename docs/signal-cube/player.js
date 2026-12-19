@@ -14,7 +14,10 @@ const moves=['待机|Idle','挥手|Wave','敬礼|Salute','接星星|Catch','加�
 const shots=['固定|Still','飞近|Approach','横穿|Traverse','前伸|Reach','掠过|Flypast','漂移|Drift'];
 const $=id=>document.getElementById(id), ctx=document.querySelector('canvas').getContext('2d');
 const pixels=ctx.createImageData(240,240), frameBytes=240*240*2;
-let en=new URLSearchParams(location.search).get('lang')==='en', key='pilot', frame=44, flip=false, playing=false, speed=1;
+const requestedLanguage=new URLSearchParams(location.search).get('lang');
+const defaultEnglish=document.documentElement.lang==='en';
+let en=['en','zh'].includes(requestedLanguage)?requestedLanguage==='en':defaultEnglish;
+let key='pilot', frame=44, flip=false, playing=false, speed=1;
 let lastTick=0, tickCarry=0, displayed=null;
 const local=s=>s.split('|')[+en], put=(id,t)=>$(id).textContent=t;
 const bytes=new Map(),packets=new Map();
@@ -203,7 +206,8 @@ $('lang').onclick=()=>{
  en=!en;
  if(location.protocol.startsWith('http')){
   const url=new URL(location.href);
-  url.searchParams.set('lang',en?'en':'zh');
+  url.pathname=new URL(en?'en.html':'./',location.href).pathname;
+  url.searchParams.delete('lang');
   history.replaceState(null,'',url);
  }
  message('');

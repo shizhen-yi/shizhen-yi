@@ -2,7 +2,7 @@
 // Use one-based frame numbers for people and zero-based indices for captures.
 function readReplay(input){
  const s=input.trim();
- const m=/^SC1-(pilot|cat)-([1-9]\d{0,3})-([MN])$/i.exec(s)||
+ const m=/^#?SC1-(pilot|cat)-([1-9]\d{0,3})-([MN])$/i.exec(s)||
   /^#character=(pilot|cat)&frame=([1-9]\d{0,3})&mirror=(0|1)$/.exec(s);
  if(!m)return null;
  const k=m[1].toLowerCase(),n=Number(m[2]);
@@ -228,8 +228,7 @@ $('nativeSize').onclick=()=>{
 };
 $('copyPair').onclick=async()=>{
  const code=encodePins(examplePair()), online=location.protocol==='https:'||location.protocol==='http:';
- const dest=new URL(location.pathname,location.href);
- if(en)dest.searchParams.set('lang','en');
+ const dest=new URL(en?'en.html':'./',location.href);
  dest.hash=code;
  const field=$('pairValue');
  field.hidden=false;

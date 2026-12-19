@@ -7,6 +7,9 @@
 <script defer src="manifest.js"></script><script defer src="player.js"></script><script defer src="replay.js"></script>
 <meta name="description" content="同样两道弧线，信号质量一样吗？对照两帧模拟画面。 Compare two simulated frames with the same arc count and different quality scores.">
 <link rel="canonical" href="https://shizhen-yi.github.io/shizhen-yi/signal-cube/">
+<link rel="alternate" hreflang="zh-Hans" href="https://shizhen-yi.github.io/shizhen-yi/signal-cube/">
+<link rel="alternate" hreflang="en" href="https://shizhen-yi.github.io/shizhen-yi/signal-cube/en.html">
+<link rel="alternate" hreflang="x-default" href="https://shizhen-yi.github.io/shizhen-yi/signal-cube/en.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shizhen-yi.github.io/shizhen-yi/signal-cube/">
 <meta property="og:title" content="信号小方 · Signal Cube · Same arcs, different scores">
@@ -18,8 +21,16 @@
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image:alt" content="两帧模拟信号，格数相同，分数不同。 Two simulated signal readings with the same number of arcs.">
+<noscript><style>html,body{min-height:100vh;background:#0c1013}.signal-deck,header #lang{display:none}.static-pair{max-width:900px;margin:3rem auto;padding:1rem}.static-pair img{display:block;width:100%;height:auto}.static-pair p{font-size:1.05rem;color:#cbd7df;line-height:1.6;margin:1rem 0}.static-pair h1{text-wrap:balance;margin-bottom:1rem}.static-pair a{color:inherit}</style></noscript>
 </head><body>
 <header><div><svg viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 10 18 2l15 8v16L18 34 3 26Z M3 10l15 8 15-8M18 18v16"/></svg> Signal Cube <small>0.3.0</small></div><button id="lang">English</button></header>
+<noscript><main class="static-pair">
+<h1 data-text="同样两格，为什么分数不同？|Same two arcs. Why 77 and 55?">同样两格，为什么分数不同？</h1>
+<img src="arcs-en.png" width="1620" height="586" alt="77 / 55">
+<p data-text="弧线表示接收强度，分数表示质量。两帧都显示两道弧线，一帧得 77 分，另一帧得 55 分。|The arcs show reception. The scores describe quality. Both frames show two arcs, yet one scores 77 and the other 55.">弧线表示接收强度，分数表示质量。两帧都显示两道弧线，一帧得 77 分，另一帧得 55 分。</p>
+<p data-text="这是模拟数据。启用 JavaScript 可对比 2,400 帧，不读取你的网络。|Enable JavaScript to explore 2,400 simulated frames. The demo does not measure your network.">这是模拟数据。启用 JavaScript 可对比 2,400 帧，不读取你的网络。</p>
+<a href="en.html" lang="en">English</a> · <a href="index.html" lang="zh-CN">中文</a>
+</main></noscript>
 <main class="signal-deck">
 <div class="heading"><div><h1 data-text="格数相同，质量呢？|Same arcs. Same quality?"></h1><p data-text="主机模拟 · 点一帧，查看 240 × 240 原始画面。|Host simulation · Select a frame to inspect the 240 × 240 capture."></p></div><div class="switch"><button id="pilot" data-text="火星小信使|Mars pilot"></button><button id="cat" data-text="像素胖橘|Ginger cat"></button></div></div>
 <section class="compare" id="pair">
