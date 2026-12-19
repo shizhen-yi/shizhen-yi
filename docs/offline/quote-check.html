@@ -6,13 +6,10 @@
     <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; style-src 'sha256-dgy5qi/6jW3nNlTwjvPxKq6V6f5NXnnOqJDFDz9ENNU='; script-src 'sha256-UiN7N4yrCTKgd7Aqehx8zDXWve9zJcE0xB4+Z3sV2yU='; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'"
+      content="default-src 'none'; style-src 'sha256-DeG/HBdQ2VlcwVEsHx8PofVq1l24cGUOaE7tkEQV5YQ='; script-src 'sha256-UiN7N4yrCTKgd7Aqehx8zDXWve9zJcE0xB4+Z3sV2yU='; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'"
     />
-    <title>Quote Check · Creator</title>
-    <meta
-      name="description"
-      content="Compare an original with an AI-edited draft. Find the first changed character and check a required quote locally."
-    />
+    <title>Which word changed? · Creator</title>
+
     <style>:root {
   --paper: #f7f3ea;
   --ink: #151515;
@@ -575,15 +572,69 @@ input:focus-visible {
     margin-top: 0;
   }
 }
+
+/* Keep sample comparisons separate from the editable text below. */
+.entry-check {
+  --ink-sample: #1d5147;
+  --sample: #efece0;
+  background: var(--sample);
+  color: var(--ink-sample);
+  border-bottom: 1px solid #28312824;
+  font: 15px/1.5 system-ui, sans-serif;
+  padding: 0 max(4%, (100% - 1050px) / 2);
+}
+body[data-project="creator"] .entry-check {
+  --ink-sample: #173e60;
+  --sample: #e7eff5;
+}
+.entry-check summary {
+  font-weight: 650;
+  padding: 11px 0;
+  cursor: pointer;
+}
+.entry-check summary:hover { text-decoration: underline; }
+.entry-proof {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 8px;
+}
+.entry-proof > div {
+  background: #fffdf8;
+  border-left: 3px solid var(--ink-sample);
+  padding: 10px;
+  font-family: Georgia, "Songti SC", serif;
+}
+.entry-proof mark { color: inherit; background: #ffe3a4; }
+.entry-check p { font: 14px/1.5 system-ui, sans-serif; margin: 8px 0 14px; color: inherit; }
+html:lang(zh) .entry-check[data-version="en"],
+html:lang(en) .entry-check[data-version="zh"] { display: none; }
+body.demo iframe { flex: 1; min-height: 390px; }
+@media (max-width: 600px) {
+  .entry-proof { grid-template-columns: 1fr; }
+  .entry-check { font-size: 14px; }
+}
 </style>
-  </head>
-  <body>
+<meta name="description" content="Compare an original with an AI-edited draft. Find the first changed character and check a required quote locally.">
+<link rel="canonical" href="https://shizhen-yi.github.io/shizhen-yi/creator/en.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shizhen-yi.github.io/shizhen-yi/creator/en.html">
+<meta property="og:title" content="Which word changed? · Creator">
+<meta property="og:description" content="Compare an original with an AI-edited draft. Find the first changed character and check a required quote locally.">
+<meta property="og:image" content="https://shizhen-yi.github.io/shizhen-yi/creator/marketing-en.png">
+<meta property="og:image:alt" content="A local comparison of source text and a revised quotation.">
+<meta property="og:image:width" content="1620">
+<meta property="og:image:height" content="554">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="A local comparison of source text and a revised quotation.">
+</head>
+  <body data-project="creator">
     <header class="mast">
       <nav class="nav">
         <a target="_blank" rel="noopener noreferrer" class="mark" href="https://shizhen-yi.github.io/shizhen-yi/en/"><i aria-hidden="true"></i> Creator</a
         ><span class="edition">COPY DESK · QUOTE CHECK</span>
         <div class="links">
-          <a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/en/">All projects</a><a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/creator/app.html" lang="zh-CN">中文</a
+          <a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/en/">All projects</a><a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/creator/" lang="zh-CN">中文</a
           ><a
             href="https://github.com/shizhen-yi/wechat-official-account-creator"
             target="_blank"
@@ -592,12 +643,21 @@ input:focus-visible {
           ><a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/feedback/?project=P03&amp;lang=en">Feedback</a>
         </div>
       </nav>
+<details class="entry-check" data-entry-check>
+  <summary>What does removing “his” change?</summary>
+  <div class="entry-proof">
+    <div>Original　I wanted to wait for <mark>his</mark> stone to cross the river.</div>
+    <div>Draft　I wanted to wait for stone to cross the river.</div>
+  </div>
+  <p>Select Remove “his”, then Compare texts. Restore “his” to check again. You still need to decide whose stone it was.</p>
+</details>
+
     </header>
     <main class="page">
       <section class="headline">
         <div>
           <div class="kicker">CREATOR　/　PROOF DESK</div>
-          <h1>Did the edit<br />change the quote?</h1>
+          <h1>Which word<br />changed?</h1>
         </div>
         <p>
           Compare two versions and see the first changed character. You can also check whether a quote still

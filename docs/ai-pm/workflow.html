@@ -7,7 +7,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
     />
-    <title>Decision log · AI PM M6</title>
+    <title>AI PM · Would one more review break the budget?</title>
     <style>
       * {
         box-sizing: border-box;
@@ -393,7 +393,20 @@
         }
       }
     </style>
-  </head>
+<meta name="description" content="158 reviews save 959 a month. At 159, savings drop to 949.50, just below the 950 target. Change a cost and see where the decision turns.">
+<link rel="canonical" href="https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html">
+<meta property="og:title" content="AI PM · Would one more review break the budget?">
+<meta property="og:description" content="158 reviews save 959 a month. At 159, savings drop to 949.50, just below the 950 target. Change a cost and see where the decision turns.">
+<meta property="og:image" content="https://shizhen-yi.github.io/shizhen-yi/previews/budget.png">
+<meta property="og:image:alt" content="The review calculator at 158 reviews, just above the savings target.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="The review calculator at 158 reviews, just above the savings target.">
+</head>
   <body>
     <nav><b>AI PM　/　M6</b><a id="jump" href="#lab"></a><button id="lang"></button></nav>
     <main>
@@ -435,6 +448,7 @@
       </section>
       <footer>
         <p id="foot"></p>
+        <a id="budget-feedback" hidden></a>
         <a id="repo" href="https://github.com/shizhen-yi/ai-pm-skill/tree/main/evals/workflow"></a>
       </footer>
     </main>
@@ -456,7 +470,17 @@
         let zh = requestedLanguage === "zh" || (requestedLanguage !== "en" && navigator.language.startsWith("zh")),
           round = 1,
           open = false;
-        let key = cases.find((q) => q.id === location.hash.slice(1))?.id || (zh ? "07" : "08");
+        const requestedCase = new URLSearchParams(location.search).get("case");
+        let key = cases.find((q) => q.id === location.hash.slice(1))?.id ||
+          cases.find((q) => q.id === requestedCase)?.id || (zh ? "07" : "08");
+        function updateLink(hash) {
+          if (!location.protocol.startsWith("http")) return;
+          const url = new URL(location.href);
+          url.searchParams.set("lang", zh ? "zh" : "en");
+          url.searchParams.set("case", key);
+          url.hash = hash;
+          history.replaceState(null, "", url);
+        }
         const L = (c, e) => (zh ? c : e);
         const names = [
           "Pickup appointments",
@@ -495,9 +519,7 @@
           round = 1;
           open = false;
           render();
-          try {
-            history.replaceState(null, "", "#" + key);
-          } catch {}
+          updateLink(key);
         }
         function frame() {
           document.documentElement.lang = zh ? "zh-CN" : "en";
@@ -570,6 +592,12 @@
             ...cases.map((q, i) => new Option(q.id + " · " + L(cn[i], names[i]), q.id)),
           );
           put("repo", L("查阅原始数据和方法 ↗", "Data and method ↗"));
+          if (location.protocol.startsWith("http")) {
+            const link = $("budget-feedback");
+            link.hidden = false;
+            link.textContent = L("反馈试算结果 ↗", "Give calculator feedback ↗");
+            link.href = "../feedback/?project=P02&task=budget&lang=" + L("zh", "en");
+          }
           put(
             "foot",
             L(
@@ -838,6 +866,7 @@
         };
         $("lang").onclick = () => {
           zh = !zh;
+          updateLink(location.hash);
           frame();
         };
         frame();

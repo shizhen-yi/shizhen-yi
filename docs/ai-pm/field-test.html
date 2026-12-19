@@ -7,7 +7,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
     />
-    <title>AI PM · Eight product decisions</title>
+    <title>Nine people were interested. Two tried it. Would you ship?</title>
     <style>
       :root {
         --ink: #1b2d33;
@@ -434,7 +434,20 @@
         }
       }
     </style>
-  </head>
+<meta name="description" content="Make your own call on eight fictional product decisions before reading the saved AI PM answers. Compare a draft, a revision and a second run.">
+<link rel="canonical" href="https://shizhen-yi.github.io/shizhen-yi/ai-pm/field-test.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shizhen-yi.github.io/shizhen-yi/ai-pm/field-test.html">
+<meta property="og:title" content="Nine people were interested. Two tried it. Would you ship?">
+<meta property="og:description" content="Make your own call on eight fictional product decisions before reading the saved AI PM answers. Compare a draft, a revision and a second run.">
+<meta property="og:image" content="https://shizhen-yi.github.io/shizhen-yi/previews/pm-cases.png">
+<meta property="og:image:alt" content="An AI PM case about a small trial with an option to reveal the answer.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="An AI PM case about a small trial with an option to reveal the answer.">
+</head>
   <body>
     <main>
       <nav>
@@ -456,7 +469,9 @@
           href="https://github.com/shizhen-yi/ai-pm-skill/tree/main/examples/field-test"
         ></a>
         · <a id="memo" href="https://shizhen-yi.github.io/shizhen-yi/ai-pm/en.html#own-title"></a
-        ><br /><span id="privacy"></span>
+        >
+        <span id="trial-link" hidden> · <a id="case-feedback"></a></span>
+        <br /><span id="privacy"></span>
       </footer>
     </main>
     <script id="runs" type="application/json">
@@ -469,7 +484,7 @@
           cases = data.cases,
           nav = $("case-nav"),
           view = $("case");
-        let lang = "en",
+        let lang = new URLSearchParams(location.search).get("lang") === "zh" ? "zh" : "en",
           current = "",
           open = false,
           compare = false;
@@ -524,6 +539,11 @@
           }
           current = r.id;
           headings();
+          if (location.protocol.startsWith("http")) {
+            $("trial-link").hidden = false;
+            $("case-feedback").textContent = local("Comment on this case ↗", "反馈这道题 ↗");
+            $("case-feedback").href = "../feedback/?project=P02&task=field-test&lang=" + lang + "&case=" + current;
+          }
           nav.replaceChildren();
           for (const c of cases) {
             const b = button(
@@ -658,6 +678,11 @@
         }
         $("lang").onclick = () => {
           lang = lang === "en" ? "zh" : "en";
+          if (location.protocol.startsWith("http")) {
+            const url = new URL(location.href);
+            url.searchParams.set("lang", lang);
+            history.replaceState(null, "", url);
+          }
           switchCase(current);
         };
         window.addEventListener("hashchange", () => switchCase(location.hash.slice(1)));

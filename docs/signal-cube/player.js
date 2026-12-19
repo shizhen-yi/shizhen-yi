@@ -165,7 +165,16 @@ function setup(){
  if(typeof renderPins==='function')renderPins();
 }
 for(const k of ['cat','pilot'])$(k).onclick=()=>{key=k;frame%=captures[k].trace.length;message('');setup()};
-$('lang').onclick=()=>{en=!en;message('');setup()};
+$('lang').onclick=()=>{
+ en=!en;
+ if(location.protocol.startsWith('http')){
+  const url=new URL(location.href);
+  url.searchParams.set('lang',en?'en':'zh');
+  history.replaceState(null,'',url);
+ }
+ message('');
+ setup();
+};
 $('speed').onclick=()=>{speed=speed===1?.5:speed===.5?.25:1;put('speed',speed+'×')};
 $('flip').onclick=()=>{flip=!flip;$('flip').setAttribute('aria-pressed',String(flip));render();compare()};
 $('scrub').oninput=e=>seek(+e.target.value);

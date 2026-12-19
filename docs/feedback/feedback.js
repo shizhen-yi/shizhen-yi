@@ -35,6 +35,8 @@
     P02: [
       ["Review a pilot", "评估试点"],
       ["Write a decision memo", "写决策备忘"],
+      ["Check the review budget", "核对复校费用上限"],
+      ["Compare two product decisions", "对照产品决策案例"],
     ],
     P03: [
       ["Check a quote", "核对原话"],
@@ -58,6 +60,7 @@
     ],
   };
   const trialTasks = {
+    P02: ["pilot", "memo", "budget", "field-test"],
     "agent-handoff-check": ["handoff"],
     "skillpack": ["install", "upgrade", "rollback"],
     "evidence-skills": ["report", "interview", "edit"],
@@ -140,6 +143,7 @@
   const initial = ids.indexOf(example ? "handoff" : incoming);
   let context = initial >= 0 ? example || ids[initial] : "";
   if (selected === "agent-field-checks" && context && ["demo","ready","other"].includes(q.get("mode"))) context += " / " + q.get("mode") + ".json";
+  if (selected === "P02" && context === "field-test" && /^0[1-8]$/.test(q.get("case"))) context += " / " + q.get("case");
   const choices = () => examples[selected] || [];
   const $ = (id) => document.getElementById(id),
     tr = () => c[lang];

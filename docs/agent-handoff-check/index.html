@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZJd24MaNvUxJKbo4Ve/j6St6X5ACJFkfDrfnJ5jvqu8='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Qv6myGYWOJWrdPT9PR0Pm/A7g7Ilk/mm72QqOb3bewI='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Handoff Check</title>
+<title>The last byte went out. Should the next agent retry?</title>
 <link rel="icon" href="data:,">
 <style>
 :root{--paper:#f4f2eb;--ink:#162c2b;--green:#006051;--dim:#535f5d;--line:#c9cdc4;--white:#fffefa;--orange:#9d3b0d}
@@ -38,6 +38,19 @@ footer{justify-content:space-between;border-top:1px solid var(--line);margin-top
 #local-check p{font-size:14px}#local-check .flex{gap:8px}
 #go-evidence{color:#fee2bb;text-underline-offset:4px;font-size:14px}
 </style>
+<meta name="description" content="A print shop lost its connection mid-handoff. Make a call, compare three reviews and inspect the evidence in 24 fictional cases.">
+<link rel="canonical" href="https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/">
+<meta property="og:title" content="The last byte went out. Should the next agent retry?">
+<meta property="og:description" content="A print shop lost its connection mid-handoff. Make a call, compare three reviews and inspect the evidence in 24 fictional cases.">
+<meta property="og:image" content="https://shizhen-yi.github.io/shizhen-yi/previews/handoff.png">
+<meta property="og:image:alt" content="A handoff to the next agent with choices to continue, ask or stop.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="A handoff to the next agent with choices to continue, ask or stop.">
 </head>
 <body>
 <header><div class="mark"><b></b>Handoff Check</div><div class="flex"><button id="stats" aria-controls="stats-panel" aria-expanded="false"></button><button id="lang"></button></div></header>
@@ -223,7 +236,15 @@ function render(){
 }
 $('case').onchange=e=>move(e.target.value);
 $('next').onclick=()=>move(DATA.cases[(DATA.cases.indexOf(current())+1)%DATA.cases.length].id);
-$('lang').onclick=()=>{zh=!zh;render()};
+$('lang').onclick=()=>{
+  zh=!zh;
+  if(location.protocol.startsWith('http')){
+    const url=new URL(location.href);
+    url.searchParams.set('lang',zh?'zh':'en');
+    history.replaceState(null,'',url);
+  }
+  render();
+};
 $('stats').onclick=()=>{$('stats-panel').hidden=!$('stats-panel').hidden;$('stats').setAttribute('aria-expanded',String(!$('stats-panel').hidden))};
 $('download').onclick=()=>{
   const c=current(),a=document.createElement('a');

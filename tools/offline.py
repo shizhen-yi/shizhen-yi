@@ -25,6 +25,12 @@ def build(folder, page, style, file):
     script = 'choice' if folder == 'manual-studio' else page
     js = (src / (script + '.js')).read_text(encoding='utf-8')
     if folder == 'creator':
+        # The example panel uses a second sheet. Preserve cascade order
+        # and hash the complete inline CSS for the offline content policy.
+        html, count = re.subn(r'<link rel="stylesheet" href="\.\./entry\.css"\s*/?>', '', html)
+        if count != 1:
+            raise ValueError('Expected the shared entry panel stylesheet')
+        css += '\n' + (DOCS / 'entry.css').read_text(encoding='utf-8')
         notice = (src / 'LICENSE.txt').read_text(encoding='utf-8')
         assert '-->' not in notice
         html = html.replace('</html>', '<!--\n' + notice + '\n-->\n</html>')
@@ -55,6 +61,8 @@ def build(folder, page, style, file):
     html, n = re.subn(r'content="default-src [^"]+"', lambda _: 'content="' + csp + '"', html)
     assert n == 1 and 'src="https:' not in html and '<video' not in html
     assert not re.search(r'<script\b[^>]*src=', html, re.I)
+    if re.search(r'<link\b[^>]*\brel\s*=\s*["\x27]?stylesheet\b', html, re.I):
+        raise ValueError('Offline edition still links to a stylesheet')
     return file + '.html', html.encode('utf-8')
 
 

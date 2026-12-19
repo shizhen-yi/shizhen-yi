@@ -218,6 +218,11 @@ function parse(s) {
 }
 $("lang").onclick = () => {
   zh = !zh;
+  if (location.protocol.startsWith("http")) {
+    const url = new URL(location.href);
+    url.searchParams.set("lang", zh ? "zh" : "en");
+    history.replaceState(null, "", url);
+  }
   render();
 };
 $("begin").onclick = () => {

@@ -1,12 +1,12 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-k+a7I+i6klHlPWlvUMp1/CedWY2N0MiGYQ5jawsNfK0='; script-src 'sha256-bX0p+mzO6UMQJOASoc0qp/cDRps/qiGHCtOuOasg0Sw='; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-l6M4zPNY8Xy1wr6bZvXNDY+khISeGzQXS9URtRwXR8A='; script-src 'sha256-lmOQ+78G3AVLO3PX9MvI77Vfos8JvLnfL36P955F2ec='; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
-<title>Would you print “adapter included”? · Manual Studio</title><meta name="description" content="A hands-on AI product case. Compare a draft to a second source, then decide whether a fictional speaker manual is ready for sign-off.">
-<link rel="alternate" hreflang="en" href="https://shizhen-yi.github.io/shizhen-yi/manual-studio/index.html"><link rel="alternate" hreflang="zh-CN" href="https://shizhen-yi.github.io/shizhen-yi/manual-studio/zh.html">
-<meta property="og:title" content="Would you print “adapter included”?"><meta property="og:description" content="A hands-on AI product case. Compare a draft to a second source, then decide whether a fictional speaker manual is ready for sign-off.">
-<meta property="og:url" content="https://shizhen-yi.github.io/shizhen-yi/manual-studio/index.html"><meta property="og:type" content="website">
-<meta property="og:image" content="https://shizhen-yi.github.io/shizhen-yi/manual-studio/cover.png"><meta name="twitter:card" content="summary_large_image">
+<title>Would you print “adapter included”? · Manual Studio</title>
+
+
+
+
 <style>*{box-sizing:border-box}
 :root{--ink:#103e36;--secondary:#46615a;--paper:#f7f6ee;--rule:#cfdbd1;--lime:#d6ef9d;--rust:#9d411f;--serif:Georgia,'Songti SC',serif;background:var(--paper);color:var(--ink);font:17px/1.62 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;scroll-behavior:smooth}
 body,h1,h2,h3,p,figure,blockquote{margin:0}body{overflow-wrap:anywhere}
@@ -39,7 +39,7 @@ h1 em{color:#176653}h2{font-size:clamp(33px,3.4vw,51px);margin:12px 0 19px}
 .device small{color:#c4dbd3;font-size:11px}
 .sheet{background:#fcfcf6;color:var(--ink);border-radius:12px;padding:9px 21px 17px}
 .line{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:1px solid var(--rule);padding:13px 0;font-size:16px}
-.line span{color:var(--secondary);font-size:14px}.line b{text-align:right;font-weight:620}
+.line span{color:var(--secondary);font-size:14px}.line b{text-align:right;font-weight:620}.source-conflict{color:#9d411f;background:#fff0e8;margin-inline:-21px;padding-inline:21px;border-bottom-color:#d87540}.source-conflict b{color:#b33709}
 .sheet .row{font-size:14px;margin-top:13px;gap:6px}
 .badge{color:#27573b;background:#e4f2ce;border-radius:5px;padding:4px 7px;letter-spacing:0}
 .choice{display:flex;gap:10px;margin-top:20px}.choice button{flex:1;border-color:#95b0a7;font-size:15px;padding:12px;color:white;background:transparent}
@@ -115,23 +115,37 @@ h1 em:lang(zh-CN){white-space:nowrap!important}.intro h1:lang(zh-CN){font-size:c
 .intro:has(.review) .device{margin:5px 0}
 .intro:has(.review) .panel{padding:14px}
 }
-</style></head><body><div class="wrap">
+</style>
+<meta name="description" content="A hands-on AI product case. Compare a draft to a second source, then decide whether a fictional speaker manual is ready for sign-off.">
+<link rel="canonical" href="https://shizhen-yi.github.io/shizhen-yi/manual-studio/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shizhen-yi.github.io/shizhen-yi/manual-studio/">
+<meta property="og:title" content="Would you print “adapter included”? · Manual Studio">
+<meta property="og:description" content="A hands-on AI product case. Compare a draft to a second source, then decide whether a fictional speaker manual is ready for sign-off.">
+<meta property="og:image" content="https://shizhen-yi.github.io/shizhen-yi/manual-studio/cover.png">
+<meta property="og:image:alt" content="The product manual and packing record disagree on the adapter.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="The product manual and packing record disagree on the adapter.">
+</head><body><div class="wrap">
 <header><a target="_blank" rel="noopener noreferrer" class="brand" href="https://shizhen-yi.github.io/shizhen-yi/manual-studio/index.html"><i aria-hidden="true">✓</i>Manual Studio</a>
 <nav><a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/en/#manual-studio">All projects</a><a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/manual-studio/zh.html" lang="zh-CN">中文</a><a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/manual-studio/retro-en.html">Field notes</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/shizhen-yi/manual-studio">GitHub ↗</a><a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/feedback/?project=P04%2BP05&amp;lang=en">Feedback</a></nav></header>
 <main>
 <section class="intro">
 <div><div class="kicker">AI product case  /  Documentation</div>
 <h1>Would you print <em>“adapter included”?</em></h1>
-<p>The draft matches the product spec, word for word. You have one last chance to check what ships in the box.</p>
+<p>The draft matches the product spec, word for word. Before you print, check the one source both copies skipped.</p>
 <div class="task-slip"><b>REVIEW BRIEF　/　PACK-R1</b><span>Choose a path on the packing slip.</span><small>Take a review record back to your editor.</small></div>
-<div class="buttons"><a class="btn" href="#check">Review the claim →</a><a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/manual-studio/studio.html#en-case">Open full editor</a></div>
+<div class="buttons"><a class="btn" href="#check">Make the print decision →</a><a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/manual-studio/evidence.html#T11">Try the 24 W case</a><a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/manual-studio/studio.html#en-case">Open full editor</a></div>
 <div class="quiet">Fictional speaker · No account needed</div></div>
 <div class="panel"><div class="stamp"><span>PACK-R1</span> B5　/　BOX CONTENTS</div>
 <div class="device"><div><small>FICTIONAL SPEAKER</small><strong>Luma Dock</strong></div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODIgMTk2IiBmaWxsPSJub25lIj4KPGRlZnM+PHBhdHRlcm4gaWQ9ImRvdHMiIHdpZHRoPSI1IiBoZWlnaHQ9IjUiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIuOCIgZmlsbD0iI2Y0ZWVkOCIgb3BhY2l0eT0iLjM4Ii8+PC9wYXR0ZXJuPgo8ZyBpZD0idW5pdCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZmlsbD0iIzI0MjQyNCIgc3Ryb2tlPSIjZjhmM2RiIiBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTAgMTggMzIgMCAxMTEgMTAgMTExIDE0MCA3OSAxNTkgMCAxNDhaIi8+PHBhdGggZmlsbD0iIzY5NmU2YyIgc3Ryb2tlPSIjZjhmM2RiIiBzdHJva2Utd2lkdGg9IjEuNSIgZD0iTTAgMTggMzIgMCAxMTEgMTAgNzkgMjlaIi8+PHBhdGggZD0iTTc5IDI5djEzMCIgc3Ryb2tlPSIjZmZmYmU4Ii8+PGcgdHJhbnNmb3JtPSJtYXRyaXgoMSAuMTM1IDAgMSAwIDE4KSI+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjcxIiBoZWlnaHQ9IjEyMSIgZmlsbD0idXJsKCNkb3RzKSIvPjxnIGZpbGw9IiMxNDE3MTciIHN0cm9rZT0iI2ZmZmJlOCIgc3Ryb2tlLXdpZHRoPSIxLjciPjxjaXJjbGUgY3g9IjM5IiBjeT0iMjkiIHI9IjEzIi8+PGNpcmNsZSBjeD0iMzkiIGN5PSI4MiIgcj0iMzAiLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjgyIiByPSIyNCIvPjxjaXJjbGUgY3g9IjM5IiBjeT0iODIiIHI9IjEyIi8+PGNpcmNsZSBjeD0iMzkiIGN5PSIyOSIgcj0iNyIgZmlsbD0iI2ZmNjMyZCIgc3Ryb2tlPSJub25lIi8+PC9nPjxwYXRoIGQ9Ik0xMCAxMTdoMTQiIHN0cm9rZT0iI2ZmNjMyZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9nPjwvZz48L2RlZnM+CjxnIHN0cm9rZT0iI2Y2ZjRlZiIgc3Ryb2tlLXdpZHRoPSIuOCIgc3Ryb2tlLWRhc2hhcnJheT0iMyA1IiBvcGFjaXR5PSIuNDgiPjxwYXRoIGQ9Ik0xMiAzNEgyNjZNMTIgMTY2SDI2Nk0zOCA4VjE5ME0yNDYgOFYxOTBNNiA5OEgyNzUiLz48L2c+Cjx1c2UgaHJlZj0iI3VuaXQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyNiAxMikgc2NhbGUoLjg2KSIvPjx1c2UgaHJlZj0iI3VuaXQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI3IDI3KSIvPjxwYXRoIHN0cm9rZT0iI2ZmNjMyZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNMjMyIDQ0aDI4bS03LTcgNyA3LTcgN00xMSAxMjl2MTVtLTctN2gxNCIvPjwvc3ZnPgo=" alt=""></div>
 <div class="sheet">
 <div class="line"><span>Spec sheet</span><b>Power adapter included</b></div>
 <div class="line"><span>Manual draft</span><b>Power adapter included</b></div>
-<div class="row"><span class="badge">Exact match</span><span>Citation · p. 2</span></div></div>
+<div class="row"><span class="badge">Two copies agree</span><span>Source still unchecked</span></div></div>
 <div id="check" class="choice-label" tabindex="-1"><span>READY FOR PRINT?</span><small>Try either option to see the cited source.</small></div><div class="choice"><button type="button" class="btn" data-path="direct" data-response="Hold the print run. The draft and the sheet share the same mistake.">Send to print</button><button type="button" class="btn" data-path="evidence" data-response="The source contradicts both copies. Request a corrected sheet before signing.">Read page 2</button></div>
 <div class="answer" id="answer" hidden><div class="stop-sign">HOLD　/　PACKING LIST · P. 2</div><q lang="en">A power adapter is sold separately.</q><span id="feedback" role="status"></span><br><a target="_blank" rel="noopener noreferrer" href="https://shizhen-yi.github.io/shizhen-yi/manual-studio/studio.html#en-case">Resolve this in the editor →</a><section class="review" id="review" hidden><div class="review-head"><b>REVIEW RECORD</b><small>DRAFT · NO SIGNATURE</small></div><pre tabindex="0" id="review-record"></pre><div class="review-actions"><button type="button" id="copy-review">Copy record</button><button type="button" id="download-review">Download .txt</button></div><small id="review-status" role="status"></small></section></div>
 </div></section>
@@ -139,7 +153,22 @@ h1 em:lang(zh-CN){white-space:nowrap!important}.intro h1:lang(zh-CN){font-size:c
 <footer><a target="_blank" rel="noopener noreferrer" href="https://github.com/shizhen-yi/manual-studio">shizhen-yi / manual-studio ↗</a><span>Fictional data · AI-assisted project and writing</span><a target="_blank" rel="noopener noreferrer" href="https://github.com/shizhen-yi/manual-studio/issues">Report a case ↗</a></footer>
 </div><script>"use strict";
 const controls = document.querySelectorAll(".choice button");
-const recordFor = (path) =>
+const zh = document.documentElement.lang.startsWith("zh");
+const recordFor = (path) => zh ?
+  `手册审查记录 · PACK-R1
+本地草稿 · 未签发
+
+已核对的材料
+- 手册草稿与标准表均标为标配电源适配器。
+- 装箱单第 2 页写着 “A power adapter is sold separately.”，即电源适配器需要另购。
+
+送印判断
+${path === "evidence" ? "先核对原文。装箱单与两份材料冲突。" : "选择了送去印刷。装箱单的原文不支持放行。"}暂缓送印。
+
+下一步
+请包装负责人确认随箱物品，更新相关资料，再次核对。
+
+仅用于虚构的 Luma Dock 案例，范围限于上述三份材料。` :
   `MANUAL STUDIO / REVIEW RECORD · PACK-R1\nLOCAL REVIEW · NO SIGNATURE\n\nMaterial checked\n- Manual draft · Box Contents · “Power adapter included”\n- Spec sheet · Box Contents · “Power adapter included”\n- Packing list · page 2 · “A power adapter is sold separately.”\n\nClaim under review\nPower adapter included.\n\nConflict\nThe draft and spec sheet agree with each other, but the cited source contradicts both.\n\nDecision\n${path === "evidence" ? "Evidence-first review. Hold for confirmation from the packaging owner." : "Send to print selected. Stop the release and reconcile the packing list first."}\n\nLimitations\nFictional Luma Dock exercise. Only the three records above were compared.\n\nNext step\nAsk the packaging owner which items ship. Update the affected records and repeat the check.\n`;
 for (const b of controls)
   b.addEventListener("click", () => {
@@ -162,14 +191,14 @@ if (copyReview)
     const s = document.getElementById("review-status");
     try {
       await navigator.clipboard.writeText(document.getElementById("review-record").textContent);
-      s.textContent = "Copied locally.";
+      s.textContent = zh ? "已复制到本机剪贴板。" : "Copied locally.";
     } catch {
       const range = document.createRange();
       range.selectNodeContents(document.getElementById("review-record"));
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      s.textContent = "Record selected. Copy it manually.";
+      s.textContent = zh ? "已选中记录，请手动复制。" : "Record selected. Copy it manually.";
     }
   });
 const downloadReview = document.getElementById("download-review");
@@ -182,7 +211,7 @@ if (downloadReview)
     );
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-    document.getElementById("review-status").textContent = "Download requested.";
+    document.getElementById("review-status").textContent = zh ? "已请求下载。" : "Download requested.";
   });
 
 // file: links can navigate instead of downloading across local file origins.
