@@ -6,7 +6,7 @@
 - [帧笺 FrameLog · 63fdfdce](https://github.com/shizhen-yi/framelog/tree/63fdfdcea11694218bb08a030d6a5a4655c5c91c)。仅作作品展示。
 - [AI PM 产品总监 · f668468d](https://github.com/shizhen-yi/ai-pm-skill/tree/f668468db9458cfc3f675e48630fcca7eb826fe9)。仅作作品展示。
 - [智记 Zhiji · e97e50f0](https://github.com/shizhen-yi/zhiji-public/tree/e97e50f08002d69dc3bf5a394a04c06a364b71b5)。[MIT](docs/zhiji/LICENSE.txt)。此副本固定为演示模式，关闭外部连接，隐藏模型配置。
-- [纸上见 Paper Receipts · 240b743a](https://github.com/shizhen-yi/paper-receipts/tree/240b743a7bbb410f3d5837a260375700e5731702)。仅作作品展示。
+- [纸上见 Paper Receipts · 240b743a](https://github.com/shizhen-yi/paper-receipts/tree/240b743a7bbb410f3d5837a260375700e5731702)。仅作作品展示。 [回执重试复盘](docs/receipts/retry/index.html)使用 [Python 对照实验 0d3234d9](https://github.com/shizhen-yi/paper-receipts/tree/0d3234d9fda59082f9e8c98698b0d388f957039b)。
 
 [English gallery](docs/en/index.html) · The two captioned walkthroughs use synthetic examples from Creator and FrameLog. The English handoff and receipt simulator are translations of the examples listed above. The underlying editor and command-line interfaces retain their original languages.
 
