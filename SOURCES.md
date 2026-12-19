@@ -27,6 +27,8 @@ The catalogue uses captures of the interactive demos. The hosted editions have t
 
 [Decision Lab](docs/lab/index.html) contains eight short fictional decisions. Answers are checked against the stated scenario and the prototype’s rules. It does not run a model, assess a real system or record visitors’ choices.
 
+After a decision, **Inspect 4 JSON checks** opens four synthetic structured outputs for that project. They use narrower rules than the interactive decisions. The page includes an exact copy of [Decision Review Cases at 2ee6eba6](https://huggingface.co/datasets/zackshizhenyi/decision-review-cases/tree/2ee6eba68f20b9f385f8fa6d682f40b62898c92c) inside `script#regression`. Run `python3 tools/check_lab.py` to check the embedded rows offline. For an independent check, put [data.jsonl](https://huggingface.co/datasets/zackshizhenyi/decision-review-cases/resolve/2ee6eba68f20b9f385f8fa6d682f40b62898c92c/data.jsonl) and [verify.py](https://huggingface.co/datasets/zackshizhenyi/decision-review-cases/resolve/2ee6eba68f20b9f385f8fa6d682f40b62898c92c/verify.py) together and run `python3 verify.py`. [Try case 02](https://shizhen-yi.github.io/shizhen-yi/lab/#case-02) or [open the Space](https://huggingface.co/spaces/zackshizhenyi/decision-lab).
+
 The hosted [Creator](docs/creator/en.html), [AI PM Skill](docs/ai-pm/en.html) and [Zhiji](docs/zhiji/en.html) trials are focused English exercises with local controls. The original interfaces remain available in Chinese. After confirmation, the browser sends the draft to the GitHub issue composer. Posting it publicly is a separate action.
 
 ## Local tools

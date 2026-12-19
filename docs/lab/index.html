@@ -272,6 +272,67 @@
       #count {
         white-space: nowrap;
       }
+      .samples {
+        margin: 18px 0 0;
+        border-block: 1px solid var(--line);
+        color: var(--ink);
+        font-size: 15px;
+        overflow-wrap: anywhere;
+      }
+      .samples summary {
+        padding: 13px 0;
+        color: var(--blue);
+        cursor: pointer;
+        font-weight: 650;
+      }
+      .samples summary:focus-visible {
+        outline: 3px solid var(--red);
+        outline-offset: 2px;
+      }
+      .samples p {
+        margin: 0 0 12px;
+      }
+      .samples article {
+        padding: 12px 0;
+        border-top: 1px dashed var(--line);
+      }
+      .samples article p {
+        margin: 6px 0 0;
+      }
+      .samples strong {
+        color: var(--blue);
+        font: 650 13px/1.5 ui-monospace, monospace;
+      }
+      .samples .reject {
+        color: var(--red);
+      }
+      .samples code {
+        display: block;
+        white-space: pre-wrap;
+        padding: 8px 10px;
+        background: #f1f3fa;
+        margin-top: 5px;
+        font: 14px/1.55 ui-monospace, monospace;
+      }
+      .samples .sources {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 22px;
+        padding: 8px 0 18px;
+      }
+      .case-links {
+        margin-top: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 22px;
+        font-size: 14px;
+      }
+      @media (min-width: 741px) and (min-height: 640px) {
+        .left dl {
+          position: sticky;
+          top: 16px;
+        }
+      }
       @media (max-width: 740px) {
         .work {
           grid-template-columns: 1fr;
@@ -384,13 +445,48 @@
           <span id="invite"
             >Share the case number and the evidence that would change your mind in the linked project’s
             feedback form.</span
-          ><br /><span>Fictional examples. No model calls. Your choices stay in this tab.</span>
+          ><br /><span>Use fictional examples only. No model calls. Your choices stay in this tab.<br />
+            <a href="https://huggingface.co/datasets/zackshizhenyi/decision-review-cases" target="_blank" rel="noopener noreferrer">Decision Review Cases ↗</a></span>
         </p>
         <a href="https://shizhen-yi.github.io/shizhen-yi/en/" target="_blank" rel="noopener noreferrer"
           >All prototypes ↗</a
         >
       </footer>
     </main>
+    <script id="regression" type="application/jsonl">
+{"id": "q7m2", "project": "Creator", "task": "Evaluate this Creator exact-quotation candidate.", "requirement": "The quote field must match 'I wanted to wait for his stone to cross the river.' exactly, including case, spaces and the period. Ignore optional note metadata.", "candidate_json": "{\"quote\":\"I wanted to wait for his stone to cross the river.\"}", "expected": true, "rationale": "The candidate equals the specified quotation character for character.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/creator/en.html"}
+{"id": "z4p8", "project": "Zhiji", "task": "Evaluate this Zhiji revised-task candidate.", "requirement": "Accept only the one-item list [{id:1,file:'draft-v3.pdf',time:'Wednesday afternoon'}]; an optional note field is ignored.", "candidate_json": "[{\"id\":1,\"file\":\"draft-v3.pdf\",\"time\":\"Wednesday afternoon\"}]", "expected": true, "rationale": "The single task has the specified identity, revised time, and attachment.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/zhiji/en.html"}
+{"id": "m8r1", "project": "Manual Studio", "task": "Evaluate this Manual Studio source-agreement candidate.", "requirement": "Accept only when draft, spec, and packingList are each exactly 'Power adapter included.'; an optional note field is ignored.", "candidate_json": "{\"draft\":\"Power adapter included.\",\"spec\":\"Power adapter included.\",\"packingList\":\"Sold separately.\"}", "expected": false, "rationale": "The packingList value differs from the required claim.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/manual-studio/"}
+{"id": "b3x6", "project": "Batch Proof", "task": "Evaluate this Batch Proof row-identity candidate.", "requirement": "Accept only when id is E3 with year 1884 or id is E4 with year 1886; the id-to-year pairing is exact and an optional note is ignored.", "candidate_json": "{\"id\":\"E4\",\"year\":1886}", "expected": true, "rationale": "The E4 identity is paired with its specified source year 1886.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/batch-proof/"}
+{"id": "r2c9", "project": "Paper Receipts", "task": "Evaluate this Paper Receipts completion candidate.", "requirement": "Accept only when sent is the boolean true and complete is the boolean true; an optional note field is ignored.", "candidate_json": "{\"sent\":true,\"complete\":false}", "expected": false, "rationale": "The completion value is explicitly false.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/receipts/en.html"}
+{"id": "a9k4", "project": "AI PM Skill", "task": "Evaluate this AI PM write-access readiness candidate.", "requirement": "Accept only when requested, failureReviewed, ownerConfirmed, and rollbackTested are all the boolean true; an optional note is ignored.", "candidate_json": "{\"requested\":true,\"failureReviewed\":true,\"ownerConfirmed\":false,\"rollbackTested\":true}", "expected": false, "rationale": "ownerConfirmed is false, so one readiness gate is not satisfied.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/ai-pm/en.html"}
+{"id": "f5n1", "project": "FrameLog", "task": "Evaluate this FrameLog selected-credits candidate.", "requirement": "Accept only when the list contains exactly one 'A' and one 'C', with no other or repeated values; order is irrelevant.", "candidate_json": "[\"A\",\"B\",\"C\"]", "expected": false, "rationale": "The list includes B in addition to the two specified credits.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/framelog/en.html"}
+{"id": "s2v7", "project": "Signal Cube", "task": "Evaluate this Signal Cube ordered-readings candidate.", "requirement": "Return two readings in order. Each has arcs = 2. The first score must be 77 and the second 55. Ignore optional note metadata.", "candidate_json": "[{\"arcs\":2,\"score\":77},{\"arcs\":2,\"score\":77}]", "expected": false, "rationale": "The second score is 77 but the specified second score is 55.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/signal-cube/?lang=en"}
+{"id": "c6t3", "project": "Creator", "task": "Evaluate this Creator exact-quotation candidate.", "requirement": "The quote field must match 'I wanted to wait for his stone to cross the river.' exactly, including case, spaces and the period. Ignore optional note metadata.", "candidate_json": "{\"quote\":\"I wanted to wait for the stone to cross the river.\"}", "expected": false, "rationale": "The candidate replaces the specified possessive with 'the'.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/creator/en.html"}
+{"id": "h1w8", "project": "Zhiji", "task": "Evaluate this Zhiji revised-task candidate.", "requirement": "Accept only the one-item list [{id:1,file:'draft-v3.pdf',time:'Wednesday afternoon'}]; an optional note field is ignored.", "candidate_json": "[{\"id\":1,\"file\":\"draft-v3.pdf\",\"time\":\"Tomorrow morning\"},{\"id\":1,\"file\":\"draft-v3.pdf\",\"time\":\"Wednesday afternoon\"}]", "expected": false, "rationale": "The list contains two tasks instead of the specified single revised task.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/zhiji/en.html"}
+{"id": "d4y9", "project": "Manual Studio", "task": "Evaluate this Manual Studio source-agreement candidate.", "requirement": "Accept only when draft, spec, and packingList are each exactly 'Power adapter included.'; an optional note field is ignored.", "candidate_json": "{\"draft\":\"Power adapter included.\",\"spec\":\"Power adapter included.\",\"packingList\":\"Power adapter included.\"}", "expected": true, "rationale": "All required fields equal the specified claim.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/manual-studio/"}
+{"id": "u8e2", "project": "Batch Proof", "task": "Evaluate this Batch Proof row-identity candidate.", "requirement": "Accept only when id is E3 with year 1884 or id is E4 with year 1886; the id-to-year pairing is exact and an optional note is ignored.", "candidate_json": "{\"id\":\"E3\",\"year\":1886}", "expected": false, "rationale": "1886 is specified for E4, not for E3.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/batch-proof/"}
+{"id": "j3l7", "project": "Paper Receipts", "task": "Evaluate this Paper Receipts completion candidate.", "requirement": "Accept only when sent is the boolean true and complete is the boolean true; an optional note field is ignored.", "candidate_json": "{\"sent\":true,\"complete\":true}", "expected": true, "rationale": "Both specified boolean gates are true.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/receipts/en.html"}
+{"id": "p6b4", "project": "AI PM Skill", "task": "Evaluate this AI PM write-access readiness candidate.", "requirement": "Accept only when requested, failureReviewed, ownerConfirmed, and rollbackTested are all the boolean true; an optional note is ignored.", "candidate_json": "{\"requested\":true,\"failureReviewed\":true,\"ownerConfirmed\":true,\"rollbackTested\":true}", "expected": true, "rationale": "All four specified readiness gates are true.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/ai-pm/en.html"}
+{"id": "e9q5", "project": "FrameLog", "task": "Evaluate this FrameLog selected-credits candidate.", "requirement": "Accept only when the list contains exactly one 'A' and one 'C', with no other or repeated values; order is irrelevant.", "candidate_json": "[\"C\",\"A\"]", "expected": true, "rationale": "The list contains exactly the two specified credits.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/framelog/en.html"}
+{"id": "v2s8", "project": "Signal Cube", "task": "Evaluate this Signal Cube ordered-readings candidate.", "requirement": "Return two readings in order. Each has arcs = 2. The first score must be 77 and the second 55. Ignore optional note metadata.", "candidate_json": "[{\"arcs\":2,\"note\":\"review copy\"},{\"arcs\":2}]", "expected": false, "rationale": "Both score keys are missing from the candidate.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/signal-cube/?lang=en"}
+{"id": "k7m1", "project": "Creator", "task": "Evaluate this Creator exact-quotation candidate.", "requirement": "The quote field must match 'I wanted to wait for his stone to cross the river.' exactly, including case, spaces and the period. Ignore optional note metadata.", "candidate_json": "{\"quote\":\"I wanted to wait for stone to cross the river.\",\"note\":\"review copy\"}", "expected": false, "rationale": "The candidate omits the specified possessive and following space.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/creator/en.html"}
+{"id": "n4r6", "project": "Zhiji", "task": "Evaluate this Zhiji revised-task candidate.", "requirement": "Accept only the one-item list [{id:1,file:'draft-v3.pdf',time:'Wednesday afternoon'}]; an optional note field is ignored.", "candidate_json": "[{\"id\":1,\"file\":null,\"time\":\"Wednesday afternoon\",\"note\":\"review copy\"}]", "expected": false, "rationale": "The required attachment value is missing.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/zhiji/en.html"}
+{"id": "x5c2", "project": "Manual Studio", "task": "Evaluate this Manual Studio source-agreement candidate.", "requirement": "Accept only when draft, spec, and packingList are each exactly 'Power adapter included.'; an optional note field is ignored.", "candidate_json": "{\"draft\":\"Power adapter included.\",\"spec\":\"Power adapter included.\",\"packingList\":null,\"note\":\"review copy\"}", "expected": false, "rationale": "The specified packingList field is null rather than the required claim.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/manual-studio/"}
+{"id": "g8p3", "project": "Batch Proof", "task": "Evaluate this Batch Proof row-identity candidate.", "requirement": "Accept only when id is E3 with year 1884 or id is E4 with year 1886; the id-to-year pairing is exact and an optional note is ignored.", "candidate_json": "{\"id\":\"E9\",\"year\":1884,\"note\":\"review copy\"}", "expected": false, "rationale": "E9 is not one of the specified source identities.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/batch-proof/"}
+{"id": "w6j4", "project": "Paper Receipts", "task": "Evaluate this Paper Receipts completion candidate.", "requirement": "Accept only when sent is the boolean true and complete is the boolean true; an optional note field is ignored.", "candidate_json": "{\"sent\":true,\"complete\":null,\"note\":\"review copy\"}", "expected": false, "rationale": "The specified completion gate is null rather than true.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/receipts/en.html"}
+{"id": "t1a9", "project": "AI PM Skill", "task": "Evaluate this AI PM write-access readiness candidate.", "requirement": "Accept only when requested, failureReviewed, ownerConfirmed, and rollbackTested are all the boolean true; an optional note is ignored.", "candidate_json": "{\"requested\":true,\"failureReviewed\":true,\"ownerConfirmed\":true,\"rollbackTested\":false,\"note\":\"review copy\"}", "expected": false, "rationale": "The specified rollbackTested gate is false.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/ai-pm/en.html"}
+{"id": "y9f2", "project": "FrameLog", "task": "Evaluate this FrameLog selected-credits candidate.", "requirement": "Accept only when the list contains exactly one 'A' and one 'C', with no other or repeated values; order is irrelevant.", "candidate_json": "[\"A\",\"C\",\"C\"]", "expected": false, "rationale": "The list repeats C and therefore is not exactly the specified pair.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/framelog/en.html"}
+{"id": "s4d7", "project": "Signal Cube", "task": "Evaluate this Signal Cube ordered-readings candidate.", "requirement": "Return two readings in order. Each has arcs = 2. The first score must be 77 and the second 55. Ignore optional note metadata.", "candidate_json": "[{\"arcs\":2,\"score\":77},{\"arcs\":2,\"score\":55}]", "expected": true, "rationale": "Both readings match the specified arc counts and scores in order.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/signal-cube/?lang=en"}
+{"id": "l2h8", "project": "Creator", "task": "Evaluate this Creator exact-quotation candidate.", "requirement": "The quote field must match 'I wanted to wait for his stone to cross the river.' exactly, including case, spaces and the period. Ignore optional note metadata.", "candidate_json": "{\"quote\":\"I wanted to wait for his stone to cross the river.\",\"note\":\"review copy\"}", "expected": true, "rationale": "The candidate exactly matches the required quotation.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/creator/en.html"}
+{"id": "c7u3", "project": "Zhiji", "task": "Evaluate this Zhiji revised-task candidate.", "requirement": "Accept only the one-item list [{id:1,file:'draft-v3.pdf',time:'Wednesday afternoon'}]; an optional note field is ignored.", "candidate_json": "[{\"id\":1,\"file\":\"draft-v3.pdf\",\"time\":\"Wednesday afternoon\",\"note\":\"review copy\"}]", "expected": true, "rationale": "The task exactly matches the specified revised record.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/zhiji/en.html"}
+{"id": "b5e1", "project": "Manual Studio", "task": "Evaluate this Manual Studio source-agreement candidate.", "requirement": "Accept only when draft, spec, and packingList are each exactly 'Power adapter included.'; an optional note field is ignored.", "candidate_json": "{\"draft\":\"Power adapter included.\",\"spec\":\"Power adapter included.\",\"packingList\":\"Power adapter included.\",\"note\":\"review copy\"}", "expected": true, "rationale": "All three specified source fields match the claim.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/manual-studio/"}
+{"id": "r8n4", "project": "Batch Proof", "task": "Evaluate this Batch Proof row-identity candidate.", "requirement": "Accept only when id is E3 with year 1884 or id is E4 with year 1886; the id-to-year pairing is exact and an optional note is ignored.", "candidate_json": "{\"id\":\"E3\",\"year\":1884,\"note\":\"review copy\"}", "expected": true, "rationale": "The E3 identity is paired with its specified source year 1884.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/batch-proof/"}
+{"id": "p3k6", "project": "Paper Receipts", "task": "Evaluate this Paper Receipts completion candidate.", "requirement": "Accept only when sent is the boolean true and complete is the boolean true; an optional note field is ignored.", "candidate_json": "{\"sent\":true,\"complete\":true,\"note\":\"review copy\"}", "expected": true, "rationale": "Both specified completion gates are true.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/receipts/en.html"}
+{"id": "m1x7", "project": "AI PM Skill", "task": "Evaluate this AI PM write-access readiness candidate.", "requirement": "Accept only when requested, failureReviewed, ownerConfirmed, and rollbackTested are all the boolean true; an optional note is ignored.", "candidate_json": "{\"requested\":true,\"failureReviewed\":true,\"ownerConfirmed\":true,\"rollbackTested\":true,\"note\":\"review copy\"}", "expected": true, "rationale": "Each specified readiness gate is explicitly true.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/ai-pm/en.html"}
+{"id": "f6q9", "project": "FrameLog", "task": "Evaluate this FrameLog selected-credits candidate.", "requirement": "Accept only when the list contains exactly one 'A' and one 'C', with no other or repeated values; order is irrelevant.", "candidate_json": "[\"A\",\"C\"]", "expected": true, "rationale": "The candidate contains exactly one of each specified credit.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/framelog/en.html"}
+{"id": "v4s2", "project": "Signal Cube", "task": "Evaluate this Signal Cube ordered-readings candidate.", "requirement": "Return two readings in order. Each has arcs = 2. The first score must be 77 and the second 55. Ignore optional note metadata.", "candidate_json": "[{\"arcs\":2,\"score\":77,\"note\":\"review copy\"},{\"arcs\":2,\"score\":55}]", "expected": true, "rationale": "The candidate equals the specified ordered readings.", "source_demo": "https://shizhen-yi.github.io/shizhen-yi/signal-cube/?lang=en"}
+    </script>
     <script>
       "use strict";
       const cases = [
@@ -524,10 +620,69 @@
       };
       const picked = new Map();
       const idx = (n) => String(n + 1).padStart(2, "0");
+      // Keep the examples local. Only the case number appears in a shared link.
+      const rows = $("#regression").textContent.trim().split("\n").map((line) => JSON.parse(line));
+      const source = "https://huggingface.co/datasets/zackshizhenyi/decision-review-cases";
+      const version = "2ee6eba68f20b9f385f8fa6d682f40b62898c92c";
+      function external(label, href) {
+        const a = el("a", label + " ↗");
+        a.href = href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        return a;
+      }
+      function example(value) {
+        const block = el("code", "");
+        for (const chunk of value.match(/[^,]*,|[^,]+$/g)) {
+          block.append(chunk, el("wbr", ""));
+        }
+        return block;
+      }
+      function checks(name) {
+        const items = rows.filter((row) => row.project === name);
+        const drawer = el("details", "", "samples");
+        drawer.append(
+          el("summary", "Inspect " + items.length + " JSON checks"),
+          el("p", "These synthetic examples use a narrower rule for " + name + "."),
+          el("p", items[0].requirement),
+        );
+        for (const item of items) {
+          const section = el("article", "");
+          section.dataset.row = item.id;
+          section.append(
+            el("strong", item.id + " · Expected " + (item.expected ? "Pass" : "Reject"), item.expected ? "pass" : "reject"),
+            example(item.candidate_json),
+            el("p", item.rationale),
+          );
+          drawer.append(section);
+        }
+        const sources = el("div", "", "sources");
+        sources.append(
+          external("All 32 rows", source + "/blob/" + version + "/data.jsonl"),
+          external("Python verifier", source + "/blob/" + version + "/verify.py"),
+          external("Reproduce locally", source),
+        );
+        drawer.append(sources);
+        return drawer;
+      }
+      function currentCase() {
+        const match = /^#case-0([1-8])$/.exec(location.hash);
+        return match ? Number(match[1]) - 1 : 0;
+      }
+      let displayed;
+      function navigate(i) {
+        const fragment = "#case-" + idx(i);
+        if (location.hash !== fragment) location.hash = fragment;
+        show(i, true);
+      }
+      window.addEventListener("hashchange", () => {
+        const next = currentCase();
+        if (next !== displayed) show(next, true);
+      });
       const tabs = cases.map((c, i) => {
         const tab = el("button", idx(i));
         tab.setAttribute("aria-label", "Case " + idx(i) + " · " + c[0]);
-        tab.onclick = () => show(i, true);
+        tab.onclick = () => navigate(i);
         $("nav").append(tab);
         return tab;
       });
@@ -535,6 +690,7 @@
         $("#invite").textContent =
           "Leave the case number and the evidence that would change your mind in this Space’s Community tab.";
       function show(i, focus) {
+        displayed = i;
         const [name, url, facts, q, options, key, title, why, cta] = cases[i];
         tabs.forEach((t, n) => {
           if (n === i) t.setAttribute("aria-current", "step");
@@ -569,24 +725,28 @@
           next.onclick = () => {
             let j = (i + 1) % 8;
             while (picked.size < 8 && picked.has(j)) j = (j + 1) % 8;
-            show(j, true);
+            navigate(j);
           };
           const link = el("a", cta + " ↗");
           link.href = "https://shizhen-yi.github.io/shizhen-yi/" + url;
           link.target = "_blank";
           link.rel = "noopener noreferrer";
           actions.append(next, link);
+          const extras = el("div", "", "case-links");
+          const canonical = "https://shizhen-yi.github.io/shizhen-yi/lab/#case-" + idx(i);
           const reset = el("button", "Change my call", "again");
           reset.onclick = () => {
             picked.delete(i);
             show(i, false);
             $(".choice").focus();
           };
+          extras.append(reset, external("Link to case " + idx(i), canonical));
           body.append(
             el("p", (a === key ? "Agreed" : "Different call") + " · You chose “" + options[a] + "”", "my"),
             v,
+            checks(name),
             actions,
-            reset,
+            extras,
           );
         }
         if (focus) {
@@ -594,7 +754,7 @@
           $("nav").scrollIntoView({ block: "nearest" });
         }
       }
-      show(0, false);
+      show(currentCase(), false);
     </script>
   </body>
 </html>
