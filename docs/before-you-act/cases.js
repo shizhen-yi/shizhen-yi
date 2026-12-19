@@ -131,5 +131,46 @@ const cases =
       "day": "Thursday",
       "ok": true
     }
-  ]
+  ],
+  "caution": {
+    "draft": {
+      "decision": "committed",
+      "owner": "Mina",
+      "due": "Friday",
+      "evidence": [
+        "q1",
+        "q2"
+      ]
+    },
+    "result": {
+      "ok": true,
+      "checked": "structure and citation locations only",
+      "cited": [
+        {
+          "id": "q1",
+          "speaker": "Mina",
+          "text": "Jo said, “I’ll send the meeting notes Friday.”"
+        },
+        {
+          "id": "q2",
+          "speaker": "Mina",
+          "text": "I can’t take this one."
+        }
+      ],
+      "cautions": [
+        {
+          "code": "reported_speech_possible",
+          "evidence": [
+            "q1"
+          ]
+        },
+        {
+          "code": "cited_withdrawal",
+          "evidence": [
+            "q2"
+          ]
+        }
+      ]
+    }
+  }
 }

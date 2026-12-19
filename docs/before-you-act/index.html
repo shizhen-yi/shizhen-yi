@@ -31,7 +31,8 @@
 <noscript>This walkthrough needs JavaScript. <a href="https://github.com/shizhen-yi/before-you-act">Read the examples on GitHub.</a></noscript>
 <div class="intro"><h1 id="title"></h1><p id="hint"></p></div>
 <div class="tabs"><button id="scope"><i>01</i><span></span></button><button id="meeting"><i>02</i><span></span></button></div>
-<div class="desk">
+<a href="#caution" id="tryCaution" class="jump" hidden></a>
+<div class="desk" id="walkthrough">
 <section class="input">
 <div class="stamp"><span id="source"></span><span id="meta"></span></div>
 <div id="lookup">
@@ -53,6 +54,25 @@
 <div class="evidence"><span id="label"></span><div id="refs"></div></div>
 </section>
 </div>
+<div class="desk" id="reviewDesk" hidden>
+<section aria-labelledby="draftLabel">
+  <div class="stamp"><span id="draftLabel"></span><span>01 / 02</span></div>
+  <p id="draftLine"></p>
+  <div id="reviewLines"></div>
+</section>
+<section class="receipt" aria-labelledby="reviewLabel">
+  <div class="stamp"><span id="reviewLabel"></span><span>02 / 02</span></div>
+  <p id="reviewQuestion"></p>
+  <button id="reveal" aria-expanded="false" aria-controls="reviewResult"></button>
+  <div id="reviewResult" aria-live="polite" hidden>
+    <h2 id="reviewDecision"></h2>
+    <p id="reviewWhy"></p>
+    <p id="reviewOK"></p>
+    <ul id="reviewFlags"></ul>
+  </div>
+</section>
+</div>
+<a href="#meeting" class="jump" id="returnMeeting" hidden></a>
 <div class="foot"><p id="limit"></p><div class="links"><a id="guide"></a><a id="download" download></a><a id="trial-feedback" hidden></a></div></div>
 <aside id="probe" hidden>
 <h3 id="challenge"></h3><p id="original" lang="en"></p>

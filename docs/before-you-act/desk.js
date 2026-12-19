@@ -55,6 +55,41 @@ let probe=0
 set('challenge','Can a wrong owner pass the checker?','写错负责人，也能通过检查吗？')
 $('original').textContent='m1 · Mina   “'+cases.turns[0].text+'”'
 control('claims',cases.probes.map((x,i)=>x.owner+' · '+t(x.day,['周四','周二','周四'][i])),i=>probe=i)
+// The two lines and the checker output come from tools/examples.py.
+const review=cases.caution
+const report=review.result
+set('tryCaution','Try a second case · Who promised Friday? →','再试一题 · 谁答应周五发纪要？ →')
+set('returnMeeting','← Follow a handoff in five turns','← 回看五句话里的任务交接')
+set('draftLabel','Draft minutes','纪要草稿')
+set('reviewLabel','Your review','请你复核')
+$('draftLine').textContent=review.draft.owner+t(' to send the notes on '+review.draft.due+'.',' 负责周五发纪要。')
+const translations=['Jo 说过，“我周五发会议纪要。”','这件事我接不了。']
+for(const [i,turn] of report.cited.entries()){
+  const line=document.createElement('blockquote')
+  const who=document.createElement('span')
+  who.textContent=turn.id+' / '+turn.speaker
+  line.append(who,t(turn.text,translations[i]))
+  $('reviewLines').append(line)
+}
+set('reviewQuestion','Would you assign this to Mina?','你会把任务派给 Mina 吗？')
+set('reviewDecision','Leave the owner open','负责人待确认')
+set('reviewWhy','Mina quotes Jo, then declines. Ask Jo directly before recording a deadline.','Mina 在转述 Jo 的话，随后又明确拒绝。先向 Jo 本人确认，再填负责人和期限。')
+$('reviewOK').textContent='ok: '+report.ok+t(' checks only the format and where the quotes appear.',' 仅表示格式和引用位置通过检查。')
+const flags={
+  reported_speech_possible:t('Reported speech','疑似转述'),
+  cited_withdrawal:t('Refusal on a cited line','引用中出现拒绝')
+}
+for(const cue of report.cautions){
+  const li=document.createElement('li')
+  li.textContent=cue.evidence.join(', ')+' · '+flags[cue.code]
+  $('reviewFlags').append(li)
+}
+function reveal(show){
+  $('reviewResult').hidden=!show
+  $('reveal').setAttribute('aria-expanded',String(show))
+  $('reveal').textContent=show?t('Hide the review','收起复核结果'):t('Reveal the review','看复核结果')
+}
+$('reveal').onclick=()=>reveal($('reviewResult').hidden)
 function render(){
   select('claims',probe)
   const claim=cases.probes[probe]
@@ -62,8 +97,12 @@ function render(){
   $('finding').textContent=claim.ok
     ?t('Passes the structural check. Still wrong. Mina suggests Jo and never volunteers in this line.','结构检查通过，结论却错了。Mina 在这句里提名了 Jo，自己没有承诺。')
     :probe===0?t('Rejected. Jo never spoke on line m1.','被拦下。第 m1 句的发言人并非 Jo。'):t('Rejected. The word Tuesday is absent from line m1.','被拦下。第 m1 句没有出现周二。')
-  const m=location.hash==='#meeting'
-  $('probe').hidden=!m
+  const caution=location.hash==='#caution'
+  const m=caution||location.hash==='#meeting'
+  $('probe').hidden=caution||!m
+  $('tryCaution').hidden=caution||!m
+  $('returnMeeting').hidden=$('reviewDesk').hidden=!caution
+  $('walkthrough').hidden=caution
   const mode=m?'meeting':'scope'
   const feedbackLink = document.getElementById('trial-feedback');
   if (location.protocol !== 'file:') {
@@ -74,10 +113,19 @@ function render(){
   const name=m?'meeting-ownership':'scope-before-search'
   $('guide').href=repo+'/blob/main/skills/'+name+'/SKILL.md'
   $('download').href=name+'.zip'
-  $('locale').href=t('?lang=zh','?lang=en')+'#'+mode
+  $('locale').href=t('?lang=zh','?lang=en')+'#'+(caution?'caution':mode)
   $('lookup').hidden=m
   $('transcript').hidden=!m
   for(const id of ['scope','meeting']) $(id).setAttribute('aria-pressed',String(id===mode))
+  if(caution){
+    set('title','Who promised Friday?','谁答应周五发纪要？')
+    set('hint','Check the draft against two lines from the meeting.','对照两句发言，看这条纪要写得对不对。')
+    set('limit','Fictional example. This page replays a saved Python check.','虚构示例。中文为译文，页面回放本地 Python 的检查结果。')
+    set('note','With --fail-on-caution the sample exits 3. Read the transcript even if you see no warnings.','此例加上 --fail-on-caution 后退出码为 3。即使没有提醒，也要核对原话。')
+    $('json').textContent=JSON.stringify(review,null,2)
+    reveal(false)
+    return
+  }
   const out=m?cases.states[turn]:cases.lookups[reader?'public':'internal'][domain]
   const d=out.decision
   $('code').textContent=t(d,{answer:'可引用',clarify:'待澄清',handoff:'待复核',committed:'已承诺',pending:'待确认'}[d])

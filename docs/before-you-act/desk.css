@@ -71,3 +71,17 @@ h3{margin:0 0 8px}
 #finding.warn{color:var(--amber)}
 :lang(zh) blockquote{font-family:system-ui,sans-serif}
 @media(max-width:360px){.tabs button{font-size:13px}}
+
+[hidden]{display:none!important}
+.jump{display:inline-block;color:var(--blue);padding:14px 0}
+#draftLine,#reviewQuestion{font-size:21px;line-height:1.42;margin:16px 0;text-wrap:pretty}
+#reviewLines{padding-top:2px;border-top:1px dashed #435162}
+#reviewLines span{display:block;color:var(--fog);font:14px/1.5 var(--mono);margin-bottom:4px}
+#reviewLines blockquote{margin-bottom:0}
+#reveal{align-self:flex-start;background:var(--blue);color:var(--paper);font-weight:650;border-radius:4px;padding:10px 16px}
+#reveal[aria-expanded="true"]{color:var(--blue);background:transparent;padding:0;text-decoration:underline;text-underline-offset:4px}
+#reviewDecision,#reviewFlags{color:var(--amber)}
+#reviewOK{border-top:1px dashed #435162;padding-top:14px;margin-top:18px;color:var(--fog)}
+#reviewFlags{padding-left:19px;margin:10px 0 0;font-size:15px}
+#returnMeeting{padding-bottom:0}
+@media(max-width:730px){#draftLine,#reviewQuestion{font-size:18px;margin:10px 0}#reviewLines blockquote{font-size:20px;margin-top:14px}}
