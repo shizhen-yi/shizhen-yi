@@ -59,8 +59,8 @@ const pages = [
       "缩句后百分比还在。对照原话，看看作者原本有多大把握。"),
     reveal:t("Read the original","查看原句"),
     result:t("“It cut rework by about 12.5%, but I have not finished the sample run.”","“它大约省了 12.5% 的返工，但我还没有把样本跑完。”"),
-    detail:t("Sentence 4 · The helper flags the number for review.","第 2 句 · 脚本将百分比标记为待核。"),
-    math:t("Only the reader can judge the lost qualifiers.","限定条件是否丢失，需要人看。"),
+    detail:t("Sentence 4 · Preview flags the loss of “about”.","第 2 句 · 预检提示“大约”被删掉了。"),
+    math:t("The unfinished test still needs a human reader.","样本是否跑完，还需要人核对。"),
     keep:t("Keep short edit","用短句"), change:t("Restore context","恢复原意"),
     feedback:[
       t("The edit makes an estimate sound final. Put back “about” and the unfinished run.",
