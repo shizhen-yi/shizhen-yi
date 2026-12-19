@@ -450,7 +450,15 @@ footer a {
   gap: 32px;
   margin-top: 14px;
 }
-.tool-pair a {
+.local-tool {
+  display: flex;
+  flex-direction: column;
+  border: 0;
+}
+.local-tool .links {
+  margin: auto 0 10px;
+}
+.tool-trial {
   display: grid;
   gap: 4px;
   align-content: start;
@@ -466,7 +474,7 @@ footer a {
   color: var(--accent);
   font-weight: 400;
 }
-.tool-pair a:hover strong {
+.tool-trial:hover strong {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -475,7 +483,7 @@ footer a {
     grid-template-columns: 1fr;
     gap: 6px;
   }
-  .tool-pair a + a {
+  .local-tool + .local-tool {
     border-top: 1px solid var(--line);
     padding-top: 14px;
   }

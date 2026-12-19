@@ -61,6 +61,15 @@ The [regression set](workshop/decision-review-cases/README.md) contains syntheti
 
 The [copy editing exercise](https://shizhen-yi.github.io/shizhen-yi/field-checks/copy-review/) adapts a material conflict from a synthetic AI comparison. The new products, wording, illustration and case files were made for this article. The two evaluators were AI sessions. The examples document one failure, without an accuracy or user adoption claim. Neon advised on the layout and exercise ideas. Use `python3 tools/check_copy_examples.py` to replay the 12 prepared inputs against the bundled Claim Match script.
 
+## Local tools
+
+- [Agent Handoff Check · d0a22cc1](https://github.com/shizhen-yi/agent-handoff-check/tree/d0a22cc17fd46842e2cf54a3008454e15d1beb8d) · [Try the delivery case](docs/agent-handoff-check/index.html#T02). Run `python3 eval/replay.py --html reader.html` in the linked checkout. The 24 fictional cases and saved results in the generated `DATA` block match the gallery. The gallery adds its own navigation and a fallback example for browsers without scripting.
+- [Skillpack · d37f5583](https://github.com/shizhen-yi/skillpack/tree/d37f558392c77bb0bdf055093226a548bbf994d4) · [Try the rollback](docs/skillpack/index.html#upgrade). Run `python3 tools/build.py --out demo-kit` in the linked checkout with an empty output directory. The [download](docs/skillpack/skillpack-kit.zip) matches the generated demo ZIP byte for byte. The repository contains the source and tests.
+
+Neither pinned checkout includes a top-level LICENSE file. Check the project terms before reusing its contents.
+
+From the gallery root, run `python3 tools/check_sources.py .` to compare the project links in this guide and the profile, check local Markdown links and verify the ZIP against its published digest. The check runs offline. It does not check remote URLs.
+
 ## Link previews
 
 The [preview images](docs/previews/) are 1200 × 630 captures of the public examples with fictional data. The [sitemap](docs/sitemap.xml) points to public pages and omits feedback drafts. Run `python3 tools/check_previews.py` to check page metadata, image sizes and the two gallery language links without executing JavaScript. This check cannot establish whether a search engine indexed a page or a social platform refreshed its cache.
