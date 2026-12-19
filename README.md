@@ -12,6 +12,8 @@ I build tools for the moment someone has to sign off on AI work. Pick a case, ch
 
 ## More decisions to try
 
+- **[Creator](https://github.com/shizhen-yi/wechat-official-account-creator)** · “I wanted to wait for his stone to cross the river.” [Remove *his*, preview the fix and undo it](https://shizhen-yi.github.io/shizhen-yi/creator/en.html) · [Try on Hugging Face](https://huggingface.co/spaces/zackshizhenyi/quote-check) · [哪一个字改了？](https://shizhen-yi.github.io/shizhen-yi/creator/)
+  - Several quotes to protect? See the [proposal for One-File-Tools](https://github.com/praveenscience/One-File-Tools/issues/917) and the [single-file implementation submitted for review](https://github.com/praveenscience/One-File-Tools/pull/918).
 - **[Agent Handoff Check](https://github.com/shizhen-yi/agent-handoff-check)** · The connection dropped after the last byte. A second send could create a duplicate. [Review the handoff](https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/#T02) · [断线后能重发吗？](https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/?lang=zh#T02)
 - **[Manual Studio](https://github.com/shizhen-yi/manual-studio)** · The draft and spec both say the adapter is included. The packing list disagrees. [Check page 2](https://shizhen-yi.github.io/shizhen-yi/manual-studio/) · [这一版能送印吗？](https://shizhen-yi.github.io/shizhen-yi/manual-studio/zh.html)
 - **[Skillpack](https://github.com/shizhen-yi/skillpack)** · A Skill update removed a reference file. Can a rollback recover the original output too? [Inspect the rollback](https://shizhen-yi.github.io/shizhen-yi/skillpack/#upgrade) · [核对回退前后](https://shizhen-yi.github.io/shizhen-yi/skillpack/?lang=zh#upgrade)
@@ -53,7 +55,6 @@ I build tools for the moment someone has to sign off on AI work. Pick a case, ch
 
 [Handoff review](https://github.com/shizhen-yi/agent-handoff-check/tree/main/skills/my-team) · [Prepare a Skill](https://github.com/shizhen-yi/skillpack/tree/main/skills/skillpack-prepare) · [Release and roll back](https://github.com/shizhen-yi/skillpack/tree/main/skills/skillpack-release)
 
-- [Creator](https://github.com/shizhen-yi/wechat-official-account-creator) · [Did a rewrite change a protected quote?](https://shizhen-yi.github.io/shizhen-yi/creator/en.html) · [哪一个字改了？](https://shizhen-yi.github.io/shizhen-yi/creator/)
 - [Zhiji](https://github.com/shizhen-yi/zhiji-public) · [Can a task move to Wednesday and keep its attachment?](https://shizhen-yi.github.io/shizhen-yi/zhiji/en.html) · [改期后附件还在吗？](https://shizhen-yi.github.io/shizhen-yi/zhiji/)
 - [Batch Proof](https://github.com/shizhen-yi/batch-proof) · [Did the clock inherit the lamp’s date?](https://shizhen-yi.github.io/shizhen-yi/batch-proof/) · [年份串到哪张展签了？](https://shizhen-yi.github.io/shizhen-yi/batch-proof/?lang=zh)
 - [FrameLog](https://github.com/shizhen-yi/framelog) · [Swap shot 2 and check the credits](https://shizhen-yi.github.io/shizhen-yi/framelog/studio.html?lang=en) · [换个镜头，谁还署名？](https://shizhen-yi.github.io/shizhen-yi/framelog/)
