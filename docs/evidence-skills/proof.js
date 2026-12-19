@@ -94,6 +94,31 @@ const total = {
 $("#reports").setAttribute("aria-label",t("Weekly report examples","周报样例"));
 $("#growth").textContent=t("A · Growth","A · 增幅");
 $("#case-total").textContent=t("B · Total","B · 合计");
+const quote={
+  id:"quote", name:"interview-evidence", file:"turns.json",
+  label:t("Interview","面试复盘"),
+  title:t("Did the patch ship?", "补丁发出去了吗？"),
+  statement:t("The release note quotes Ari: “<mark>ship the patch</mark>”.", "进展简报引用了 Ari 的原话 “<mark>ship the patch</mark>”。"),
+  source:t("Q5 · Draft excerpt","Q5 · 简报摘录"),
+  ask:t("Would you mark it as shipped?", "你会写成已发布吗？"),
+  hint:t("A search found the exact words once in Ari’s turns. Read what came before them.",
+    "在 Ari 的发言中，原样找到了这几个词。看看前面说了什么。"),
+  reveal:t("Read the whole turn","查看完整发言"),
+  result:"“We did not ship the patch.”",
+  detail:t("Ari · T04 · Characters 11–25, end excluded. The quote starts just after “not”.",
+    "Ari · T04 · 字符区间 [11, 25)。引文刚好从否定词 not 之后开始。"),
+  math:t("3 of 6 excerpts have one location. Q5 needs the rest of the sentence.",
+    "6 条引语中有 3 条能唯一定位。Q5 少了关键的否定词。"),
+  keep:t("Mark as shipped","写成已发布"),change:t("Keep the negative","保留否定"),
+  feedback:[
+    t("That reverses Ari’s answer. The excerpt appears in T04, but Ari said they did not ship.",
+      "这会把 Ari 的原意写反。引文在 T04 里，整句说的是没有发布。"),
+    t("Ari said they did not ship. Lee’s next line says “might” and “next week”. Keep that plan separate.",
+      "Ari 说没有发布。Lee 下一句说下周可能发布，计划要另记。")]
+};
+$("#interviews").setAttribute("aria-label",t("Interview examples","访谈样例"));
+$("#owner").textContent=t("A · Credit","A · 归属");
+$("#case-quote").textContent=t("B · Quote","B · 引语");
 let selected, showing;
 document.documentElement.lang=t("en","zh-CN");
 $("#back").href=t("../en/","../");
@@ -125,8 +150,12 @@ function display(open) {
   }
 }
 function select(){
-  const idx=Math.max(0,pages.findIndex(p=>"#"+p.id===location.hash));
-  selected=location.hash==="#total"?total:pages[idx];
+  const section=location.hash==="#quote"?"#interview":location.hash;
+  const idx=Math.max(0,pages.findIndex(p=>"#"+p.id===section));
+  selected=location.hash==="#total"?total:location.hash==="#quote"?quote:pages[idx];
+  $("#interviews").hidden=pages[idx].id!=="interview";
+  $("#owner").setAttribute("aria-pressed",String(selected.id==="interview"));
+  $("#case-quote").setAttribute("aria-pressed",String(selected.id==="quote"));
   $("#reports").hidden=idx!==0;
   $("#growth").setAttribute("aria-pressed",String(selected.id==="report"));
   $("#case-total").setAttribute("aria-pressed",String(selected.id==="total"));
@@ -159,6 +188,8 @@ function openCase(id){
   // Update copyable links before the deferred hashchange.
   select();
 }
+$("#owner").onclick=()=>openCase("interview");
+$("#case-quote").onclick=()=>openCase("quote");
 $("#growth").onclick=()=>openCase("report");
 $("#case-total").onclick=()=>openCase("total");
 pages.forEach(item=>{
