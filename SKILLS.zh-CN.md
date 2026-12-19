@@ -1,10 +1,10 @@
-# 七个 Codex Skill，选一个试试
+# 12 个 Codex Skill，选一个试试
 
-[English](SKILLS.md) · [全部项目](README.md)
+[English](SKILLS.md) · [全部项目](README.md) · [跳到五组对照样例](#五组对照样例)
 
 **先在浏览器试。** [复核 159 件](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=zh#lab) · [周报增幅](https://shizhen-yi.github.io/shizhen-yi/evidence-skills/?lang=zh#report) · [只改一次](https://shizhen-yi.github.io/shizhen-yi/scope-memory/?lang=zh)
 
-**想在本地复现**，请准备一个空项目目录、Node.js 22.20 以上版本和 Python 3.13。先查看所选 Skill 的源码。第一行通过 [Skills CLI](https://github.com/vercel-labs/skills) 联网安装到项目内的 `.agents/skills/`，第二行离线运行虚构样例。两行都在项目根目录执行。
+**想在本地复现**，请准备一个空项目目录、Node.js 22.20 以上版本、Git 和 Python 3.13。先查看所选 Skill 的源码。第一行通过 [Skills CLI](https://github.com/vercel-labs/skills) 联网安装到项目内的 `.agents/skills/`，后续命令离线运行虚构样例。请在项目根目录用兼容 POSIX 的终端执行。
 
 以下命令直接运行 Python 脚本。宿主能否自动选中 Skill 还需单独验证。
 
@@ -84,5 +84,84 @@ python3 .agents/skills/interview-evidence/scripts/review.py .agents/skills/inter
 npx skills@1.11.0 add shizhen-yi/evidence-skills --skill edit-with-voice --project --agent codex --copy --no-telemetry
 python3 .agents/skills/edit-with-voice/scripts/review_edit.py .agents/skills/edit-with-voice/examples/fictional-bilingual-draft.txt
 ```
+
+## 五组对照样例
+
+展开一项，只安装你想试的 Skill。后两行用同一脚本核对两份虚构材料。第一份故意留了问题，看到 `reject` 或 `repair` 说明检查器发现了它。第二份是对照，结果见每组命令上方。
+
+<details>
+<summary><code>claim-match</code> · 这款杯子真的带盖吗？</summary>
+
+[查看源码](https://github.com/shizhen-yi/agent-field-checks/tree/main/skills/claim-match) · [在线试两种结果](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=claim-match)
+
+样例 `demo.json` 预期返回 `reject`，改用 `ready.json` 后返回 `ready`。
+
+```sh
+DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 npx skills@1.11.0 add shizhen-yi/agent-field-checks --skill claim-match --project --agent codex --copy --no-telemetry
+python3 .agents/skills/claim-match/scripts/check.py .agents/skills/claim-match/examples/demo.json
+python3 .agents/skills/claim-match/scripts/check.py .agents/skills/claim-match/examples/ready.json
+```
+
+</details>
+
+<details>
+<summary><code>cut-credits</code> · 换掉一段镜头，署名也要换吗？</summary>
+
+[查看源码](https://github.com/shizhen-yi/agent-field-checks/tree/main/skills/cut-credits) · [在线试两种结果](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=cut-credits)
+
+样例 `demo.json` 预期返回 `review_required`，改用 `ready.json` 后返回 `ready`。
+
+```sh
+DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 npx skills@1.11.0 add shizhen-yi/agent-field-checks --skill cut-credits --project --agent codex --copy --no-telemetry
+python3 .agents/skills/cut-credits/scripts/check.py .agents/skills/cut-credits/examples/demo.json
+python3 .agents/skills/cut-credits/scripts/check.py .agents/skills/cut-credits/examples/ready.json
+```
+
+</details>
+
+<details>
+<summary><code>idea-gate</code> · 试过一次后，有人回来用吗？</summary>
+
+[查看源码](https://github.com/shizhen-yi/agent-field-checks/tree/main/skills/idea-gate) · [在线试两种结果](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=idea-gate)
+
+样例 `demo.json` 预期返回 `stop`，改用 `ready.json` 后返回 `pilot`。
+
+```sh
+DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 npx skills@1.11.0 add shizhen-yi/agent-field-checks --skill idea-gate --project --agent codex --copy --no-telemetry
+python3 .agents/skills/idea-gate/scripts/check.py .agents/skills/idea-gate/examples/demo.json
+python3 .agents/skills/idea-gate/scripts/check.py .agents/skills/idea-gate/examples/ready.json
+```
+
+</details>
+
+<details>
+<summary><code>restore-drill</code> · 文件都对得上，为什么还是打不开？</summary>
+
+[查看源码](https://github.com/shizhen-yi/agent-field-checks/tree/main/skills/restore-drill) · [在线试两种结果](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=restore-drill)
+
+样例 `demo.json` 预期返回 `repair`，改用 `ready.json` 后返回 `ready`。
+
+```sh
+DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 npx skills@1.11.0 add shizhen-yi/agent-field-checks --skill restore-drill --project --agent codex --copy --no-telemetry
+python3 .agents/skills/restore-drill/scripts/check.py .agents/skills/restore-drill/examples/demo.json
+python3 .agents/skills/restore-drill/scripts/check.py .agents/skills/restore-drill/examples/ready.json
+```
+
+</details>
+
+<details>
+<summary><code>signal-panel</code> · 断线前按的按钮，重连后还算数吗？</summary>
+
+[查看源码](https://github.com/shizhen-yi/agent-field-checks/tree/main/skills/signal-panel) · [在线试两种结果](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=signal-panel)
+
+样例 `demo.json` 预期返回 `recovery_required`，改用 `ready.json` 后返回 `ready`。
+
+```sh
+DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 npx skills@1.11.0 add shizhen-yi/agent-field-checks --skill signal-panel --project --agent codex --copy --no-telemetry
+python3 .agents/skills/signal-panel/scripts/check.py .agents/skills/signal-panel/examples/demo.json
+python3 .agents/skills/signal-panel/scripts/check.py .agents/skills/signal-panel/examples/ready.json
+```
+
+</details>
 
 **结果不一样？** [告诉我 Skill 名、卡住的步骤和你预期的结果](https://shizhen-yi.github.io/shizhen-yi/feedback/)。请用虚构例子，去掉个人信息和本地路径。

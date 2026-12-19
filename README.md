@@ -19,7 +19,7 @@ I build tools for the moment someone has to sign off on AI work. Pick a case, ch
 
 ## Agent Skills
 
-[Run one of seven Skills in a fresh project](SKILLS.md) · [选一个 Skill，跑一份本地样例](SKILLS.zh-CN.md)
+[Run one of 12 Skills in a fresh project](SKILLS.md) · [选一个 Skill，跑一份本地样例](SKILLS.zh-CN.md)
 
 **[Agent Field Checks](https://github.com/shizhen-yi/agent-field-checks)** · [Try 15 cases](https://shizhen-yi.github.io/shizhen-yi/field-checks/) · [中文使用说明](https://github.com/shizhen-yi/agent-field-checks/blob/main/README.zh-CN.md)
 
@@ -38,6 +38,7 @@ I build tools for the moment someone has to sign off on AI work. Pick a case, ch
 
 - [Scope before search](https://shizhen-yi.github.io/shizhen-yi/before-you-act/#scope) · Switch a support reply to public. Which source can you still cite? [切换读者](https://shizhen-yi.github.io/shizhen-yi/before-you-act/?lang=zh#scope)
 - [Meeting ownership](https://shizhen-yi.github.io/shizhen-yi/before-you-act/#meeting) · Jo backs out and Mina changes the deadline. Which two lines matter? [回放五句发言](https://shizhen-yi.github.io/shizhen-yi/before-you-act/?lang=zh#meeting)
+- [Test a meeting extractor on six pairs](https://gist.github.com/shizhen-yi/56221611bfd6f88f6d2a22fc09f97fa3) · Two runs can score 11/12 for different reasons. [谁答应周五发纪要？](https://shizhen-yi.github.io/shizhen-yi/before-you-act/?lang=zh#caution)
 
 **[Evidence Skills](https://github.com/shizhen-yi/evidence-skills)** · [中文使用说明](https://github.com/shizhen-yi/evidence-skills/blob/main/README.zh-CN.md)
 

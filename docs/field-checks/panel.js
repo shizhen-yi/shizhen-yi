@@ -79,7 +79,7 @@ function setup(key,kind,decision){
   "Use a POSIX shell in an empty project with Node.js, Git and Python 3.9+. The first command downloads the Skill, creates a lockfile and may replace a copy with the same name. Review the files before running the second command.",
   "用兼容 POSIX 的终端，在空项目里准备好 Node.js、Git 和 Python 3.9+。第一条命令联网下载 Skill，生成锁文件，可能覆盖同名目录。检查文件后，再运行第二条命令。"
  ));
- set("install-cmd","DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 npx skills@1.11.0 add shizhen-yi/agent-field-checks --skill "+key+" --agent codex --copy");
+ set("install-cmd","DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 npx skills@1.11.0 add shizhen-yi/agent-field-checks --skill "+key+" --project --agent codex --copy --no-telemetry");
  set("test-cmd","python3 "+folder+"/scripts/check.py "+folder+"/examples/"+kind+".json");
  set("expect",t("Expected decision for this example","当前样例的预期 decision")+" · "+decision);
  set("copy-status","");

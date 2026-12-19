@@ -1,10 +1,10 @@
-# Try one of seven Codex Skills
+# Try one of 12 Codex Skills
 
-[中文](SKILLS.zh-CN.md) · [All projects](README.md)
+[中文](SKILLS.zh-CN.md) · [All projects](README.md) · [Jump to five paired examples](#five-paired-examples)
 
 **Start in the browser.** [159 reviews](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#lab) · [A suspect growth rate](https://shizhen-yi.github.io/shizhen-yi/evidence-skills/#report) · [A one-time exception](https://shizhen-yi.github.io/shizhen-yi/scope-memory/)
 
-**To run one locally**, use a fresh project folder with Node.js 22.20+ and Python 3.13. Review the linked source first. The first command downloads one Skill using the [Skills CLI](https://github.com/vercel-labs/skills) into `.agents/skills/` in this project. The second runs its fictional example offline. Run both from the project root.
+**To run one locally**, use a fresh project folder with Node.js 22.20+, Git and Python 3.13. Review the linked source first. The first command downloads one Skill using the [Skills CLI](https://github.com/vercel-labs/skills) into `.agents/skills/` in this project. The remaining commands run fictional examples offline. Use a POSIX shell and run each command from your project root.
 
 These commands exercise the Python helpers directly. Automatic Skill selection depends on your host.
 
@@ -84,5 +84,84 @@ The review locates four sentences. Read item 4 for “about 12.5%” and the unf
 npx skills@1.11.0 add shizhen-yi/evidence-skills --skill edit-with-voice --project --agent codex --copy --no-telemetry
 python3 .agents/skills/edit-with-voice/scripts/review_edit.py .agents/skills/edit-with-voice/examples/fictional-bilingual-draft.txt
 ```
+
+## Five paired examples
+
+Expand one question to install just that Skill. The next two commands run the same check on different inputs. The first example contains a deliberate problem. A response like `reject` or `repair` means the check caught it. Compare the second result with the values above each command block.
+
+<details>
+<summary><code>claim-match</code> · Does this cup come with a lid?</summary>
+
+[Review the source](https://github.com/shizhen-yi/agent-field-checks/tree/main/skills/claim-match) · [Try both cases](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=en&case=claim-match)
+
+Expect `reject` for `demo.json` and `ready` for `ready.json`.
+
+```sh
+DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 npx skills@1.11.0 add shizhen-yi/agent-field-checks --skill claim-match --project --agent codex --copy --no-telemetry
+python3 .agents/skills/claim-match/scripts/check.py .agents/skills/claim-match/examples/demo.json
+python3 .agents/skills/claim-match/scripts/check.py .agents/skills/claim-match/examples/ready.json
+```
+
+</details>
+
+<details>
+<summary><code>cut-credits</code> · Which credits change with the shot?</summary>
+
+[Review the source](https://github.com/shizhen-yi/agent-field-checks/tree/main/skills/cut-credits) · [Try both cases](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=en&case=cut-credits)
+
+Expect `review_required` for `demo.json` and `ready` for `ready.json`.
+
+```sh
+DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 npx skills@1.11.0 add shizhen-yi/agent-field-checks --skill cut-credits --project --agent codex --copy --no-telemetry
+python3 .agents/skills/cut-credits/scripts/check.py .agents/skills/cut-credits/examples/demo.json
+python3 .agents/skills/cut-credits/scripts/check.py .agents/skills/cut-credits/examples/ready.json
+```
+
+</details>
+
+<details>
+<summary><code>idea-gate</code> · Did anyone come back after the first try?</summary>
+
+[Review the source](https://github.com/shizhen-yi/agent-field-checks/tree/main/skills/idea-gate) · [Try both cases](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=en&case=idea-gate)
+
+Expect `stop` for `demo.json` and `pilot` for `ready.json`.
+
+```sh
+DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 npx skills@1.11.0 add shizhen-yi/agent-field-checks --skill idea-gate --project --agent codex --copy --no-telemetry
+python3 .agents/skills/idea-gate/scripts/check.py .agents/skills/idea-gate/examples/demo.json
+python3 .agents/skills/idea-gate/scripts/check.py .agents/skills/idea-gate/examples/ready.json
+```
+
+</details>
+
+<details>
+<summary><code>restore-drill</code> · All files match. Why won't the export open?</summary>
+
+[Review the source](https://github.com/shizhen-yi/agent-field-checks/tree/main/skills/restore-drill) · [Try both cases](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=en&case=restore-drill)
+
+Expect `repair` for `demo.json` and `ready` for `ready.json`.
+
+```sh
+DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 npx skills@1.11.0 add shizhen-yi/agent-field-checks --skill restore-drill --project --agent codex --copy --no-telemetry
+python3 .agents/skills/restore-drill/scripts/check.py .agents/skills/restore-drill/examples/demo.json
+python3 .agents/skills/restore-drill/scripts/check.py .agents/skills/restore-drill/examples/ready.json
+```
+
+</details>
+
+<details>
+<summary><code>signal-panel</code> · Should a delayed press still count?</summary>
+
+[Review the source](https://github.com/shizhen-yi/agent-field-checks/tree/main/skills/signal-panel) · [Try both cases](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=en&case=signal-panel)
+
+Expect `recovery_required` for `demo.json` and `ready` for `ready.json`.
+
+```sh
+DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 npx skills@1.11.0 add shizhen-yi/agent-field-checks --skill signal-panel --project --agent codex --copy --no-telemetry
+python3 .agents/skills/signal-panel/scripts/check.py .agents/skills/signal-panel/examples/demo.json
+python3 .agents/skills/signal-panel/scripts/check.py .agents/skills/signal-panel/examples/ready.json
+```
+
+</details>
 
 **Did your result differ?** [Share the Skill name, the step and the result you expected](https://shizhen-yi.github.io/shizhen-yi/feedback/?lang=en). Use fictional examples and leave out personal data and local paths.
