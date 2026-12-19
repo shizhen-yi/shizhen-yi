@@ -66,9 +66,53 @@ def build(folder, page, style, file):
     return file + '.html', html.encode('utf-8')
 
 
-if __name__ == '__main__':
+def studio():
+    """Inline the FrameLog editor, preserving the six script boundaries and order."""
+    src = DOCS / 'framelog'
+    html = (src / 'studio.html').read_text(encoding='utf-8')
+    css = (src / 'src/app.css').read_text(encoding='utf-8')
+    sheet = '<link rel="stylesheet" href="src/app.css">'
+    if html.count(sheet) != 1 or '</style' in css.lower() or 'url(' in css.lower():
+        raise ValueError('Unexpected FrameLog stylesheet')
+    html = html.replace(sheet, '<style>' + css + '</style>')
+    modules = ('core', 'storage', 'art', 'reader', 'media', 'app')
+    pattern = re.compile(r'^  <script defer src="src/(\w+)\.js"></script>\n', re.M)
+    if tuple(pattern.findall(html)) != modules:
+        raise ValueError('FrameLog script list changed')
+    html = pattern.sub('', html)
+    scripts = []
+    for module in modules:
+        js = (src / 'src' / (module + '.js')).read_text(encoding='utf-8')
+        if '</script' in js.lower():
+            raise ValueError('Unexpected closing script tag in ' + module)
+        if module == 'app':
+            # A saved HTML file has no query string. Start in English unless
+            # a language was selected explicitly. Keep existing projects intact.
+            old = "new URLSearchParams(location.search).get('lang')==='en'?'en':'zh'"
+            if js.count(old) != 1:
+                raise ValueError('Review the language selector before building')
+            js = js.replace(old, "new URLSearchParams(location.search).get('lang')==='zh'?'zh':'en'")
+        scripts.append(js)
+    policy = ' '.join(digest(js) for js in scripts)
+    if html.count("script-src 'self'") != 1 or "connect-src 'none'" not in html:
+        raise ValueError('Review the FrameLog content policy')
+    html = html.replace("script-src 'self'", 'script-src ' + policy)
+    inline = '\n'.join('<script>' + js + '</script>' for js in scripts)
+    html = html.replace('</body>', inline + '\n</body>')
+    if re.search(r'<script\b[^>]*\bsrc=|<link\b[^>]*stylesheet', html, re.I):
+        raise ValueError('External assets remain in the portable editor')
+    return 'framelog.html', html.encode('utf-8')
+
+
+def editions():
     for entry in PAGES:
-        name, blob = build(*entry)
+        yield build(*entry)
+    yield studio()
+
+
+
+if __name__ == '__main__':
+    for name, blob in editions():
         target = DOCS / 'offline' / name
         if '--check' in sys.argv:
             if target.read_bytes() != blob:

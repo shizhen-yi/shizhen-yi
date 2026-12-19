@@ -55,7 +55,7 @@ Eleven independent skills with local Python checks and fictional examples.
 - [Creator](https://github.com/shizhen-yi/wechat-official-account-creator) · [Did a rewrite change a protected quote?](https://shizhen-yi.github.io/shizhen-yi/creator/en.html) · [哪一个字改了？](https://shizhen-yi.github.io/shizhen-yi/creator/)
 - [Zhiji](https://github.com/shizhen-yi/zhiji-public) · [Can a task move to Wednesday and keep its attachment?](https://shizhen-yi.github.io/shizhen-yi/zhiji/en.html) · [改期后附件还在吗？](https://shizhen-yi.github.io/shizhen-yi/zhiji/)
 - [Batch Proof](https://github.com/shizhen-yi/batch-proof) · [Did the clock inherit the lamp’s date?](https://shizhen-yi.github.io/shizhen-yi/batch-proof/) · [年份串到哪张展签了？](https://shizhen-yi.github.io/shizhen-yi/batch-proof/?lang=zh)
-- [FrameLog](https://github.com/shizhen-yi/framelog) · [Who leaves the credits when shot 2 changes?](https://shizhen-yi.github.io/shizhen-yi/framelog/en.html) · [换个镜头，谁还署名？](https://shizhen-yi.github.io/shizhen-yi/framelog/)
+- [FrameLog](https://github.com/shizhen-yi/framelog) · [Swap shot 2 and check the credits](https://shizhen-yi.github.io/shizhen-yi/framelog/studio.html?lang=en) · [换个镜头，谁还署名？](https://shizhen-yi.github.io/shizhen-yi/framelog/)
 - [Signal Cube](https://github.com/shizhen-yi/signal-cube) · [Same signal bars, different scores?](https://shizhen-yi.github.io/shizhen-yi/signal-cube/?lang=en) · [格数相同，分数呢？](https://shizhen-yi.github.io/shizhen-yi/signal-cube/)
 
 </details>
@@ -69,7 +69,7 @@ A clock is from **1884**. A lamp is from **1886**. A checker accepts 1886 for bo
 
 [32 synthetic regression cases](https://huggingface.co/datasets/zackshizhenyi/decision-review-cases) · [Run the Python verifier offline](workshop/decision-review-cases/README.md)
 
-[Write a decision memo](https://shizhen-yi.github.io/shizhen-yi/ai-pm/en.html#own-title) · [FrameLog · 22 秒双语演示](https://shizhen-yi.github.io/shizhen-yi/framelog/watch.html) · [Save three tools for offline use](docs/offline/README.md)
+[Write a decision memo](https://shizhen-yi.github.io/shizhen-yi/ai-pm/en.html#own-title) · [FrameLog · 22 秒双语演示](https://shizhen-yi.github.io/shizhen-yi/framelog/watch.html) · [Four tools you can save and run offline](docs/offline/README.md)
 
 - [Decision Lab](https://shizhen-yi.github.io/shizhen-yi/lab/) · Eight short review exercises. [Try them on Hugging Face](https://huggingface.co/spaces/zackshizhenyi/decision-lab)
 - [I cleared the last warning by copying the mistake](https://shizhen-yi.github.io/shizhen-yi/manual-studio/retro-en.html) · [我把标准表也改错了，最后一条告警消失了](https://shizhen-yi.github.io/shizhen-yi/manual-studio/retro.html)

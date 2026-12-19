@@ -1,0 +1,1911 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-t8iIzYLy5G8c7oGWyh6DxmkYMQRkSysGJfX3jNumlNk=' 'sha256-v0cXzZ9tKgI47Pc9CrmtkLRk/ctd+KEgUmaD7AgTNFI=' 'sha256-iuVAaEdfwwC09ntri12YjQBaNMhXqgYNGedvETPIsZE=' 'sha256-HHyz6S70rxe/eeZ38l3Bzbf5CzjJs/PYdLcwW4Uz7js=' 'sha256-nCUgXX3E7uGbaCW3tkqXnsfNxBwjVIonxR8zbViIoiE=' 'sha256-nP+NPXrIlpis0xCN1fy3gGkyNWKXePrYVm2lE0fYvII='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; frame-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>帧笺 · FrameLog</title>
+  <link rel="icon" href="data:,">
+  <style>*{box-sizing:border-box}
+:root{--bg:#f4f6f5;--ink:#1c2b2c;--soft:#687777;--teal:#166758;--deep:#123f39;--mint:#e1f1eb;--line:#dfe6e3;--paper:#fff;--ring:#29a087;--sand:#fff3db;--rust:#a84730;--radius:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.01em;overflow-wrap:anywhere}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:white;border:1px solid var(--line);border-radius:9px;padding:8px 14px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:550;line-height:1.5;max-width:100%;transition:background-color .15s,border-color .15s,transform .15s}
+button:hover{background:#ecf2f0;border-color:#c9d7d2}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #7bc6ae;outline-offset:2px}
+.ic{display:inline-block;flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+button.primary,button.dark{color:#fff;background:var(--teal);border-color:transparent}
+button.dark,header button.primary{background:var(--deep)}
+button.primary:hover,button.dark:hover{background:#238470}
+button.primary .ic,button.dark .ic{stroke-width:2}
+.plain,.mini,.link,nav button{border-color:transparent;background:transparent}
+.mini,.link{padding:5px 7px;color:var(--soft)}
+.link:hover,.mini:hover,.plain:hover{border-color:transparent}
+.mini{width:32px;height:32px}
+.link{color:var(--teal)}
+.red{color:var(--rust)!important}
+.wrap{width:min(1340px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.site,.brand,#tools,.heading,.title,.meta,.bar,.actions,nav,.selected,.decision,.medal,.stat,#saved,.alert,.historyRow,.credit,.compare,.slot,.dhead,.dfoot,.ver,.delta,.tags,.check{display:flex;align-items:center}
+.site,.heading,.bar,.dhead{justify-content:space-between;gap:14px}
+.site{min-height:72px}
+.brand{font-weight:760;gap:9px;font-size:21px;white-space:nowrap;letter-spacing:.035em}
+.brand svg{width:36px;height:36px}
+.brand b{font-size:17px;font-weight:625;letter-spacing:-.045em}
+#tools{gap:2px}
+#tools .primary{margin-left:12px}
+#saved{font-size:12px;color:var(--teal);gap:7px;margin-right:16px;border-right:1px solid var(--line);padding-right:23px;white-space:nowrap}
+#saved span{color:#728581;font:12px ui-monospace,monospace}
+.dot{height:7px;width:7px;background:#38a784;border-radius:50%}
+.dot.pending{background:#d8922b}
+.dot.danger{background:#c25730}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,2.3vw,34px);line-height:1.4;letter-spacing:.015em}
+h2{font-size:18px;line-height:1.5}
+h3{font-size:16px;font-weight:630}
+p{color:var(--soft);font-size:13px}
+small,.muted,.num{font-size:12px;color:var(--soft)}
+.title,.meta,.actions,.tags,.alert,.credit,.delta,.bar{flex-wrap:wrap}
+.heading{margin:32px 0 26px}
+.title{gap:9px}
+.title .mini{margin-left:-5px}
+.meta{margin-top:7px;gap:10px;font-size:13px;color:#617573;font-variant-numeric:tabular-nums}
+.meta i{width:3px;height:3px;border-radius:50%;background:#a3b2ae}
+.chip,.code,.stat,.ver,.selected{font-size:12px;line-height:1.55;font-weight:600;padding:3px 9px;border-radius:7px;white-space:nowrap}
+.chip{color:#607270;background:#f0f3f2;max-width:100%;white-space:normal}
+.heading .chip{color:var(--teal);background:#dfeee7;font-weight:500}
+nav{background:#e7ecea;border-radius:12px;padding:4px;gap:2px;flex-shrink:0}
+nav button{color:#63706e;padding:8px 16px}
+nav button:hover{background:#ffffff77;border-color:transparent}
+nav button.active{background:#fff;color:var(--deep);box-shadow:0 1px 4px #193d3217}
+.workspace{display:grid;grid-template-columns:minmax(258px,23%) minmax(0,1fr);gap:28px;align-items:start}
+aside,.card,.panel,.decision,.editBox{border-radius:var(--radius);background:#fff;border:1px solid var(--line);box-shadow:0 3px 10px #1c3e3504}
+aside{padding:16px;min-width:0}
+aside>.bar{padding:0 4px}
+aside h2{font-size:16px}
+#rail{display:flex;flex-direction:column;gap:8px;margin:12px -3px;padding:3px;position:relative;max-height:46vh;overflow:auto;scrollbar-width:thin}
+.shotRow{display:flex;gap:13px;justify-content:flex-start;align-items:center;padding:10px;border:1px solid transparent;text-align:left;border-radius:12px}
+.shotRow.current{border-color:#75b29e;background:#ebf6f0;box-shadow:0 0 0 1px #75b29e25}
+.thumb{flex:0 0 33%;max-width:88px;height:58px;border-radius:7px;overflow:hidden}
+.thumb img,.scene img,.abstract{display:block;width:100%;height:100%;object-fit:cover}
+.abstract{background:linear-gradient(120deg,#415961,#7b9f9a);color:white;font:600 18px/1 ui-monospace,monospace;display:grid;place-items:center;letter-spacing:.08em}
+.art1{background:linear-gradient(140deg,#754536,#d39967)}
+.art2{background:linear-gradient(115deg,#444561,#768db0)}
+.thumb .abstract{font-size:13px}
+.shotInfo{min-width:0;flex:1}
+.shotInfo strong,.num{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shotInfo strong{font-size:15px;margin-top:3px}
+.num{font:11px/1.5 ui-monospace,monospace;letter-spacing:.02em}
+.stat{color:#91601b;background:var(--sand);gap:3px;padding:2px 7px}
+.stat.on{color:var(--teal);background:var(--mint)}
+.stat .ic{width:13px;height:13px;stroke-width:2.4}
+.seq{padding:15px 4px 8px;border-top:1px solid var(--line);font-size:12px;color:var(--soft)}
+.ticks{display:flex;gap:4px;margin:9px 0;overflow:auto}
+.ticks button{background:#d3e1dc;padding:0;min-width:5px;border:0;height:8px}
+.ticks .lit,.ticks button:hover{background:var(--teal)}
+.sideActions{display:grid;gap:5px}
+.dashed{border:1px dashed #c2d2cc;color:var(--teal)}
+.stage,.grow,.sourceRow>*{min-width:0}
+.shotHead{margin:2px 0 20px}
+.shotHead>div:first-child{flex:1;min-width:min(260px,100%)}
+.shotHead h2{font-size:23px}
+.shotHead p{margin-top:6px}
+.code{color:var(--teal);background:#d9ece3;font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.045em}
+.actions,.tags,.delta{gap:8px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.card{min-width:0;overflow:hidden;position:relative}
+.card.adopted{border-color:#45967e;box-shadow:0 0 0 1px #45967e}
+.scene{aspect-ratio:800/340;position:relative;overflow:hidden}
+.ver,.selected{position:absolute;top:14px;left:14px;padding:4px 11px;color:#fff;background:#1c282bcd;backdrop-filter:blur(12px);font-weight:600}
+.selected{left:auto;right:14px;gap:5px;color:#154d3c;background:#e4f9d9}
+.selected .ic{width:14px;height:14px;stroke-width:2.5}
+.cardBody{padding:19px 21px 15px}
+.cardBody h3{font:650 17px/1.4 ui-monospace,monospace;letter-spacing:-.025em}
+.words{font-size:15px;color:#3a4d4a;margin:8px 0 15px;white-space:pre-wrap;max-height:160px;overflow:auto}
+.ref{font-weight:450;font-size:12px;padding:4px 9px;color:#526a65;border:1px solid #dfebe7;gap:5px}
+.ref .ic{width:13px;height:13px}
+.cardFoot{margin-top:19px;border-top:1px solid #e5ebe8;padding-top:15px;gap:4px}
+.cardFoot .primary{flex-direction:row-reverse;padding:8px 18px}
+.cardFoot .actions{gap:2px;margin-left:-4px}
+.decision{margin-top:18px;padding:18px 22px;gap:15px}
+.medal{flex:none;width:36px;height:36px;background:var(--mint);border-radius:50%;color:var(--teal);justify-content:center}
+.medal .ic{stroke-width:2.4;width:19px;height:19px}
+.grow{flex:1}
+.decision p,.sourceRow p,.historyRow p{margin-top:4px}
+.sample{text-align:center;margin:17px auto;font-size:12px;color:#73837e}
+footer.wrap{margin:40px auto 0;padding:18px 0 24px;border-top:1px solid #dce5e1;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;color:#74837e;font-size:12px}
+.panel{padding:26px 30px}
+.panel>.bar{margin-bottom:18px}
+.panel p{margin-top:4px}
+.sourceRow{display:grid;grid-template-columns:1.1fr 1.4fr minmax(180px,auto);align-items:center;gap:20px}
+.historyRow,.sourceRow,.slot{padding:20px 0;border-top:1px solid var(--line)}
+.historyRow,.slot{gap:18px}
+.historyRow small{display:block;margin-top:6px}
+.sourceRow .tags{margin-top:8px}
+.tags button{font-size:12px;padding:5px 10px}
+.credit{gap:14px;padding:18px;background:#eef5f1;border-radius:12px}
+.creditLine{padding:5px 10px;background:white;border-radius:7px}
+.creditLine small{margin-left:6px}
+.delta{font-size:13px;color:var(--teal);margin:9px 0}
+.draftTop{padding:15px 20px;background:#ebf2ef;color:var(--teal)}
+.draftTop .ver{position:static;display:inline-block;margin-right:10px}
+.draftFields,.editBox,.dmain{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.editBox{padding:20px;margin-bottom:18px}
+.field{font-weight:500;font-size:13px;color:#49625e;display:grid;gap:5px;grid-template-columns:minmax(0,1fr)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+input:not([type=checkbox]),textarea{border-radius:8px;border:1px solid #d2ded9;background:#fcfdfd;color:var(--ink);padding:9px 11px;width:100%;font-size:14px;font-weight:400;min-width:0}
+textarea{resize:vertical;min-height:72px}
+fieldset{border:1px solid var(--line);border-radius:10px;min-width:0;margin:0}
+legend{font-size:13px;color:var(--soft)}
+.check{gap:6px;padding:5px 0;font-size:13px;cursor:pointer;align-items:flex-start}
+.check input{accent-color:var(--teal);width:16px;height:16px;flex:none}
+.blank{grid-column:1/-1;text-align:center;padding:40px;background:white;border:1px dashed #c7d7d2;border-radius:15px}
+.blank p{margin:10px 0 18px}
+dialog{border:none;border-radius:20px;width:min(490px,94vw);max-width:94vw;max-height:88dvh;box-shadow:0 24px 68px #041d1940;padding:0;color:var(--ink);overflow:auto}
+dialog.wide{width:min(740px,94vw)}
+dialog::backdrop{background:#10232270;backdrop-filter:blur(4px)}
+.dhead,.dfoot{position:sticky;background:#fff;z-index:1;padding:16px 24px;top:0;border-bottom:1px solid var(--line)}
+.dmain{padding:23px 24px}
+.dmain p{font-size:14px}
+.dfoot{top:auto;bottom:0;justify-content:flex-end;gap:10px;border-top:1px solid var(--line);border-bottom:0}
+.formError{padding:10px 24px;color:var(--rust)}
+.formError:empty{display:none}
+.alert,.warn,.file-note{border-radius:10px;background:#fff0da;color:#874726;padding:12px 18px;gap:10px;font-size:13px;margin-top:14px}
+ul.warn{padding-left:32px}
+.stage>.warn{margin:0 0 14px}
+.compare,pre,.previewList{margin:0;background:#f2f6f4;border-radius:10px;padding:16px;gap:15px;white-space:pre-wrap;font:14px/1.65 inherit}
+pre{font:13px/1.7 ui-monospace,monospace;max-height:42vh;overflow:auto;overflow-wrap:anywhere}
+.compare{flex-wrap:wrap}
+.previewList{max-height:34vh;overflow:auto}
+#toast{position:fixed;bottom:32px;left:50%;transform:translate(-50%,6px);border-radius:11px;opacity:0;background:#143a34;color:white;padding:12px 19px;box-shadow:0 8px 28px #103b361c;transition:.2s;pointer-events:none;width:max-content;max-width:92vw;z-index:10}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.flash{outline:3px solid #69b49b;outline-offset:3px}
+@media(max-width:1140px){
+  .wrap{width:94%}.workspace{gap:18px;grid-template-columns:242px minmax(0,1fr)}
+  aside{padding:12px}.shotRow{gap:9px;padding:8px}.cardBody{padding:16px}.cards{gap:14px}
+  .sourceRow{grid-template-columns:1fr 1fr}.sourceRow .actions{grid-column:1/-1}
+}
+@media(max-width:940px){
+  .workspace{grid-template-columns:100%}.seq,.sideActions{display:none}
+  #rail{flex-direction:row;margin:6px 0 0;max-height:none}
+  aside{padding:10px 12px}.shotRow{width:210px;flex:none}.thumb{height:44px}
+  aside>.bar{justify-content:space-between}.site{min-height:62px}
+  .heading{margin:20px 0}nav button{padding:8px 11px}
+  #tools .primary{margin-left:4px}#tools button{padding:8px 10px}
+  #saved{padding-right:8px;margin-right:3px}
+  .brand b{display:none}.panel{padding:20px}
+}
+@media(max-width:720px){
+  .wrap{width:calc(100% - 32px)}.site{flex-wrap:wrap;gap:5px;padding:12px 0}
+  .brand{font-size:18px}.brand svg{height:30px;width:30px}.brand b{display:inline;font-size:15px}
+  #tools{width:100%;justify-content:space-between;gap:0}
+  #tools button{padding:8px;gap:5px}
+  .heading{align-items:stretch;flex-direction:column;margin:17px 0 14px;gap:14px}
+  nav button{flex:1;padding:8px 4px;font-size:13px;gap:5px}
+  .shotHead{margin-bottom:14px;gap:11px}.shotHead h2{font-size:21px}.shotHead .actions{width:100%}
+  .shotHead .actions button{flex:1}.cards{grid-template-columns:100%}
+  .workspace{gap:15px}.sourceRow{grid-template-columns:minmax(0,1fr);gap:9px}
+  .decision,.historyRow,.slot{flex-wrap:wrap;gap:10px}
+  .decision{padding:14px}.decision .actions{width:100%;justify-content:flex-end}
+  .historyRow .grow,.slot .grow{flex-basis:60%}
+  .fields{grid-template-columns:100%}
+  .credit{align-items:flex-start;flex-direction:column;gap:8px}
+  .cardFoot .primary{padding:9px 16px}.cardBody{padding:16px}
+  .dmain{padding:17px}.dhead,.dfoot{padding:13px 17px}
+  .mini{width:36px;height:36px}
+  .sideActions{display:flex;justify-content:space-between}.sideActions .dashed{display:none}
+  .seq{display:flex;border:none;float:right;padding:0}.seq>.bar:first-child,.ticks{display:none}
+  .seq>.bar{gap:5px}.seq .link{padding:9px 6px}
+  .panel,.editBox{padding:16px}
+  input:not([type=checkbox]),textarea{font-size:16px}
+}
+@media(max-width:370px){
+  .wrap{width:calc(100% - 24px)}#tools button{font-size:12px;padding:8px 6px}
+  #tools .primary .ic,nav .ic{display:none}.brand b{display:none}
+}
+
+@media(min-width:721px) and (max-width:940px){
+ .seq{display:flex;border:none;float:right;padding:0}.seq .ticks,.seq>.bar:first-child,.sideActions .dashed{display:none}
+ .sideActions{display:flex}.shotRow{width:calc((100% - 16px)/3);min-width:203px}
+}
+@media(max-width:720px){
+ .shotRow{width:calc((100% - 16px)/3);min-width:76px;flex-direction:column;padding:5px;gap:4px;position:relative;align-items:stretch}
+ .thumb{width:100%;max-width:none;flex:auto;height:41px}
+ .shotInfo{display:flex;flex-direction:column-reverse;text-align:center}
+ .shotInfo strong{margin-top:0;font-size:13px}
+ .stat{position:absolute;top:8px;right:8px;padding:1px 5px;line-height:1.35;font-size:10px;border-radius:4px}
+ .stat .ic{display:none}
+ .num{font:10px/1.5 ui-monospace,monospace}
+ aside{padding:7px 10px}.seq .link,.sideActions .plain{font-size:12px}
+}
+@media(max-width:420px){.thumb{height:38px}.num{letter-spacing:-.055em}}
+
+
+/* Reader, guided start and local media */
+body{background:linear-gradient(#eef3ef,#f6f7f4 640px) fixed}
+.logo{isolation:isolate}
+.picture,.picture video,.scene>video,.thumb video{width:100%;height:100%;object-fit:cover;display:block}
+.mediaBtn,.missing{font-size:12px;gap:5px;padding:6px 10px}
+.mediaBtn.isLocal{background:#dff2dd;color:#104d32}
+.mediaBtn.lost,.missing{background:#ffedcc;color:#864617}
+.missingArt{background:#344545;color:white}
+.scene .mediaBtn{position:absolute;bottom:12px;right:12px;border:1px solid #ffffff66;backdrop-filter:blur(14px);color:#fff;background:#112b28b5}
+.scene .mediaBtn:hover{background:#122a26}
+.draftTop{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.draftTop .mediaBtn{margin-left:auto}
+.draftFields .field:nth-child(3) textarea{min-height:84px}
+.localStage{border-radius:12px;background:#142422;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.localStage img,.localStage video{max-height:38vh;width:100%;object-fit:contain;display:block}
+.picker{display:flex;gap:9px;justify-content:center;align-items:center;cursor:pointer;border-radius:10px;border:1px dashed #71a998;padding:14px;color:#155849;background:#f4fbf7;position:relative}
+.picker input[type=file]{opacity:0;position:absolute;inset:0;width:100%;cursor:pointer}
+.picker:focus-within{outline:3px solid #86c6b2}
+.startHere,.guideLine,.jump{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.startHere{margin-top:10px;border-top:1px solid var(--line);padding-top:13px;clear:both}
+.create{background:#e8f4e8;color:var(--deep);border:0;flex:1}
+.guideLine{padding:10px 4px;color:#526e61;font-size:12px}
+.guideLine button{flex:none}
+.help h3{padding-top:12px}.help p{margin:5px 0 14px}
+.estimate{padding:12px 16px;border-radius:9px;color:var(--deep);background:#eff7ee}
+.jump{justify-content:flex-start;overflow:auto;padding:4px 1px 14px;margin-top:-6px}
+.jump span,.jump button{flex:none;font-size:12px;white-space:nowrap}
+.jump span{color:var(--soft);padding-right:5px}
+.jump button{padding:6px 12px}
+.stage:has(.cards>.card:nth-child(2):last-child) .jump:not(:has(+ .editBox)){display:none}
+.shipping.wide{width:min(1130px,95vw);max-height:94dvh}
+.shipping .dmain{padding-top:13px;gap:6px}
+.shipping .dhead{padding:10px 24px}
+#delivery{min-width:0}
+#delivery iframe{display:block;width:100%;height:50vh;border:1px solid #d5dfda;border-radius:12px}
+.sendNote{font-size:12px!important;margin:8px 0 10px}
+.compareFooter{margin-top:10px}
+.exports{margin-top:4px}
+dialog .dmain{min-width:0}
+@media(min-width:941px){
+ .stage .shotHead h2{font-size:24px}
+ .workspace{gap:25px}
+ .heading{margin:25px 0 24px}
+ .decision{background:#fcfffc}
+}
+@media(max-width:940px){
+ .startHere{margin-top:5px;padding-top:8px}
+ .create{flex:0 1 auto}
+}
+@media(max-width:720px){
+ .stage:has(.cards>.card:nth-child(2):last-child) .jump:not(:has(+ .editBox)){display:flex}
+ .jump{gap:6px;padding-bottom:10px;position:sticky;top:0;background:#f3f6f2;z-index:3;padding-top:10px}
+ .jump button{padding:8px 11px}.jump span{font-size:11px}
+ .startHere{margin:0;padding:0;border:0}.startHere .create{position:absolute;top:7px;right:55px;background:transparent;padding:8px 3px}
+ aside{position:relative}.startHere .link{display:none}.seq>.bar{flex-wrap:nowrap}
+ .guideLine{align-items:start}.guideLine span{flex:1}
+ .sourceRow .actions{flex-wrap:wrap}
+ .shipping .dhead{padding:8px 14px}
+ .shipping.wide .dmain{padding:10px 12px}
+ .exports{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ .exports button{padding:8px 4px;font-size:12px}
+ #delivery iframe{height:42vh}
+ .compareFooter{gap:6px}
+ .draftTop{padding:11px 13px}
+ .draftTop .ver{margin-right:3px}
+ .decision{margin-top:10px}
+ .heading{margin-top:12px}
+ .shotHead .actions button{padding:6px}
+ .shotHead p{margin-top:3px}
+ .shotHead{gap:8px;margin-bottom:7px}
+ .scene .mediaBtn{bottom:9px;right:9px}
+}
+@media(max-width:380px){
+ .exports button .ic{display:none}
+ .guideLine{display:block}
+}
+
+.privateFields{border-radius:10px;padding:8px 10px;background:#f5f7f5;color:var(--soft);font-size:13px}
+.privateFields summary{cursor:pointer}
+.privateFields label{margin-top:10px}
+@media(max-width:720px){.startHere .create svg{display:none}.startHere .create{top:8px;right:52px}.stage .jump button{min-height:38px}}
+/* Round 21 visible S02 evidence strip */
+.cutEvidence{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0;padding:14px;border:1px solid #b7c7a3;border-radius:12px;background:#f4f8e9}.cutEvidence>div{display:grid;gap:5px;padding:10px 12px;background:#fff;border-radius:8px}.cutEvidence small{color:#466b51;font:700 11px/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.08em}.cutEvidence strong{font-size:14px}.cutEvidence span{font-size:20px}.cutEvidence em{font-style:normal;font-size:12px;color:#5a665c}.cutEvidence .creditsDelta span{color:#9b3f37;text-decoration:line-through}.cutEvidence .creditsDelta b{color:#2d714d}
+@media(max-width:680px){.cutEvidence{grid-template-columns:1fr;gap:8px;padding:10px}.cutEvidence span{font-size:18px}}
+#language{background:transparent;border:1px solid var(--line);font-size:13px;padding:6px 10px;min-height:34px}
+#language:hover{background:#ecf2f0}
+
+.site{justify-content:flex-start}
+#saved{margin-left:auto;margin-right:0;padding-right:14px}
+html[lang=en] .actions{flex-wrap:wrap}
+html[lang=en] .brand span{display:none}
+html[lang=en] .brand b{display:inline}
+@media(max-width:960px){
+  .site{flex-wrap:wrap;gap:7px;padding:10px 0}
+  #saved{position:static;border:0;padding:0;gap:4px}
+  #tools{width:100%;justify-content:space-between}
+}
+@media(max-width:640px){
+  #tools{gap:4px}
+  #tools .ic{display:none}
+  #tools button{padding:8px 6px;font-size:12px}
+  #tools .primary{margin:0}
+  #language{padding:5px 8px}
+  .brand{gap:6px}
+}
+@media(max-width:440px){
+  html[lang=zh-CN] .brand b{display:none}
+  #saved{font-size:11px}
+  #saved span{max-width:48px;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:380px){
+  html[lang=en] .sideActions [data-act="tasks"]{white-space:nowrap;padding:7px 2px}
+  html[lang=en] .sideActions [data-act="tasks"] .ic{display:none}
+  html[lang=en] .seq .link{padding:7px 4px}
+}
+</style>
+</head>
+<body>
+  <header><div class="site wrap">
+    <div class="brand"><svg viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#153e3b"/><path d="M9 10H30L25 16H9ZM9 19H23L18 25H9Z" fill="#d8f69e"/><path d="M9 28H16L11 33H9Z" fill="#fff"/></svg><span>帧笺</span><b>FrameLog</b></div>
+    <button type="button" id="language" lang="en">English</button>
+    <span id="saved" role="status"></span>
+    <div id="tools"></div>
+  </div></header>
+  <div class="wrap" id="notice" role="status"></div>
+  <main id="app" class="wrap"><p>正在打开本地项目…</p></main>
+  <footer class="wrap"><span>帧笺 &nbsp; / &nbsp; v0.2.0</span><span id="privacy">本机预览 · 媒体不随交接发出 · 不连接生成服务</span></footer>
+  <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>请启用 JavaScript 以打开本地镜头台。 Enable JavaScript to open FrameLog.</noscript>
+<script>/* FrameLog 0.2 — browser and Node share the same domain rules. */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module !== 'undefined') module.exports = api;
+  else root.Frame = api;
+})(globalThis, () => {
+  'use strict';
+  const MAX_BYTES = 4 * 1024 * 1024;
+  const id = prefix => prefix + '-' + Array.from(crypto.getRandomValues(new Uint32Array(4)), x => x.toString(16).padStart(8,'0')).join('');
+  const now = () => new Date().toISOString();
+  const clone = obj => JSON.parse(JSON.stringify(obj));
+  const no = n => 'S' + String(n+1).padStart(2,'0');
+  const letter = n => (n>=26 ? letter(Math.floor(n/26)-1) : '') + String.fromCharCode(65+n%26);
+  const need = (condition,msg) => { if(!condition) throw new Error(msg); };
+  const utf8 = s => new TextEncoder().encode(s).length;
+  const present = s => !!s.trim() && !/^(未回填|待粘贴外部结果链接|待补|待填写|占位|placeholder|none|null|undefined|未记录|未知|待确认|未填写|未提供|n\/a|-+)$/i.test(s.trim());
+  const safeText = s => !/(?:[a-z][\w+.-]*:\/\/|(?:^|\s)(?:[a-z]:[\\/]|~?\/|\.{1,2}\/)|[?&#](?:token|key|sign|auth|access_token)=|(?:bearer\s+|(?:token|secret|password|api[_-]?key)\s*[:=])|[\w.+-]+@[\w.-]+\.\w+)/i.test(s);
+  // Treat one spaced slash as a bilingual separator only inside a reason.
+  // Both clauses must independently pass the existing disclosure check.
+  function safeReason(value) {
+    if(safeText(value))return true;
+    const halves=value.split(' / ');
+    if(halves.length!==2||!halves.every(safeText))return false;
+    const [zh,en]=halves;
+    if(!/\p{Script=Han}[。！？]?$/u.test(zh))return false;
+    if(/[\\/\r\n]/.test(zh+en)||/\w\.\w/.test(en))return false;
+    return /^[A-Za-z][,.!?;:'() A-Za-z0-9-]*$/.test(en);
+  }
+  function usable(v) {
+    return present(v.file) && !/[<>:"/\\|?*#\x00-\x1f]/.test(v.file) &&
+      !/^\.+$/.test(v.file.trim()) && safeText(v.file);
+  }
+  function asset(label, source='', credit='', reviewed=false, priv='') {
+    const key=id('r');
+    return {id:key,group:key,label,source,credit,reviewed,priv};
+  }
+  function shot(title,seconds) {
+    return {id:id('s'),title,seconds,objective:'',framing:'',motion:'',audio:'',references:'',
+      prompt:'',negative:'',refs:[],versions:[],selectedVersionId:null,state:'draft',legacy:''};
+  }
+  function draft(s,copy) {
+    return {id:id('v'),shotId:s.id,file:copy?.file||'',priv:copy?.priv||'',model:copy?.model||'',
+      prompt:copy?copy.prompt:s.prompt,negative:copy?copy.negative:s.negative,refs:[...(copy?copy.refs:s.refs)],
+      parent:copy?.id||null,createdAt:now(),draft:true,legacy:''};
+  }
+  function project(title,titles,seconds) {
+    need(titles.length>0 && titles.length<=120,'请输入 1–120 个镜头，每行一镜');
+    need(Number.isInteger(seconds) && seconds>=titles.length && seconds<=86400,'总时长应为正整数，每镜至少 1 秒');
+    const time=now();
+    return {format:'framelog',schemaVersion:1,id:id('p'),revision:0,createdAt:time,updatedAt:time,
+      title,brief:'',target:seconds,example:false,assets:[],history:[],
+      shots:titles.map((name,i)=>shot(name,Math.floor(seconds/titles.length)+(i<seconds%titles.length?1:0)))};
+  }
+  const selected = s => s.versions.find(v=>v.id===s.selectedVersionId);
+  const getAsset = (p,key) => p.assets.find(a=>a.id===key);
+  const label = (s,v) => v?letter(s.versions.indexOf(v)):'—';
+  const reason = (p,s) => [...p.history].reverse().find(e=>e.shotId===s.id)?.reason||'';
+  const total = p=>p.shots.reduce((n,s)=>n+s.seconds,0);
+  function uses(p,ref) {
+    return p.shots.flatMap((s,i)=>s.versions.filter(v=>v.refs.includes(ref)).map(v=>({
+      shotId:s.id,versionId:v.id,caption:no(i)+' '+label(s,v),active:v.id===s.selectedVersionId
+    })));
+  }
+  function lines(p,change={}) {
+    const map=new Map();
+    p.shots.forEach((s,i)=>{
+      const v=change.shot===s?change.version:selected(s);
+      for(const ref of v?.refs||[]) {
+        const a=getAsset(p,ref);
+        const name=a.credit.trim(), source=a.source.trim();
+        const key=JSON.stringify([source,name]);
+        if(!map.has(key))map.set(key,{name,source,shots:[]});
+        const item=map.get(key);
+        if(!item.shots.includes(no(i)))item.shots.push(no(i));
+      }
+    });
+    return map;
+  }
+  function difference(p,s,v) {
+    const before=lines(p), after=lines(p,{shot:s,version:v});
+    const missing=(a,b)=>[...a].filter(([key])=>!b.has(key)).map(([,l])=>l.name||'待核对');
+    return {add:missing(after,before),remove:missing(before,after)};
+  }
+  function choose(p,s,key,why) {
+    need(p.shots.includes(s),'镜头不存在');
+    const v=s.versions.find(item=>item.id===key);
+    if(key!==null){
+      need(v && v.shotId===s.id,'候选不属于本镜');
+      need(usable(v),'请填写有效交接文件名，不含路径、链接或占位文字');
+      need(present(v.model)&&present(v.prompt),'请填写实际模型和版本指令');
+    }
+    if(s.selectedVersionId===key && (key||s.state==='redo'))return false;
+    need(present(why),'请写下这次决定的理由');
+    const delta=difference(p,s,v);
+    p.history.push({shotId:s.id,from:s.selectedVersionId,to:key,reason:why.trim(),at:now(),revision:p.revision+1,...delta});
+    s.selectedVersionId=key;
+    s.state=key?'ready':'redo';
+    if(v)v.draft=false;
+    return true;
+  }
+  function removeAsset(p,ref) {
+    need(!uses(p,ref).length&&!p.shots.some(s=>s.refs.includes(ref)),'此素材仍被镜头或历史候选引用，不能删除');
+    need(!p.links?.some(x=>x.target===ref),'素材有关联指纹，请保留该修订');
+    p.assets=p.assets.filter(a=>a.id!==ref);
+  }
+  function practice(lang='zh') {
+    const english=lang==='en';
+    const titles=english
+      ? ['Opening river','Bridge arrival','Close detail','Point-of-view turn','Motion match','Quiet ending']
+      : ['开场环境','人物入场','细节特写','视角切换','动作衔接','结尾留白'];
+    const p=project(english?'Six-shot practice':'六镜练习',titles,45);
+    for(const s of p.shots){
+      s.prompt=english?s.title+', duration '+s.seconds+' sec':s.title+'，时长 '+s.seconds+' 秒';
+      s.versions.push(draft(s),draft(s));
+    }
+    return p;
+  }
+
+  function demo(lang='zh') {
+    const english=lang==='en';
+    const p=project(english?'A River Day':'河岸一日',english?['River surface','Bridge','Landing']:['江面','桥面','靠岸'],12);
+    p.example=true;
+    p.brief=english?'Follow the river from morning mist to the ferry landing, with one bridge take revised for a cleaner cut.':'沿河而行，从晨雾中的江面到暮色里的码头。';
+    const sourceRows=english
+      ? [['Water reference','Morning Light Group','Contributor A (甲)'],
+        ['Old bridge image','Bridge Shadow Group','Contributor B (乙)'],
+        ['New bridge image','Far Mountain Group','Contributor C (丙)'],
+        ['Shore reference','Ferry Crossing Group','Contributor D (丁)']
+      ]
+      : [['水面参考','晨光组','甲'],['旧桥图','桥影组','乙'],['新桥图','远山组','丙'],['岸边参考','渡口组','丁']
+      ];
+    p.assets=sourceRows.map(([a,b,c],i)=>({...asset(a,b,c,true),id:'R'+i,group:'R'+i}));
+    const data=english
+      ? [
+        [4,'Morning mist lifts as light reaches the river surface.','Wide shot','Straight push','Push across the river','High overhead view',[0],[0],'A straight push works better for the opening'],
+        [5,'A boat crosses under the bridge. Keep the water continuous with the previous shot.','Wide shot','Lateral move','Move across the bridge','Locked camera on the boat',[0,1],[0,2],'The bridge stays clear and the water matches the previous shot'],
+        [3,'The small boat reaches the shore and comes to a complete stop.','Medium shot','Follow','Follow the landing','Wide landing view',[3],[1,3],'The landing action is complete']
+      ]
+      : [
+        [4,'薄雾初散，日光落在江面。','远景','平推','平推江面','高位俯视',[0],[0],'平推更适合开场'],
+        [5,'船从桥下经过，保持水面与上个镜头连续。','全景','横移','横移过桥','固定机位等船',[0,1],[0,2],'桥身轮廓清晰，水面衔接自然'],
+        [3,'暮色里小船抵达岸边，慢慢停稳。','中景','跟随','跟随靠岸','远景靠岸',[3],[1,3],'靠岸动作完整']
+      ];
+    p.shots.forEach((s,i)=>{
+      const [seconds,objective,framing,motion,a,b,ra,rb,why]=data[i];
+      Object.assign(s,{seconds,objective,framing,motion,prompt:a,refs:ra.map(n=>'R'+n),audio:english?'River and wind ambience':'江水与风声',negative:english?'Avoid camera shake':'避免画面抖动'});
+      s.versions=[a,b].map((prompt,j)=>({...draft(s),file:'0'+(i+1)+(j?'b':'a')+'.mp4',model:english?(j?'Model B (乙)':'Model A (甲)'):(j?'模型乙':'模型甲'),prompt,refs:(j?rb:ra).map(n=>'R'+n),draft:false}));
+      choose(p,s,s.versions[0].id,why);
+    });
+    p.revision=1;
+    return p;
+  }
+
+  // Validate the same shape before a local commit and before accepting a backup.
+  function obj(x,keys) {
+    need(x && typeof x==='object' && !Array.isArray(x),'记录格式错误');
+    const fields=keys.split(' ');
+    need(Object.keys(x).length===fields.length&&fields.every(k=>Object.hasOwn(x,k)),'字段不完整或含未知字段');
+  }
+  function list(arr,max) { need(Array.isArray(arr)&&arr.length<=max,'列表无效或超过数量上限 '+max); }
+  function str(x,n=6000) { need(typeof x==='string'&&x.length<=n&&!x.includes('\0'),'文本类型或长度无效'); }
+  const keyOK=k=>typeof k==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(k);
+  function validate(p) {
+    need(p?.format==='framelog' && [1,2].includes(p.schemaVersion),'备份版本不支持，请用原版本打开');
+    obj(p,'format schemaVersion id revision createdAt updatedAt title brief target example assets history shots'+(p.schemaVersion===2?' links anchor':''));
+    const keys=new Set();
+    function unique(k){need(keyOK(k)&&!keys.has(k),'ID 重复或无效');keys.add(k);}
+    const bool=b=>need(typeof b==='boolean','状态格式无效');
+    const date=t=>{str(t,40);need(Number.isFinite(Date.parse(t)),'日期无效')};
+    const seconds=t=>need(Number.isInteger(t)&&t>=0&&t<=86400,'时长须为 0–86400 秒的整数');
+    unique(p.id);str(p.title,150);str(p.brief);seconds(p.target);date(p.createdAt);date(p.updatedAt);bool(p.example);
+    need(Number.isSafeInteger(p.revision)&&p.revision>=0&&p.revision<1e12,'修订号无效');
+    list(p.assets,500);list(p.history,2500);list(p.shots,120);need(p.shots.length,'缺少镜头');
+    const refs=new Set(),shotMap=new Map(),picked=new Map();
+    for(const a of p.assets) {
+      obj(a,'id group label source credit reviewed priv');unique(a.id);refs.add(a.id);
+      need(keyOK(a.group),'素材组无效');bool(a.reviewed);
+      str(a.label,150);str(a.source,300);str(a.credit,300);str(a.priv);
+    }
+    const checkRefs=arr=>{
+      list(arr,100);
+      need(arr.every(ref=>refs.has(ref))&&new Set(arr).size===arr.length,'素材引用丢失或重复');
+    };
+    for(const s of p.shots) {
+      obj(s,'id title seconds objective framing motion audio references prompt negative refs versions selectedVersionId state legacy');
+      unique(s.id);seconds(s.seconds);str(s.title,150);
+      for(const k of ['objective','framing','motion','audio','references','prompt','negative','legacy']) str(s[k]);
+      need(['ready','draft','redo'].includes(s.state),'镜头状态无效');
+      checkRefs(s.refs);list(s.versions,60);
+      const locked=new Set();
+      for(const v of s.versions){
+        obj(v,'id shotId file priv model prompt negative refs parent createdAt draft legacy');
+        unique(v.id);need(v.shotId===s.id,'候选归属错误');date(v.createdAt);bool(v.draft);
+        str(v.file,200);str(v.model,150);
+        for(const k of ['priv','prompt','negative','legacy'])str(v[k]);
+        checkRefs(v.refs);need(v.parent===null||locked.has(v.parent),'候选的上版引用无效');
+        if(!v.draft){need(usable(v)&&present(v.model)&&present(v.prompt),'已锁定候选缺少有效结果、模型或指令');locked.add(v.id)}
+      }
+      need((s.selectedVersionId===null&&s.state!=='ready')||(locked.has(s.selectedVersionId)&&s.state==='ready'),'选中项缺失或状态冲突');
+      shotMap.set(s.id,locked);picked.set(s.id,null);
+    }
+    for(const e of p.history) {
+      obj(e,'shotId from to reason at revision add remove');
+      need(Number.isSafeInteger(e.revision)&&e.revision>0,'历史修订号无效');
+      need(shotMap.has(e.shotId)&&picked.get(e.shotId)===e.from&&(e.to===null||shotMap.get(e.shotId).has(e.to)),'采用记录不连续或跨镜头');
+      str(e.reason);need(present(e.reason),'记录缺少决定理由');date(e.at);
+      for(const a of [e.add,e.remove]){list(a,100);a.forEach(s=>str(s,300))}
+      picked.set(e.shotId,e.to);
+    }
+    for(const s of p.shots)need(s.selectedVersionId===picked.get(s.id),'采用记录与选中版本不符');
+    if(p.schemaVersion===2)validateExtension(p,shotMap,refs);
+    need(utf8(JSON.stringify(p))<=MAX_BYTES,'备份超过 4 MiB，请分拆项目');
+    return p;
+  }
+  function legacy(data) {
+    // Only convert the static prototype shape. Never render or evaluate the source graph.
+    list(data.nodes,200);
+    need(Array.isArray(data.edges)&&typeof data.brief==='string'&&typeof data.title==='string','旧项目缺少节点、边或标题');
+    const oldIds=new Set();
+    for(const n of data.nodes){
+      need(keyOK(n?.id)&&!oldIds.has(n.id),'旧节点 ID 重复或无效');
+      oldIds.add(n.id);
+    }
+    list(data.edges,4000);
+    for(const edge of data.edges)need(oldIds.has(edge.from)&&oldIds.has(edge.to),'旧图含已丢失的引用');
+    const nodes=data.nodes.filter(n=>n.type==='shot');
+    need(nodes.length>0&&nodes.every(n=>n.data?.id===n.id&&Array.isArray(n.data.versions)),'不支持的旧镜头格式');
+    const p=project(data.title,nodes.map(n=>n.title),data.durationSec);
+    p.brief=[data.brief,data.videoType,data.targetPlatform||data.platform,data.style].filter(Boolean).join(' · ');
+    nodes.forEach((n,i)=>{
+      const s=p.shots[i],d=n.data;
+      Object.assign(s,{seconds:d.durationSec,objective:d.objective||'',framing:d.framing||'',motion:d.cameraMove||'',
+        prompt:d.prompt||'',negative:d.negativePrompt||'',references:[...(d.characterIds||[]),...(d.sceneIds||[]),...(d.styleIds||[])].join(' / ')});
+      list(d.versions,60);
+      const flags=d.versions.filter(v=>v.status==='selected').map(v=>v.id);
+      s.legacy='旧版待核对 · '+JSON.stringify({id:n.id,status:d.status,pointer:d.selectedVersionId,marked:flags,notes:d.notes});
+      d.versions.forEach(old=>{
+        need(keyOK(old.id)&&!oldIds.has(old.id),'旧候选 ID 重复或无效');oldIds.add(old.id);
+        const v=draft(s);
+        const result=old.resultUrl||'';
+        str(result);
+        if(present(result)){
+          if(usable({file:result})&&result.length<=200)v.file=result;
+          else v.priv=result;
+        }
+        v.model=old.model||'';v.prompt='';v.negative='';
+        v.legacy='旧版记录，未核实 · '+JSON.stringify({id:old.id,label:old.label,reason:old.reason,status:old.status});
+        s.versions.push(v);
+      });
+    });
+    return validate(p);
+  }
+  function parse(text) {
+    need(utf8(text)<=MAX_BYTES,'备份超过 4 MiB');
+    let data;
+    try {data=JSON.parse(text.replace(/^\uFEFF/,''))}catch{throw new Error('JSON 无效或文件不完整')}
+    if(data&&data.schemaVersion===undefined&&data.format===undefined&&Array.isArray(data.nodes))return {p:legacy(data),old:true};
+    return {p:validate(data),old:false};
+  }
+  function backup(p){return JSON.stringify(validate(p))}
+  // Upgrade only when a v2-only feature is used. v1 projects still round-trip.
+  function extend(p) {
+    if(p.schemaVersion===1)Object.assign(p,{schemaVersion:2,links:[],anchor:null});
+  }
+  function pin(p) {
+    const errors=issues(p);need(!errors.length,errors.join('\n'));
+    extend(p);
+    p.anchor={revision:p.revision,items:p.shots.map(s=>({shotId:s.id,versionId:s.selectedVersionId,title:s.title,seconds:s.seconds}))};
+  }
+  const MAX_FILE=48*1024*1024;
+  const TYPES=['image/png','image/jpeg','image/webp','video/mp4','video/webm','video/quicktime'];
+  function validateExtension(p,shotMap,refs) {
+    list(p.links,1200);
+    const targets=new Set([...refs,...p.shots.flatMap(s=>s.versions.map(v=>v.id))]);
+    for(const x of p.links) {
+      obj(x,'target hash size type');
+      need(targets.delete(x.target),'媒体关联重复或对象不存在');
+      need(typeof x.hash==='string'&&/^[a-f0-9]{64}$/.test(x.hash)&&TYPES.includes(x.type),'媒体指纹或格式错误');
+      need(Number.isSafeInteger(x.size)&&x.size>0&&x.size<=MAX_FILE,'媒体大小超限');
+    }
+    const a=p.anchor;
+    if(a===null)return;
+    obj(a,'revision items');list(a.items,120);
+    need(a.items.length>0&&Number.isSafeInteger(a.revision)&&a.revision>=0&&a.revision<=p.revision,'交接基线无效');
+    const ids=new Set();
+    for(const x of a.items){
+      obj(x,'shotId versionId seconds title');str(x.title,150);
+      need(Number.isInteger(x.seconds)&&x.seconds>0&&x.seconds<=86400,'基线秒数错误');
+      need(!ids.has(x.shotId)&&shotMap.get(x.shotId)?.has(x.versionId),'基线重复或版本归属无效');
+      need(p.history.some(e=>e.shotId===x.shotId&&e.to===x.versionId&&e.revision<=a.revision),'基线所指的采用记录不存在');
+      ids.add(x.shotId);
+    }
+  }
+  function link(p,target,fingerprint) {
+    extend(p);
+    const old=p.links.find(x=>x.target===target);
+    if(old){
+      need(old.hash===fingerprint.hash&&old.size===fingerprint.size,'内容指纹不同。即使同名也不会覆盖原版，请创建新修订。');
+      return;
+    }
+    p.links.push({target,hash:fingerprint.hash,size:fingerprint.size,type:fingerprint.type});
+  }
+  const stampTime=seconds=>[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
+  // A positive list for the editor. Never serialize a project into the reader.
+  function brief(p,include=false) {
+    validate(p);
+    const errors=issues(p,include);
+    need(!errors.length,errors.join('\n'));
+    const oldCredits=new Map(),rows=[],changes=[];
+    const remember=(v)=>{
+      for(const k of v?.refs||[]){
+        const a=getAsset(p,k),src=a.source.trim(),name=a.credit.trim();
+        oldCredits.set(JSON.stringify([src,name]),{source:safeText(src)?src:'请线下核对',name:safeText(name)?name:'请线下核对'});
+      }
+    };
+    let time=0;
+    for(const [i,s] of p.shots.entries()){
+      const v=selected(s),current=no(i);
+      const prior=p.anchor?.items.find(x=>x.shotId===s.id);
+      const last=p.anchor?prior?.versionId:[...p.history].reverse().find(e=>e.shotId===s.id&&e.to&&e.to!==v.id)?.to;
+      const old=s.versions.find(x=>x.id===last);
+      const was=prior?no(p.anchor.items.indexOf(prior)):current;
+      remember(old||(p.anchor?null:v));
+      const refs=v.refs.map(k=>getAsset(p,k));
+      const row={no:current,title:s.title,seconds:s.seconds,span:stampTime(time)+' – '+stampTime(time+s.seconds),
+        label:label(s,v),file:v.file.trim(),model:v.model,reason:reason(p,s),
+        sources:refs.map(a=>({label:a.label,source:a.source,credit:a.credit}))};
+      if(include){row.prompt=v.prompt;row.negative=v.negative}
+      time+=s.seconds;
+      const notes=[];
+      if(prior&&was!==current)notes.push('原 '+was);
+      if(prior&&prior.seconds!==s.seconds)notes.push(prior.seconds+'s → '+s.seconds+'s');
+      if(prior&&prior.title!==s.title)notes.push('更名');
+      if(p.anchor&&!prior)notes.push('新增镜头');
+      if(old&&old!==v)notes.push('替换文件');
+      if(notes.length){
+        changes.push({no:current,was,from:old?.file.trim()||'',to:row.file,what:notes.join(' · '),reason:row.reason,title:row.title});
+        row.changed=true;
+      }
+      rows.push(row);
+    }
+    const active=lines(p);
+    const diff=(a,b)=>[...a].filter(([k])=>!b.has(k)).map(([,v])=>({source:v.source,name:v.name}));
+    return {title:p.title,revision:p.revision,example:p.example,total:time,rows,changes,
+      comparison:p.anchor?'与交接基线 r'+p.anchor.revision+' 对比':'逐镜对比上一个不同采用版',
+      credits:[...active.values()],added:diff(active,oldCredits),removed:diff(oldCredits,active)};
+  }
+
+
+  function issues(p,include=false,lang='zh') {
+    const en=lang==='en';
+    const text=(zh,english)=>en?english:zh;
+    const alerts=[],files=new Set();
+    if(!present(p.title))alerts.push(text('请补项目名','Please add a project name'));
+    if(!p.target||total(p)!==p.target)alerts.push(text('时长合计 '+total(p)+' 秒，目标 '+p.target+' 秒','Total duration '+total(p)+' seconds; target '+p.target+' seconds'));
+    if(!safeText(p.title))alerts.push(text('项目名疑似含私有地址或凭据','Project name may contain a private path or credential'));
+    p.shots.forEach((s,i)=>{
+      const add=t=>alerts.push(no(i)+' · '+t);
+      const v=selected(s);
+      if(!s.seconds||!present(s.title))add(text('请补镜头名与正整数时长','Add a shot name and a positive integer duration'));
+      if(!v){add(s.state==='redo'?text('需要重做','Needs rework'):text('尚未采用版本','No version selected'));return}
+      const name=v.file.trim().normalize().toLowerCase();
+      if(!usable(v)||files.has(name))add(text('文件名无效或重复，请给出唯一交接名','Invalid or duplicate filename; provide a unique handoff name'));
+      const prior=p.anchor?p.anchor.items.find(x=>x.shotId===s.id)?.versionId:
+        [...p.history].reverse().find(e=>e.shotId===s.id&&e.to&&e.to!==v.id)?.to;
+      if(prior&&prior!==v.id&&s.versions.find(x=>x.id===prior)?.file.trim().normalize().toLowerCase()===name)
+        add(text('新旧版本使用同一交接名，请修订并给新版本唯一文件名','Old and new versions use the same handoff name; revise it and give the new version a unique filename'));
+      files.add(name);
+      const words=[s.title,v.file,v.model];
+      if(include)words.push(v.prompt,v.negative);
+      if(!words.every(safeText)||!safeReason(reason(p,s)))add(text('交接字段疑似含链接、路径或凭据，请移除或关闭附带指令','Handoff fields may contain a link, path, or credential. Remove it or turn off included prompts'));
+      if(!v.refs.length)add(text('缺少来源。自制素材也需登记来源与署名要求','Missing source. Original material still needs a source and credit requirement'));
+      for(const ref of v.refs) {
+        const a=getAsset(p,ref);
+        if(!a||!a.reviewed||![a.label,a.source,a.credit].every(present))add((a?.label||ref)+' · '+text('来源或署名待核对','Source or credit needs review'));
+        else if(![a.source,a.credit,a.label].every(safeText))add(text('素材公开字段疑似含私有数据','Public source fields may contain private data'));
+      }
+    });
+    return alerts;
+  }
+  function csvCell(v) {
+    let text=String(v).replace(/[\r\n\t]+/g,' ');
+    if(/^[\s\u0000-\u001f]*[=+\-@＝＋－＠]/u.test(text))text="'"+text;
+    return '"'+text.replace(/"/g,'""')+'"';
+  }
+  function md(t) {
+    return String(t).replace(/[\r\n\t]/g,' ').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/[\\\x60*_[\]{}()#+!|~]/g,'\\$&');
+  }
+  function handoff(p,include=false) {
+    validate(p);
+    const info=brief(p,include);
+    const rows=[['shot_no','shot_id','title','seconds','selected_version','version_id','file','model','reason','sources','credits','revision']];
+    if(include)rows[0].push('prompt','negative_prompt');
+    const body=['# '+md(p.title)+' · 剪辑交接','',p.shots.length+' 镜头 · '+total(p)+' 秒 · r'+p.revision,''];
+    p.shots.forEach((s,i)=>{
+      const v=selected(s),as=v.refs.map(k=>getAsset(p,k)),why=reason(p,s);
+      const sources=as.map(a=>a.label+'（'+a.source+'）').join(' / ');
+      const credits=[...new Set(as.map(a=>a.credit))].join(' / ');
+      const row=[no(i),s.id,s.title,s.seconds,label(s,v),v.id,v.file.trim(),v.model,why,sources,credits,p.revision];
+      if(include)row.push(v.prompt,v.negative);
+      rows.push(row);
+      body.push('## '+no(i)+' '+md(s.title)+' · '+s.seconds+' 秒','',
+        '- 采用 '+label(s,v)+' · '+md(v.file.trim())+' · '+md(v.model),
+        '- 理由　'+md(why),'- 来源　'+md(sources),'- 署名　'+md(credits));
+      if(include)body.push('- 版本指令　'+md(v.prompt),'- 负向词　'+md(v.negative));
+      body.push('');
+    });
+    body.push('## 片尾署名','');
+    for(const l of lines(p).values())body.push('- '+md(l.name)+' · '+md(l.source)+' · '+l.shots.join('、'));
+    if(info.changes.length){
+      body.push('','## 最近替换（'+info.comparison+'）','');
+      for(const c of info.changes)body.push('- '+c.no+'　'+md(c.from||'新增')+' → '+md(c.to)+'　'+c.what+'　'+md(c.reason));
+      const credits=arr=>arr.map(l=>md(l.name)+'（'+md(l.source)+'）').join('、');
+      body.push('','新增署名 '+(credits(info.added)||'无')+'　移除署名 '+(credits(info.removed)||'无'));
+    }
+    body.push('','请另行传递媒体。交付前核对文件、署名和授权范围。');
+    return {info,csv:'\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n')+'\r\n',md:body.join('\n')+'\n'};
+  }
+  return {pin,link,brief,TYPES,MAX_FILE,id,now,clone,no,letter,need,usable,present,MAX_BYTES,asset,shot,draft,project,selected,getAsset,label,
+    reason,total,uses,lines,difference,choose,removeAsset,demo,practice,validate,parse,backup,issues,handoff};
+});
+</script>
+<script>/* Local slots are independent of project IDs. CAS checks and replacement
+   take place within one read/write transaction, including the previous copy. */
+window.Shelf = (() => {
+  'use strict';
+  function open() {
+    return new Promise((resolve,reject)=>{
+      const r=indexedDB.open('framelog-local-v2',1);
+      r.onupgradeneeded=()=>{
+        r.result.createObjectStore('records',{keyPath:'slot'});
+        r.result.createObjectStore('prefs');
+      };
+      r.onerror=()=>reject(r.error);
+      r.onblocked=()=>reject(new Error('存储被其他窗口占用'));
+      r.onsuccess=()=>{r.result.onversionchange=()=>r.result.close();resolve(r.result)};
+    });
+  }
+  function transaction(db,mode,fn) {
+    return new Promise((resolve,reject)=>{
+      const t=db.transaction(['records','prefs'],mode);
+      let result,cause;
+      t.oncomplete=()=>resolve(result);
+      t.onabort=()=>reject(cause||t.error||new Error('保存事务已中止'));
+      const set=x=>{result=x};
+      const abort=err=>{cause=err;t.abort()};
+      fn(t.objectStore('records'),t.objectStore('prefs'),set,abort);
+    });
+  }
+  function list(db) {
+    return transaction(db,'readonly',(records,prefs,set)=>{
+      const objects=records.getAll(),last=prefs.get('last');
+      last.onsuccess=()=>set({items:objects.result,last:last.result});
+    });
+  }
+  function write(db,slot,stamp,project,media=null) {
+    Frame.validate(project);
+    return transaction(db,'readwrite',(records,prefs,set,abort)=>{
+      const read=records.get(slot);
+      read.onsuccess=()=>{
+        const prev=read.result;
+        if((stamp===null&&prev)||(stamp!==null&&(!prev||prev.stamp!==stamp))){
+          abort(new Error('项目已在其他窗口修改或删除，请另存副本或重新载入'));
+          return;
+        }
+        const next={slot,stamp:Frame.id('t'),current:project,previous:prev?.current||null};
+        if(media){
+          const key=[slot,media.target];
+          if(media.bytes)prefs.put(media.bytes,key);else prefs.delete(key);
+        }
+        records.put(next);prefs.put(slot,'last');
+        const check=records.get(slot);
+        check.onsuccess=()=>{
+          if(JSON.stringify(check.result?.current)!==JSON.stringify(project)){
+            abort(new Error('存档读回不一致'));return;
+          }
+          set(next);
+        };
+      };
+    });
+  }
+  function activate(db,slot) {
+    return transaction(db,'readwrite',(_,prefs)=>prefs.put(slot,'last'));
+  }
+  function erase(db,slot,stamp) {
+    return transaction(db,'readwrite',(records,prefs,set,abort)=>{
+      const read=records.get(slot);
+      read.onsuccess=()=>{
+        if(read.result?.stamp!==stamp)return abort(new Error('项目已变动，请重新载入'));
+        for(const x of read.result.current.links||[])prefs.delete([slot,x.target]);
+        records.delete(slot);
+        const last=prefs.get('last');
+        last.onsuccess=()=>{if(last.result===slot)prefs.delete('last')};
+      };
+    });
+  }
+  function cached(db,slot,key){
+    return transaction(db,'readonly',(_,prefs,set)=>{
+      const r=prefs.get([slot,key]);r.onsuccess=()=>set(r.result);
+    });
+  }
+  return {open,list,write,activate,erase,cached};
+})();
+</script>
+<script>/* Original synthetic storyboard illustrations; no remote or private media. */
+window.sceneArt=(()=>{
+  const cache=new Map();
+  const palettes=[
+    ['#7daaa9','#fce8ba','#faac76','#b5c3b0','#61959a','#355e66','#123941','#8bbebe'],
+    ['#59898b','#f5ebba','#fff2af','#c8cfae','#809f8c','#245858','#183933','#6aad9b'],
+    ['#e98960','#ffda92','#fff2b0','#e79069','#ab6858','#75494a','#382d39','#dc845c'],
+    ['#316782','#f4d59a','#fff0ab','#97aaa6','#527d87','#30485a','#152b3d','#538b9a'],
+    ['#5c6394','#ffbd80','#ffe7ae','#c47c77','#735975','#484168','#201f37','#756283'],
+    ['#363e62','#f3a88b','#ffe4a9','#b57170','#705270','#33405c','#171d2b','#545474']
+  ];
+  function render(n) {
+    const [top,sky,sun,haze,far,mid,ink,lake]=palettes[n];
+    let seed=1357+n*577;
+    const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
+    const round=x=>Math.round(x*10)/10;
+    const sx=[506,232,540,257,412,175][n],sy=[105,92,101,86,123,97][n];
+    const rect=(x,y,w,h,c,o=1)=>'<rect x="'+round(x)+'" y="'+round(y)+'" width="'+round(w)+'" height="'+round(h)+'" fill="'+c+'" opacity="'+o+'"/>';
+    const path=(d,c,o=1)=>'<path d="'+d+'" fill="'+c+'" opacity="'+o+'"/>';
+    const gradient=(k,c,d)=>'<linearGradient id="'+k+'" x2="0" y2="1"><stop stop-color="'+c+'"/><stop offset="1" stop-color="'+d+'"/></linearGradient>';
+    let out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340"><defs>'+
+      gradient('air',top,sky)+gradient('lake',sky,lake)+
+      '<radialGradient id="halo"><stop stop-color="'+sun+'" stop-opacity=".8"/><stop offset="1" stop-color="'+sky+'" stop-opacity="0"/></radialGradient></defs>';
+    out+=rect(0,0,800,218,'url(#air)')+rect(0,215,800,130,'url(#lake)')+
+      '<circle cx="'+sx+'" cy="'+sy+'" r="177" fill="url(#halo)"/><circle cx="'+sx+'" cy="'+sy+'" r="32" fill="'+sun+'"/>';
+    for(let i=0;i<32;i++){
+      const x=rnd()*850-120,y=30+rnd()*118;
+      out+=path('M'+round(x)+' '+round(y)+'q55 -5 96 -2l60 2z',sky,.25);
+    }
+    const ridges=[haze,far,mid,ink];
+    for(let i=0;i<4;i++){
+      let points=[],noise=0;
+      for(let x=-10;x<=812;x+=4){
+        noise=noise*.79+(rnd()-.5)*12;
+        const z=Math.abs(x-(n%2?325:480))/500;
+        const y=133+30*i-(z*(65+i*25))+Math.sin(x*.018+2*i+n)*22+Math.sin(x*.052-i)*7+noise;
+        points.push(round(x)+' '+round(Math.min(216,y)));
+      }
+      out+=path('M-10 217L'+points.join(' ')+'L812 217Z',ridges[i],i===3?.8:.7);
+    }
+    // Coves and reflected hills
+    out+=path('M0 182Q104 178 201 205T341 215L30 232L118 237L0 262Z',ink,.86)+
+      path('M800 154Q742 203 586 217L760 228L702 234L800 258Z',ink,.9);
+    for(let i=0;i<106;i++){
+      const y=217+rnd()*123,x=rnd()*820-20;
+      out+=rect(x,y,rnd()*60+4,1+rnd()*1.5,i%3?mid:sky,.28);
+      out+=rect(sx+(rnd()-.5)*(y-137)-12,y,rnd()*34,1+rnd(),sun,.55);
+    }
+    if(n===2) {
+      for(let i=0;i<7;i++){
+        const x=i*120-20;
+        out+=path('M'+x+' 224v-62h122v62h-10v-6a51 43 0 0 0-102 0v6Z',ink);
+        out+=rect(x,224,15,12,mid,.5);
+      }
+      for(let x=0;x<800;x+=15)out+=rect(x,151,3,13,ink);
+      out+=rect(0,153,800,2,ink)+rect(0,161,800,4,ink);
+    }
+    if(n===3) {
+      for(const x of [134,576]){
+        out+=rect(x-4,63,10,156,ink)+rect(x-12,213,26,7,ink)+rect(x-4,63,4,102,sky,.52);
+        for(let i=-11;i<=11;i++)out+=('<path d="M'+x+' 69 L'+(x+i*19)+' 172" stroke="'+ink+'" stroke-width="1.7" opacity=".9"/>');
+      }
+      out+=rect(0,169,800,7,ink)+rect(0,167,800,1,ink);
+      for(let x=6;x<800;x+=22)out+=rect(x,167,4,2,sun);
+    }
+    if(n>3) {
+      for(let x=0;x<284;x+=36){
+        const y=155+Math.round(rnd()*50);
+        out+=rect(x,y,44,65,ink)+path('M'+(x-9)+' '+y+'q19 -5 32 -20q14 13 33 20Z',ink);
+        for(let a=5;a<38;a+=9)out+=rect(x+a,y+6,4,9,sun,.88);
+      }
+      out+=path('M0 243L260 219L385 234L0 305Z',ink);
+      for(let i=0;i<6;i++)out+=rect(35+i*57,250-i*4,7,42,ink);
+    }
+    // Fishing boat, cabin and pennant
+    const bx=[412,280,387,425,416,355][n],by=n>=4?275:257;
+    out+='<g transform="translate('+bx+' '+by+') scale('+(n===1?.58:n>=4?1.14:.85)+')">'+
+      path('M0 0Q78 9 152 -4L137 11H19Z',ink)+path('M37 2L45 -17H103L116 2Z',ink)+
+      rect(52,-13,19,10,sky)+rect(75,-13,22,10,sun)+rect(88,-56,2,40,ink)+
+      path('M90 -55l28 8-28 2Z','#d96740')+path('M13 16l128 -1-16 5H30Z',mid,.48)+'</g>';
+    for(let i=0;i<6;i++){
+      const x=(n%2?520:245)+rnd()*118,y=44+rnd()*49;
+      out+='<path d="M'+round(x)+' '+round(y)+'q6 -2 10 4q4 -7 13 -7" stroke="'+ink+'" stroke-width="2" fill="none"/>';
+    }
+    for(let i=0;i<2;i++)out+=path(i?'M800 294L648 321L584 340H800Z':'M0 275L147 318L313 340H0Z',ink,.9);
+    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(out+'</svg>');
+  }
+  return function(n){if(!cache.has(n))cache.set(n,render(n));return cache.get(n)};
+})();
+</script>
+<script>/* The reader is rendered from Frame.brief's whitelist only. The output
+   has no scripts, serialized application state, external assets or forms. */
+(function(root){
+  'use strict';
+  const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const css=`
+*{box-sizing:border-box}
+:root{--ink:#152e2b;--deep:#103a35;--muted:#576e68;--line:#d9e2dc;--mint:#d3f39d;--gold:#eed29d;--accent:#126651}
+body{margin:0;color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f3f4ee;overflow-wrap:anywhere}
+main{max-width:1120px;width:92%;margin:auto}
+header,footer,.mark,.section,.meta,.badge,.head,.signal,.line,.sub,.credits,.cover,.fromto,.tag{display:flex;align-items:center}
+header,footer,.section,.head,.line{justify-content:space-between;gap:18px}
+header{padding:23px 0}.mark{font-size:19px;font-weight:740;gap:8px;letter-spacing:-.02em}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--deep);display:grid;place-items:center}
+.logo:after{content:"";display:block;width:17px;height:16px;clip-path:polygon(0 0,100% 0,78% 34%,0 34%,0 46%,70% 46%,47% 76%,0 76%,0 85%,38% 85%,20% 100%,0 100%);background:var(--mint)}
+.mark span{font-size:15px;letter-spacing:-.04em}
+.mono,.label,time,.rev,.file,.fromto,.idx{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-variant-numeric:tabular-nums}
+.mono,.label,.rev{font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+.mono{color:#48665c}.rev{font-size:12px;border:1px solid #516f66;border-radius:30px;padding:4px 12px;letter-spacing:.05em}
+.cover{min-height:220px;position:relative;isolation:isolate;background:var(--deep);border-radius:22px;overflow:hidden;color:white;padding:34px 40px}
+.cover img,.band{position:absolute;right:0;top:0;height:100%;width:60%;object-fit:cover;z-index:-2}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#103a35 37%,#103a35b0 49%,transparent 78%);z-index:-1}
+.band{background:repeating-linear-gradient(115deg,#144a43 0,#144a43 15px,#246758 16px,#246758 29px)}
+.cover .label{color:var(--mint)}.cover>div:not(.band){width:62%}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.4vw,55px);letter-spacing:.015em;line-height:1.25;margin:14px 0 17px}
+.meta{gap:12px;flex-wrap:wrap;font-size:14px}.meta i{width:3px;height:3px;background:var(--mint);border-radius:3px}
+.badge{gap:12px}.stamp{position:absolute;bottom:16px;right:20px;font-size:11px;color:white;background:#162c2999;padding:4px 10px;border-radius:6px}
+.section{margin:29px 0 13px;align-items:baseline;flex-wrap:wrap;gap:5px 16px}
+h2{font-size:21px;font-weight:690}.idx{color:var(--accent);font-size:13px;margin-right:12px}
+small,.note{color:var(--muted);font-size:13px}
+.changes,.sheet,.end{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.change{padding:22px 28px;border-left:5px solid #1c8467;display:grid;grid-template-columns:1.05fr 2fr 1.6fr;align-items:center;gap:22px}
+.change+.change,.take+.take{border-top:1px solid var(--line)}
+h3{font-size:17px}.change h3{margin-bottom:4px}
+.fromto{gap:13px;font-size:17px;flex-wrap:wrap}.fromto del{color:#7d8986;font-size:15px;text-decoration-thickness:1px}
+.fromto strong{background:#dff3e6;padding:6px 12px;border-radius:7px;color:#0b5b44;font-size:19px}
+.explain small{display:block;font-size:12px;margin-bottom:3px}
+.signal{border-top:1px solid var(--line);background:#fafbf8;padding:13px 29px;gap:10px 27px;flex-wrap:wrap}
+.plus,.minus{font-weight:600;font-size:14px}.plus{color:#0e7052}.minus{color:#a14730}
+.strip{display:flex;gap:4px;margin:0 0 12px;height:6px;border-radius:4px;overflow:hidden}
+.strip span{background:#b9cfbf;border-radius:2px}.strip .hot{background:#167157}
+.take{display:grid;grid-template-columns:145px minmax(116px, .65fr) minmax(0,1.4fr) minmax(0,1.5fr);gap:20px;align-items:center;padding:19px 24px;break-inside:avoid}
+.take.hit{background:#f0f8f0}.take.hit .file,.hit .sn{color:#11664c}
+.thumb{width:100%;aspect-ratio:1.93/1;border-radius:9px;overflow:hidden;background:linear-gradient(133deg,#2d5f57,#a9c8b8);color:#fff;display:grid;place-items:center}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.sn{font-size:14px;margin-bottom:3px;font-weight:600}.file{font-size:17px;font-weight:bold;margin:0 0 4px}
+time{white-space:nowrap;font-size:11px;color:#52665f}
+.sub{align-items:flex-start;gap:5px;flex-direction:column}.tag{gap:8px;flex-wrap:wrap}
+.take .pill{background:#e6efea;font-size:12px;padding:2px 7px;border-radius:5px;font-weight:600}
+.hit .pill{background:var(--deep);color:#fff}
+.reason{font-size:14px}.ref{font-size:12px;color:#566e65;margin-top:5px}
+.prompt{grid-column:2/-1;white-space:pre-wrap;color:#48655e;font-size:13px;padding:10px;background:#ffffffad;border:1px solid var(--line);border-radius:9px}
+.credits{flex-wrap:wrap;gap:15px 38px;padding:19px 25px}.credit{display:grid;gap:4px;min-width:120px}.credit strong{font-size:17px}
+footer{padding:24px 3px 40px;color:var(--muted);font-size:12px}
+@media(max-width:850px){
+ .change{grid-template-columns:1fr 2fr;gap:14px}.explain{grid-column:1/-1}
+ .take{grid-template-columns:105px 110px minmax(0,1fr);gap:12px}.detail{grid-column:2/-1}.stamp{right:10px;bottom:10px}
+}
+@media(max-width:590px){
+ main{width:calc(100% - 30px)}header{padding:15px 0;gap:6px}.mark{font-size:17px}.mono{display:none}.badge{gap:5px}
+ .cover{min-height:208px;padding:20px;align-items:flex-end;border-radius:16px}.cover>div:not(.band){width:100%}.cover img,.band{width:100%}
+ .cover:after{background:linear-gradient(0deg,#0c312f 0%,#0c312fda 40%,transparent 100%)}.stamp{top:8px;bottom:auto}.meta{font-size:12px;gap:9px}
+ h1{margin:7px 0 12px}.section{margin:20px 0 9px}.section h2{font-size:18px}
+ .change{display:block;padding:17px}.fromto{margin:10px 0;gap:9px}.fromto strong{font-size:16px}
+ .signal{padding:13px 17px;gap:6px;align-items:flex-start;flex-direction:column}
+ .take{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 15px;padding:16px}
+ .detail,.fileBlock,.prompt{grid-column:1/-1}.fileBlock{border-bottom:1px solid #dce5df;padding-bottom:9px}
+ .thumb{max-width:170px}.credits{padding:18px;gap:15px}.credit{min-width:95px}footer{display:block}footer span{display:block;margin-bottom:8px}
+}
+@media print{body{background:white;font-size:12px;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{width:100%}.cover{min-height:125px;padding:20px 26px}h1{font-size:30px}
+ .section{margin-top:15px;break-after:avoid}.change,.credit,.signal{break-inside:avoid}.take{grid-template-columns:105px 105px 1fr 1fr;gap:10px;padding:11px}.detail{grid-column:auto}.file,.fromto strong{font-size:14px}.sheet{overflow:visible}}
+`;
+  function reader(info,art,language='zh'){
+    const {title,total,revision,rows,changes,credits,added,removed,comparison}=info;
+    const en=language==='en';
+    const L=en?{
+      lang:'en', brand:'FrameLog', read:'Read-only', handoff:'Editor handoff', final:'Final selects', shots:rows.length===1?'shot':'shots', sec:'sec', changed:changes.length===1?'shot changed':'shots changed', credits:credits.length===1?'credit':'credits', art:'Synthetic example',
+      changes:changes.length?'Changes in this handoff':'Selected status', compare:comparison.replace(/^与交接基线\s*(r\d+)\s*对比$/,'Compared with handoff baseline $1').replace('逐镜对比上一个不同采用版','Compared shot by shot with the previous different selection'),
+      replace:'File replacement', reason:'Reason for selection', add:'New credit', remove:'Removed credit', list:'Selected shot list', order:'In edit order · time is planned start and end (min:sec)', creditsTitle:'End credits', creditsNote:'Current selections only, deduplicated by source and credit', media:'Read-only handoff · Transfer media separately. Verify filenames, credits, and usage rights.', noChange:'No shot change or new shot was recorded. Follow the list below.', instruction:'Selected prompt', negative:'Negative prompt', ver:'Version', model:'Model', source:'Source'
+    }:{
+      lang:'zh-CN', brand:'帧笺', read:'只读', handoff:'剪辑交接', final:'Final selects', shots:'镜头', sec:'秒', changed:'镜变更', credits:'项署名', art:'示例插画',
+      changes:changes.length?'本次变更':'采用状态', compare:comparison, replace:'替换文件', reason:'采用理由', add:'新增署名', remove:'移除署名', list:'采用清单', order:'按剪辑顺序排列 · 时间为计划起止点（分:秒）', creditsTitle:'片尾署名', creditsNote:'仅保留当前采用项，按来源与署名去重', media:'只读交接页 · 媒体另行传递。请核对文件名、署名与授权范围。', noChange:'没有记录到换版或新增镜头，请按下方清单剪辑。', instruction:'采用指令', negative:'负向词', ver:'版', model:'模型', source:'来源'
+    };
+    const changeWhat=what=>String(what).replace(/(\d+)s → (\d+)s/g,'$1 sec → $2 sec').replace(/原\s+/g,'Previous ').replace(/更名/g,'Renamed').replace(/新增镜头/g,'New shot').replace(/替换文件/g,'File replaced');
+    const artFor=r=>{
+      const match=info.example&&r.file.match(/^0([123])([ab])\.mp4$/);
+      if(!match||!art)return '';
+      const src=art((Number(match[1])-1)*2+Number(match[2]==='b'));
+      return src.startsWith('data:image/svg+xml;')?`<img alt="${en?'Synthetic illustration':'示例插画'}" src="${esc(src)}">`:'';
+    };
+    const hero=artFor(rows.find(r=>r.changed)||rows[0]);
+    const names=arr=>arr.map(x=>en?`${esc(x.name)} (${esc(x.source)})`:esc(x.name)+'（'+esc(x.source)+'）').join(en?', ':'、')|| (en?'None':'无');
+    const section=(i,name,note)=>`<div class="section"><h2><span class="idx">0${i} /</span>${name}</h2><small>${esc(note)}</small></div>`;
+    return `<!doctype html>
+<html lang="${L.lang}"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · ${L.handoff} r${revision}</title>
+<style>${css}</style></head><body><main>
+<header><div class="mark"><i class="logo"></i>${L.brand}${en?'':' <span>FrameLog</span>'}</div><div class="badge"><span class="mono">${L.handoff}</span><span class="rev">${L.read} · r${revision}</span></div></header>
+<div class="cover">${hero||'<div class="band"></div>'}<div><span class="label">${L.handoff} &nbsp; / &nbsp; ${L.final}</span><h1>${esc(title)}</h1>
+<div class="meta">${rows.length} ${L.shots}<i></i>${total} ${L.sec}<i></i>${changes.length} ${L.changed}<i></i>${credits.length} ${L.credits}</div></div>${hero?`<span class="stamp">${L.art}</span>`:''}</div>
+${section(1,L.changes,L.compare)}
+<section class="changes">
+${changes.map(c=>`<article class="change"><div><h3>${c.no}　${esc(c.title)}</h3><small>${esc(en?changeWhat(c.what):c.what)}</small></div><div class="fromto">${c.from&&c.from!==c.to?`<del>${esc(c.from)}</del><span>→</span>`:''}<strong>${esc(c.to)}</strong></div><div class="explain"><small>${L.reason}</small>${esc(c.reason)}</div></article>`).join('')||`<div class="signal">${L.noChange}</div>`}
+<div class="signal"><span class="plus">＋ ${L.add}　${names(added)}</span><span class="minus">− ${L.remove}　${names(removed)}</span></div>
+</section>
+${section(2,L.list,L.order)}
+<div class="strip">${rows.map(r=>`<span class="${r.changed?'hot':''}" style="flex:${r.seconds}"></span>`).join('')}</div>
+<section class="sheet">
+${rows.map(r=>`<article class="take ${r.changed?'hit':''}"><div class="thumb">${artFor(r)||r.no}</div>
+<div><div class="sn">${r.no}　${esc(r.title)}</div><time>${r.span}</time></div>
+<div class="fileBlock"><div class="file">${esc(r.file)}</div><div class="tag"><span class="pill">${en?L.ver+' ':''}${r.label}${en?'':' 版'}</span><small>${r.seconds}${en?' sec':'s'}　·　${en?L.model+' ':''}${esc(r.model)}</small></div></div>
+<div class="detail"><div class="reason">${esc(r.reason)}</div>${r.sources.map(a=>`<div class="ref">${esc(a.label)}　/　${esc(a.source)}　·　${esc(a.credit)}</div>`).join('')}</div>
+${r.prompt?`<div class="prompt">${L.instruction}　${esc(r.prompt)}${r.negative?'\n'+L.negative+'　'+esc(r.negative):''}</div>`:''}
+</article>`).join('')}
+</section>
+${section(3,L.creditsTitle,L.creditsNote)}
+<section class="end credits">${credits.map(x=>`<div class="credit"><strong>${esc(x.name)}</strong><small>${esc(x.source)}　·　${x.shots.join(' / ')}</small></div>`).join('')}</section>
+<footer><span>${L.media}</span><span>FrameLog　/　r${revision}</span></footer>
+</main></body></html>`;
+  }
+  if(typeof module!=='undefined')module.exports=reader;else root.renderReader=reader;
+})(globalThis);
+</script>
+<script>/* Accept only decodable local raster images and video. No paths, URLs or
+   file handles are saved. A user's explicit opt-in caches private bytes. */
+window.LocalMedia=(()=>{
+  'use strict';
+  const F=Frame,pool=new Map();
+  let generation=0;
+  function forget(key) {
+    const value=pool.get(key);
+    if(value)URL.revokeObjectURL(value.url);
+    pool.delete(key);
+  }
+  function reset(){
+    generation++;
+    for(const key of pool.keys())forget(key);
+  }
+  async function hash(buffer) {
+    F.need(crypto.subtle,'需要安全的本机来源，请通过 127.0.0.1 打开');
+    const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',buffer));
+    return [...bytes].map(n=>n.toString(16).padStart(2,'0')).join('');
+  }
+  function decode(bytes,type) {
+    const video=type.startsWith('video/');
+    const el=document.createElement(video?'video':'img');
+    const url=URL.createObjectURL(new Blob([bytes],{type}));
+    return new Promise((resolve,reject)=>{
+      const fail=()=>{clearTimeout(timer);URL.revokeObjectURL(url);reject(new Error('文件损坏或此浏览器无法解码，请换用支持的原文件'))};
+      const timer=setTimeout(fail,15000);
+      el.onerror=fail;
+      el[video?'onloadeddata':'onload']=()=>{
+        clearTimeout(timer);
+        const width=video?el.videoWidth:el.naturalWidth,height=video?el.videoHeight:el.naturalHeight;
+        if(!width||!height)return fail();
+        resolve({video,url,width,height,duration:video&&Number.isFinite(el.duration)?el.duration:0});
+      };
+      if(video){el.muted=true;el.playsInline=true;el.preload='auto'}
+      el.src=url;
+    });
+  }
+  async function prepare(file,old) {
+    F.need(F.TYPES.includes(file.type),'仅支持 PNG、JPEG、WebP、MP4、WebM 和 MOV');
+    F.need(file.size>0&&file.size<=F.MAX_FILE,'请选择非空且不超过 48 MiB 的文件');
+    const bytes=await file.arrayBuffer(),digest=await hash(bytes);
+    if(old)F.need(old.hash===digest&&old.size===file.size,'内容指纹不同。同名也不可替换，请为新内容创建修订。');
+    const fingerprint={hash:digest,size:file.size,type:file.type};
+    const view=await decode(bytes,file.type);
+    return {view,bytes,fingerprint};
+  }
+  async function restore(db,slot,links,done) {
+    const ticket=generation;
+    for(const link of links||[]){
+      if(ticket!==generation)break;
+      try{
+        const bytes=await Shelf.cached(db,slot,link.target);
+        if(ticket!==generation||pool.has(link.target)||!bytes||bytes.byteLength!==link.size||await hash(bytes)!==link.hash)continue;
+        const view=await decode(bytes,link.type);
+        if(ticket!==generation||pool.has(link.target)){URL.revokeObjectURL(view.url);continue}
+        pool.set(link.target,{...view,stored:true});
+        done(link.target);
+      }catch{/* Invalid or unavailable cache stays visibly unlinked. */}
+    }
+  }
+  function bind(key,view,stored){forget(key);pool.set(key,{...view,stored})}
+  function html(v,controls=false){
+    if(v.video)return `<video src="${v.url}" muted playsinline preload="metadata" ${controls?'controls':''}></video>`;
+    return `<img alt="本机素材预览" src="${v.url}">`;
+  }
+  return {prepare,bind,restore,html,get:key=>pool.get(key),forget,reset};
+})();
+</script>
+<script>/* FrameLog • local workstation */
+(()=>{
+'use strict';
+const F=Frame, $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paths={
+  clip:'M20 11 11 20a6 6 0 0 1-8-8l9-9a4 4 0 0 1 6 6l-9 9a2 2 0 0 1-3-3l8-8',
+  play:'M5 4v16l15-8z',
+  plus:'M12 5v14M5 12h14', close:'M6 6l12 12M6 18L18 6', back:'M9 5l-6 6 6 6M3 11h11a6 6 0 0 1 6 6v2',
+  down:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',up:'M12 16V3M7 8l5-5 5 5M4 16v4h16v-4',
+  edit:'M4 20l5-1L21 7l-4-4L5 15Zm10-14 4 4', ok:'M4 12l5 5L20 6',
+  arrow:'M4 12h16m-7-7 7 7-7 7', asset:'M12 3l10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5',
+  shots:'M3 4h18v16H3zM7 4v16M17 4v16M3 9h4m-4 6h4M17 9h4m-4 6h4',
+  time:'M3 11a9 9 0 1 1 2 7M3 4v7h6m3-4v6l4 2',
+  folder:'M2 6h8l2 2h10v12H2zM2 9h20',copy:'M8 8h12v13H8zM4 16H3V3h12v1',
+  more:'M4 12h1m6 0h1m6 0h1',open:'M5 19 19 5H7m12 0v12',chev:'M6 9l6 6 6-6',
+  warn:'M12 3l10 18H2zM12 10v4m0 3v.2',left:'M6 15l6-6 6 6',list:'M4 5h16M4 12h16M4 19h16',
+};
+const icon=k=>k?`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[k]}"/></svg>`:'';
+const btn=(act,text,ico='',cls='',key='',extra='')=>`<button type="button" class="${cls}" data-act="${act}" data-key="${esc(key)}" ${extra}>${icon(ico)}${esc(text)}</button>`;
+const mini=(act,text,ico,key='',extra='')=>btn(act,'',ico,'mini',key,`aria-label="${esc(text)}" title="${esc(text)}" ${extra}`);
+const chip=t=>`<span class="chip">${esc(t)}</span>`;
+const inline=(k,v,scope='',type='text',max=150)=>`<input type="${type}" value="${esc(v)}" maxlength="${max}" data-field="${k}" data-v="${scope}" ${type==='number'?'min="0" max="86400" step="1"':''}>`;
+const field=(t,html)=>`<label class="field"><span>${t}</span>${html}</label>`;
+const area=(k,v,scope='')=>`<textarea rows="2" maxlength="6000" data-field="${k}" data-v="${scope}">${esc(v)}</textarea>`;
+const formInput=(t,k,value='',max=150,req=true)=>field(t,`<input name="${k}" value="${esc(value)}" maxlength="${max}" ${req?'required':''}>`);
+const formText=(t,k,value='',req=true)=>field(t,`<textarea name="${k}" rows="3" maxlength="6000" ${req?'required':''}>${esc(value)}</textarea>`);
+const ts=t=>new Date(t).toLocaleString(tr('zh-CN','en-GB'),{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+const dlg=$('dialog');
+let db,slot,stamp,p,sid,tab='shots',dirty=false,error='',saving=null,timer,notifyTimer,submit,dialogDirty=false,busy=false,openFields=false;
+// Only interface strings use tr(). Project and media fields are rendered verbatim.
+let language=new URLSearchParams(location.search).get('lang')==='zh'?'zh':'en';
+const tr=(zh,en)=>language==='en'?en:zh;
+const take=letter=>tr(letter+' 版','Take '+letter);
+const errors=new Map([
+  ["请输入 1–120 个镜头，每行一镜", "Enter 1–120 shots, one shot per line"],
+  ["请填写有效交接文件名，不含路径、链接或占位文字", "Enter a valid handoff filename without a path, link, or placeholder text"],
+  ["请填写实际模型和版本指令", "Enter the actual model and version prompt"],
+  ["请写下这次决定的理由", "Write down the reason for this decision"],
+  ["此素材仍被镜头或历史候选引用，不能删除", "This source is still referenced by a shot or historical candidate and cannot be deleted"],
+  ["素材有关联指纹，请保留该修订", "This source has an associated fingerprint; keep this revision"],
+  ["记录格式错误", "Invalid record format"],
+  ["文本类型或长度无效", "Invalid text type or length"],
+  ["备份版本不支持，请用原版本打开", "Unsupported backup version; open it with the original version"],
+  ["ID 重复或无效", "Duplicate or invalid ID"],
+  ["状态格式无效", "Invalid state format"],
+  ["日期无效", "Invalid date"],
+  ["修订号无效", "Invalid revision number"],
+  ["缺少镜头", "No shots found"],
+  ["素材组无效", "Invalid source group"],
+  ["素材引用丢失或重复", "Missing or duplicate source reference"],
+  ["镜头状态无效", "Invalid shot state"],
+  ["候选归属错误", "Invalid candidate ownership"],
+  ["候选的上版引用无效", "Invalid parent-version reference for candidate"],
+  ["已锁定候选缺少有效结果、模型或指令", "Locked candidate is missing a valid result, model, or prompt"],
+  ["历史修订号无效", "Invalid historical revision number"],
+  ["记录缺少决定理由", "Record is missing a decision reason"],
+  ["备份超过 4 MiB，请分拆项目", "Backup exceeds 4 MiB; split the project"],
+  ["旧项目缺少节点、边或标题", "Legacy project is missing nodes, edges, or a title"],
+  ["旧节点 ID 重复或无效", "Legacy node ID is duplicate or invalid"],
+  ["旧候选 ID 重复或无效", "Legacy candidate ID is duplicate or invalid"],
+  ["JSON 无效或文件不完整", "Invalid JSON or incomplete file"],
+  ["媒体关联重复或对象不存在", "Duplicate media link or target does not exist"],
+  ["媒体指纹或格式错误", "Invalid media fingerprint or format"],
+  ["交接基线无效", "Invalid handoff baseline"],
+  ["基线秒数错误", "Invalid baseline seconds"],
+  ["基线重复或版本归属无效", "Duplicate baseline entry or invalid version ownership"],
+  ["内容指纹不同。即使同名也不会覆盖原版，请创建新修订。", "Content fingerprints differ. Even with the same name, the original will not be overwritten; create a new revision."],
+  ["需要安全的本机来源，请通过 127.0.0.1 打开", "A secure local origin is required; open it through 127.0.0.1"],
+  ["文件损坏或此浏览器无法解码，请换用支持的原文件", "The file is corrupted or this browser cannot decode it; use a supported original file"],
+  ["请选择非空且不超过 48 MiB 的文件", "Choose a non-empty file no larger than 48 MiB"],
+  ["内容指纹不同。同名也不可替换，请为新内容创建修订。", "Content fingerprints differ. A same-name file cannot replace it; create a revision for the new content."],
+  ["存储被其他窗口占用", "Storage is occupied by another window"],
+  ["保存事务已中止", "The save transaction was aborted"],
+  ["项目已在其他窗口修改或删除，请另存副本或重新载入", "The project was modified or deleted in another window; save a copy or reload it"],
+  ["存档读回不一致", "The archive read-back does not match"],
+  ["项目已变动，请重新载入", "The project has changed; reload it"],
+  ["本地存储不可用", "Local storage unavailable"],
+  ["浏览器拒绝写入，请检查可用空间", "Could not save. Check storage space."]
+]);
+function message(text){
+  if(language!=='en')return text;
+  const limit=/^列表无效或超过数量上限 (\d+)$/.exec(text);
+  return limit?'Invalid list. Maximum items allowed '+limit[1]:errors.get(text)||text;
+}
+function header(){
+  document.documentElement.lang=tr('zh-CN','en');
+  document.title=tr('帧笺 · FrameLog','FrameLog · Shot tracker');
+  $('language').textContent=tr('English','中文');
+  $('language').lang=tr('en','zh-CN');
+  $('language').setAttribute('aria-label',tr('Switch to English','切换到中文'));
+  $('privacy').textContent=tr('本机预览 · 媒体不随交接发出 · 不连接生成服务',
+    'Local previews only · Send media separately · No connection to generation services');
+}
+header();
+$('app').querySelector('p').textContent=tr('正在打开本地项目…','Opening your local project…');
+$('language').onclick=()=>{
+  if(busy||dlg.open||!p)return;
+  language=tr('en','zh');
+  const url=new URL(location.href);
+  url.searchParams.set('lang',language);
+  // File URLs in some browsers cannot be updated with replaceState.
+  try{history.replaceState(history.state,'',url)}catch{/* Keep working offline. */}
+  header();
+  render();
+};
+
+const shot=()=>p.shots.find(x=>x.id===sid);
+const counts=x=>x.shots.reduce((n,s)=>n+s.versions.length,0);
+const toast=t=>{clearTimeout(notifyTimer);$('toast').textContent=t;$('toast').classList.add('on');notifyTimer=setTimeout(()=>$('toast').classList.remove('on'),3000)};
+function status() {
+  if(!p)return;
+  const msg=error?tr("未保存","Unsaved"):dirty||saving?tr("保存中…","Saving…"):remote?tr("有更新","Out of date"):tr("已存本机","Saved locally");
+  $('saved').innerHTML=`<i class="dot ${error?'danger':dirty?'pending':''}"></i>${msg}<span>r${p.revision}</span>`;
+  $('notice').innerHTML=error?`<div class="alert"><strong>${tr("当前改动尚未写入","Changes have not been saved")}</strong><span>${esc(message(error))}</span>${btn('retry',tr("重试","Retry"))}${btn('fork',tr("另存副本","Save a copy"))}${btn('emergency',tr("应急备份","Emergency backup"),'down')}${btn('reload',tr("重新载入","Reload"))}</div>`:
+    remote?`<div class="alert">${tr("其他窗口已更新此项目，请载入最新记录或另存当前副本。","This project changed in another window. Load the latest version or save a copy.")}${btn('reload',tr("载入最新","Load latest"))}${btn('fork',tr("另存副本","Save a copy"))}</div>`:
+    location.protocol==='file:'?`<p class="file-note">${tr("本地文件模式 · 不同路径可能无法续做，请定期下载 JSON 备份。推荐通过静态服务启动。","Local file mode. Moving this page may hide your projects. Download JSON backups regularly or serve the folder locally.")}</p>`:'';
+}
+function changed() {
+  p.revision++;p.updatedAt=F.now();dirty=true;
+  clearTimeout(timer);timer=setTimeout(flush,180);status();
+}
+async function flush() {
+  clearTimeout(timer);
+  if(saving)await saving;
+  if(saving)return flush();
+  if(error||!dirty)return !error;
+  const snap=F.clone(p);
+  saving=(async()=>{
+    try{
+      if(!db)throw new Error(tr("本地存储不可用","Local storage unavailable"));
+      const entry=await Shelf.write(db,slot,stamp,snap);
+      stamp=entry.stamp;remote=false;broadcast();
+      if(p.revision===snap.revision)dirty=false;
+    }catch(e){error=e.message||tr("浏览器拒绝写入，请检查可用空间","Could not save. Check the available browser storage.")}
+  })();
+  await saving;saving=null;status();
+  return dirty&&!error?flush():!error;
+}
+window.addEventListener('beforeunload',e=>{if(dirty||dialogDirty){e.preventDefault();e.returnValue=''}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)flush()});
+window.addEventListener('pagehide',()=>{if(dirty)flush()});
+function activate(record) {
+  F.validate(record.current);M.reset();remote=false;
+  slot=record.slot;stamp=record.stamp;p=record.current;
+  sid=p.shots[p.example&&p.shots.length>1?1:0].id;
+  try{
+    const remembered=sessionStorage.getItem('framelog-focus:'+slot);
+    if(p.shots.some(s=>s.id===remembered))sid=remembered;
+  }catch{/* Focus is optional. */}
+  tab='shots';openFields=false;error='';dirty=false;render();
+  M.restore(db,slot,p.links,refreshMedia);
+}
+async function newCopy(project) {
+  if(!db)throw new Error(tr("本地存储不可用，请先下载应急备份","Local storage unavailable. Download an emergency backup first."));
+  const r=await Shelf.write(db,F.id('local'),null,project);
+  activate(r);
+}
+function download(name,text,type) {
+  const url=URL.createObjectURL(new Blob([text],{type}));
+  const link=document.createElement('a');
+  link.href=url;link.download=name;document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  toast(tr("已发起下载，请核对文件内容","Download started. Check the file contents."));
+}
+function backup(emergency=false) {
+  const text=F.backup(p);
+  download((emergency?'emergency-':'project-')+p.id.slice(-8)+'-'+slot.slice(-5)+'-r'+p.revision+'.json',text,'application/json');
+}
+function close(force=false) {
+  if(!force&&dialogDirty&&!confirm(tr("放弃尚未确认的表单内容？","Discard unsaved form changes?")))return false;
+  cleanPreview();dialogDirty=false;dlg.close();dlg.innerHTML='';submit=null;return true;
+}
+function modal(title,content,ok='',fn=null,wide=false) {
+  cleanPreview();dialogDirty=false;submit=fn;
+  dlg.className=wide?'wide':'';
+  dlg.innerHTML=`<form><div class="dhead"><h2 id="dialogTitle">${esc(title)}</h2>${mini('close',tr("关闭","Close"),'close')}</div>
+    <div class="dmain">${content}</div><p role="alert" class="formError"></p>
+    ${ok?`<div class="dfoot">${btn('close',tr("取消","Cancel"))}<button type="submit" class="primary">${esc(ok)}</button></div>`:''}</form>`;
+  if(!dlg.open)dlg.showModal();
+  dlg.scrollTop=0;
+}
+function problem(e) {
+  if(dlg.open){dlg.querySelector('.formError').textContent=message(e.message);dlg.querySelector('.formError').scrollIntoView({block:'nearest'})}
+  else toast(message(e.message));
+}
+dlg.oncancel=e=>{e.preventDefault();if(!busy)close()};
+dlg.addEventListener('input',e=>{if(submit&&e.target.name)dialogDirty=true});
+dlg.onsubmit=async e=>{
+  e.preventDefault();if(!submit||busy)return;
+  const data=new FormData(e.target);busy=true;
+  try{if(await submit(data)!==false){close(true);render()}}
+  catch(e){problem(e)}finally{busy=false}
+};
+async function copyText(t) {
+  try {await navigator.clipboard.writeText(t);toast(tr("已复制","Copied"))}
+  catch{modal(tr("复制未完成","Could not copy"),field(tr("浏览器未允许自动复制，请手动选取文本","Clipboard unavailable. Select and copy the text below."),`<textarea rows="7" readonly>${esc(t)}</textarea>`));dlg.querySelector('textarea').select()}
+}
+function update(fn) {
+  const before=F.clone(p);
+  try{fn();F.validate(p)}catch(e){p=before;throw e}
+  changed();
+}
+function image(s,v,small=false) {
+  const actual=v&&M.get(v.id);
+  if(actual)return M.html(actual);
+  if(v&&fingerprint(v.id))return `<span class="abstract missingArt">${tr("等待重连","Reconnect media")}</span>`;
+  const i=p.shots.indexOf(s),j=s.versions.indexOf(v);
+  if(p.example&&i<3&&j>=0&&j<2){
+    const sample=v.file.match(/^0([123])([ab])\.mp4$/);
+    if(sample)return `<img src="${sceneArt((Number(sample[1])-1)*2+Number(sample[2]==='b'))}" alt="${tr("合成分镜插画","Sample storyboard illustration")}">`;
+  }
+  return `<span class="abstract art${(i+j+3)%3}">${small?F.no(i):F.no(i)+' / '+F.label(s,v)}</span>`;
+}
+const tags=refs=>refs.map(k=>`<button type="button" class="ref" data-act="trace" data-key="${k}">${icon('asset')}${esc(F.getAsset(p,k).label||tr("未命名","Untitled"))}</button>`).join('')||`<span class="muted">${tr("尚未登记来源","No sources recorded")}</span>`;
+function refPicker(item,scope) {
+  return `<fieldset><legend>${tr("关联素材","Linked sources")}</legend>${p.assets.map(a=>`<label class="check"><input type="checkbox" data-ref="${a.id}" data-v="${scope}" ${item.refs.includes(a.id)?'checked':''}>${esc(a.label)} <small>${esc(a.source)}</small></label>`).join('')}${btn('assetNew',tr("登记素材","Register source"),'plus','link')}</fieldset>`;
+}
+function tools() {
+  $('tools').innerHTML=`${btn('projects',tr("项目","Projects"),'folder','plain')}${btn('backup',tr("备份","Backup"),'down','plain')}${btn('import',tr("导入","Import"),'up','plain')}
+    ${btn('deliver',tr("交接清单","Handoff"),'open','primary')}`;
+  status();
+}
+function render() {
+  tools();
+  const adopted=p.shots.filter(F.selected).length;
+  $('app').innerHTML=`<section class="heading"><div><div class="title"><h1>${esc(p.title||tr("未命名项目","Untitled project"))}</h1>
+      ${mini('projectEdit',tr("编辑项目","Edit project"),'edit')}${p.example?chip(tr("示例项目","Sample project")):''}<span id="missingCount">${missingNotice()}</span></div>
+      <div class="meta">${p.shots.length}${tr(" 镜头 "," shots ")}<i></i> ${counts(p)}${tr(" 个版本 "," versions ")}<i></i>${tr(" 已采用 "," Selected ")}${adopted}/${p.shots.length} <i></i> <span id="duration">${F.total(p)} / ${p.target}${tr(" 秒"," sec")}</span></div></div>
+    <nav>${[['shots',tr("镜头台","Shots"),'shots'],['assets',tr("素材追溯","Sources"),'asset'],['history',tr("变更记录","History"),'time']].map(([key,t,ico])=>btn('tab',t,ico,key===tab?'active':'',key,`aria-pressed="${key===tab}"`)).join('')}</nav></section>
+    ${tab==='shots'?workstation():tab==='assets'?sources():historyView()}`;
+  if(tab==='shots'){
+    try{sessionStorage.setItem('framelog-focus:'+slot,sid)}catch{/* Optional UI preference. */}
+    const current=document.querySelector('.shotRow.current'),rail=$('rail');
+    if(rail.scrollWidth>rail.clientWidth)rail.scrollLeft=current.offsetLeft-rail.offsetLeft-12;
+    if(rail.scrollHeight>rail.clientHeight)rail.scrollTop=current.offsetTop-rail.offsetTop-12;
+  }
+}
+document.addEventListener('keydown',e=>{
+  if(!p||dlg.open||tab!=='shots'||busy||e.repeat||!e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||
+     e.target.closest('input, textarea, select, [contenteditable]'))return;
+  const s=shot(),index=p.shots.indexOf(s);
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    const dest=p.shots[index+(e.key==='ArrowRight'?1:-1)];
+    e.preventDefault();if(dest){sid=dest.id;render();document.querySelector('.shotRow.current')?.focus({preventScroll:true})}
+  }else if(/^Digit[1-9]$/.test(e.code)){
+    const v=s.versions[Number(e.code.slice(-1))-1];
+    if(v){e.preventDefault();document.querySelector('[data-act="jump"][data-key="'+v.id+'"]')?.click()}
+  }
+});
+function workstation(){
+  const s=shot(),idx=p.shots.indexOf(s),v=F.selected(s);
+  const versions=s.versions;
+  return `<div class="workspace"><aside>
+    <div class="bar"><h2>${tr("镜头序列","Shot list")}</h2>${mini('addShot',tr("添加镜头","Add shot"),'plus')}</div>
+    <div id="rail">${p.shots.map((x,i)=>{
+      const a=F.selected(x);
+      return `<button type="button" class="shotRow ${x===s?'current':''}" data-act="shot" data-key="${x.id}" aria-pressed="${x===s}">
+        <span class="thumb" data-picture="${a?.id||x.versions[0]?.id||''}">${image(x,a||x.versions[0],true)}</span><span class="shotInfo">
+        <span class="num">${F.no(i)}　·　${x.seconds}s</span>
+        <strong>${esc(x.title||tr("未命名镜头","Untitled shot"))}</strong></span>
+        <span class="stat ${a?'on':''}">${a?icon('ok')+F.label(x,a):x.state==='redo'?tr("重做","Redo"):tr("待选","Unselected")}</span></button>`;
+    }).join('')}</div>
+    <div class="seq"><div class="bar"><span>${tr("时长分布","Duration")}</span><b>${F.total(p)}s</b></div><div class="ticks">${p.shots.map((x,i)=>`<button data-act="shot" data-key="${x.id}" aria-label="${tr("定位 ","Go to ")}${F.no(i)}" class="${s===x?'lit':''}" style="flex:${x.seconds||1}"></button>`).join('')}</div>
+    <div class="bar">${btn('moveUp',tr("上移","Move up"),'left','link','',idx?'':'disabled')}${btn('moveDown',tr("下移","Move down"),'chev','link','',idx<p.shots.length-1?'':'disabled')}</div></div>
+    <div class="sideActions">${btn('addShot',tr("添加镜头","Add shot"),'plus','dashed')}${btn('tasks',tr("待执行清单","Tasks"),'list','plain')}</div>
+    <div class="startHere">${btn('quickNew',tr("新建项目","New project"),'plus','create')}${btn('guide',tr("使用指南","Guide"),'','link')}</div>
+  </aside>
+  <section class="stage"><div class="bar shotHead"><div><div class="title"><span class="code">${F.no(idx)}</span><h2>${esc(s.title||tr("未命名镜头","Untitled shot"))}</h2>
+    <span class="muted">${s.seconds}${tr(" 秒"," sec")}</span></div>
+    <p>${esc(s.objective||tr("展开镜头计划，填写画面目标与生成指令。","Open the shot plan and add the visual goal and generation prompt."))}</p></div>
+    <div class="actions">${btn('editShot',openFields?tr("收起计划","Hide plan"):tr("镜头计划","Shot plan"),'edit','')}${btn('newVersion',tr("新增版本","Add take"),'plus','dark')}</div></div>
+    ${versions.length>1?`<div class="jump"><span>${tr("快速切换","Quick switch")}</span>${versions.map((x,i)=>btn('jump',F.letter(i)+(x===v?tr(" · 已采用"," · Selected"):x.draft?tr(" · 编辑"," · Edit"):tr(" · 采用"," · Select")),'',x===v?'dark':'',x.id)).join('')}</div>`:''}
+    ${openFields?shotEditor(s):''}
+    ${s.legacy?`<p class="warn">${esc(s.legacy)}${tr("。原型记录仅供核对，请补充来源、指令并重新选择。",". This legacy record is for review. Add sources and prompts, then choose a take again.")}</p>`:''}
+    <div class="cards">${versions.map((ver,i)=>versionCard(s,ver,i)).join('')||`<div class="blank"><h3>${tr("为这个镜头收集候选","Collect candidates for this shot")}</h3><p>${tr("手动记录模型、提示词和文件名，不上传媒体。","Record the model, prompt and filename manually. media is not uploaded.")}</p>${btn('newVersion',tr("建立 A 版","Create version A"),'plus','primary')}</div>`}</div>
+    ${p.example&&p.shots.indexOf(s)===1?`<section class="cutEvidence" aria-label="S02 file and credit change"><div><small>${tr("原始示例　/　02a → 02b　/　S02","Example S02 · 02a → 02b")}</small><strong>${tr("替换文件","File replaced")}</strong><span><del>02a.mp4</del>　→　<b>02b.mp4</b></span><em>${tr("船入画完整，接下镜更顺","The boat is fully in frame, making the next cut smoother.")}</em></div><div><small>${tr("原始示例　/　片尾署名","Original credits")}</small><strong>${tr("选择 B 版后","After selecting version B")}</strong><span class="creditsDelta"><b>${tr("甲","A (甲)")}</b>${tr(" 保留　"," kept　")}<span>${tr("乙","B (乙)")}</span>${tr(" 移除　"," removed　")}<b>${tr("丙","C (丙)")}</b>${tr(" 新增"," added")}</span><em>${tr("确认后写入交接清单。丁仍在第三镜。","The handoff keeps D (丁) on shot 3.")}</em></div></section>`:''}
+    <section class="decision"><div class="medal">${icon(v?'ok':'time')}</div>
+    <div class="grow"><strong>${v?tr("当前采用 ","Selected · ")+take(F.label(s,v)):s.state==='redo'?tr("需要重做","Needs redo"):tr("等待选版","Awaiting selection")}</strong>
+      <p>${esc(F.reason(p,s)||tr("核对候选结果和素材，填写采用理由。","Review the candidate and source, then add a reason for selecting it."))}</p></div>
+    <div class="actions">${previous(s)?btn('undo',tr("回到 ","Return to ")+take(F.label(s,previous(s))),'back'):''}${v?btn('redo',tr("需重做","Needs redo"),'','plain'):''}</div></section>
+    ${p.example?`<div class="guideLine"><span>${p.history.length===3?tr("试一试　选 S02 的 B 版，查看替换文件和署名变化。","Try it: select version B of S02 to inspect the file and credit changes."):tr("换版后打开交接清单，下载剪辑者可直接阅读的独立页面。","After changing a shot, open the handoff and download a standalone page for the editor.")}</span>${btn('guide',tr("查看指南","View guide"),'arrow','link')}</div>`:''}
+  </section></div>`;
+}
+function shotEditor(s) {
+  return `<section id="editor" class="editBox">
+    <div class="fields">${field(tr("镜头名称","Take name"),inline('title',s.title))}${field(tr("时长（秒）","Duration (seconds)"),inline('seconds',s.seconds,'','number'))}
+    ${field(tr("景别","Framing"),inline('framing',s.framing))}${field(tr("运镜","Camera motion"),inline('motion',s.motion))}</div>
+    ${field(tr("画面目标","Visual goal"),area('objective',s.objective))}
+    <div class="fields">${field(tr("音频提示","Audio prompt"),inline('audio',s.audio))}${field(tr("角色、场景与风格","Characters, scene and style"),inline('references',s.references,'','text',6000))}</div>
+    ${field(tr("镜头指令草稿","Shot prompt draft"),area('prompt',s.prompt))}${field(tr("负向词","Negative prompt"),area('negative',s.negative))}
+    ${refPicker(s,'')}<div class="bar"><small>${tr("草稿仅用于后续新建版本，已记录的快照不变。","Drafts are for future versions. recorded snapshots do not change.")}</small>${btn('copyPlan',tr("复制指令","Copy prompt"),'copy')}</div>
+  </section>`;
+}
+function versionCard(s,v,i){
+  const active=v===F.selected(s),l=F.letter(i);
+  const title=`<span class="ver">${take(l)}</span>`;
+  const edit=`<div class="draftFields">${v.legacy?`<p class="warn">${esc(v.legacy)}</p>`:''}
+    ${field(tr("交接文件名（不含路径）","Handoff filename (no path)"),inline('file',v.file,v.id,'text',200))}
+    ${field(tr("实际模型 / 来源工具","Actual model / source tool"),inline('model',v.model,v.id))}
+    ${field(tr("版本指令","Version prompt"),area('prompt',v.prompt,v.id))}
+    <details class="privateFields"><summary>${tr("负向词与私有引用","Negative prompt and private reference")}</summary>
+    ${field(tr("负向词","Negative prompt"),area('negative',v.negative,v.id))}
+    ${field(tr("私有引用 · 仅入备份，不填凭据","Private reference · backup only. never enter credentials"),area('priv',v.priv,v.id))}
+    </details>${refPicker(v,v.id)}</div>`;
+  return `<article class="card ${active?'adopted':''}" id="v-${v.id}">
+    ${v.draft?`<div class="draftTop">${title}${tr(" 可编辑草稿 "," Editable draft ")}${mediaButton(v.id)}</div>${fingerprint(v.id)?`<div class="scene" data-picture="${v.id}">${image(s,v)}</div>`:""}`:`<div class="scene"><div class="picture" data-picture="${v.id}">${image(s,v)}</div>
+      ${title}${mediaButton(v.id)}${active?`<span class="selected">${icon('ok')}${tr("已采用","Selected")}</span>`:''}</div>`}
+    <div class="cardBody">${v.draft?edit:`<div class="bar"><h3>${esc(v.file)}</h3>${chip(v.model)}</div>
+      <p class="words">${esc(v.prompt)}</p><div class="tags">${tags(v.refs)}</div>`}
+    <div class="bar cardFoot"><div class="actions">${mini('copyVersion',tr("复制 ","Copy ")+l+tr(" 版指令"," version prompt"),'copy',v.id)}
+      ${v.draft?btn('lock',tr("存为候选","Lock take"),'','link',v.id):btn('inspect',tr("详情","Details"),'','link',v.id)}</div>
+      ${active?btn('clone',tr("修订为新版","Revise"),'edit','',v.id):btn('choose',tr("采用 ","Select ")+take(l),'arrow','primary',v.id)}</div></div>
+  </article>`;
+}
+function credits(){
+  const credits=[...F.lines(p).values()];
+  return `<div class="credit"><h3>${tr("当前片尾署名","Current end credits")}</h3>${credits.map(a=>`<span class="creditLine">${esc(a.name||tr("未核对","Not checked"))} <small>${esc(a.source)} · ${a.shots.join(' / ')}</small></span>`).join('')||`<small>${tr("采用带有来源的版本后自动汇总","Credits appear after selecting a version with a source.")}</small>`}</div>`;
+}
+function sources() {
+  return `<section class="panel"><div class="bar"><div><h2>${tr("素材与使用范围","Sources and usage")}</h2><p>${tr("点击版本定位镜头。深色为当前采用，浅色保留历史关联。","Select a version to locate its shot. Dark items are selected. light items are historical links.")}</p></div>${btn('assetNew',tr("登记素材","Register source"),'plus','primary')}</div>
+    <div class="sourceRows">${p.assets.map((a,i)=>{
+      const uses=F.uses(p,a.id),active=uses.filter(v=>v.active);
+      return `<div class="sourceRow" id="r-${a.id}">
+        <div><small>R${i}　${a.reviewed?tr("已核对","Reviewed"):tr("待核对","Needs review")}</small><h3>${esc(a.label)}</h3><p>${esc(a.source)}${tr("　·　署名 ","　· Credit ")}${esc(a.credit||tr("待补充","To be added"))}</p>
+          ${a.id!==a.group?`<small>${tr("独立修订 · 不回写旧引用","Independent revision · does not rewrite old references")}</small>`:''}</div>
+        <div class="refs"><small>${tr("关联 ","Linked ")}${uses.length}${tr(" 版　→　当前采用 "," → Selected ")}${active.length}${tr(" 镜"," shots")}</small>
+          <div class="tags">${uses.map(x=>btn('locate',x.caption,'',x.active?'dark':'',x.versionId)).join('')}</div></div>
+        <div class="actions">${mediaButton(a.id)}${btn('review',a.reviewed?tr("标为待核","Mark for review"):tr("确认核对","Confirm review"),'','',a.id)}${btn('assetEdit',tr("详情与修订","Details and revision"),'','',a.id)}</div>
+      </div>`;
+    }).join('')||`<div class="blank">${tr("还没有素材。用来源标签和署名登记自制内容或外部参考。","No sources yet. Register original content or external references with a source label and credit.")}</div>`}</div>${credits()}</section>`;
+}
+function historyView(){
+  return `<section class="panel"><div class="bar"><div><h2>${tr("选版与重做","Selections and rework")}</h2><p>${tr("每次决定保留当时的理由和署名变化。顺序调整后按当前镜号显示。","Each decision keeps its reason and credit changes. After reordering, entries use the current shot number.")}</p></div>${chip(p.history.length+tr(" 条"," entries"))}</div>
+    ${[...p.history].reverse().map(e=>{
+      const s=p.shots.find(s=>s.id===e.shotId),find=id=>s.versions.find(v=>v.id===id),before=find(e.from),after=find(e.to);
+      return `<div class="historyRow"><span class="code">${F.no(p.shots.indexOf(s))}</span><div class="grow">
+      <strong>${esc(before?.file||tr("未选","Not selected"))}　→　${esc(after?.file||tr("重做","Redo"))}</strong>
+      <p>${esc(e.reason)}</p>${delta(e)}<small>r${e.revision} · ${ts(e.at)}</small></div>${btn('shot',tr("查看镜头","View shot"),'arrow','link',s.id)}</div>`;
+    }).join('')||`<div class="blank">${tr("还没有采用记录。","No selection records yet.")}</div>`}</section>`;
+}
+function previous(s){
+  const e=[...p.history].reverse().find(e=>e.shotId===s.id&&e.to&&e.to!==s.selectedVersionId);
+  return s.versions.find(v=>v.id===e?.to);
+}
+const delta=x=>`<div class="delta">${x.add.length?`<span>${tr("＋ 新增署名 ","+ Added credit ")}`+esc(x.add.join('、'))+'</span>':''}${x.remove.length?`<span class="red">${tr("− 移除署名 ","− Removed credit ")}`+esc(x.remove.join('、'))+'</span>':''}${!x.add.length&&!x.remove.length?tr("署名不变","Credits unchanged"):''}</div>`;
+function decision(v){
+  const s=shot(),cur=F.selected(s),diff=F.difference(p,s,v);
+  if(v) {
+    F.need(F.usable(v),tr("请先填写有效交接文件名，不含路径或链接","Enter a filename without paths or URLs."));
+    F.need(F.present(v.prompt)&&F.present(v.model),tr("请补版本指令和实际模型","Add the prompt and model for this take."));
+  }
+  modal(v?tr("采用 ","Select ")+take(F.label(s,v)):tr("标记为需重做","Mark for rework"),
+    `<p>${F.no(p.shots.indexOf(s))}　${esc(s.title)}</p><div class="compare">${esc(cur?.file||tr("未选","Not selected"))} ${icon('arrow')} <b>${esc(v?.file||tr("取消采用","Cancel selection"))}</b></div>${delta(diff)}
+      <p>${v?tr("其他候选与素材快照将保留。确认后此版本锁定，修订将产生新版本。","Other candidates and source snapshots remain. After confirmation this version is locked. revisions create a new version."):tr("保留所有候选和历史理由，重新采用后可交接。","All candidates and reasons remain. select again before handoff.")}</p>`+
+      formText(v?tr("采用理由","Selection reason"):tr("重做原因","Rework reason"),'reason'),v?tr("确认采用","Confirm selection"):tr("确认重做","Confirm rework"),data=>{
+        update(()=>F.choose(p,shot(),v?.id||null,data.get('reason')));
+        toast(v?tr("已更新采用版本与署名","Selected version and credits updated"):tr("已移入待执行清单","Moved to pending tasks"));
+      });
+  dlg.querySelector('textarea').focus({preventScroll:true});
+}
+function assetModal(a) {
+  const active=a?F.uses(p,a.id).filter(x=>x.active):[];
+  modal(a?tr("查看与修订素材","View and revise source"):tr("登记素材","Register source"),`<p>${a?tr("另建一条修订。原来的候选保持不变，需在新版中主动改绑素材。","Create a separate revision. Existing candidates stay unchanged. bind the source again in the new version."):tr("仅保存文字，不上传文件。自制内容可以标注“自制，无需署名”。","Text only. no files are uploaded. Original content may be marked “original, no credit required.”")}</p>`+
+    formInput(tr("素材名称","Source name"),'label',a?.label)+formInput(tr("公开来源标签","Public source label"),'source',a?.source,300)+formInput(tr("署名行 / 免署名说明","Credit line / no-credit note"),'credit',a?.credit,300)+
+    formText(tr("私有引用（选填，仅随 JSON 保存，勿填凭据）","Private reference (optional. JSON backup only, never enter credentials)"),'priv',a?.priv,false)+
+    `<label class="check"><input type="checkbox" name="reviewed">${tr("我已核对来源、使用范围和署名","I checked the source, usage scope and credit")}</label>${a?`<div class="bar"><small>${tr("关联　","Linked　")}${F.uses(p,a.id).map(x=>x.caption).join('、')||tr("无","None")}<br>${tr("当前采用　","Selected in　")}${active.map(x=>x.caption).join('、')||tr("无","None")}</small>${btn('deleteAsset',tr("删除此项","Delete source"),'','plain red',a.id)}</div>`:''}`,
+    a?tr("保存为新修订","Save as new revision"):tr("保存素材","Save source"),data=>{
+      const fresh=F.asset(data.get('label').trim(),data.get('source').trim(),data.get('credit').trim(),data.has('reviewed'),data.get('priv'));
+      F.need(fresh.label&&fresh.source&&fresh.credit,tr("名称、来源和署名不能只含空格","Name, source and credit cannot contain only spaces"));
+      if(a)fresh.group=a.group;
+      update(()=>p.assets.push(fresh));
+    });
+}
+function editProject(create) {
+  modal(create?tr("按行建立项目","Create project by lines"):tr("编辑项目","Edit project"),
+    (create?`<p>${tr("每行写一个镜头名，自动分配时长。每镜预留两张可编辑的候选卡。","Enter one shot name per line. duration is assigned automatically. Each shot gets two editable candidate cards.")}</p>`:'')+
+    formInput(tr("项目名","Project name"),'title',create?'':p.title)+
+    (create?formText(tr("镜头名 · 每行一镜，按顺序分配时长","Shot names · one per line, duration assigned in order"),'titles'):formText(tr("项目简述","Project summary"),'brief',p.brief,false))+
+    field(tr("目标时长（整秒）","Target duration (whole seconds)"),`<input name="target" type="number" min="1" max="86400" value="${create?12:p.target}" required>`)+
+    (create?`<div class="estimate" id="estimate">${tr("等待输入镜头","Waiting for shot names")}</div><label class="check"><input type="checkbox" name="selfmade">${tr("全部使用自制素材，无需署名。为每镜预填此来源。","Use original material for every shot. no credit required. Pre-fill this source for each shot.")}</label>`:'')+
+    `<small>${tr("现有项目和版本保留。可在「项目」中切换副本。","Existing projects and versions remain. Switch copies from “Projects”.")}</small>`,create?tr("建立项目","Create project"):tr("保存设置","Save settings"),async data=>{
+      const title=data.get('title').trim(),total=Number(data.get('target'));
+      F.need(title,tr("请输入项目名","Enter a project name"));
+      if(create){
+        const names=data.get('titles').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+        F.need(names.every(s=>s.length<=150),tr("每个镜名最多 150 字","Each shot name can contain at most 150 characters"));
+        const fresh=F.project(title,names,total);
+        if(data.has('selfmade')){
+          const own=F.asset(tr("自制素材","Original material"),tr("本人制作","Made by me"),tr("自制，无需署名","Original, no credit required"),true);
+          fresh.assets.push(own);fresh.shots.forEach(s=>s.refs.push(own.id));
+        }
+        for(const s of fresh.shots)s.versions.push(F.draft(s),F.draft(s));
+        await newCopy(fresh);
+      }else update(()=>Object.assign(p,{title,target:total,brief:data.get('brief')}));
+    });
+  if(create){
+    const titles=dlg.querySelector('[name=titles]'),target=dlg.querySelector('[name=target]');
+    titles.placeholder=tr("江面\n桥面\n靠岸","River\nBridge\nShore");
+    const estimate=()=>{
+      const lines=titles.value.split(/\r?\n/).filter(t=>t.trim()),sec=Number(target.value);
+      $('estimate').textContent=lines.length&&Number.isInteger(sec)&&sec>=lines.length?
+        lines.length+tr(" 镜 · "," shots · ")+lines.map((_,i)=>(Math.floor(sec/lines.length)+(i<sec%lines.length?1:0))+'s').join(' / '):tr("每镜至少分配 1 秒","Assign at least 1 second per shot");
+    };
+    titles.oninput=target.oninput=estimate;
+  }
+}
+let slots=[];
+async function projects() {
+  F.need(await flush(),tr("请先另存副本或恢复保存，避免丢失当前改动","Save a copy or restore saving before leaving this project."));
+  slots=(await Shelf.list(db)).items.reverse();
+  modal(tr("本机项目","Local projects"),`<div class="actions">${btn('new',tr("按行新建","New project"),'plus','primary')}${btn('demo',tr("打开示例副本","Open sample copy"),'shots')}${btn('practice',tr("六镜练习","Six-shot practice"),'list')}${btn('fork',tr("复制当前项目","Copy current project"),'copy')}${btn('import',tr("导入备份","Import backup"),'up')}</div>
+    <p>${tr("每份项目独立保存。清除站点数据会丢失全部本机记录，请定期下载私用 JSON。","Each project is saved independently. Clearing site data loses all local records. download private JSON backups regularly.")}</p>
+    ${slots.map(r=>{
+      const x=r.current;
+      return `<div class="slot"><div class="grow"><strong>${esc(x?.title||tr("未命名","Untitled"))} ${r.slot===slot?tr("· 当前","· Current"):''}</strong>
+        <p>r${esc(x?.revision)} · ${esc(r.slot.slice(-6))} · ${ts(x?.updatedAt)}</p></div>
+        <div class="actions">${r.previous?btn('recover',tr("上一快照","Previous snapshot"),'','',r.slot):''}${r.slot===slot?'':btn('switch',tr("打开","Open"),'','dark',r.slot)}
+        ${btn('deleteSlot',tr("删除","Delete"),'','link red',r.slot)}</div></div>`;
+    }).join('')}`,'',null,true);
+}
+function previewImport(x,old=false,recovery=false) {
+  F.validate(x);
+  modal(recovery?tr("恢复上一快照","Recover previous snapshot"):tr("导入预览","Import preview"),`<h3>${esc(x.title)}</h3>
+    <p>${x.shots.length}${tr(" 镜 · "," shots · ")}${counts(x)}${tr(" 版 · "," versions · ")}${x.assets.length}${tr(" 条素材 · "," sources · ")}${x.shots.filter(F.selected).length}${tr(" 镜已采用"," shots selected")}</p>
+    <p>${tr("当前项目「","Current project “")}${esc(p.title)}」r${p.revision}${tr(" 将保留。新副本保留项目标识，使用独立的本机存档。"," will remain. The new copy keeps its project identity in a separate local archive.")}</p>
+    ${x.links?.length?`<p class="warn">${tr("含 ","Contains ")}${x.links.length}${tr(" 条媒体指纹，导入后请重连本机文件。不会从其他项目复制媒体。"," media fingerprints. Reconnect local files after import. media is not copied from another project.")}</p>`:''}
+    ${old?`<p class="warn">${tr("识别为旧原型。仅迁移镜头与候选文本。旧理由、指针和冲突标记留作核对，全部待重新选择。请保留原文件，补齐实际指令、来源和署名。","Legacy format. Only shots and candidate text will be imported. Check the old reasons, links and conflicts, then select each take again. Keep the original and add prompts, sources and credits.")}</p>`:''}
+    <div class="previewList">${x.shots.map((s,i)=>`<p>${F.no(i)} · ${esc(s.title)}　${esc(F.selected(s)?.file||tr("待选","Unselected"))}</p>`).join('')}</div>`,
+    tr("保存为独立副本","Save as independent copy"),async()=>{F.need(await flush(),tr("请先处理当前未保存的改动","Handle unsaved changes first"));await newCopy(x);toast(tr("已作为独立项目打开","Opened as an independent project"))});
+}
+$('importFile').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';
+  if(!file)return;
+  try{
+    F.need(file.size<=F.MAX_BYTES,tr("文件超过 4 MiB","File exceeds 4 MiB"));
+    const {p:x,old}=F.parse(await file.text());previewImport(x,old);
+  }catch(err){modal(tr("没有导入","Import failed"),`<p class="warn">${esc(message(err.message))}</p><p>${tr("当前项目未变。请检查文件或改用另一份备份。","The current project is unchanged. Check the file or use another backup.")}</p>`)}
+};
+// A file attachment is a separate, atomic save. Never copy bytes into JSON.
+const M=LocalMedia;
+let pending=null,probeId=0,readerURL='',remote=false;
+const updates=typeof BroadcastChannel!=='undefined'?new BroadcastChannel('framelog-v2-local'):null;
+const broadcast=()=>updates?.postMessage({slot,stamp});
+if(updates)updates.onmessage=e=>{
+  if(e.data.slot!==slot||e.data.stamp===stamp||!db||!p)return;
+  checkLatest().catch(()=>{});
+};
+async function checkLatest(){
+  if(!db||!stamp)return true;
+  const before=stamp,local=slot;
+  const item=(await Shelf.list(db)).items.find(r=>r.slot===local);
+  if(local===slot&&stamp===before&&item?.stamp!==stamp){remote=true;status()}
+  return !remote;
+}
+window.addEventListener('focus',()=>checkLatest().catch(()=>{}));
+function cleanPreview(){
+  probeId++;
+  if(pending){URL.revokeObjectURL(pending.view.url);pending=null}
+  if(readerURL){URL.revokeObjectURL(readerURL);readerURL=''}
+}
+const fingerprint=key=>p.links?.find(x=>x.target===key);
+function mediaButton(key){
+  const current=M.get(key),link=fingerprint(key);
+  return btn('media',current?(current.stored?tr("本机预览","Local preview"):tr("本窗预览","This-window preview")):link?tr("缺失 · 重连","Missing · reconnect"):tr("关联媒体","Link media"),current?'play':'clip','mediaBtn '+(current?'isLocal':link?'lost':''),key);
+}
+function refreshMedia(key){
+  const current=M.get(key);if(!current)return;
+  document.querySelectorAll('[data-picture="'+key+'"]').forEach(node=>node.innerHTML=M.html(current));
+  document.querySelectorAll('[data-act="media"][data-key="'+key+'"]').forEach(node=>node.outerHTML=mediaButton(key));
+  if($('missingCount'))$('missingCount').innerHTML=missingNotice();
+}
+function missingNotice(){
+  const items=(p.links||[]).filter(x=>!M.get(x.target));
+  return items.length?btn('missing',items.length+tr(" 份媒体待重连"," media items need reconnection"),'clip','missing'):'';
+}
+function missingPanel(){
+  const pending=(p.links||[]).filter(x=>!M.get(x.target));
+  modal(tr("本机媒体待重连","Local media needs reconnection"),`<p>${tr("备份只带内容指纹。可选择改名后的同一份文件，文件名相同也需校验内容。其他窗口中的临时预览不共享。","Backups contain content fingerprints only. Choose the same file under a new name. matching names still require content verification. Temporary previews are not shared between windows.")}</p>
+    ${pending.map(x=>`<div class="slot"><div class="grow">${esc(targetName(x.target))}<p>SHA-256 · ${x.hash.slice(0,12)}…</p></div>${mediaButton(x.target)}</div>`).join('')}`);
+}
+function targetName(key){
+  const source=F.getAsset(p,key);
+  if(source)return tr("素材 · ","Source · ")+source.label;
+  const s=p.shots.find(x=>x.versions.some(y=>y.id===key)),v=s.versions.find(x=>x.id===key);
+  return F.no(p.shots.indexOf(s))+' · '+F.label(s,v)+tr(" 版　"," take　")+(v.file||tr("未填交接名","no handoff filename"));
+}
+function viewOf(v){
+  return `<div class="localStage">${M.html(v,true)}</div><small>${v.width} × ${v.height}${v.duration?'　·　'+v.duration.toFixed(2)+tr(" 秒"," sec"):''}</small>`;
+}
+async function attach(key,release=false){
+  F.need(await flush(),tr("请先保存当前编辑或另存副本","Save the current edit or save a copy first"));
+  F.need(!remote,tr("其他窗口有更新，请先重新载入或另存副本","Another window has updates. reload or save a copy first"));
+  const next=F.clone(p),candidate=pending;
+  let stored=false;
+  if(!release){
+    F.need(candidate,tr("请选择并等待校验通过","Choose a file and wait for validation to pass"));
+    F.link(next,key,candidate.fingerprint);
+    stored=$('cacheFile').checked;
+    const ver=next.shots.flatMap(s=>s.versions).find(v=>v.id===key);
+    if(ver?.draft&&!ver.file.trim()&&$('useName')?.checked)ver.file=candidate.name;
+  }
+  next.updatedAt=F.now();next.revision++;F.validate(next);
+  const saved=await Shelf.write(db,slot,stamp,next,{target:key,bytes:stored?candidate.bytes:null});
+  stamp=saved.stamp;p=next;
+  if(release)M.forget(key);
+  else {M.bind(key,candidate.view,stored);pending=null}
+  broadcast();toast(release?tr("已释放本机副本，保留内容指纹","Local copy released. content fingerprint kept"):stored?tr("已关联并存入此设备","Linked and saved on this device"):tr("已核对内容，仅在本窗口预览","Content verified. preview is available in this window only"));
+}
+function mediaDialog(key){
+  const current=M.get(key),link=fingerprint(key);
+  const ver=p.shots.flatMap(s=>s.versions).find(v=>v.id===key);
+  modal(tr("本机媒体 · ","Local media · ")+targetName(key),`
+    <div id="localResult">${current?viewOf(current):''}${link?`<p>${current?(current.stored?tr("已在本机保留副本","Copy kept on this device"):tr("仅此窗口可用","Available in this window only")):tr("媒体缺失，请重新选择原文件","Media is missing. choose the original file again")}　·　SHA-256　${link.hash.slice(0,16)}…</p>`:''}</div>
+    <label class="picker">${icon('clip')}${link?tr("重连同一文件","Reconnect the same file"):tr("选择本机文件","Choose a local file")}<input type="file" id="localPicker" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm,video/quicktime"></label>
+    <small>${tr("PNG / JPEG / WebP / MP4 / WebM / MOV · 最多 48 MiB，播放取决于浏览器。只核对内容，不按文件名匹配。不同内容请创建新修订。","PNG / JPEG / WebP / MP4 / WebM / MOV · up to 48 MiB. playback depends on the browser. Content is verified, not filenames. Create a new revision for different content.")}</small>
+    <div id="probe" role="status"></div>
+    <label class="check"><input id="cacheFile" type="checkbox" ${current?.stored?'checked':''}>${tr("在此浏览器保留媒体副本，便于重开和同源窗口预览","Keep a media copy in this browser for reopening and same-origin previews")}</label>
+    <small>${tr("默认仅本窗口有效。备份只记录指纹与大小、类型。交接页不含媒体、指纹或本机路径。","By default this works only in this window. Backups record only the fingerprint, size, and type. Handoffs contain no media, fingerprint, or local path.")}</small>
+    ${current?btn('release',tr("释放预览与本机副本（保留指纹）","Release preview and local copy (keep fingerprint)"),'','link red',key):''}`,
+    tr("确认关联","Confirm link"),async()=>attach(key),true);
+  const input=$('localPicker'),ok=dlg.querySelector('[type=submit]');
+  ok.disabled=true;
+  input.onchange=async()=>{
+    const file=input.files[0];if(!file)return;
+    $('probe').className='';const ticket=++probeId;
+    if(pending)URL.revokeObjectURL(pending.view.url);
+    pending=null;ok.disabled=true;dialogDirty=true;
+    $('probe').textContent=tr("正在校验内容与解码…","Validating content and decoding…");
+    try{
+      const result=await M.prepare(file,link);
+      if(ticket!==probeId){URL.revokeObjectURL(result.view.url);return}
+      pending={...result,name:file.name};
+      const aliases=p.shots.flatMap(s=>s.versions).filter(v=>v.id!==key&&v.file.trim().normalize().toLowerCase()===file.name.normalize().toLowerCase());
+      $('localResult').innerHTML=viewOf(result.view);
+      $('probe').innerHTML=`<strong>${link?tr("原件指纹匹配","Original fingerprint matches"):tr("文件可预览","File can be previewed")} · ${esc(file.name)}</strong>
+        <p>${(file.size/1024).toFixed(1)} KiB　·　SHA-256　${result.fingerprint.hash.slice(0,16)}…</p>
+        ${aliases.length?`<p class="warn">${tr("另有版本使用相同文件名。请核对内容，并为不同采用文件填写不同交接名。","Another version uses the same filename. Verify its contents and use a distinct handoff filename for a different selected file.")}</p>`:''}
+        ${ver&&ver.file&&ver.file!==file.name?`<p>${tr("交接仍使用「","Handoff still uses “")}${esc(ver.file)}${tr("」，交付时请同步媒体别名。","”. sync the media alias when delivering.")}</p>`:''}
+        ${ver?.draft&&!ver.file.trim()&&file.name.length<=200&&F.usable({file:file.name})?`<label class="check"><input id="useName" type="checkbox">${tr("将本机文件名填入公开交接名","Use this local filename as the public handoff name")}</label>`:''}`;
+      ok.disabled=false;
+    }catch(e){if(ticket===probeId){$('probe').textContent=message(e.message);$('probe').className='red'}}
+  };
+}
+
+
+let delivery;
+function deliver(){
+  modal(tr("剪辑交接","Editor handoff"),`<div class="bar"><strong>${esc(p.title)} · r${p.revision}</strong>${chip(tr("仅采用项","Selected takes only"))}</div>
+    <label class="field"><span>${tr("只读 HTML 语言 / HTML language","HTML handoff language")}</span><select id="handoffLanguage"><option value="zh">中文</option><option value="en">English</option></select></label>
+    <label class="check"><input type="checkbox" id="sendPrompt">${tr("附上采用版指令和负向词（默认隐藏）","Include selected prompts and negative prompts (hidden by default)")}</label>
+    <div id="delivery"></div>`,'',null,true);
+  dlg.classList.add('shipping');
+  $('handoffLanguage').value=language;
+  const preview=()=>{
+    if(readerURL)URL.revokeObjectURL(readerURL);
+    const include=$('sendPrompt').checked,alerts=F.issues(p,include,language);delivery=null;
+    if(alerts.length){
+      $('delivery').innerHTML=`<h3>${tr("还有 ","Review ")}${alerts.length}${tr(" 项待处理"," items need attention")}</h3><ul class="warn">${alerts.map(t=>'<li>'+esc(t)+'</li>').join('')}</ul>
+       <p>${tr("不完整的项目仍可备份。核对清单后再交给剪辑。","Incomplete projects can still be backed up. Review the checklist before handing it to the editor.")}</p>${btn('backup',tr("下载私用备份","Download private backup"),'down')}`;
+      return;
+    }
+    delivery=F.handoff(p,include);
+    delivery.html=renderReader(delivery.info,sceneArt,$('handoffLanguage').value);
+    readerURL=URL.createObjectURL(new Blob([delivery.html],{type:'text/html;charset=utf-8'}));
+    $('delivery').innerHTML=`<div class="actions exports">${btn('html',tr("下载只读交接页","Download read-only handoff"),'down','primary')}${btn('csv',tr("下载 CSV","Download CSV"),'down')}${btn('md',tr("下载 Markdown","Download Markdown"),'down')}${btn('copyDelivery',tr("复制交接","Copy handoff"),'copy')}</div>
+      <p class="sendNote">${tr("独立 HTML，可离线打开。请另行传递媒体。","Offline HTML. Send media separately. ")}${p.links?.some(x=>!M.get(x.target))?tr("仍有本机媒体未重连，请核对交接文件。","Some local media is still disconnected. review the handoff."):''}</p>
+      <iframe title="${tr("只读交接页预览","Read-only handoff preview")}" sandbox="" src="${readerURL}"></iframe>
+      <div class="bar compareFooter"><small>${esc(tr(delivery.info.comparison,p.anchor?'Compared with baseline r'+p.anchor.revision:'Compared with each shot’s previous selection'))}${tr("。对方收到本次清单后，可记录下次对照起点。",". Save a baseline after the editor receives this handoff.")}</small>${btn('pin',tr("设为下次交接基线","Save baseline"),'ok')}</div>`;
+  };
+  $('sendPrompt').onchange=preview;
+  $('handoffLanguage').onchange=preview;
+  preview();
+}
+function tasks(){
+  const pending=p.shots.map((s,i)=>F.selected(s)?'':[F.no(i)+' '+s.title+' · '+s.seconds+tr(" 秒"," sec"),s.prompt||tr("待补镜头指令","Shot prompt needed"),s.negative?tr("负向词　","Negative prompt  ")+s.negative:'',s.state==='redo'?F.reason(p,s):''].filter(Boolean).join('\n')).filter(Boolean);
+  modal(tr("待执行清单","Tasks"),`<p>${tr("仅列出未选与需重做的镜头。指令来自当前镜头草稿，供本人使用。","Only unselected shots and shots marked for rework are listed. Prompts come from the current shot plan.")}</p><pre id="taskText">${esc(pending.join('\n\n')||tr("全部镜头均已选版","Every shot has a selected take"))}</pre>${pending.length?btn('copyTasks',tr("复制清单","Copy list"),'copy'):''}`);
+}
+function focusBlock(id) {
+  requestAnimationFrame(()=>{
+    const target=$(id);if(!target)return;
+    target.scrollIntoView({block:'nearest'});
+    target.classList.add('flash');setTimeout(()=>target.classList.remove('flash'),1400);
+  });
+}
+function addVersion(s,source) {
+  const v=F.draft(s,source);
+  update(()=>s.versions.push(v));close(true);render();focusBlock('v-'+v.id);
+  $('v-'+v.id).querySelector('input')?.focus({preventScroll:true});
+}
+$('app').addEventListener('input',e=>{
+  const el=e.target,s=shot(),item=el.dataset.v?s.versions.find(v=>v.id===el.dataset.v):s;
+  if(!item||item!==s&&!item.draft)return;
+  const oldValue=el.dataset.ref?item.refs:item[el.dataset.field];
+  if(el.dataset.ref) {
+    if(el.checked&&item.refs.length>=100){el.checked=false;toast(tr("最多关联 100 条素材","Up to 100 sources can be linked"));return}
+    item.refs=el.checked?[...item.refs,el.dataset.ref]:item.refs.filter(k=>k!==el.dataset.ref);
+  } else if(el.dataset.field){
+    const name=el.dataset.field;
+    if(name==='seconds'){
+      item.seconds=Math.min(86400,Math.max(0,Math.trunc(Number(el.value))));
+      if(el.value&&Number(el.value)!==item.seconds)el.value=item.seconds;
+      $('duration').textContent=F.total(p)+' / '+p.target+tr(" 秒"," sec");
+    }else item[name]=el.value;
+  }else return;
+  // Leave space for a save marker so an emergency backup remains exportable.
+  if(new TextEncoder().encode(JSON.stringify(p)).length>F.MAX_BYTES-64) {
+    if(el.dataset.ref){item.refs=oldValue;el.checked=!el.checked}
+    else {item[el.dataset.field]=oldValue;el.value=oldValue}
+    toast(tr("已达容量上限，此次输入未写入。请先导出备份并拆分项目。","Capacity reached. this input was not saved. Export a backup and split the project first."));return;
+  }
+  changed();
+});
+$('app').addEventListener('change',e=>{
+  if(['seconds','title','objective'].includes(e.target.dataset.field)){
+    const s=shot(),i=p.shots.indexOf(s);
+    document.querySelector('.shotRow.current strong').textContent=s.title||tr("未命名镜头","Untitled shot");
+    document.querySelector('.shotRow.current .num').textContent=F.no(i)+'　·　'+s.seconds+'s';
+    document.querySelector('.shotHead h2').textContent=s.title||tr("未命名镜头","Untitled shot");
+    document.querySelector('.shotHead .muted').textContent=s.seconds+tr(" 秒"," sec");
+    document.querySelector('.shotHead p').textContent=s.objective;
+    document.querySelector('.seq b').textContent=F.total(p)+'s';
+    document.querySelectorAll('.ticks button')[i].style.flex=s.seconds||1;
+  }
+});
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b||busy||b.disabled)return;
+  const {act,key}=b.dataset,s=shot(),v=s.versions.find(v=>v.id===key),a=F.getAsset(p,key),record=slots.find(r=>r.slot===key);
+  busy=true;
+  try{
+    switch(act){
+      case 'close':close();break;
+      case 'quickNew':F.need(await flush(),tr("请先处理未保存的项目","Handle unsaved project changes first"));editProject(true);break;
+      case 'guide':modal(tr("第一次使用","Quick guide"),`<div class="help"><h3>${tr("01　先试一次换版","01　Try a different take")}</h3><p>${tr("示例里的封面是合成分镜插画。选择第二镜的 B 版，写下理由，查看片尾增删。桌面按 Alt / Option + 左右键切镜，按 Alt / Option + 1–9 快速定位候选或打开采用确认。","The example uses synthetic storyboards. Select version B of the second take, write a reason, and inspect credit changes. On desktop, use Alt / Option + arrow keys to switch takes and Alt / Option + 1–9 to locate candidates or open selection confirmation.")}</p>
+        <h3>${tr("02　建自己的项目","02　Start a project")}</h3><p>${tr("每行一镜，登记来源，录入候选与实际指令。关联本机图片或视频即可核对画面。","Use one shot per line, register sources, and enter candidates with their actual prompts. Link local images or videos to verify the picture.")}</p>
+        <h3>${tr("03　分别保存与交接","03　Backup and handoff")}</h3><p>${tr("JSON 留给自己。把只读网页与媒体另外交给剪辑，确认对方收到后设为下次对照基线。","Keep JSON private. Give the read-only page and media to the editor separately, then record the handoff as the next comparison baseline.")}</p></div>${btn('quickNew',tr("新建自己的项目","Create your own project"),'plus','primary')}`);break;
+      case 'jump':if(v.draft||v===F.selected(s))focusBlock('v-'+key);else decision(v);break;
+      case 'media':mediaDialog(key);break;
+      case 'release':
+        if(confirm(tr("释放此版的预览和浏览器副本？保留内容指纹，可随时重连。","Release this version preview and browser copy? Keep the content fingerprint so it can be reconnected later."))){
+          await attach(key,true);close(true);render();
+        }break;
+      case 'missing':missingPanel();break;
+      case 'projects':await projects();break;
+      case 'new':editProject(true);break;
+      case 'demo':await newCopy(F.demo(language));close(true);break;
+      case 'practice':await newCopy(F.practice(language));close(true);break;
+      case 'fork':{
+        if(saving)await saving;
+        if(!db)db=await Shelf.open();
+        const copy=F.clone(p);
+        copy.title=(copy.title.slice(0,142)+tr(" · 副本"," · Copy"));
+        copy.revision++;copy.updatedAt=F.now();
+        await newCopy(copy);close(true);toast(tr("已另存，原存档保留","Saved as a copy. the original archive remains"));break;
+      }
+      case 'switch':
+        F.validate(record.current);await Shelf.activate(db,key);
+        activate(record);close(true);break;
+      case 'recover':previewImport(record.previous,false,true);break;
+      case 'deleteSlot':
+        if(!confirm(tr("将删除此本机项目及其上一快照。请先备份。确认删除「","This will delete this local project and its previous snapshot. Back up first. Confirm deleting “")+record.current.title+'」？'))break;
+        await Shelf.erase(db,key,record.stamp);
+        updates?.postMessage({slot:key,stamp:null});
+        close(true);
+        if(key===slot){M.reset();await start()}
+        else await projects();
+        break;
+      case 'retry':
+        if(!db)db=await Shelf.open();
+        error='';dirty=true;await flush();break;
+      case 'reload':
+        F.need(db,tr("暂时无法打开本机存储，请先保留应急备份","Local storage is temporarily unavailable. keep an emergency backup first"));
+        if(confirm(tr("未保存内容将被放弃，请先下载应急备份。重新载入本机最新项目？","Unsaved content will be discarded. Download an emergency backup first. Reload the latest local project?"))){
+          const latest=(await Shelf.list(db)).items.find(r=>r.slot===slot);
+          if(latest)activate(latest);else await start();
+        }break;
+      case 'projectEdit':editProject(false);break;
+      case 'backup':case 'emergency':
+        await flush();
+        modal(tr("私用备份","Private backup"),`<p>${tr("将保存所有候选、草稿、采用历史和私有引用，包括尚未采用的内容。仅供本人恢复，勿直接公开。","This saves all candidates, drafts, selection history, and private references, including unselected content. For personal recovery only. do not publish it.")}</p>
+          <p>${esc(p.title)} · r${p.revision} · ${counts(p)}${tr(" 个版本 · 不含原片"," versions · original media excluded")}</p>`,tr("下载 JSON","Download JSON"),()=>backup(act==='emergency'||!!error));break;
+      case 'import':
+        F.need(await flush(),tr("请先解决当前保存冲突或下载应急备份","Resolve the save conflict or download an emergency backup first"));
+        $('importFile').click();break;
+      case 'deliver':
+        F.need(await flush()&&await checkLatest(),tr("请处理未保存的改动或载入最新版本","Handle unsaved changes or load the latest version"));deliver();break;
+      case 'pin':
+        modal(tr("记录交接基线","Save handoff baseline"),`<p>${tr("将本次 r","Use revision r")}${p.revision}${tr(" 的顺序、时长与采用版本设为下一次比较起点。已有基线将被替换。请先下载本次交接文件。"," as the next comparison starting point. The existing baseline will be replaced. Download this handoff first.")}</p>`,tr("确认基线","Save baseline"),()=>{update(()=>F.pin(p));toast(tr("已记录交接基线","Handoff baseline recorded"))});break;
+      case 'csv':case 'md':case 'html':case 'copyDelivery':
+        F.need(delivery&&await checkLatest(),tr("其他窗口已更新，请重新载入再交接","Another window has updated the project. reload before handing off"));
+        if(act==='copyDelivery')await copyText(delivery.md);
+        else download((act==='csv'?'selected':'handoff')+'-'+p.id.slice(-8)+'-r'+p.revision+'.'+act,delivery[act],act==='csv'?'text/csv;charset=utf-8':act==='html'?'text/html;charset=utf-8':'text/markdown;charset=utf-8');
+        break;
+      case 'tasks':tasks();break;
+      case 'copyTasks':await copyText($('taskText').textContent);break;
+      case 'tab':tab=key;render();break;
+      case 'shot':case 'locate':
+        sid=act==='shot'?key:p.shots.find(x=>x.versions.some(y=>y.id===key)).id;
+        tab='shots';render();
+        if(act==='locate')focusBlock('v-'+key);
+        break;
+      case 'addShot':
+        modal(tr("添加镜头","Add shot"),formInput(tr("镜头名称","Take name"),'title')+field(tr("时长（秒）","Duration (seconds)"),'<input name="seconds" type="number" required min="1" max="86400" value="4">')+
+          `<label class="check"><input type="checkbox" name="expand" checked>${tr("同步增加项目目标时长","Increase the project target too")}</label>`,tr("添加","Add"),data=>{
+            const x=F.shot(data.get('title').trim(),Number(data.get('seconds')));
+            F.need(x.title,tr("请填写镜头名","Enter a take name"));x.versions.push(F.draft(x),F.draft(x));
+            update(()=>{p.shots.push(x);if(data.has('expand'))p.target+=x.seconds});sid=x.id;openFields=true;
+          });break;
+      case 'moveUp':case 'moveDown':{
+        const i=p.shots.indexOf(s),j=act==='moveUp'?i-1:i+1;
+        if(p.shots[j]){update(()=>{[p.shots[i],p.shots[j]]=[p.shots[j],p.shots[i]]});render()}
+        break;
+      }
+      case 'editShot':openFields=!openFields;render();if(openFields)focusBlock('editor');break;
+      case 'copyPlan':await copyText(s.prompt);break;
+      case 'copyVersion':await copyText(v.prompt);break;
+      case 'inspect':
+        modal(F.label(s,v)+tr(" 版 · "," versions · ")+v.file,
+          `<p>${esc(v.model)} · ${ts(v.createdAt)}${tr(" 记录"," recorded")}</p><pre>${esc(v.prompt)}\n\n${tr("负向词　","Negative prompt  ")}${esc(v.negative||tr("无","None"))}\n${tr("私有引用　","Private reference  ")}${esc(v.priv||tr("无","None"))}</pre>
+            <div class="tags">${tags(v.refs)}</div><p>${tr("已锁定此版，修订时会保留本版。","This version is locked and will be kept when revising.")}</p>${btn('clone',tr("修订为新版本","Revise"),'plus','primary',v.id)}`);break;
+      case 'clone':addVersion(s,v);break;
+      case 'newVersion':addVersion(s);break;
+      case 'lock':
+        F.need(F.usable(v)&&F.present(v.model)&&F.present(v.prompt),tr("请填写不含路径的文件名、模型和版本指令","Enter a filename without a path, the model, and the version prompt"));
+        update(()=>{v.draft=false});render();toast(tr("候选已锁定，修订将创建新版本","Candidate locked. revision will create a new version"));break;
+      case 'choose':decision(v);break;
+      case 'redo':decision(null);break;
+      case 'undo':decision(previous(s));break;
+      case 'trace':
+        close(true);tab='assets';render();focusBlock('r-'+a.id);break;
+      case 'assetNew':assetModal(null);break;
+      case 'assetEdit':assetModal(a);break;
+      case 'deleteAsset':
+        if(confirm(tr("确认删除未被引用的素材？","Delete this unreferenced source?"))){
+          update(()=>F.removeAsset(p,key));close(true);render()
+        }break;
+      case 'review':{
+        const uses=F.uses(p,a.id).filter(v=>v.active);
+        modal(a.reviewed?tr("设为待核对","Mark as needs review"):tr("核对来源与署名","Review source and credits"),`<h3>${esc(a.label)}</h3><p>${tr("来源　","Source  ")}${esc(a.source)}${tr("　·　署名　","　· Credit　")}${esc(a.credit)}</p>
+         <p>${tr("影响当前采用　","Affects current selections  ")}${uses.map(x=>x.caption).join('、')||tr("无","None")}</p><p>${a.reviewed?tr("未重新确认前，包含该素材的定稿会暂停交接。","Final cuts using this source will pause handoff until reconfirmed."):tr("请确认已人工核对来源、署名与使用权限。","Confirm that source, credits, and usage rights were checked manually.")}</p>`,
+          a.reviewed?tr("确认待核","Confirm needs review"):tr("已人工确认","Confirmed manually"),()=>update(()=>{a.reviewed=!a.reviewed}));break;
+      }
+    }
+  }catch(err){problem(err)}finally{busy=false}
+});
+async function start(){
+  clearTimeout(timer);
+  try{
+    if(!db)db=await Shelf.open();
+    const {items,last}=await Shelf.list(db);
+    const r=items.find(r=>r.slot===last)||items[0];
+    if(!r){await newCopy(F.demo(language));return}
+    try{activate(r)}catch{
+      F.need(r.previous,tr("当前存档异常，已隔离。未覆盖原数据","The current archive is invalid and was isolated. Original data was not overwritten"));
+      await newCopy(F.validate(r.previous));toast(tr("当前存档异常，已将上一份有效快照打开为副本","The current archive is invalid. The previous valid snapshot was opened as a copy"));
+    }
+  }catch(e){
+    p=F.demo(language);sid=p.shots[1].id;tab='shots';slot=F.id('local');stamp=null;dirty=true;
+    error=tr("临时模式 · ","Temporary mode · ")+message(e.message)+tr("。请下载应急备份。",". Download an emergency backup.");render();
+  }
+}
+start();
+})();
+</script>
+</body>
+</html>
