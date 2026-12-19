@@ -27,27 +27,16 @@ function count() {
 function normalize(s) {
   return fold.checked ? s.replace(/\s+/gu, " ") : s;
 }
-// "5 dollars" is present inside "-5 dollars" and "15 dollars". Look at
-// both edges of each occurrence. No parsing, rounding or sign conversion.
-function quoteMatch(text, phrase) {
-  let at = text.indexOf(phrase);
-  if (at < 0) return "missing";
-  const starts = /^\p{Nd}/u.test(phrase);
-  const ends = /\p{Nd}$/u.test(phrase);
-  if (!starts && !ends) return "found";
-  let partial = false, clear = false;
-  while (at !== -1) {
-    const end = at + phrase.length;
-    const before = text.slice(Math.max(0, at - 4), at);
-    const after = text.slice(end, end + 4);
-    const joinedLeft = starts && /(?:[\p{Nd}+＋−－.\u066b-]|\p{Nd}[,，\u066c])$/u.test(before);
-    const joinedRight = ends && /^(?:\p{Nd}|[.,，\u066b\u066c]\p{Nd})/u.test(after);
-    if (joinedLeft || joinedRight) partial = true;
-    else clear = true;
-    if (clear && partial) return "mixed";
-    at = text.indexOf(phrase, at + 1);
-  }
-  return clear ? "found" : "partial";
+// Use the same literal and context checks as the full editor.
+function matchesIn(text, phrase) {
+  return typeof inspectQuote === "function" ? inspectQuote(text, phrase) : null;
+}
+function quoteMatch(hit) {
+  if (!hit) return "unavailable";
+  const {exact, partial, review} = hit;
+  if (exact < 0) return partial >= 0 ? "partial" : "missing";
+  if (review >= 0) return partial >= 0 ? "both" : "context";
+  return partial >= 0 ? "mixed" : "found";
 }
 // Return the physical line and Unicode code-point column, including after collapsed whitespace.
 function position(raw, wanted) {
@@ -122,7 +111,7 @@ function proposeRepair(s, d, q) {
     note.textContent += " Switch to exact text to look for a gap.";
     return;
   }
-  if (["missing", "partial"].includes(quoteMatch(s, q))) {
+  if (quoteMatch(matchesIn(s, q)) !== "found") {
     note.textContent += " Check the wording against the original first.";
     return;
   }
@@ -201,14 +190,34 @@ function check() {
   const a = normalize(s),
     b = normalize(d),
     q = normalize(quote.value);
-  const match = q.trim() ? quoteMatch(b, q) : null;
+  const hit = q.trim() ? matchesIn(b, q) : null;
+  const match = q.trim() ? quoteMatch(hit) : null;
+  const showContext = () => {
+    if (!hit) return;
+    const at = hit.review >= 0 ? hit.review : hit.partial;
+    if (at < 0) return;
+    // The shared matcher uses UTF-16 offsets. Map the displayed text back to
+    // code points and the physical line before whitespace folding.
+    const left = Array.from(b.slice(0, at)), right = Array.from(b.slice(at + q.length));
+    const row = document.createElement("div");
+    const label = document.createElement("strong"), mark = document.createElement("mark");
+    label.textContent = "Draft quote · " + position(d, left.length);
+    mark.textContent = q;
+    row.append(label, document.createElement("br"),
+      left.length > 48 ? "…" : "", left.slice(-48).join(""), mark,
+      right.slice(0, 36).join(""), right.length > 36 ? "…" : "");
+    $("diff").append(row);
+  };
   const rule = fold.checked ? "Whitespace runs count as one space." : "Spaces and punctuation count.";
   if (match) {
     const note = $("quoteStatus");
     note.hidden = false;
-    note.classList.toggle("missing", match === "missing" || match === "partial");
+    note.classList.toggle("missing", !["found", "mixed"].includes(match));
     note.textContent = {
       found: "Required quote found in draft.",
+      context: "Check for a longer word or a negative just before the quote.",
+      both: "Check the word or negative next to the quote. Another match covers only part of a number.",
+      unavailable: "Quote check unavailable. Reload both scripts or open the single-file edition.",
       missing: "Required quote missing from draft.",
       partial: "Every match touches a sign or more digits. Include the full number or more context.",
       mixed: "Quote found. Another match touches a sign or more digits. Check the intended occurrence.",
@@ -216,7 +225,10 @@ function check() {
   }
   if (match === "missing") proposeRepair(s, d, q);
   if (a === b) {
-    if (match === "partial")
+    showContext();
+    if (match === "context" || match === "both" || match === "unavailable")
+      display("REVIEW", "Check the quote in context", "The full texts match. Read the sentence around your quote.");
+    else if (match === "partial")
       display("REVIEW", "Check the full number", "The texts match. The quote may capture only part of a number.");
     else if (match === "missing")
       display("REVIEW", "Required quote missing", "Both versions match each other. " + rule);
@@ -233,6 +245,7 @@ function check() {
   let i = 0;
   while (i < left.length && i < right.length && left[i] === right[i]) i++;
   $("diff").replaceChildren(excerpt("Original", s, left, i, ""), excerpt("Draft", d, right, i, "found"));
+  showContext();
   display(
     "REVIEW",
     "First difference found",
