@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xsnDZlk4uaiLw3NkqifGPj3T1l7eX5ShTZ/jvTHDgrU='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>One reply can change the call · Idea Gate</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Four people liked a shift summary tool. Only two confirmed using it. Try two possible replies against the same 60% target.">
+<link rel="canonical" href="https://shizhen-yi.github.io/shizhen-yi/field-checks/reply.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shizhen-yi.github.io/shizhen-yi/field-checks/reply.html">
+<meta property="og:title" content="Four people liked it. Did they use it?">
+<meta property="og:description" content="Two uses and a missing answer. Test the last reply against a fixed pilot rule, then replay the same fictional case with Python.">
+<meta property="og:image" content="https://shizhen-yi.github.io/shizhen-yi/previews/one-reply.png">
+<meta property="og:image:alt" content="Two confirmed uses, one known non-use and a fourth answer still missing.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Idea Gate shows two uses among three replies.">
+<style>
+:root{--ink:#3b2037;--soft:#684d5a;--paper:#fbf5eb;--green:#145544;--plum:#642546;--rule:#b6a196;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1150px;width:90%;margin:auto}
+header,footer,.bar,.foot,.score,.key,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:19px 0 15px;border-bottom:1px solid var(--ink)}
+#brand{display:flex;gap:11px;align-items:center;font:bold 25px Georgia,serif;letter-spacing:-.05em}
+#brand svg{width:34px;fill:var(--plum)}
+button,a,summary{color:var(--plum);font:inherit;font-weight:650;cursor:pointer;text-underline-offset:4px}
+button{padding:9px 13px;background:transparent;border:0;min-height:44px}
+:focus-visible{outline:3px solid #2a6195;outline-offset:4px}
+button:hover,summary:hover{ text-decoration:underline }
+h1,h2,p,figure,ol{margin:0}
+main{display:grid;grid-template-columns: .93fr 1.07fr;gap:clamp(25px,5vw,65px);padding:clamp(30px,5vw,62px) 0 40px;align-items:center}
+h1{font:normal clamp(46px,5.35vw,73px)/1 Georgia,"Songti SC",serif;letter-spacing:-.048em;margin:18px 0 23px;text-wrap:balance}
+:lang(zh-CN) h1{font-size:clamp(38px,4.1vw,55px);letter-spacing:-.04em;line-height:1.25}
+.eyebrow,.kicker{font:650 12px/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--plum)}
+#intro{font-size:18px;line-height:1.5;max-width:41ch}
+#prompt{font-weight:650;margin:30px 0 10px}
+#options{display:flex;gap:7px;flex-wrap:wrap}
+#options button{background:#fffdf8;border:1px solid #a2828d;border-radius:99px}
+#options button[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
+figure{background-color:#f3dfcb;background-image:repeating-linear-gradient(90deg,#b07c5808 0 1px,transparent 1px 4px),repeating-linear-gradient(0deg,#9d644508 0 1px,transparent 1px 5px);border-radius:4px;padding:clamp(20px,3vw,38px);box-shadow:inset 0 0 0 1px #7f4a2e21}
+.score{align-items:end}
+#result{font:bold 17px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--green);margin-bottom:7px}
+#result[data-state=stop]{color:#922d24}
+#rate{font:normal clamp(40px,5.3vw,70px)/1 Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:-.052em}
+#board{--known:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;isolation:isolate;position:relative;padding:0;list-style:none;margin:25px 0 16px}
+#board:before{content:"";z-index:-1;position:absolute;inset:0 auto 0 0;width:calc(25% * var(--known));background:#fffaf0aa;border:2px dashed #956944;box-sizing:border-box;border-radius:13px}
+li{text-align:center;padding:17px 3px 14px;line-height:1.2}
+li svg{display:block;width:89%;max-width:99px;margin:0 auto 9px;filter:drop-shadow(1px 3px 0 #68374225)}
+li b{display:block;font-size:14px;font-weight:680}
+li small{font:600 12px/1.7 var(--mono);color:var(--soft)}
+#why{font-size:17px;font-weight:650;min-height:3em}
+#scope{font-size:14px;color:var(--soft);margin-top:12px}
+.rule{border-block:1px solid var(--rule);display:flex;align-items:baseline;gap:11px 32px;padding:19px 0}
+.rule h2{flex-shrink:0}
+details{padding:17px 0;border-bottom:1px solid var(--rule)}
+summary{padding:6px 0}
+details p{max-width:76ch;color:var(--soft);margin:12px 0}
+pre{font:14px/1.55 var(--mono);padding:15px 18px;background:#402638;color:#fffaed;white-space:pre-wrap;overflow-wrap:anywhere}
+.tools{justify-content:start;gap:13px 24px}
+#save{color:white;background:var(--plum);border-radius:6px}
+footer{gap:8px 24px;font-size:15px;padding:23px 0 9px}
+#note{font-size:14px;color:var(--soft);margin-bottom:30px}
+@media(max-width:820px){
+ .wrap{max-width:550px}header{padding:7px 0}#brand{font-size:21px}#brand svg{width:27px}
+ main{display:block;padding:21px 0}h1{font-size:clamp(35px,7.6vw,46px);margin:10px 0 14px}:lang(zh-CN) h1{font-size:clamp(30px,7vw,40px)}
+ #intro{font-size:16px}#prompt{margin-top:19px}
+ #options{gap:6px;flex-wrap:nowrap}#options button{flex:1;font-size:14px;padding:7px 4px;line-height:1.2}
+ figure{margin-top:18px;padding:17px 14px}#board{margin:16px 0 13px}li{padding:11px 2px}li svg{margin-bottom:6px}
+ li b{font-size:12px}li small{font-size:11px}#why{font-size:15px;min-height:0}#result{font-size:15px}
+ .rule{flex-direction:column;gap:7px;font-size:15px}pre{font-size:13px;padding:12px}
+}
+@media(max-width:365px){#options button{font-size:13px}li b{font-size:11px}.score{gap:6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div id="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0q7 1 5 11Q32 3 37 10q3 6-7 10 12 3 7 10-5 6-12-1 2 10-5 11-7-1-5-11-8 7-12 1-5-7 7-10Q-1 16 3 10q4-7 12 1Q13 1 20 0"/><circle cx="20" cy="20" r="5" fill="#fbf5eb"/></svg>Idea Gate</div><button id="lang">中文</button></header>
+<main>
+<section>
+<p id="kicker" class="kicker">Field notes · Shift summary</p>
+<h1 id="title">Four people liked it. Did they use it?</h1>
+<p id="intro">Two people tried a shift summary tool. One didn't. The fourth asked for the link and went quiet.</p>
+<p id="prompt">What if D replies?</p>
+<div id="options" role="group" aria-labelledby="prompt"><button data-pick="pending">No reply</button><button data-pick="yes">Used it</button><button data-pick="no">Didn't use it</button></div>
+</section>
+<figure aria-labelledby="group">
+<figcaption id="group" class="eyebrow">Confirmed uses / known outcomes</figcaption>
+<div role="status" aria-atomic="true">
+<div class="score"><p id="rate">2 / 3</p><p id="result">Small pilot</p></div>
+<ol id="board"></ol>
+<p id="why">Two of three known outcomes are uses. If D didn't use it, that drops to two of four.</p>
+</div>
+<p id="scope">The stitching encloses people with known outcomes. Only their answers count toward the usage rate.</p>
+</figure>
+</main>
+<div class="rule"><h2 id="fixed" class="eyebrow">Fixed before the trial</h2><p id="rules">At least 3 known outcomes · 60% use or more · At most 25% unknown · Cost 14 of 14</p></div>
+<details>
+<summary id="how">Replay this case with Python</summary>
+<p id="steps"></p>
+<pre id="cmd"></pre>
+<div class="tools"><button id="save">Save JSON</button><a id="kit" href="https://github.com/shizhen-yi/agent-field-checks/releases/tag/v1.5.0">Get idea-gate.zip ↗</a><a id="source" href="https://github.com/shizhen-yi/agent-field-checks/tree/main/skills/idea-gate">Source ↗</a></div>
+<p id="ids"></p>
+</details>
+<footer><a id="more" href="https://shizhen-yi.github.io/shizhen-yi/field-checks/?case=idea-gate">Try the other cases</a><a id="feedback">Which reply changed your mind?</a></footer>
+<p id="note"></p>
+<noscript>These fictional cases need JavaScript to switch replies. 可下载上方练习包在本地检查三个例子。</noscript>
+</div>
+<script>
+const cases={"pending":{"input":{"idea":"Shift summary","gate":{"min_samples":3,"min_success_rate":0.6,"max_cost":14,"max_unclear":0.25},"observations":[{"id":1,"person":"A","interest":"high","behavior":"unclear","cost":2,"evidence":["Liked the idea. No record of a trial."]},{"id":2,"person":"B","interest":"high","behavior":"used","cost":3,"evidence":["Used the summary to plan a shift."]},{"id":3,"person":"C","interest":"high","behavior":"not_used","cost":4,"evidence":["Confirmed they did not try it."]},{"id":4,"person":"D","interest":"high","behavior":"unclear","cost":3,"evidence":["Asked for the link. No reply yet."]},{"id":5,"person":"A","interest":"high","behavior":"used","cost":4,"evidence":["Returned and used the summary for a handoff."]}]},"output":{"decision":"pilot","recommendation":"behavior rate meets the precommitted gate","metrics":{"people":4,"high_interest":4,"decided":3,"used":2,"not_used":1,"unclear":1,"success_rate":0.6666666666666666,"unclear_rate":0.25,"cost":14,"min_samples":3,"min_success_rate":0.6,"max_cost":14,"max_unclear":0.25},"evidence":[2,3,4,5],"superseded":[1],"explanation":{"current_ids":{"used":[2,5],"not_used":[3],"unclear":[4]},"checks":{"cost":{"total":"14","limit":"14","over_by":"0","passed":true},"sample":{"decided":3,"minimum":3,"passed":true},"uncertainty":{"pending":1,"maximum":1,"passed":true},"usage":{"used":2,"minimum":2,"passed":true}},"if_all_reply":{"pending":1,"none_used_decision":"stop","all_used_decision":"pilot","additional_uses_for_pilot":1}}}},"yes":{"input":{"idea":"Shift summary","gate":{"min_samples":3,"min_success_rate":0.6,"max_cost":14,"max_unclear":0.25},"observations":[{"id":1,"person":"A","interest":"high","behavior":"unclear","cost":2,"evidence":["Liked the idea. No record of a trial."]},{"id":2,"person":"B","interest":"high","behavior":"used","cost":3,"evidence":["Used the summary to plan a shift."]},{"id":3,"person":"C","interest":"high","behavior":"not_used","cost":4,"evidence":["Confirmed they did not try it."]},{"id":4,"person":"D","interest":"high","behavior":"unclear","cost":3,"evidence":["Asked for the link. No reply yet."]},{"id":5,"person":"A","interest":"high","behavior":"used","cost":4,"evidence":["Returned and used the summary for a handoff."]},{"id":6,"person":"D","interest":"high","behavior":"used","cost":3,"evidence":["Confirmed using the summary on one shift."]}]},"output":{"decision":"pilot","recommendation":"behavior rate meets the precommitted gate","metrics":{"people":4,"high_interest":4,"decided":4,"used":3,"not_used":1,"unclear":0,"success_rate":0.75,"unclear_rate":0.0,"cost":14,"min_samples":3,"min_success_rate":0.6,"max_cost":14,"max_unclear":0.25},"evidence":[2,3,5,6],"superseded":[1,4],"explanation":{"current_ids":{"used":[2,5,6],"not_used":[3],"unclear":[]},"checks":{"cost":{"total":"14","limit":"14","over_by":"0","passed":true},"sample":{"decided":4,"minimum":3,"passed":true},"uncertainty":{"pending":0,"maximum":1,"passed":true},"usage":{"used":3,"minimum":3,"passed":true}},"if_all_reply":{"pending":0,"none_used_decision":"pilot","all_used_decision":"pilot","additional_uses_for_pilot":0}}}},"no":{"input":{"idea":"Shift summary","gate":{"min_samples":3,"min_success_rate":0.6,"max_cost":14,"max_unclear":0.25},"observations":[{"id":1,"person":"A","interest":"high","behavior":"unclear","cost":2,"evidence":["Liked the idea. No record of a trial."]},{"id":2,"person":"B","interest":"high","behavior":"used","cost":3,"evidence":["Used the summary to plan a shift."]},{"id":3,"person":"C","interest":"high","behavior":"not_used","cost":4,"evidence":["Confirmed they did not try it."]},{"id":4,"person":"D","interest":"high","behavior":"unclear","cost":3,"evidence":["Asked for the link. No reply yet."]},{"id":5,"person":"A","interest":"high","behavior":"used","cost":4,"evidence":["Returned and used the summary for a handoff."]},{"id":6,"person":"D","interest":"high","behavior":"not_used","cost":3,"evidence":["Confirmed they did not try it."]}]},"output":{"decision":"stop","recommendation":"behavior rate is below the precommitted gate","metrics":{"people":4,"high_interest":4,"decided":4,"used":2,"not_used":2,"unclear":0,"success_rate":0.5,"unclear_rate":0.0,"cost":14,"min_samples":3,"min_success_rate":0.6,"max_cost":14,"max_unclear":0.25},"evidence":[2,3,5,6],"superseded":[1,4],"explanation":{"current_ids":{"used":[2,5],"not_used":[3,6],"unclear":[]},"checks":{"cost":{"total":"14","limit":"14","over_by":"0","passed":true},"sample":{"decided":4,"minimum":3,"passed":true},"uncertainty":{"pending":0,"maximum":1,"passed":true},"usage":{"used":2,"minimum":3,"passed":false}},"if_all_reply":{"pending":0,"none_used_decision":"stop","all_used_decision":"stop","additional_uses_for_pilot":null}}}}};
+const $=id=>document.getElementById(id);
+let lang=new URLSearchParams(location.search).get('lang')==='zh'?'zh':'en';
+let key='pending';
+const tr=(en,zh)=>lang==='en'?en:zh;
+const buttons=Array.from(document.querySelectorAll('[data-pick]'));
+const marks={
+ used:'<path d="M32 51 Q38 59 45 64 Q55 49 69 34" fill="none" stroke="#fff8df" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>',
+ not_used:'<path d="M36 35L65 64M64 36L35 65" stroke="#681f42" stroke-width="7" stroke-linecap="round"/>',
+ unclear:'<path d="M38 41Q38 31 50 31C66 31 65 46 56 50Q50 53 50 57M50 69h.1" fill="none" stroke="#60465c" stroke-width="7" stroke-linecap="round"/>'
+};
+function coaster(code,i){
+ const colors={used:['#145949','#a0d6b0'],not_used:['#edb156','#85412e'],unclear:['#ecdcca','#7b5a72']};
+ const [fill,stroke]=colors[code];
+ let dots='';
+ for(let n=0;n<20;n++){
+   const theta=n*Math.PI/10;
+   dots+='<circle cx="'+(50+Math.cos(theta)*37).toFixed(2)+'" cy="'+(50+Math.sin(theta)*37).toFixed(2)+'" r="'+(n%2?1.3:2.2)+'" fill="'+stroke+'"/>';
+ }
+ return '<svg aria-hidden="true" viewBox="0 0 100 100"><g transform="rotate('+[5,-9,-3,8][i]+' 50 50)"><path d="M51 4C76 4 96 22 96 50S76 96 51 96C25 97 4 77 4 51S23 4 51 4Z" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/><circle cx="50" cy="50" r="42" fill="none" stroke="'+stroke+'" stroke-width="1.3"/>'+dots+marks[code]+'</g></svg>';
+}
+function render(){
+ const {input,output}=cases[key];
+ const m=output.metrics;
+ document.documentElement.lang=tr('en','zh-CN');
+ $('lang').textContent=tr('中文','English');
+ $('kicker').textContent=tr('Field notes · Shift summary','试用记录 · 交班摘要');
+ $('title').textContent=tr('Four people liked it. Did they use it?','四个人都说喜欢。几个人真用过？');
+ document.title=$('title').textContent+' · Idea Gate';
+ $('intro').textContent=tr('Two people tried a shift summary tool. One didn’t. The fourth asked for the link and went quiet.','两个人用过交班摘要工具，一个人没用。第四位要了链接，之后没再回复。');
+ $('prompt').textContent=tr('What if D replies?','如果 D 回了消息呢？');
+ buttons.forEach((b,i)=>{
+   b.textContent=tr(['No reply','Used it','Didn’t use it'],['还没回复','用过','没用过'])[i];
+   b.setAttribute('aria-pressed',String(key===b.dataset.pick));
+ });
+ $('group').textContent=tr('Confirmed uses / known outcomes','确认用过的人数 / 结果明确的人数');
+ $('rate').textContent=m.used+' / '+m.decided;
+ $('result').dataset.state=output.decision;
+ $('result').textContent=output.decision==='pilot'?tr('Small pilot','小范围试点'):tr('Stop','停止试点');
+ const rows=input.observations.filter(r=>output.evidence.includes(r.id)).sort((a,b)=>a.person.localeCompare(b.person));
+ $('board').style.setProperty('--known',m.decided);
+ $('board').replaceChildren();
+ rows.forEach((r,i)=>{
+   const li=document.createElement('li');
+   li.innerHTML=coaster(r.behavior,i);
+   const person=document.createElement('small');
+   person.textContent=r.person+' · #'+r.id;
+   const status=document.createElement('b');
+   status.textContent={used:tr('Used','用过'),not_used:tr('No use','没用过'),unclear:tr('Waiting','待回复')}[r.behavior];
+   li.append(person,status);$('board').append(li);
+ });
+ $('why').textContent={
+   pending:tr('Two out of three is above 60%. If D didn’t use it, the rate drops to 50%.','2/3 超过了 60%。如果 D 没用过，使用率就会降到 50%。'),
+   yes:tr('Three of four used it. At 75%, a small pilot still makes sense.','四人中有三人用过。使用率为 75%，仍可小范围试点。'),
+   no:tr('Still two uses, now four answers. At 50%, the trial misses its target.','用过的还是两人，但现在有四份明确答复。使用率 50%，低于目标。')
+ }[key];
+ $('scope').textContent=tr('The stitching encloses known outcomes. Only those people count toward the usage rate.','虚线围住的是结果明确的人。只有他们计入使用率的分母。');
+ $('fixed').textContent=tr('Fixed before the trial','试用前约定');
+ $('rules').textContent=tr('At least 3 known outcomes · 60% use or more · At most 25% unknown · Cost 14 of 14','至少 3 人结果明确 · 使用率不低于 60% · 未决不超过 25% · 费用 14，上限 14');
+ $('how').textContent=tr('Replay this case with Python','用 Python 复核');
+ $('steps').textContent=tr('Extract idea-gate.zip into an empty folder. With Python 3.9 or later, run this from that folder. All three examples are included.','把 idea-gate.zip 解压到空目录，用 Python 3.9 或更高版本在该目录执行。包内已含三个样例。');
+ const file='reply-'+key+'.json';
+ $('cmd').textContent='python3 scripts/check.py --explain examples/'+file;
+ $('ids').textContent=tr('Record 5 replaces 1 for A. '+(key==='pending'?'D has yet to reply.':'For D, record 6 replaces 4.')+' Check explanation.current_ids and explanation.if_all_reply.','A 的第 5 条取代第 1 条。'+(key==='pending'?'D 还没有回答。':'D 的第 6 条取代第 4 条。')+'查看 explanation.current_ids 和 explanation.if_all_reply。');
+ $('save').textContent=tr('Save JSON','保存 JSON');
+ $('kit').textContent=tr('Get idea-gate.zip ↗','下载 idea-gate.zip ↗');
+ $('source').textContent=tr('Source ↗','源码 ↗');
+ $('more').textContent=tr('Try more examples →','试试其他案例 →');
+ $('more').href='https://shizhen-yi.github.io/shizhen-yi/field-checks/?case=idea-gate&lang='+lang;
+ $('feedback').textContent=tr('Which reply changed your mind?','哪条消息让你改变了判断？');
+ $('feedback').href='https://shizhen-yi.github.io/shizhen-yi/feedback/?project=agent-field-checks&task=idea-gate&lang='+lang;
+ $('note').textContent=tr('A fictional trial with two possible endings. Results were generated by the Python checker. Feedback opens a separate preview.','虚构试用，两个假设结局。结果由 Python 工具预先算出。反馈会先打开独立预览页。');
+}
+buttons.forEach(b=>b.onclick=()=>{key=b.dataset.pick;render()});
+$('lang').onclick=()=>{lang=tr('zh','en');render()};
+$('save').onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(cases[key].input,null,2)+'\n'],{type:'application/json'}));
+ a.download='reply-'+key+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+};
+render();
+</script>
+</body>
+</html>

@@ -39,7 +39,7 @@ I build tools for the moment someone has to sign off on AI work. Pick a case, ch
 - [Claim Match](https://shizhen-yi.github.io/shizhen-yi/field-checks/?case=claim-match) · Two cups, one lid. [核对款型](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=claim-match)
 - [Would you publish this rewrite?](https://shizhen-yi.github.io/shizhen-yi/field-checks/copy-review/) · Three product titles, two conflicting records and a checklist you can reuse. [试改三条商品标题](https://shizhen-yi.github.io/shizhen-yi/field-checks/copy-review/zh.html)
 - [Cut Credits](https://shizhen-yi.github.io/shizhen-yi/field-checks/?case=cut-credits) · Which credit survives the edit? [核对片尾](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=cut-credits)
-- [Idea Gate](https://shizhen-yi.github.io/shizhen-yi/field-checks/?case=idea-gate) · Everyone liked it. Who actually came back? [调整试点预算](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=idea-gate)
+- [Idea Gate](https://shizhen-yi.github.io/shizhen-yi/field-checks/reply.html) · Four people liked it. Two used it. What happens if the last person says no? [最后一条回复](https://shizhen-yi.github.io/shizhen-yi/field-checks/reply.html?lang=zh) · [Try the budget](https://shizhen-yi.github.io/shizhen-yi/field-checks/?case=idea-gate&lang=en)
 - [Signal Panel](https://shizhen-yi.github.io/shizhen-yi/field-checks/?case=signal-panel) · Replay a lost press on a simulated six-slot display. [回放断线](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=signal-panel)
 
 **[Scope Memory](https://github.com/shizhen-yi/scope-memory)** · [中文使用说明](https://github.com/shizhen-yi/scope-memory/blob/main/README.zh-CN.md)

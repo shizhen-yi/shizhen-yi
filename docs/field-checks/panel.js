@@ -145,6 +145,10 @@ function render(){
   challenge.hidden = key !== "claim-match";
   challenge.href = "copy-review/" + (zh ? "zh.html" : "");
   challenge.textContent = t("Edit three listings →", "试改三条商品标题 →");
+  const replyLink = $("replyLink");
+  replyLink.hidden = key !== "idea-gate";
+  replyLink.href = "reply.html?lang=" + t("en","zh");
+  replyLink.textContent = t("What if one more person replies? →", "最后一条回复能改变决定吗？ →");
   const offerLink = $("offerLink");
   offerLink.hidden = key !== "claim-match";
   offerLink.href = "offer/" + (zh ? "zh.html" : "index.html");
