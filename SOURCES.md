@@ -99,3 +99,7 @@ The gallery adds an optional [feedback draft](docs/feedback/index.html) to [Batc
 ### Cut the music. Cut the credit?
 
 [Cut Credits](docs/field-checks/cues.html) uses three original fictional edits of *Night Bus* ([hold](https://github.com/shizhen-yi/agent-field-checks/blob/a4eba0e7572542321015425b661e95c125331aa3/skills/cut-credits/examples/cue-hold.json), [keep](https://github.com/shizhen-yi/agent-field-checks/blob/a4eba0e7572542321015425b661e95c125331aa3/skills/cut-credits/examples/cue-keep.json), [drop](https://github.com/shizhen-yi/agent-field-checks/blob/a4eba0e7572542321015425b661e95c125331aa3/skills/cut-credits/examples/cue-drop.json)). The printable views and plain-text drafts come from [Cut Credits 1.1.0](https://github.com/shizhen-yi/agent-field-checks/blob/a4eba0e7572542321015425b661e95c125331aa3/skills/cut-credits/scripts/check.py). The example page ships those outputs and uses no uploaded media. Gemini Neon suggested the paper ledger, hold stamp and three-stage comparison. A review box records a claim. The person preparing the credits still checks the sources and permissions.
+
+### Save two simulated captures
+
+[Signal Cube](docs/signal-cube/en.html) draws [the same comparison image](https://github.com/shizhen-yi/signal-cube/blob/160e59a1cd24dbfb811a3d6888d2a7a31b43a739/comparison.js) in the hosted and offline viewers. Each 240 × 240 capture is drawn once at its own size. The strip shows the difference from A to B. Host frames and simulation scores are unchanged. Gemini Neon advised on the layout, labels and bilingual introduction.

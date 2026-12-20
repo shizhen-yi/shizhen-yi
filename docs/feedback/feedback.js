@@ -65,6 +65,7 @@
   const trialTasks = {
     P16: ["shot", "credits"],
     P07: ["year", "retry", "receipts", "prepare"],
+    P08: ["pair", "replay"],
     P02: ["pilot", "memo", "budget", "field-test", "sign-off"],
     "agent-handoff-check": ["handoff", "trace"],
     "skillpack": ["install", "upgrade", "rollback"],

@@ -123,6 +123,9 @@ function display(k,i,mirror){
  put('wide',m.projectedWidthPx===null?local('已出画|Offscreen'):m.projectedWidthPx+' px');put('faces',m.faces);put('dist',m.distanceInFocalLengths.toFixed(2)+' ƒ');
  indicate('chips',index);indicate('clips',k==='pilot'?clip:index);
  $('scrub').value=i;
+ const description=local('第 '+m.frame+' 帧|Frame '+m.frame)+' · '+(m.ms/1000).toFixed(2)+' s · '+local(s[4])+' · '+$('score').textContent;
+ $('scrub').setAttribute('aria-valuetext',description);
+ ctx.canvas.setAttribute('aria-label',local('模拟画面|Simulated capture')+' · '+description);
 }
 let request=0;
 async function render(){
@@ -173,7 +176,10 @@ function setup(){
  document.title=en?'Signal Cube · Simulated signal replay':'信号小方 · Signal Cube';
  document.querySelectorAll('[data-text]').forEach(el=>el.textContent=local(el.dataset.text));
  put('lang',en?'中文':'English');
- const feedback=$('compareFeedback'); if(feedback)feedback.href='../feedback/?project=P08'+(en?'&lang=en':'');
+ $('scrub').setAttribute('aria-label',local('选择帧|Select frame'));
+ $('nativeSize').setAttribute('aria-label',local('1:1 原尺寸，按 240 像素显示|1:1 size, show captures at 240 pixels'));
+ $('flip').setAttribute('aria-label',local('镜像，水平翻转画面|Mirror the capture horizontally'));
+ const feedback=$('compareFeedback'); if(feedback)feedback.href='../feedback/?project=P08&task=pair'+(en?'&lang=en':'');
  for(const k of ['cat','pilot'])$(k).setAttribute('aria-pressed',String(k===key));
  $('flip').setAttribute('aria-pressed',String(flip));
  $('scrub').max=captures[key].trace.length-1;
