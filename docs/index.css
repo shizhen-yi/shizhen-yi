@@ -250,6 +250,18 @@ article:not(.active) .pick:hover {
   object-fit: cover;
   object-position: top;
 }
+.batch .art img {
+  object-fit: contain;
+  object-position: center;
+  aspect-ratio: 1200 / 630;
+  background: #e1e0d5;
+}
+@media (max-width: 640px) {
+  .batch .art img {
+    object-fit: cover;
+    aspect-ratio: 1.2;
+  }
+}
 .caption {
   align-items: start;
   padding-top: 17px;

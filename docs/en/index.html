@@ -191,25 +191,26 @@
           <article id="batch-proof" class="batch">
             <button type="button" class="pick" id="select-batch-proof" aria-controls="view-batch-proof">
               <span class="number">06</span
-              ><span class="name"><b>Batch Proof</b><span>Trace a date</span></span> <i aria-hidden="true"></i
+              ><span class="name"><b>Batch Proof</b><span>Check receipts</span></span> <i aria-hidden="true"></i
               ><span class="arrow" aria-hidden="true"></span>
             </button>
             <div class="panel batch" id="view-batch-proof" aria-labelledby="select-batch-proof">
-              <div class="plate"><span>06 / 08　Batch Proof</span><span>BROWSER DEMO</span></div>
-              <a class="art" href="../batch-proof/" tabindex="-1" aria-hidden="true"
-                ><img loading="lazy" src="../specimens/batch.png" alt="Batch Proof demo"
+              <div class="plate"><span>06 / 08　Batch Proof</span><span>OpenAI Batch / JSONL</span></div>
+              <a class="art" href="../batch-proof/receipts.html?case=errors" tabindex="-1" aria-hidden="true"
+                ><img loading="lazy" src="../previews/batch-receipts.png" alt="Four requests matched to their receipts"
               /></a>
               <div class="caption">
                 <div>
-                  <h2>Two labels share a year. Which one borrowed it?</h2>
-                  <p>Trace two exhibition labels back to the catalogue. Retry only the faulty record.</p>
+                  <h2>One failed. One has no receipt.</h2>
+                  <p>Start with the error file. Add two replies in reverse order and see which request is still missing a receipt.</p>
                 </div>
-                <a class="cta" href="../batch-proof/">Try the case <span aria-hidden="true">→</span></a>
+                <a class="cta" href="../batch-proof/receipts.html?case=errors">Try four rows <span aria-hidden="true">→</span></a>
               </div>
               <div class="links">
-                <a href="https://github.com/shizhen-yi/batch-proof/blob/main/README.md#run-it-locally">Run locally</a
-                ><a href="https://github.com/shizhen-yi/batch-proof">GitHub ↗</a
-                ><a href="../feedback/?project=P07&amp;lang=en">Got stuck?</a>
+                <a href="https://github.com/shizhen-yi/batch-proof/blob/main/docs/run-mixup.md">50,000-row experiment</a>
+                <a href="../batch-proof/">Museum exercise</a>
+                <a href="https://github.com/shizhen-yi/batch-proof">GitHub ↗</a>
+                <a href="../feedback/?project=P07&amp;task=receipts&amp;lang=en">Feedback</a>
               </div>
             </div>
           </article>
@@ -276,8 +277,8 @@
         <div class="tool-pair">
           <article class="local-tool">
             <a class="tool-trial" href="../batch-proof/receipts.html">
-              <strong>Batch Proof · Receipts <span aria-hidden="true">↗</span></strong>
-              <span>Four requests. Which one failed, and which has no receipt?</span>
+              <strong>Check your own JSONL <span aria-hidden="true">↗</span></strong>
+              <span>Match Batch request, output and error files locally. No API key or uploads.</span>
             </a>
             <div class="links">
               <a href="https://github.com/shizhen-yi/batch-proof" aria-label="Batch Proof · Receipts · Source">Source</a>

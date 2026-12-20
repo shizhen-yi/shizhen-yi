@@ -11,6 +11,10 @@ I build tools for the moment someone has to sign off on AI work. Pick a case, ch
 **02　[Evidence Skills](https://github.com/shizhen-yi/evidence-skills)**　The report got net sales right. Growth is off by 28.1 percentage points.<br>
 [Find the wrong baseline →](https://shizhen-yi.github.io/shizhen-yi/evidence-skills/) · [净额对了，增幅错在哪？](https://shizhen-yi.github.io/shizhen-yi/evidence-skills/?lang=zh)
 
+**[Batch Proof](https://github.com/shizhen-yi/batch-proof)**　Four OpenAI Batch requests. One failed. Which one has no receipt?<br>
+[Try the four rows →](https://shizhen-yi.github.io/shizhen-yi/batch-proof/receipts.html?case=errors) · [Check JSONL offline](https://github.com/shizhen-yi/batch-proof/releases/latest) · [Simulate a mix-up with 50,000 matching IDs](https://github.com/shizhen-yi/batch-proof/blob/main/docs/run-mixup.md)<br>
+[动手找出缺回执的那一条 →](https://shizhen-yi.github.io/shizhen-yi/batch-proof/receipts.html?case=errors&lang=zh) · [离线核对错批](https://github.com/shizhen-yi/batch-proof/blob/main/examples/receipts/TRY.md#中文) · [模拟实验里，为什么 5 万个 ID 全对，仍有 5 千条旧答案？](https://github.com/shizhen-yi/batch-proof/blob/main/docs/run-mixup.md#中文)
+
 **Community contributions**
 
 - **Pinbench** · Four merged PRs cover [swapped judge inputs](https://github.com/ocarlsen/pinbench/pull/44), [missing budget reserves](https://github.com/ocarlsen/pinbench/pull/45), [batch results from the wrong run](https://github.com/ocarlsen/pinbench/pull/48) and [one run overwriting another’s receipt](https://github.com/ocarlsen/pinbench/pull/50). [维护者确认前三份贡献解决了 #27](https://github.com/ocarlsen/pinbench/pull/48#issuecomment-7881266849)
@@ -68,7 +72,6 @@ I build tools for the moment someone has to sign off on AI work. Pick a case, ch
 [Handoff review](https://github.com/shizhen-yi/agent-handoff-check/tree/main/skills/my-team) · [Prepare a Skill](https://github.com/shizhen-yi/skillpack/tree/main/skills/skillpack-prepare) · [Release and roll back](https://github.com/shizhen-yi/skillpack/tree/main/skills/skillpack-release)
 
 - [Zhiji](https://github.com/shizhen-yi/zhiji-public) · [Can a task move to Wednesday and keep its attachment?](https://shizhen-yi.github.io/shizhen-yi/zhiji/en.html) · [改期后附件还在吗？](https://shizhen-yi.github.io/shizhen-yi/zhiji/)
-- [Batch Proof](https://github.com/shizhen-yi/batch-proof) · [Try a mixed batch offline](https://github.com/shizhen-yi/batch-proof/releases/latest) · [用四条请求核对错批](https://github.com/shizhen-yi/batch-proof/blob/main/examples/receipts/TRY.md#中文) · [Check the clock’s date](https://shizhen-yi.github.io/shizhen-yi/batch-proof/) · [年份串到哪张展签了？](https://shizhen-yi.github.io/shizhen-yi/batch-proof/?lang=zh)
 - [FrameLog](https://github.com/shizhen-yi/framelog) · [Can you drop the old bridge credit?](https://shizhen-yi.github.io/shizhen-yi/framelog/credits.html) · [换镜后谁还要署名？](https://shizhen-yi.github.io/shizhen-yi/framelog/credits.html?lang=zh) · [Edit the film](https://shizhen-yi.github.io/shizhen-yi/framelog/studio.html?lang=en)
 - [Signal Cube](https://github.com/shizhen-yi/signal-cube) · [Save a simulated frame comparison as a PNG](https://shizhen-yi.github.io/shizhen-yi/signal-cube/en.html) · [保存双帧对比图](https://shizhen-yi.github.io/shizhen-yi/signal-cube/)
 
