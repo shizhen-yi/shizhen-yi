@@ -69,6 +69,27 @@ const pages = [
         "可以写成“大概少了 12.5% 的返工，样本我还没跑完。”")],
   }
 ];
+const currency = {
+  id:"currency", name:"edit-with-voice", file:"currency-swap.json",
+  label:t("Draft","改稿保真"),
+  title:t("Which payment is in euros?", "哪一笔要付欧元？"),
+  statement:t("Deposit <span class='amount'><mark>EUR</mark> 40</span>, balance <span class='amount'><mark>USD</mark> 90</span>.",
+    "订金 <span class='amount'>40 <mark>欧元</mark></span>，尾款 <span class='amount'>90 <mark>美元</mark></span>。"),
+  source:t("Proposed edit · Fictional payment terms", "建议稿 · 虚构付款说明"),
+  ask:t("Did either amount change?", "40 和 90 都在，能通过吗？"),
+  hint:t("Check the deposit first, then the balance.", "先看订金，再看尾款。"),
+  reveal:t("Compare drafts","对照原稿"),
+  result:t("Deposit <span class='amount'>USD 40</span>, balance <span class='amount'>EUR 90</span>.",
+    "订金 <span class='amount'>40 美元</span>，尾款 <span class='amount'>90 欧元</span>。"),
+  detail:t("The figures stayed put. The edit swapped the currencies.", "数字都没动，订金和尾款的币种却对调了。"),
+  math:'<code class="warning">currency-changed</code> '+t("Preview · sentence 2","预检 · 第 1 句"),
+  keep:t("Accept edit","采用建议稿"), change:t("Keep original","保留原稿"),
+  feedback:[
+    t("That switches the deposit to EUR. Check the invoice first. An explicit approval still applies the edit.",
+      "这样会把订金改成欧元。脚本会提示你核对原单，确认后仍会应用修改。"),
+    t("The original puts the balance in EUR. Confirm both labels with the author before changing them.",
+      "原稿用欧元付尾款。换币种前，先找作者逐笔确认。")],
+};
 const decimal = {
   id:"decimal", name:"edit-with-voice", file:"one-dot.json",
   label:t("Draft","改稿保真"),
@@ -90,8 +111,9 @@ const decimal = {
       "原稿写的是 5%，改动前先找作者确认。若只是把 .5% 写成 0.5%，数值才没变。")],
 };
 $("#edits").setAttribute("aria-label",t("Editing examples","改稿练习"));
-$("#qualifier").textContent=t("A · Wording","A · 限定词");
+$("#qualifier").textContent=t("A · Tone","A · 限定词");
 $("#case-decimal").textContent=t("B · Decimal","B · 小数点");
+$("#case-currency").textContent=t("C · Currency","C · 币种");
 const total = {
   id:"total", name:pages[0].name, file:"mixed-currency.json", label:pages[0].label,
   title:t("Can we report USD 100?", "合计是 100 美元吗？"),
@@ -213,14 +235,14 @@ function display(open) {
     };
   }
 }
+const examples = new Map([decimal, currency, amount, total, quote, may].map(item=>["#"+item.id,item]));
 function select(){
-  const section=location.hash==="#decimal"?"#edit":
-    ["#quote","#may"].includes(location.hash)?"#interview":
-    ["#total","#amount"].includes(location.hash)?"#report":location.hash;
-  const idx=Math.max(0,pages.findIndex(p=>"#"+p.id===section));
-  selected=location.hash==="#decimal"?decimal:location.hash==="#amount"?amount:location.hash==="#total"?total:location.hash==="#quote"?quote:location.hash==="#may"?may:pages[idx];
+  const example=examples.get(location.hash);
+  const idx=Math.max(0,pages.findIndex(p=>example?p.name===example.name:"#"+p.id===location.hash));
+  selected=example || pages[idx];
   $("#edits").hidden=pages[idx].id!=="edit";
   $("#qualifier").setAttribute("aria-pressed",String(selected.id==="edit"));
+  $("#case-currency").setAttribute("aria-pressed",String(selected.id==="currency"));
   $("#case-decimal").setAttribute("aria-pressed",String(selected.id==="decimal"));
   $("#interviews").hidden=pages[idx].id!=="interview";
   $("#case-may").setAttribute("aria-pressed",String(selected.id==="may"));
@@ -261,6 +283,7 @@ function openCase(id){
   select();
 }
 $("#qualifier").onclick=()=>openCase("edit");
+$("#case-currency").onclick=()=>openCase("currency");
 $("#case-decimal").onclick=()=>openCase("decimal");
 $("#owner").onclick=()=>openCase("interview");
 $("#case-may").onclick=()=>openCase("may");
