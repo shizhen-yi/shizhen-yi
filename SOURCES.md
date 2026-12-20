@@ -111,3 +111,7 @@ The gallery adds an optional [feedback draft](docs/feedback/index.html) to [Batc
 ### Where did 180 mL go?
 
 [The grader](docs/field-checks/packing-test.html) replays [two recorded responses](https://github.com/shizhen-yi/agent-field-checks/tree/ed2f2d9278d7fd2646f896034c81b26218bac95b/eval/packaging) to 32 fictional supply notes. The direct run labelled each field. The second returned facts for a local checker. The primary measure is exact paired decisions. Source retention was examined after inspecting the outputs. The input-only task download excludes the answer key, and the offline kit includes it. Gemini Neon advised on the exercise and bilingual opening.
+
+## Claim Match source questions
+
+[The held row](docs/field-checks/litre.html?case=hold) uses the fictional HOLD sample. It preserves entered source fields in a separate questions CSV. The draft cannot fill a source gap. See the [source fields](https://github.com/shizhen-yi/agent-field-checks/blob/main/skills/claim-match/format.md#source-questions) and [24-case trial](https://github.com/shizhen-yi/agent-field-checks/tree/main/eval/retention).

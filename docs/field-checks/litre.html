@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Wpgl9gSdgqoE6IHUFY8OThQb8PdXCFdV1clRo2KH08M='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CbiX4IEGwnei7Z/bJTKSOGA0oxrIYSXCYVtVFU7YC1M='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>One litre. Who packed it? · Claim Match</title>
 <link rel="icon" href="data:,">
 <meta name="description" content="Compare a factory twin-pack with two singles grouped by a shop. Check bottle counts, volumes and multipack values in a local CSV.">
@@ -124,6 +124,27 @@ footer{gap:10px 24px}
  td input{font-size:15px}
  .actions button{padding-inline:8px}
 }
+#rack[hidden],#slip[hidden]{display:none}
+#slip{margin:auto 0;padding:16px 0 6px}
+.stub{background:var(--paper);padding:15px 17px 13px;border:1px solid #779687;border-left:5px solid #ba7824;box-shadow:2px 2px 0 #123e3220}
+#kept,#askLabel{color:var(--warn);font-size:13px;font-weight:750;letter-spacing:.025em}
+#facts{display:grid;grid-template-columns:1fr auto;gap:7px 10px;margin:11px 0 0;padding-top:11px;border-top:1px dashed #95ae9e;font-size:15px}
+#facts dd{margin:0;font:650 15px/1.45 ui-monospace,monospace;text-align:right}
+#facts .blank{font:italic 14px/1.5 system-ui,sans-serif;color:#735532}
+#askLabel{display:block;margin:14px 0 3px;color:var(--ink)}
+#ask{font-size:17px;line-height:1.35;font-weight:600}
+.queue{border-top:1px dashed #8eae9e;padding-top:13px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:13px 0}
+.queue p{flex:1 1 280px}
+#follow:enabled{background:#fffae3}
+@media(max-width:730px){
+ #slip{padding:8px 0 0}
+ .stub{padding:10px 12px}
+ #facts{margin-top:7px;padding-top:7px;gap:4px 7px}
+ #facts,#facts dd{font-size:14px}
+ #ask{font-size:15px}
+ #askLabel{margin-top:8px}
+ .queue{gap:8px}
+}
 </style>
 </head>
 <body><main>
@@ -138,6 +159,10 @@ footer{gap:10px 24px}
 <span id="count" role="status"></span></div>
 <div class="sheet">
 <section class="sample"><div class="ticket"><span id="caption"></span><span id="source"></span></div>
+<div id="slip" hidden>
+<div class="stub"><strong id="kept"></strong><dl id="facts"></dl></div>
+<strong id="askLabel"></strong><p id="ask" aria-live="polite"></p>
+</div>
 <div id="rack" aria-hidden="true"></div><p id="equation"></p><p id="reason"></p></section>
 <section><div class="score"><h2 id="draft"></h2><span id="verdict" role="status"></span></div>
 <table><thead><tr><th id="field"></th><th id="entered"></th><th id="expected"></th></tr></thead><tbody id="rows"></tbody></table>
@@ -145,6 +170,7 @@ footer{gap:10px 24px}
 </section></div>
 <div class="transfer"><div class="buttons"><button id="save"></button><button id="inputs"></button></div>
 <div class="buttons"><label class="upload"><span id="uploadName"></span><input type="file" id="load" accept=".csv,text/csv"></label><button id="restart"></button></div></div>
+<div class="queue"><button id="jump"></button><button id="follow" aria-describedby="followHelp"></button><p class="small" id="followHelp"></p></div>
 <p role="status" id="notice"></p>
 <p class="small" id="private"></p>
 <details><summary id="about"></summary>
@@ -152,8 +178,8 @@ footer{gap:10px 24px}
 <p id="limits"></p>
 <p id="explain"></p>
 <p><a id="policy" href="https://support.google.com/merchants/answer/6324488?hl=en" rel="noreferrer"></a></p>
-<code>python3 scripts/multipack.py --report worksheet.csv</code></details>
-<footer><a id="kit" href="https://github.com/shizhen-yi/agent-field-checks/releases/tag/v1.7.0"></a><a id="guide" href="https://github.com/shizhen-yi/agent-field-checks/blob/main/skills/claim-match/format.md#bottle-worksheet"></a><a id="feedback"></a></footer>
+<code>python3 scripts/multipack.py --report worksheet.csv</code><br><code>python3 scripts/multipack.py --follow-up worksheet.csv</code></details>
+<footer><a id="kit" href="https://github.com/shizhen-yi/agent-field-checks/releases/tag/v1.8.0"></a><a id="guide" href="https://github.com/shizhen-yi/agent-field-checks/blob/main/skills/claim-match/format.md#bottle-worksheet"></a><a id="feedback"></a></footer>
 </main>
 <script>
 'use strict';
@@ -234,13 +260,42 @@ function reviewCSV(result) {
   }
   return lines.join('\n') + '\n';
 }
-if (typeof module !== 'undefined') module.exports = {parse,report,reviewCSV,worksheet};
+// Source questions use only entered source columns. The draft is deliberately excluded.
+const missing = [
+ ['source','Which source record supports this offer?','这份商品资料的编号是什么？'],
+ ['kind','Are all products identical?','组合里的商品是否完全相同？'],
+ ['packs','How many manufacturer sale units does the shop offer together?','这次合售了几个厂家销售单元？'],
+ ['bottles_per_pack','How many bottles are in one manufacturer sale unit?','厂家每个销售单元里装几瓶？'],
+ ['ml_per_bottle','How many mL does each bottle hold?','每瓶容量是多少毫升？']
+];
+function ask(r,reason,zh=false){
+ if(reason==='compared')return '';
+ if(reason==='mixed_products')return zh?'能否逐款提供单独的商品资料？':'Can you supply a separate record for each product?';
+ if(reason==='source_total_conflict')return zh?'资料中的总量或哪项明细有误？':'Which total or factor needs correction on the source record?';
+ return missing.filter(([k])=>r[k]==='' || r[k]===null).map(item=>item[zh?2:1]).join(zh?'':' ');
+}
+function followCSV(rows){
+ const source=fields.slice(0,7);
+ const lines=[[...source,'reason','ask'].join(',')];
+ for(const row of rows){
+  const {reason}=checkRow(row);
+  if(reason!=='compared'){
+   // IDs and numbers are constrained by parse(). Fixed questions contain no CSV delimiters.
+   lines.push([...source.map(k=>row[k]),reason,ask(row,reason)].join(','));
+  }
+ }
+ return lines.join('\n')+'\n';
+}
+if (typeof module !== 'undefined') module.exports = {parse,report,reviewCSV,worksheet,followCSV};
 
 const originalCSV="sku,source,kind,packs,bottles_per_pack,ml_per_bottle,source_total_ml,listed_bottles,listed_each_ml,listed_total_ml,multipack\nSINGLE,Sheet-01,uniform,1,1,1000,1000,1,1000,1000,omit\nTWIN,Sheet-02,uniform,1,2,500,1000,2,500,1000,2\nPAIR,Sheet-03,uniform,2,1,500,1000,2,500,1000,2\nCASE,Sheet-04,uniform,2,2,250,1000,4,250,1000,4\nSWAP,Sheet-02,uniform,1,2,500,1000,1,1000,1000,omit\nHOLD,Sheet-05,uniform,,2,250,1000,4,250,1000,2\n";
 const $=id=>document.getElementById(id);
 let zh=new URLSearchParams(location.search).get('lang')==='zh';
 const t=(en,cn)=>zh?cn:en;
 let sample=true, baseline=parse(originalCSV), data=baseline.map(r=>({...r})), active=1;
+const queueFor=rows=>rows.flatMap((r,i)=>checkRow(r).reason==='compared'?[]:[i]);
+let blockedRows=queueFor(data);
+if(new URLSearchParams(location.search).get('case')==='hold')active=blockedRows[0]??1;
 let dirty=false, busy=false;
 const names={
  SINGLE:['One large bottle','一瓶大装'], TWIN:['Factory twin-pack','厂家双瓶装'],
@@ -257,6 +312,7 @@ function label(field) {
  })[field];
 }
 function draw(r, result) {
+ showSource(r,result);
  const trusted=result.reason==='compared';
  $('source').textContent=r.source||'—';
  $('caption').textContent=sample?t('SAMPLE SHEET','虚构资料'):t('LOCAL SHEET','本地资料');
@@ -273,10 +329,11 @@ function draw(r, result) {
  })[result.reason];
  const rack=$('rack');
  rack.replaceChildren();
- if(!trusted || r.packs*r.bottles_per_pack>8){
+ if(!trusted)return;
+ if(r.packs*r.bottles_per_pack>8){
   const tag=document.createElement('strong');
   tag.style.font='bold 30px Georgia,serif';
-  tag.textContent=trusted?r.packs+' × '+r.bottles_per_pack:'?';
+  tag.textContent=r.packs+' × '+r.bottles_per_pack;
   rack.append(tag);
   return;
  }
@@ -344,10 +401,21 @@ function refresh(){
   t('Use positive whole numbers up to 15 digits, a blank or omit in multipack.','限 15 位以内的正整数。未知留空，组合属性省略可填 omit。'):
   t('Blank means unknown. Type omit only for an intentionally absent multipack field.','空白表示未知。确定省略组合属性时才写 omit。');
  for(const id of ['save','inputs','sku','next','prev'])$(id).disabled=busy||invalidEntry;
+ showQueue(busy||invalidEntry);
  $('prev').disabled||=active===0;
  $('next').disabled||=active===data.length-1;
 }
+function heading(){
+ const labels={
+  title:sample&&active===5?t('Can you fill the gap?','缺的那格，能推算吗？'):sample?t('One litre. Who packed it?','同样一升，谁装的？'):t('Check the listing','核对商品资料'),
+  lead:sample&&active===5?t('The sheet gives 250 mL per bottle. Check what it leaves out, then save a question for the supplier.','资料写着每瓶 250 毫升。看看还缺哪一项，保存追问清单交给供货方。'):sample?t('A factory twin-pack and two singles grouped by a shop both hold one litre. Switch from TWIN to PAIR to see what changes.','厂家双瓶装和店家组合的两瓶都是一升。从 TWIN 切到 PAIR，看哪一项变了。'):
+    t('Review one row at a time. Edits affect this page only.','逐行核对，修改只在本站当前页面生效。'),
+ };
+ $('title').textContent=labels.title;
+ $('lead').textContent=labels.lead;
+}
 function rowView(){
+ heading();
  $('sku').selectedIndex=active;
  const r=data[active];
  for(const f of listing)$(f).value=r[f]??'';
@@ -357,10 +425,8 @@ function rowView(){
 function translate(){
  document.documentElement.lang=zh?'zh-CN':'en';
  document.title=t('One litre. Who packed it?','同样一升，谁装的？')+' · Claim Match';
+ heading();
  const labels={
-  title:sample?t('One litre. Who packed it?','同样一升，谁装的？'):t('Check the listing','核对商品资料'),
-  lead:sample?t('A factory twin-pack and two singles grouped by a shop both hold one litre. Switch from TWIN to PAIR to see what changes.','厂家双瓶装和店家组合的两瓶都是一升。从 TWIN 切到 PAIR，看哪一项变了。'):
-    t('Review one row at a time. Edits affect this page only.','逐行核对，修改只在本站当前页面生效。'),
   lang:t('中文','English'),draft:t('Listing draft','上架草稿'),field:t('Field','字段'),entered:t('Draft','填报值'),expected:t('Expected','应填值'),
   apply:t('Use checked values','采用核对值'),undo:t('Reset row','还原此行'),
   inputs:t('Save worksheet','保存工作表'),save:t('Save review CSV','保存核对 CSV'),
@@ -424,6 +490,7 @@ function reset(rows,isSample) {
  if(dirty&&!confirm(t('Replace the current worksheet and lose unsaved edits?','替换当前工作表并放弃未保存的修改？')))return;
  baseline=rows;sample=isSample;active=isSample?1:0;dirty=false;
  data=baseline.map(r=>({...r}));
+ blockedRows=queueFor(data);
  translate();rowView();
 }
 $('restart').onclick=()=>reset(parse(originalCSV),true);
@@ -449,6 +516,52 @@ function download(name,content) {
  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
  $('notice').textContent=t('Requested download of ','已请求下载 ')+name;
 }
+function showSource(r, result){
+ const note=$('slip'), held=result.reason!=='compared';
+ note.hidden=!held;
+ $('rack').hidden=held;
+ $('equation').hidden=held;
+ $('reason').hidden=held;
+ if(!held)return;
+ $('kept').textContent=t('Entered · unverified','已填资料 · 尚未核实');
+ const kinds={uniform:t('Identical','同款'),mixed:t('Mixed','混装')};
+ const lines=[
+  [t('Products','商品类型'),kinds[r.kind]],
+  [t('Units in this offer','厂家销售单元数'),r.packs],
+  [t('Bottles per unit','每个单元的瓶数'),r.bottles_per_pack],
+  [t('Per bottle','每瓶容量'),r.ml_per_bottle && r.ml_per_bottle+' mL'],
+  [t('Stated total','资料所列总量'),r.source_total_ml && r.source_total_ml+' mL']
+ ];
+ const list=$('facts');
+ list.replaceChildren();
+ for(const [label,value] of lines){
+  const dt=document.createElement('dt'),dd=document.createElement('dd');
+  dt.textContent=label;
+  dd.textContent=value??t('Unknown','未知');
+  if(value==null)dd.className='blank';
+  list.append(dt,dd);
+ }
+ $('askLabel').textContent=t('Ask the supplier','请向供货方确认');
+ $('ask').textContent=ask(r,result.reason,zh);
+}
+function showQueue(disabled){
+ const count=blockedRows.length;
+ $('follow').disabled=$('jump').disabled=disabled||!count;
+ $('jump').textContent=t('Find source gaps','查看待核资料')+' · '+count;
+ $('follow').textContent=t('Save questions CSV','保存追问清单');
+ $('followHelp').textContent=count?
+  t('The questions file keeps entered source values and leaves out your draft. The questions are in English.',
+    '清单只保留待核行的原始资料和英文问题，不含上架草稿。'):
+  t('No source questions. Check the draft separately.','暂无资料追问。请另外核对上架草稿。');
+}
+$('jump').onclick=()=>{
+ const next=blockedRows.find(i=>i>active);
+ active=next??blockedRows[0];
+ rowView();
+ $('sku').focus();
+};
+$('follow').onclick=()=>download('questions.csv',followCSV(data));
+
 $('inputs').onclick=()=>download('worksheet.csv',worksheet(data));
 $('save').onclick=()=>download('review.csv',reviewCSV(report(data)));
 translate();rowView();
