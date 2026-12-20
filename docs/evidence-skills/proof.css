@@ -70,3 +70,7 @@ h2{margin:12px 0 19px}
 #decision{scroll-margin-bottom:28px}
 #download{white-space:nowrap}
 @media(max-width:800px){.actions{gap:5px 13px}.actions a{font-size:14px;padding:8px 0}}
+
+@media(max-width:375px){#interviews{max-width:100%;flex-wrap:wrap}#interviews button{padding:6px;font-size:13px}}
+#margin.pair b,#margin.pair b+p{font:normal clamp(18px,2vw,24px)/1.4 Georgia,"Songti SC",serif;margin:12px 0}
+#margin.pair strong{font-weight:700;color:var(--red)}

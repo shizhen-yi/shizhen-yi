@@ -116,6 +116,23 @@ const quote={
     t("Ari said they did not ship. Lee’s next line says “might” and “next week”. Keep that plan separate.",
       "Ari 说没有发布。Lee 下一句说下周可能发布，计划要另记。")]
 };
+const may={
+  id:"may", name:"interview-evidence", file:"may.json", label:pages[1].label,
+  title:t("Who shipped in May?", "谁在五月上线了？"),
+  statement:t("A and B both said “<mark>ship in May</mark>”.", "甲和乙的回答里都有“<mark>五月上线</mark>”。"),
+  source:t("Two excerpts from separate interviews", "两场访谈，各取一段"),
+  ask:t("Would you credit both people?", "两人都能记一笔成果吗？"),
+  hint:t("Read one word to the left of each excerpt.", "把引文前后的词放回来，看看证据变了没有。"),
+  reveal:t("Read both answers", "展开两句原话"),
+  result:t("A “I <strong>did</strong> ship in May.”", "甲　“我在五月上线<strong>了</strong>。”"),
+  detail:t("B “I <strong>may</strong> ship in May.”", "乙　“我<strong>可能</strong>在五月上线。”"),
+  math:t("The month is the same. Which answer describes a completed release?", "月份一样。哪一句说的是已经发生的事？"),
+  keep:t("Credit both", "两人都记"), change:t("A only", "只记甲"),
+  feedback:[
+    t("B says “may”. Ask what actually shipped before giving credit.", "乙说的是“可能”。先追问进度，再决定是否记录成果。"),
+    t("A reports a release. B describes a possibility. The helper flags “may” and leaves ownership open. Ask B what shipped.", "甲说已经上线。乙只说有可能。脚本给乙标出待核实，下一步问乙实际完成了什么。")]
+};
+$("#case-may").textContent=t("C · May","C · 五月");
 $("#interviews").setAttribute("aria-label",t("Interview examples","访谈样例"));
 $("#owner").textContent=t("A · Credit","A · 归属");
 $("#case-quote").textContent=t("B · Quote","B · 引语");
@@ -131,6 +148,7 @@ $("#limit").textContent=t("Fictional samples. This page replays prepared results
 function display(open) {
   showing=open;
   const item=selected;
+  $("#margin").classList.toggle("pair",open && item.id==="may");
   $("#check").textContent=open?t("Reset","重置"):item.reveal;
   $("#check").setAttribute("aria-expanded",String(open));
   $("#extract").classList.toggle("show",open);
@@ -150,10 +168,11 @@ function display(open) {
   }
 }
 function select(){
-  const section=location.hash==="#quote"?"#interview":location.hash;
+  const section=["#quote","#may"].includes(location.hash)?"#interview":location.hash;
   const idx=Math.max(0,pages.findIndex(p=>"#"+p.id===section));
-  selected=location.hash==="#total"?total:location.hash==="#quote"?quote:pages[idx];
+  selected=location.hash==="#total"?total:location.hash==="#quote"?quote:location.hash==="#may"?may:pages[idx];
   $("#interviews").hidden=pages[idx].id!=="interview";
+  $("#case-may").setAttribute("aria-pressed",String(selected.id==="may"));
   $("#owner").setAttribute("aria-pressed",String(selected.id==="interview"));
   $("#case-quote").setAttribute("aria-pressed",String(selected.id==="quote"));
   $("#reports").hidden=idx!==0;
@@ -189,6 +208,7 @@ function openCase(id){
   select();
 }
 $("#owner").onclick=()=>openCase("interview");
+$("#case-may").onclick=()=>openCase("may");
 $("#case-quote").onclick=()=>openCase("quote");
 $("#growth").onclick=()=>openCase("report");
 $("#case-total").onclick=()=>openCase("total");
