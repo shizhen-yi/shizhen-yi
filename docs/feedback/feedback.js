@@ -63,6 +63,7 @@
     ],
   };
   const trialTasks = {
+    P16: ["shot", "credits"],
     P07: ["year", "retry", "receipts", "prepare"],
     P02: ["pilot", "memo", "budget", "field-test", "sign-off"],
     "agent-handoff-check": ["handoff", "trace"],

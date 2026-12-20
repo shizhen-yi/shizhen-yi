@@ -68,7 +68,7 @@ I build tools for the moment someone has to sign off on AI work. Pick a case, ch
 
 - [Zhiji](https://github.com/shizhen-yi/zhiji-public) · [Can a task move to Wednesday and keep its attachment?](https://shizhen-yi.github.io/shizhen-yi/zhiji/en.html) · [改期后附件还在吗？](https://shizhen-yi.github.io/shizhen-yi/zhiji/)
 - [Batch Proof](https://github.com/shizhen-yi/batch-proof) · [Try a mixed batch offline](https://github.com/shizhen-yi/batch-proof/releases/latest) · [用四条请求核对错批](https://github.com/shizhen-yi/batch-proof/blob/main/examples/receipts/TRY.md#中文) · [Check the clock’s date](https://shizhen-yi.github.io/shizhen-yi/batch-proof/) · [年份串到哪张展签了？](https://shizhen-yi.github.io/shizhen-yi/batch-proof/?lang=zh)
-- [FrameLog](https://github.com/shizhen-yi/framelog) · [Whose credit changes in a 12-second film?](https://shizhen-yi.github.io/shizhen-yi/framelog/en.html) · [Swap shot 2](https://shizhen-yi.github.io/shizhen-yi/framelog/studio.html?lang=en) · [换个镜头，谁还署名？](https://shizhen-yi.github.io/shizhen-yi/framelog/)
+- [FrameLog](https://github.com/shizhen-yi/framelog) · [Can you drop the old bridge credit?](https://shizhen-yi.github.io/shizhen-yi/framelog/credits.html) · [换镜后谁还要署名？](https://shizhen-yi.github.io/shizhen-yi/framelog/credits.html?lang=zh) · [Edit the film](https://shizhen-yi.github.io/shizhen-yi/framelog/studio.html?lang=en)
 - [Signal Cube](https://github.com/shizhen-yi/signal-cube) · [Same signal bars, different scores?](https://shizhen-yi.github.io/shizhen-yi/signal-cube/en.html) · [格数相同，分数呢？](https://shizhen-yi.github.io/shizhen-yi/signal-cube/)
 
 </details>

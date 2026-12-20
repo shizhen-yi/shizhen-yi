@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-t8iIzYLy5G8c7oGWyh6DxmkYMQRkSysGJfX3jNumlNk=' 'sha256-S55mgtlspDnC1MZ1hHDOkcWc7leesrEOKAlpPMFo1vE=' 'sha256-iuVAaEdfwwC09ntri12YjQBaNMhXqgYNGedvETPIsZE=' 'sha256-HHyz6S70rxe/eeZ38l3Bzbf5CzjJs/PYdLcwW4Uz7js=' 'sha256-nCUgXX3E7uGbaCW3tkqXnsfNxBwjVIonxR8zbViIoiE=' 'sha256-r7La52G6bMKpZWNObpcFTuw7ctB+kzhtbPbcaZL/TAQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; frame-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oGdBz5bRzLtbGetEIKIR8+NUQQ0Ab7eaUc75+A32tPI=' 'sha256-S55mgtlspDnC1MZ1hHDOkcWc7leesrEOKAlpPMFo1vE=' 'sha256-iuVAaEdfwwC09ntri12YjQBaNMhXqgYNGedvETPIsZE=' 'sha256-HHyz6S70rxe/eeZ38l3Bzbf5CzjJs/PYdLcwW4Uz7js=' 'sha256-nCUgXX3E7uGbaCW3tkqXnsfNxBwjVIonxR8zbViIoiE=' 'sha256-FM7Qjkt6AnHIl0GaRkROsT8Ucgttj0VrDR90iSleyAM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; frame-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <title>帧笺 · FrameLog</title>
   <link rel="icon" href="data:,">
   <style>*{box-sizing:border-box}
@@ -339,6 +339,26 @@ html[lang=en] .brand b{display:inline}
   html[lang=en] .sideActions [data-act="tasks"] .ic{display:none}
   html[lang=en] .seq .link{padding:7px 4px}
 }
+
+/* A separate, prompt-free export for credit review. */
+.creditPanel{margin:10px 0 14px;background:#f1f6f0;color:var(--deep);border-left:4px solid var(--teal);padding:12px 14px;font-size:13px}
+.creditGroups{display:flex;gap:8px;align-items:flex-start;margin:10px 0}
+.creditGroups details{flex:1;min-width:0;background:white;border-radius:9px}
+.creditGroups summary{cursor:pointer;min-height:44px;padding:10px;font-weight:650}
+.creditGroups summary strong{background:#d6f0d8;float:right;border-radius:18px;min-width:25px;text-align:center}
+.creditGroups details[data-credits=removed] strong{background:#ffe5d3}
+.creditGroups summary:focus-visible{outline:3px solid var(--teal)}
+.creditGroups ul{margin:0;padding:0 10px 8px;list-style:none}
+.creditGroups li{padding:5px 0;border-top:1px solid var(--line)}
+.creditGroups small{display:block;font:12px/1.7 monospace}
+.creditExport{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.creditExport small{font-size:12px}
+.creditExport button{flex:none;min-height:44px}
+@media(max-width:650px){
+  .creditGroups,.creditExport{display:grid;grid-template-columns:minmax(0,1fr)}
+  .creditPanel{padding:10px}
+  .creditExport button{width:100%;white-space:normal}
+}
 </style>
 </head>
 <body>
@@ -350,12 +370,12 @@ html[lang=en] .brand b{display:inline}
   </div></header>
   <div class="wrap" id="notice" role="status"></div>
   <main id="app" class="wrap"><p>正在打开本地项目…</p></main>
-  <footer class="wrap"><span>帧笺 &nbsp; / &nbsp; v0.2.0</span><span id="privacy">本机预览 · 媒体不随交接发出 · 不连接生成服务</span></footer>
+  <footer class="wrap"><span>帧笺 &nbsp; / &nbsp; v0.3.0</span><span id="privacy">本机预览 · 媒体不随交接发出 · 不连接生成服务</span></footer>
   <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
   <input type="file" id="importFile" accept=".json,application/json" hidden>
   <div id="toast" role="status" aria-live="polite"></div>
   <noscript>请启用 JavaScript 以打开本地镜头台。 Enable JavaScript to open FrameLog.</noscript>
-<script>/* FrameLog 0.2 — browser and Node share the same domain rules. */
+<script>/* FrameLog 0.3 — browser and Node share the same domain rules. */
 (function (root, factory) {
   const api = factory();
   if (typeof module !== 'undefined') module.exports = api;
@@ -704,6 +724,82 @@ html[lang=en] .brand b{display:inline}
   }
 
 
+  // Only exact placeholders count. A note or an actual name can contain "pending".
+  function signed(a) {
+    const placeholder=/^(?:(?:source|credit|attribution|license)\s+(?:pending|tbd|unknown)|(?:pending|tbd)\s+(?:source|credit|attribution|license)|pending|tbd|to be confirmed|(?:来源|署名|授权)?待(?:定|补|核对|确认|填写|核实))$/i;
+    return a && a.reviewed && [a.label,a.source,a.credit].every(present)
+      && ![a.source,a.credit].some(t=>placeholder.test(t.trim()));
+  }
+
+  // A per-shot "last different take" can describe a cut that never existed.
+  // Send a baseline only for a complete, shareable, pinned selection.
+  function cutCredits(p) {
+    validate(p);
+    const warnings=issues(p);
+    need(!warnings.length,warnings.join('\n'));
+    const prior=new Map((p.anchor?.items||[]).map(x=>[x.shotId,x.versionId]));
+    const assets=new Map(p.assets.map(a=>[a.id,a]));
+    const publicLine=a=>signed(a)&&[a.source,a.credit].every(safeText);
+    let scope=!p.anchor?'current':prior.size!==p.shots.length?'partial':'pinned';
+    if(scope==='pinned'&&p.shots.some(s=>{
+      const old=s.versions.find(v=>v.id===prior.get(s.id));
+      return !old.refs.length || old.refs.some(id=>!publicLine(assets.get(id)));
+    })) scope='unavailable';
+
+    const packet={assets:[],shots:[],selected:{}};
+    if(scope==='pinned')packet.baseline={};
+    const aliases=new Map();
+    function reference(key) {
+      if(!aliases.has(key)){
+        const a=assets.get(key);
+        need(publicLine(a),'Check public credits');
+        const id='R'+String(aliases.size+1).padStart(2,'0');
+        aliases.set(key,id);
+        packet.assets.push({id,label:id,source:a.source.trim(),credit:a.credit.trim(),reviewed:true});
+      }
+      return aliases.get(key);
+    }
+    p.shots.forEach((s,i)=>{
+      const id=no(i),versions=[];
+      s.versions.forEach((v,index)=>{
+        const chosen=v.id===s.selectedVersionId;
+        const pinned=scope==='pinned'&&v.id===prior.get(s.id);
+        if(!chosen&&!pinned)return;
+        const alias=id+'-'+letter(index);
+        versions.push({id:alias,file:alias+'.ref',revision:index+1,assets:v.refs.map(reference)});
+        if(chosen)packet.selected[id]=alias;
+        if(pinned)packet.baseline[id]=alias;
+      });
+      packet.shots.push({id,title:id,versions});
+    });
+    return {packet,scope};
+  }
+
+
+  // Group exact public credit lines, even when several asset IDs share them.
+  function creditGroups(packet) {
+    const byId=new Map(packet.assets.map(a=>[a.id,a]));
+    function collect(picks) {
+      const rows=new Map();
+      for(const shot of packet.shots) {
+        const chosen=shot.versions.find(v=>v.id===picks[shot.id]);
+        for(const id of chosen.assets) {
+          const {source,credit}=byId.get(id), key=JSON.stringify([source,credit]);
+          if(!rows.has(key))rows.set(key,{source,credit,shots:[]});
+          const entry=rows.get(key);
+          if(!entry.shots.includes(shot.id))entry.shots.push(shot.id);
+        }
+      }
+      return rows;
+    }
+    const active=collect(packet.selected);
+    if(!packet.baseline)return {current:[...active.values()]};
+    const old=collect(packet.baseline);
+    const match=(a,b,keep)=>[...a].filter(([key])=>b.has(key)===keep).map(([,v])=>v);
+    return {added:match(active,old,false),removed:match(old,active,false),retained:match(active,old,true)};
+  }
+
+
   function issues(p,include=false,lang='zh') {
     const en=lang==='en';
     const text=(zh,english)=>en?english:zh;
@@ -729,7 +825,7 @@ html[lang=en] .brand b{display:inline}
       if(!v.refs.length)add(text('缺少来源。自制素材也需登记来源与署名要求','Missing source. Original material still needs a source and credit requirement'));
       for(const ref of v.refs) {
         const a=getAsset(p,ref);
-        if(!a||!a.reviewed||![a.label,a.source,a.credit].every(present))add((a?.label||ref)+' · '+text('来源或署名待核对','Source or credit needs review'));
+        if(!signed(a))add((a?.label||ref)+' · '+text('来源或署名待核对','Source or credit needs review'));
         else if(![a.source,a.credit,a.label].every(safeText))add(text('素材公开字段疑似含私有数据','Public source fields may contain private data'));
       }
     });
@@ -775,7 +871,7 @@ html[lang=en] .brand b{display:inline}
     return {info,csv:'\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n')+'\r\n',md:body.join('\n')+'\n'};
   }
   return {pin,link,brief,TYPES,MAX_FILE,id,now,clone,no,letter,need,usable,present,MAX_BYTES,asset,shot,draft,project,selected,getAsset,label,
-    reason,total,uses,lines,difference,choose,removeAsset,demo,practice,validate,parse,backup,issues,handoff};
+    reason,total,uses,lines,difference,choose,removeAsset,demo,practice,validate,parse,backup,issues,handoff,cutCredits,creditGroups};
 });
 </script>
 <script>/* Local slots are independent of project IDs. CAS checks and replacement
@@ -1759,6 +1855,30 @@ function mediaDialog(key){
 }
 
 
+function creditPanel(check) {
+  const {packet,scope}=check,groups=F.creditGroups(packet);
+  const titles={
+    added:tr('新增','Added'),removed:tr('移除','Removed'),
+    retained:tr('仍需保留','Still needed'),current:tr('当前署名','Current credits')
+  };
+  const explanation={
+    pinned:tr('与基线 r'+p.anchor?.revision+' 对比，镜号按当前顺序。','Compared with baseline r'+p.anchor?.revision+' using today’s shot numbers.'),
+    current:tr('未设交接基线。JSON 仅含当前署名。收到交接后先设基线，再换版。','No saved baseline. JSON covers the current cut only. Save a baseline before changing takes.'),
+    partial:tr('镜头集合已变。JSON 只核对当前署名，不计算差异。','The shot list changed. JSON covers the current cut only, without a comparison.'),
+    unavailable:tr('旧版有待核对或不宜分享的来源。JSON 仅含当前署名。','An earlier source needs review or is private. JSON covers the current cut only.')
+  }[scope];
+  const lists=Object.entries(groups).map(([key,rows])=>`<details data-credits="${key}">
+    <summary>${titles[key]} <strong>${rows.length}</strong></summary>
+    ${rows.length?`<ul>${rows.map(row=>`<li><b>${esc(row.credit)}</b> · ${esc(row.source)}<small>${esc(row.shots.join(" / "))}</small></li>`).join('')}</ul>`:tr('无','None')}
+  </details>`).join('');
+  return `<section class="creditPanel">
+    <strong>Cut Credits</strong> · ${esc(explanation)}
+    <div class="creditGroups">${lists}</div>
+    <div class="creditExport"><small>${tr("包含来源与署名原文。镜头、文件和素材使用代号，不含指令。仅用于复核，不能恢复项目。","Includes actual sources and credit text. Shot, file and asset labels are aliases. No prompts. For checking only, not a backup.")}</small>
+    ${btn("cutCredits",tr("下载署名核对 JSON","Save credit check JSON"),"down")}</div>
+  </section>`;
+}
+
 let delivery;
 function deliver(){
   modal(tr("剪辑交接","Editor handoff"),`<div class="bar"><strong>${esc(p.title)} · r${p.revision}</strong>${chip(tr("仅采用项","Selected takes only"))}</div>
@@ -1776,10 +1896,12 @@ function deliver(){
       return;
     }
     delivery=F.handoff(p,include);
+    delivery.check=F.cutCredits(p);
     delivery.html=renderReader(delivery.info,sceneArt,$('handoffLanguage').value);
     readerURL=URL.createObjectURL(new Blob([delivery.html],{type:'text/html;charset=utf-8'}));
     $('delivery').innerHTML=`<div class="actions exports">${btn('html',tr("下载只读交接页","Download read-only handoff"),'down','primary')}${btn('csv',tr("下载 CSV","Download CSV"),'down')}${btn('md',tr("下载 Markdown","Download Markdown"),'down')}${btn('copyDelivery',tr("复制交接","Copy handoff"),'copy')}</div>
       <p class="sendNote">${tr("独立 HTML，可离线打开。请另行传递媒体。","Offline HTML. Send media separately. ")}${p.links?.some(x=>!M.get(x.target))?tr("仍有本机媒体未重连，请核对交接文件。","Some local media is still disconnected. review the handoff."):''}</p>
+      ${creditPanel(delivery.check)}
       <iframe title="${tr("只读交接页预览","Read-only handoff preview")}" sandbox="" src="${readerURL}"></iframe>
       <div class="bar compareFooter"><small>${esc(tr(delivery.info.comparison,p.anchor?'Compared with baseline r'+p.anchor.revision:'Compared with each shot’s previous selection'))}${tr("。对方收到本次清单后，可记录下次对照起点。",". Save a baseline after the editor receives this handoff.")}</small>${btn('pin',tr("设为下次交接基线","Save baseline"),'ok')}</div>`;
   };
@@ -1902,9 +2024,12 @@ document.addEventListener('click',async e=>{
         F.need(await flush()&&await checkLatest(),tr("请处理未保存的改动或载入最新版本","Handle unsaved changes or load the latest version"));deliver();break;
       case 'pin':
         modal(tr("记录交接基线","Save handoff baseline"),`<p>${tr("将本次 r","Use revision r")}${p.revision}${tr(" 的顺序、时长与采用版本设为下一次比较起点。已有基线将被替换。请先下载本次交接文件。"," as the next comparison starting point. The existing baseline will be replaced. Download this handoff first.")}</p>`,tr("确认基线","Save baseline"),()=>{update(()=>F.pin(p));toast(tr("已记录交接基线","Handoff baseline recorded"))});break;
-      case 'csv':case 'md':case 'html':case 'copyDelivery':
+      case 'cutCredits':case 'csv':case 'md':case 'html':case 'copyDelivery':
         F.need(delivery&&await checkLatest(),tr("其他窗口已更新，请重新载入再交接","Another window has updated the project. reload before handing off"));
-        if(act==='copyDelivery')await copyText(delivery.md);
+        if(act==='cutCredits'){
+          const {scope,packet}=delivery.check;
+          download(scope==='pinned'?'cut-credits.json':'current-credits.json',JSON.stringify(packet,null,2)+'\n','application/json');
+        }else if(act==='copyDelivery')await copyText(delivery.md);
         else download((act==='csv'?'selected':'handoff')+'-'+p.id.slice(-8)+'-r'+p.revision+'.'+act,delivery[act],act==='csv'?'text/csv;charset=utf-8':act==='html'?'text/html;charset=utf-8':'text/markdown;charset=utf-8');
         break;
       case 'tasks':tasks();break;
