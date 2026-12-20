@@ -91,6 +91,29 @@ const total = {
       "先按币种分列。需要合计时，先确认换算方法与汇率。脚本只核对标签，不做换汇。")
   ]
 };
+const amount={
+  id:"amount", name:pages[0].name, file:"damaged-amount.json", label:pages[0].label,
+  title:t("Can you sign off on 92?", "这笔合计能填 92 吗？"),
+  statement:t("The draft says <mark>92</mark> in sales. No returns.",
+    "周报写着销售额 <mark>92</mark>，没有退货。"),
+  source:t("L1 &nbsp; 80<br>L2 &nbsp; <code>1__2</code>", "L1 &nbsp; 80<br>L2 &nbsp; <code>1__2</code>"),
+  ask:t("What did L2 say?", "L2 原来写的是什么？"),
+  hint:t("Removing the underscores gives 12. The total would match. Is that enough?",
+    "删掉两条下划线，第二笔就成了 12，合计正好对上。这就能发了吗？"),
+  reveal:t("Check L2", "核对 L2"),
+  result:t("L2 needs a second look", "回查第二笔"),
+  detail:t("The checker stopped at <code>source_rows[1].sales</code>. The amount contains two underscores.",
+    "销售额里有两条下划线。脚本停在第二行的 <code>source_rows[1].sales</code>。"),
+  math:t("Exit code 2. No total was calculated.", "退出码 2，未计算合计。"),
+  keep:t("Use 12", "按 12 算"), change:t("Check the original", "查原始单据"),
+  feedback:[
+    t("12 makes the draft add up, but L2 is the number you need to verify. Check the store record first.",
+      "12 能让合计对上，但周报不能替 L2 作证。先查门店的原始单据。"),
+    t("Keep L2 as received. Verify the amount against the store record, correct a copy and run the check again.",
+      "保留 L2 原样。找到门店单据，确认金额后在副本里修正，再跑一次核对。")
+  ]
+};
+$("#case-amount").textContent=t("C · Amount","C · 金额");
 $("#reports").setAttribute("aria-label",t("Weekly report examples","周报样例"));
 $("#growth").textContent=t("A · Growth","A · 增幅");
 $("#case-total").textContent=t("B · Total","B · 合计");
@@ -168,15 +191,17 @@ function display(open) {
   }
 }
 function select(){
-  const section=["#quote","#may"].includes(location.hash)?"#interview":location.hash;
+  const section=["#quote","#may"].includes(location.hash)?"#interview":
+    ["#total","#amount"].includes(location.hash)?"#report":location.hash;
   const idx=Math.max(0,pages.findIndex(p=>"#"+p.id===section));
-  selected=location.hash==="#total"?total:location.hash==="#quote"?quote:location.hash==="#may"?may:pages[idx];
+  selected=location.hash==="#amount"?amount:location.hash==="#total"?total:location.hash==="#quote"?quote:location.hash==="#may"?may:pages[idx];
   $("#interviews").hidden=pages[idx].id!=="interview";
   $("#case-may").setAttribute("aria-pressed",String(selected.id==="may"));
   $("#owner").setAttribute("aria-pressed",String(selected.id==="interview"));
   $("#case-quote").setAttribute("aria-pressed",String(selected.id==="quote"));
   $("#reports").hidden=idx!==0;
   $("#growth").setAttribute("aria-pressed",String(selected.id==="report"));
+  $("#case-amount").setAttribute("aria-pressed",String(selected.id==="amount"));
   $("#case-total").setAttribute("aria-pressed",String(selected.id==="total"));
   const feedbackLink = document.getElementById('trial-feedback');
   if (location.protocol !== 'file:') {
@@ -212,6 +237,7 @@ $("#case-may").onclick=()=>openCase("may");
 $("#case-quote").onclick=()=>openCase("quote");
 $("#growth").onclick=()=>openCase("report");
 $("#case-total").onclick=()=>openCase("total");
+$("#case-amount").onclick=()=>openCase("amount");
 pages.forEach(item=>{
   const button=document.createElement("button");
   button.textContent=item.label;
