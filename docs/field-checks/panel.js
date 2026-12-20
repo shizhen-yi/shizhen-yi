@@ -157,6 +157,11 @@ function render(){
   litreLink.hidden = key !== "claim-match";
   litreLink.href = "litre.html?lang=" + t("en","zh");
   litreLink.textContent = t("Check a multipack CSV →", "核对组合装 CSV →");
+  const gradeLink = $("gradeLink");
+  gradeLink.hidden = key !== "claim-match";
+  gradeLink.href = "packing-test.html?lang=" + t("en","zh");
+  gradeLink.textContent = t("Score 32 AI reviews →", "复核 32 条 AI 判断 →");
+
   const offerLink = $("offerLink");
   offerLink.hidden = key !== "claim-match";
   offerLink.href = "offer/" + (zh ? "zh.html" : "index.html");

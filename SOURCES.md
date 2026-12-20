@@ -107,3 +107,7 @@ The gallery adds an optional [feedback draft](docs/feedback/index.html) to [Batc
 ### One litre. Who packed it?
 
 [Claim Match](docs/field-checks/litre.html) uses a [fictional six-row worksheet](https://github.com/shizhen-yi/agent-field-checks/blob/35fdffffb0966ad27a5c244e6c910bf5050d7eb8/skills/claim-match/examples/multipack.csv) and a browser version of the [local checker](https://github.com/shizhen-yi/agent-field-checks/blob/35fdffffb0966ad27a5c244e6c910bf5050d7eb8/skills/claim-match/scripts/multipack.py). The grouping exercise follows the [Merchant Center multipack examples](https://support.google.com/merchants/answer/6324488?hl=en). The worksheet's omit marker and review labels are internal conventions. Each bottle illustration represents a declared quantity, and supplier evidence still needs human review. Gemini Neon advised on the shelf illustration and bilingual introduction.
+
+### Where did 180 mL go?
+
+[The grader](docs/field-checks/packing-test.html) replays [two recorded responses](https://github.com/shizhen-yi/agent-field-checks/tree/ed2f2d9278d7fd2646f896034c81b26218bac95b/eval/packaging) to 32 fictional supply notes. The direct run labelled each field. The second returned facts for a local checker. The primary measure is exact paired decisions. Source retention was examined after inspecting the outputs. The input-only task download excludes the answer key, and the offline kit includes it. Gemini Neon advised on the exercise and bilingual opening.
