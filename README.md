@@ -55,7 +55,7 @@ I build tools for the moment someone has to sign off on AI work. Pick a case, ch
 
 - [Trace a weekly report](https://github.com/shizhen-yi/evidence-skills/tree/main/skills/trace-weekly-report) · Recalculate net sales and growth from the underlying rows.
 - [Review an interview](https://github.com/shizhen-yi/evidence-skills/tree/main/skills/interview-evidence) · [“I did ship in May” or “I may ship in May”?](https://shizhen-yi.github.io/shizhen-yi/evidence-skills/#may) · [哪句能算成果？](https://shizhen-yi.github.io/shizhen-yi/evidence-skills/?lang=zh#may)
-- [Edit with voice](https://github.com/shizhen-yi/evidence-skills/tree/main/skills/edit-with-voice) · Keep the author's hesitation when an edit makes a claim sound certain.
+- [Edit with voice](https://github.com/shizhen-yi/evidence-skills/tree/main/skills/edit-with-voice) · [Did the edit cut the fee by 90%?](https://shizhen-yi.github.io/shizhen-yi/evidence-skills/#decimal) · [多一个点，少收多少钱？](https://shizhen-yi.github.io/shizhen-yi/evidence-skills/?lang=zh#decimal) · [Eight pairs to test a proofreader](https://gist.github.com/shizhen-yi/974e8af6a3b05ae844ce1c1f8b63de6f)
 
 <details>
 <summary>Seven more skills and four demos · 更多技能与演示</summary>
