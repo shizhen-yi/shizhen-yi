@@ -10,8 +10,10 @@ I build tools for the moment someone has to sign off on AI work. Pick a case, ch
 **02　[Evidence Skills](https://github.com/shizhen-yi/evidence-skills)**　The report got net sales right. Growth is off by 28.1 percentage points.<br>
 [Find the wrong baseline →](https://shizhen-yi.github.io/shizhen-yi/evidence-skills/) · [净额对了，增幅错在哪？](https://shizhen-yi.github.io/shizhen-yi/evidence-skills/?lang=zh)
 
-**Upstream contribution**　The photo shows a straw. Does it come with the cup?<br>
-I contributed [SKU Claim Review](https://github.com/sickn33/agentic-awesome-skills/blob/6a1a33247b4915ee3dee12beba648536c99e4ea4/skills/sku-claim-review/SKILL.md) to Agentic Awesome Skills. [Merged in #3387](https://github.com/sickn33/agentic-awesome-skills/pull/3387) · [查看共同作者署名](https://github.com/sickn33/agentic-awesome-skills/commit/6a1a33247b4915ee3dee12beba648536c99e4ea4)
+**Community contributions**
+
+- [Pinbench · merged #44](https://github.com/ocarlsen/pinbench/pull/44) — I added tests for swapped judge inputs and a missing budget reserve. The maintainer [reproduced the budget failure](https://github.com/ocarlsen/pinbench/pull/44#issuecomment-7876809204). [查看合入的测试](https://github.com/ocarlsen/pinbench/commit/f6d9847c8d6e1f06d2277bee5ce8b16daccbc7c7)
+- [SKU Claim Review](https://github.com/sickn33/agentic-awesome-skills/blob/v22.8.0/skills/sku-claim-review/SKILL.md) — A straw appears in the photo. Does it ship with the cup? My listing review Skill is in [Agentic Awesome Skills v22.8.0](https://github.com/sickn33/agentic-awesome-skills/releases/tag/v22.8.0). [查看共同作者署名](https://github.com/sickn33/agentic-awesome-skills/commit/6a1a33247b4915ee3dee12beba648536c99e4ea4)
 
 **Try in your browser**　[Find a missing receipt](https://shizhen-yi.github.io/shizhen-yi/batch-proof/receipts.html) · [Who got assigned by mistake?](https://shizhen-yi.github.io/shizhen-yi/before-you-act/compare.html) · [哪条请求没回执？](https://shizhen-yi.github.io/shizhen-yi/batch-proof/receipts.html?lang=zh) · [谁被误列为负责人？](https://shizhen-yi.github.io/shizhen-yi/before-you-act/compare.html?lang=zh)
 
@@ -51,7 +53,7 @@ I contributed [SKU Claim Review](https://github.com/sickn33/agentic-awesome-skil
 **[Evidence Skills](https://github.com/shizhen-yi/evidence-skills)** · [中文使用说明](https://github.com/shizhen-yi/evidence-skills/blob/main/README.zh-CN.md)
 
 - [Trace a weekly report](https://github.com/shizhen-yi/evidence-skills/tree/main/skills/trace-weekly-report) · Recalculate net sales and growth from the underlying rows.
-- [Review an interview](https://github.com/shizhen-yi/evidence-skills/tree/main/skills/interview-evidence) · Separate your contribution from the team's result.
+- [Review an interview](https://github.com/shizhen-yi/evidence-skills/tree/main/skills/interview-evidence) · [“I did ship in May” or “I may ship in May”?](https://shizhen-yi.github.io/shizhen-yi/evidence-skills/#may) · [哪句能算成果？](https://shizhen-yi.github.io/shizhen-yi/evidence-skills/?lang=zh#may)
 - [Edit with voice](https://github.com/shizhen-yi/evidence-skills/tree/main/skills/edit-with-voice) · Keep the author's hesitation when an edit makes a claim sound certain.
 
 <details>
