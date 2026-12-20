@@ -57,7 +57,6 @@
       ["Check a receipt", "查看回执"],
       ["Resume the queue", "恢复队列"],
       ["Compare two desks", "对照两个工位"],
-      ["Compare two desks", "对照两个工位"],
     ],
     P16: [
       ["Find the new shot", "定位替换镜头"],
@@ -65,7 +64,6 @@
     ],
   };
   const trialTasks = {
-    P09: ["check", "resume", "race"],
     P09: ["check", "resume", "race"],
     P16: ["shot", "credits"],
     P07: ["year", "retry", "receipts", "prepare"],
