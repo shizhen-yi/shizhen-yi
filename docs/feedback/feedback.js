@@ -45,10 +45,14 @@
       ["Find the changed word", "找出改动的词"],
     ],
     P07: [
-      ["Find the wrong year", "查出错误年份"],
-      ["Retry one label", "重试一张展签"],
       ["Check batch receipts", "核对批处理回执"],
       ["Prepare IDs for a new batch", "为新批次准备独立编号"],
+      ["Four requests", "四条请求"],
+      ["Invoice and refund", "发票与退款"],
+      ["Two HTTP 200s", "两条 HTTP 200 回执"],
+      ["Duplicate receipt", "重复回执"],
+      ["Find the wrong year", "查出错误年份"],
+      ["Retry one label", "重试一张展签"],
     ],
     P08: [
       ["Compare two frames", "对比两帧"],
@@ -68,7 +72,7 @@
     "P04+P05": ["packing", "record", "subject"],
     P09: ["check", "resume", "race"],
     P16: ["shot", "credits"],
-    P07: ["year", "retry", "receipts", "prepare"],
+    P07: ["receipts", "prepare", "errors", "prepared", "finish", "duplicate", "year", "retry"],
     P08: ["pair", "replay"],
     P02: ["pilot", "memo", "budget", "field-test", "sign-off"],
     "agent-handoff-check": ["handoff", "trace", "copy"],
@@ -198,6 +202,21 @@
         return b;
       }),
     );
+    // Keep the outcome controls close to the prefilled task on narrow screens.
+    if (selected === "P07") {
+      const more = document.createElement("details");
+      const summary = document.createElement("summary");
+      more.className = "batch-tasks";
+      summary.textContent = context
+        ? (lang === "en" ? "Choose a different task" : "选择其他任务")
+        : (lang === "en" ? "Choose a sample" : "选择示例任务");
+      const tasks = document.createElement("div");
+      tasks.append(...Array.from(area.children).filter((_, i) =>
+        context || !["receipts", "prepare"].includes(trialTasks.P07[i])
+      ));
+      more.append(summary, tasks);
+      area.append(more);
+    }
   }
   function render() {
     suggest();

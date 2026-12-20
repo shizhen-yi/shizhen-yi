@@ -917,7 +917,13 @@ footer{justify-content:space-between;margin-top:18px;font-size:12px}
     id('lang').lang = zh ? 'en' : 'zh-CN';
     id('experiment').hash = zh ? '中文' : '';
     id('exhibit').href = zh ? './?lang=zh' : './';
-    id('feedbackLink').href = '../feedback/index.html?project=P07&task=receipts&lang=' + (zh ? 'zh' : 'en');
+    // Use the visible built-in sample, never the URL, a file name or a result.
+    const task = {
+      gap: 'errors', both: 'errors', partial: 'errors',
+      swapped: 'prepared', restored: 'prepared',
+      finish: 'finish', conflict: 'duplicate'
+    }[example] || 'receipts';
+    id('feedbackLink').href = '../feedback/index.html?project=P07&task=' + task + '&lang=' + (zh ? 'zh' : 'en');
     put('feedbackLink', zh ? '写反馈草稿（新标签页，不带入文件或结果）' : 'Draft feedback in a new tab · No files or results copied');
     document.title = zh ? 'Batch Proof · 批量回执核对' : 'Batch Proof · Check OpenAI Batch receipts';
     put('lang', zh ? 'English' : '中文');

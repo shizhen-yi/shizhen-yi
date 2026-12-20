@@ -342,6 +342,20 @@ pre {
   gap: 7px;
   margin: 9px 0 17px;
 }
+#suggestions .batch-tasks {
+  flex-basis: 100%;
+}
+#suggestions .batch-tasks summary {
+  cursor: pointer;
+  padding: 10px 0;
+  color: var(--blue);
+  font-size: 15px;
+}
+#suggestions .batch-tasks div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
 #suggestions button {
   cursor: pointer;
   border: 1px solid #b5b7b8;
