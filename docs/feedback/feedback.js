@@ -27,6 +27,7 @@
     "P04+P05": [
       ["Check the packing list", "核对装箱单"],
       ["Export a review record", "导出审查记录"],
+      ["Check which part a value describes", "核对数值对应的部件"],
     ],
     P01: [
       ["Change the date", "修改日期"],
@@ -64,6 +65,7 @@
     ],
   };
   const trialTasks = {
+    "P04+P05": ["packing", "record", "subject"],
     P09: ["check", "resume", "race"],
     P16: ["shot", "credits"],
     P07: ["year", "retry", "receipts", "prepare"],
