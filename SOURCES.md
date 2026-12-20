@@ -103,3 +103,7 @@ The gallery adds an optional [feedback draft](docs/feedback/index.html) to [Batc
 ### Save two simulated captures
 
 [Signal Cube](docs/signal-cube/en.html) draws [the same comparison image](https://github.com/shizhen-yi/signal-cube/blob/160e59a1cd24dbfb811a3d6888d2a7a31b43a739/comparison.js) in the hosted and offline viewers. Each 240 × 240 capture is drawn once at its own size. The strip shows the difference from A to B. Host frames and simulation scores are unchanged. Gemini Neon advised on the layout, labels and bilingual introduction.
+
+### One litre. Who packed it?
+
+[Claim Match](docs/field-checks/litre.html) uses a [fictional six-row worksheet](https://github.com/shizhen-yi/agent-field-checks/blob/35fdffffb0966ad27a5c244e6c910bf5050d7eb8/skills/claim-match/examples/multipack.csv) and a browser version of the [local checker](https://github.com/shizhen-yi/agent-field-checks/blob/35fdffffb0966ad27a5c244e6c910bf5050d7eb8/skills/claim-match/scripts/multipack.py). The grouping exercise follows the [Merchant Center multipack examples](https://support.google.com/merchants/answer/6324488?hl=en). The worksheet's omit marker and review labels are internal conventions. Each bottle illustration represents a declared quantity, and supplier evidence still needs human review. Gemini Neon advised on the shelf illustration and bilingual introduction.

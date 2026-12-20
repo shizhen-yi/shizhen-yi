@@ -153,6 +153,10 @@ function render(){
   replyLink.hidden = key !== "idea-gate";
   replyLink.href = "reply.html?lang=" + t("en","zh");
   replyLink.textContent = t("What if one more person replies? →", "最后一条回复能改变决定吗？ →");
+  const litreLink = $("litreLink");
+  litreLink.hidden = key !== "claim-match";
+  litreLink.href = "litre.html?lang=" + t("en","zh");
+  litreLink.textContent = t("Check a multipack CSV →", "核对组合装 CSV →");
   const offerLink = $("offerLink");
   offerLink.hidden = key !== "claim-match";
   offerLink.href = "offer/" + (zh ? "zh.html" : "index.html");

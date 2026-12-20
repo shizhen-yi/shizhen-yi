@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Wpgl9gSdgqoE6IHUFY8OThQb8PdXCFdV1clRo2KH08M='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>One litre. Who packed it? · Claim Match</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Compare a factory twin-pack with two singles grouped by a shop. Check bottle counts, volumes and multipack values in a local CSV.">
+<link rel="canonical" href="https://shizhen-yi.github.io/shizhen-yi/field-checks/litre.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shizhen-yi.github.io/shizhen-yi/field-checks/litre.html">
+<meta property="og:title" content="One litre. Who packed it?">
+<meta property="og:description" content="The same two bottles can need different multipack entries. Try six fictional listings or review a local CSV.">
+<meta property="og:image" content="https://shizhen-yi.github.io/shizhen-yi/previews/litre.png">
+<meta property="og:image:alt" content="Two 500 mL bottles in a single factory pack and a listing draft with a multipack error.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="A local product listing review for a factory twin-pack.">
+<style>
+:root{--ink:#133e34;--sub:#426357;--paper:#fffef7;--border:#9fb9ac;--bg:#e9f3e8;--bad:#9a3420;--warn:#745218;--lemon:#ebf574}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:1100px;margin:auto;padding:22px 35px 52px}
+header,.control,.top,.score,.buttons,footer,.actions,.transfer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.top,.score,.transfer{justify-content:space-between}
+header{border-bottom:2px solid currentColor;padding-bottom:14px}
+.brand{font:700 23px/1 Georgia,serif;letter-spacing:-.03em;display:flex;align-items:center;gap:9px}
+.brand svg{width:32px;height:32px}
+button,select,.upload{font:650 15px/1.3 system-ui,sans-serif;min-height:42px;padding:10px 15px;cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:5px}
+button:disabled{opacity:.56;cursor:default}
+button:hover:enabled,.upload:hover{box-shadow:0 2px 0 var(--ink)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,.upload:focus-within{outline:3px solid #bb551a;outline-offset:3px}
+#lang{padding:7px 12px;min-height:37px}
+.top{margin:25px 0 22px;align-items:flex-end}
+h1,h2,p{margin:0}
+h1{font:550 clamp(38px,5vw,57px)/1.08 Georgia,"Songti SC",serif;letter-spacing:-.035em;text-wrap:balance}
+#lead{max-width:670px;margin-top:8px;color:var(--sub);font-size:17px}
+#count{font-weight:700;white-space:nowrap}
+.control{justify-content:space-between;gap:12px;margin-bottom:14px}
+select{max-width:100%;background:var(--paper);min-width:0}
+.control .buttons{flex:1 1 340px;flex-wrap:nowrap;gap:7px;min-width:0}
+.control select{flex:1;max-width:400px}
+#prev,#next{padding:8px;font-size:21px;min-width:44px}
+.sheet{display:grid;grid-template-columns: .94fr 1.26fr;border:1px solid var(--ink);border-radius:8px;overflow:hidden;box-shadow:0 3px 0 var(--ink);background:var(--paper)}
+.sheet>section{min-width:0;padding:24px}
+.sample{background-color:#d3e9d5;background-image:radial-gradient(#26654833 .9px,transparent .9px);background-size:14px 14px;border-right:1px solid var(--ink);display:flex;flex-direction:column}
+.ticket{display:flex;justify-content:space-between;gap:12px;font:600 14px/1.4 ui-monospace,monospace}
+#rack{display:flex;align-items:center;justify-content:center;flex:1;min-height:190px}
+#rack svg{width:100%;height:auto;max-height:222px}
+#equation{font:700 24px/1.15 Georgia,serif;text-align:center;margin:5px 0}
+#reason{text-align:center;font-size:15px;min-height:45px;padding:6px 0 2px}
+.score h2{font-size:20px;letter-spacing:-.02em}
+#verdict{font:700 14px/1.2 system-ui,sans-serif;padding:6px 10px;border-radius:3px;border:1px solid currentColor}
+[data-mark=reject]{color:var(--bad)}
+[data-mark=review]{color:var(--warn)}
+[data-mark=ready]{color:#136044}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin:15px 0}
+th,td{font-size:15px;text-align:left;padding:8px 4px;border-bottom:1px solid #c8d9ce}
+th:first-child{width:33%;padding-left:0}
+thead th{font:600 13px/1.35 ui-monospace,monospace;color:var(--sub)}
+thead th:last-child{width:35%}
+td:last-child{font-weight:650;line-height:1.25}
+td input{padding:8px 9px;width:100%;font:550 16px/1.4 ui-monospace,monospace;min-width:0;color:var(--ink);background:#fff;border:1px solid var(--border);border-radius:4px}
+tr[data-row=reject] input,input[aria-invalid=true]{background:#fff0e9;border-color:var(--bad)}
+.actions button{padding-inline:12px}
+#apply,#save{background:var(--ink);color:white}
+#apply:enabled{background:var(--lemon);color:var(--ink)}
+#hint{color:var(--sub);font-size:14px;margin-top:10px}
+.transfer{margin:25px 0 14px}
+.upload{position:relative;cursor:pointer}
+.upload input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+#notice:not(:empty){margin:5px 0 12px;font-weight:600}
+.small,details,footer{font-size:14px;color:var(--sub)}
+details{padding:15px 0;border-block:1px solid var(--border);margin:15px 0}
+details p{margin:8px 0}
+code{font-family:ui-monospace,monospace}
+summary{font-weight:650;cursor:pointer}
+a{color:var(--ink);text-underline-offset:3px}
+footer{gap:10px 24px}
+@media(max-width:900px){
+ .sheet>section{padding:17px}
+ .sheet{grid-template-columns: .78fr 1.22fr}
+ .top{align-items:start}
+ .sample .ticket{font-size:12px}
+ main{padding-inline:20px}
+}
+@media(max-width:730px){
+ main{padding:14px 14px 34px}
+ .sheet{display:block}
+ .sample{border-right:none;border-bottom:1px solid var(--ink)}
+ #rack{min-height:116px}
+ #rack svg{max-height:142px}
+ #reason{min-height:0;padding:2px 0;font-size:14px}
+ #equation{font-size:20px}
+ .top{margin:17px 0 14px;gap:9px}
+ #lead{font-size:15px}
+ h1{font-size:clamp(31px,7vw,39px)}
+ .control{gap:7px}
+ .control .buttons{flex-basis:100%}
+ .control select{max-width:none}
+ .sheet>section{padding:13px}
+ .score h2{font-size:17px}
+ .control,.transfer{font-size:14px}
+ #count{white-space:normal}
+ .transfer .buttons{gap:7px}
+ button,.upload{font-size:14px;padding-inline:10px}
+ th,td{font-size:14px;padding:7px 3px}
+ td input{padding:8px 5px}
+ .actions{gap:8px}
+ #verdict{font-size:13px}
+ #lang{min-height:38px}
+ header{padding-bottom:11px}
+}
+@media(max-width:360px){
+ th,td{font-size:13px}
+ thead th{font-size:12px}
+ th:first-child{width:34%}
+ thead th:last-child{width:32%}
+ .sheet>section{padding:10px}
+ td input{font-size:15px}
+ .actions button{padding-inline:8px}
+}
+</style>
+</head>
+<body><main>
+<header>
+<span class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#173f34" d="M4 3h28v30H4l4-4-4-4 4-4-4-4 4-4-4-4 4-3Z"/><path fill="none" stroke="#ebf574" stroke-width="3" d="M13 18l5 5 9-11"/></svg>Claim Match</span>
+<button id="lang">中文</button>
+</header>
+<div class="top"><div><h1 id="title">One litre. Who packed it?</h1>
+<p id="lead">A factory twin-pack and two singles grouped by a shop have the same volume. Try switching between TWIN and PAIR.</p></div></div>
+<noscript>Use JavaScript for the worksheet or run <a href="https://github.com/shizhen-yi/agent-field-checks/tree/main/skills/claim-match">the local Python checker</a>.</noscript>
+<div class="control"><div class="buttons"><button id="prev">←</button><select id="sku"></select><button id="next">→</button></div>
+<span id="count" role="status"></span></div>
+<div class="sheet">
+<section class="sample"><div class="ticket"><span id="caption"></span><span id="source"></span></div>
+<div id="rack" aria-hidden="true"></div><p id="equation"></p><p id="reason"></p></section>
+<section><div class="score"><h2 id="draft"></h2><span id="verdict" role="status"></span></div>
+<table><thead><tr><th id="field"></th><th id="entered"></th><th id="expected"></th></tr></thead><tbody id="rows"></tbody></table>
+<div class="actions"><button id="apply"></button><button id="undo"></button></div><p id="hint"></p>
+</section></div>
+<div class="transfer"><div class="buttons"><button id="save"></button><button id="inputs"></button></div>
+<div class="buttons"><label class="upload"><span id="uploadName"></span><input type="file" id="load" accept=".csv,text/csv"></label><button id="restart"></button></div></div>
+<p role="status" id="notice"></p>
+<p class="small" id="private"></p>
+<details><summary id="about"></summary>
+<p id="scope"></p>
+<p id="limits"></p>
+<p id="explain"></p>
+<p><a id="policy" href="https://support.google.com/merchants/answer/6324488?hl=en" rel="noreferrer"></a></p>
+<code>python3 scripts/multipack.py --report worksheet.csv</code></details>
+<footer><a id="kit" href="https://github.com/shizhen-yi/agent-field-checks/releases/tag/v1.7.0"></a><a id="guide" href="https://github.com/shizhen-yi/agent-field-checks/blob/main/skills/claim-match/format.md#bottle-worksheet"></a><a id="feedback"></a></footer>
+</main>
+<script>
+'use strict';
+const fields = ['sku','source','kind','packs','bottles_per_pack','ml_per_bottle','source_total_ml','listed_bottles','listed_each_ml','listed_total_ml','multipack'];
+const listing = fields.slice(7);
+const invalid = () => { throw new Error('Invalid worksheet'); };
+function quantity(value, factor = false) {
+  if (value === '') return null;
+  if (!/^[1-9][0-9]*$/.test(value) || value.length > (factor ? 5 : 15)) invalid();
+  return Number(value);
+}
+function declared(field, value) {
+  return field === 'multipack' && value === 'omit' ? value : quantity(value);
+}
+function parse(text) {
+  if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+  const lines = text.split(/\r\n|\n|\r/);
+  if (lines[lines.length - 1] === '') lines.pop();
+  if (lines.length < 2 || lines.length > 5001) invalid();
+  // The schema excludes commas, quotes and line breaks inside every value.
+  const split = line => {
+    const cells = line.split(',').map(v => /^"[^"]*"$/.test(v) ? v.slice(1,-1) : v);
+    if (cells.length !== fields.length) invalid();
+    return cells;
+  };
+  if (split(lines.shift()).some((name,i) => name !== fields[i])) invalid();
+  const seen = new Set();
+  return lines.map(line => {
+    const values = split(line), row = {};
+    for (let i = 0; i < fields.length; i++) {
+      const field = fields[i], value = values[i];
+      if (i < 2) {
+        if (!(i === 1 && value === '') && !/^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/.test(value)) invalid();
+        row[field] = value;
+      } else if (field === 'kind') {
+        if (!['uniform','mixed',''].includes(value)) invalid();
+        row.kind = value;
+      } else {
+        row[field] = i < 7 ? quantity(value, i < 6) : declared(field, value);
+      }
+    }
+    if (seen.has(row.sku)) invalid();
+    seen.add(row.sku);
+    return row;
+  });
+}
+function worst(items) {
+  if (items.some(item => item.decision === 'reject')) return 'reject';
+  return items.some(item => item.decision === 'review') ? 'review' : 'ready';
+}
+function checkRow(r) {
+  const bottles = r.packs * r.bottles_per_pack;
+  const total = bottles * r.ml_per_bottle;
+  let reason = 'compared';
+  if (r.kind === 'mixed') reason = 'mixed_products';
+  else if (!r.source || !r.kind || !r.packs || !r.bottles_per_pack || !r.ml_per_bottle) reason = 'missing_evidence';
+  else if (r.source_total_ml !== null && r.source_total_ml !== total) reason = 'source_total_conflict';
+  const values = [bottles,r.ml_per_bottle,total,r.packs === 1 ? 'omit' : r.packs];
+  const checks = listing.map((field,i) => {
+    const expected = reason === 'compared' ? values[i] : null;
+    const listed = r[field];
+    const decision = expected === null || listed === null ? 'review' : listed === expected ? 'ready' : 'reject';
+    return {field,listed,expected,decision};
+  });
+  return {sku:r.sku,source:r.source,reason,decision:worst(checks),checks};
+}
+function report(rows) {
+  const results = rows.map(checkRow);
+  return {decision:worst(results),rows:results};
+}
+function worksheet(rows) {
+  return [fields.join(','), ...rows.map(r => fields.map(k => r[k]).join(','))].join('\n') + '\n';
+}
+function reviewCSV(result) {
+  const lines = ['sku,source,reason,field,listed,expected,decision'];
+  for (const row of result.rows) {
+    for (const c of row.checks) lines.push([row.sku,row.source,row.reason,c.field,c.listed,c.expected,c.decision].join(','));
+  }
+  return lines.join('\n') + '\n';
+}
+if (typeof module !== 'undefined') module.exports = {parse,report,reviewCSV,worksheet};
+
+const originalCSV="sku,source,kind,packs,bottles_per_pack,ml_per_bottle,source_total_ml,listed_bottles,listed_each_ml,listed_total_ml,multipack\nSINGLE,Sheet-01,uniform,1,1,1000,1000,1,1000,1000,omit\nTWIN,Sheet-02,uniform,1,2,500,1000,2,500,1000,2\nPAIR,Sheet-03,uniform,2,1,500,1000,2,500,1000,2\nCASE,Sheet-04,uniform,2,2,250,1000,4,250,1000,4\nSWAP,Sheet-02,uniform,1,2,500,1000,1,1000,1000,omit\nHOLD,Sheet-05,uniform,,2,250,1000,4,250,1000,2\n";
+const $=id=>document.getElementById(id);
+let zh=new URLSearchParams(location.search).get('lang')==='zh';
+const t=(en,cn)=>zh?cn:en;
+let sample=true, baseline=parse(originalCSV), data=baseline.map(r=>({...r})), active=1;
+let dirty=false, busy=false;
+const names={
+ SINGLE:['One large bottle','一瓶大装'], TWIN:['Factory twin-pack','厂家双瓶装'],
+ PAIR:['Two shop singles','店家组合两瓶'], CASE:['Two factory pairs','两盒双瓶装'],
+ SWAP:['Wrong bottle size','单瓶容量有误'], HOLD:['Missing pack count','缺少组合数']
+};
+const status=key=>({
+ ready:t('Match','相符'),reject:t('Mismatch','不符'),review:t('Check','待核')
+})[key];
+function label(field) {
+ return ({
+  listed_bottles:t('Bottles','总瓶数'),listed_each_ml:t('mL each','每瓶 mL'),
+  listed_total_ml:t('Total mL','总量 mL'),multipack:'multipack'
+ })[field];
+}
+function draw(r, result) {
+ const trusted=result.reason==='compared';
+ $('source').textContent=r.source||'—';
+ $('caption').textContent=sample?t('SAMPLE SHEET','虚构资料'):t('LOCAL SHEET','本地资料');
+ $('equation').textContent=trusted?
+   r.packs+' × '+r.bottles_per_pack+' × '+r.ml_per_bottle+' mL = '+result.checks[2].expected+' mL':
+   t('Check the source','请核对资料');
+ $('reason').textContent=({
+  missing_evidence:t('A source, packing type or quantity is missing. Leave all four targets open.','资料编号、包装类型或数量缺失，四项都需核实。'),
+  mixed_products:t('Mixed products need a separate review.','混装商品需要单独复核。'),
+  source_total_conflict:t('The packing sheet total conflicts with its breakdown. Check it before editing.','资料总量和拆分数量矛盾，先核实再修改。'),
+  compared:r.packs===1?
+    t('One manufacturer unit. Leave the retailer multipack field out.','厂家原装单独出售，省略商家组合属性。'):
+    t('The shop grouped '+r.packs+' identical units. Count those units for multipack.','店家合售了 '+r.packs+' 个相同的销售单元，组合数按这些单元计算。')
+ })[result.reason];
+ const rack=$('rack');
+ rack.replaceChildren();
+ if(!trusted || r.packs*r.bottles_per_pack>8){
+  const tag=document.createElement('strong');
+  tag.style.font='bold 30px Georgia,serif';
+  tag.textContent=trusted?r.packs+' × '+r.bottles_per_pack:'?';
+  rack.append(tag);
+  return;
+ }
+ // Only the validated, bounded counts enter the drawing.
+ const bottle='<g stroke="#123e32" stroke-width="2.5" stroke-linejoin="round">'+
+  '<path fill="#fffdf1" d="M21 21h24v20q0 6 9 13l5 5q5 5 5 17v89q0 10-12 10H14q-12 0-12-10V76q0-12 5-17l5-5q9-7 9-13Z"/>'+
+  '<path fill="#96c673" stroke="none" d="M5 78h56v85q0 9-10 9H15q-10 0-10-9Z"/>'+
+  '<rect x="16" y="8" rx="3" width="34" height="17" fill="#174638"/>'+
+  '<path d="M22 12v9m6-9v9m6-9v9m6-9v9" stroke="#82aa83" stroke-width="1.7"/>'+
+  '<path d="M12 64q3-5 8-8m-9 26v78" stroke="#fffef0" stroke-width="4" stroke-linecap="round"/>'+
+  '<rect x="2" y="93" width="62" height="52" fill="#fbf6d7"/>'+
+  '<path fill="#e1ee5f" d="M19 122q6-14 25-13 5 15-13 23-11 1-12-10Z"/>'+
+  '<path d="M34 112q-2-14-13-10 2 10 13 10Z" fill="#206747"/>'+
+  '<path d="M40 118q-2 7-10 8" fill="none" stroke="#fff" stroke-linecap="round"/></g>';
+ const packWidth=72*r.bottles_per_pack+24;
+ const width=r.packs*packWidth+(r.packs-1)*20+12;
+ let art='';
+ for(let k=0;k<r.packs;k++){
+  const x=6+(packWidth+20)*k;
+  art+='<g transform="translate('+x+' 0)"><ellipse fill="#133e34" opacity=".12" cx="'+packWidth/2+'" cy="194" rx="'+(packWidth/2)+'" ry="8"/>';
+  art+='<rect x="0" y="4" width="'+packWidth+'" height="186" rx="15" fill="#edfae9" stroke="#366952" stroke-width="2.5" stroke-dasharray="6 5"/>';
+  for(let n=0;n<r.bottles_per_pack;n++)art+='<g transform="translate('+(15+n*72)+' 7)">'+bottle+'</g>';
+  if(r.bottles_per_pack>1)art+='<rect x="7" y="149" width="'+(packWidth-14)+'" height="29" rx="3" fill="#174638"/><text fill="#f8fbcc" x="'+packWidth/2+'" y="169" font-family="monospace" font-size="16" text-anchor="middle">'+r.bottles_per_pack+' × '+r.ml_per_bottle+' mL</text>';
+  art+='</g>';
+ }
+ rack.innerHTML='<svg viewBox="0 0 '+width+' 207" focusable="false">'+art+'</svg>';
+}
+function stats(){
+ let mismatch=0, held=0;
+ for(const r of data){
+  const decision=checkRow(r).decision;
+  mismatch+=decision==='reject'?1:0;
+  held+=decision==='review'?1:0;
+ }
+ return t(data.length+' rows · '+mismatch+' mismatched · '+held+' to check',
+          data.length+' 行 · '+mismatch+' 行不符 · '+held+' 行待核');
+}
+function refresh(){
+ const target=data[active];
+ let invalidEntry=false;
+ for(const key of listing){
+  const box=$(key);
+  try{
+   target[key]=declared(key,box.value);
+   box.setAttribute('aria-invalid','false');
+  }catch{
+   invalidEntry=true;box.setAttribute('aria-invalid','true');
+  }
+ }
+ const result=checkRow(target);
+ for(const c of result.checks){
+  const bad=$(c.field).getAttribute('aria-invalid')==='true';
+  const name=bad?'reject':c.decision;
+  const cell=$('out-'+c.field);
+  const value=c.expected===null?'—':String(c.expected);
+  cell.textContent=value+' · '+(bad?t('Invalid','无效'):status(name));
+  cell.dataset.mark=name;
+  cell.parentNode.dataset.row=name;
+ }
+ $('verdict').textContent=invalidEntry?t('Invalid','无效'):status(result.decision);
+ $('verdict').dataset.mark=invalidEntry?'reject':result.decision;
+ $('apply').disabled=busy||result.reason!=='compared'||(!invalidEntry&&result.decision==='ready');
+ $('count').textContent=invalidEntry?t('Check highlighted values','检查标出的输入'):stats();
+ $('hint').textContent=invalidEntry?
+  t('Use positive whole numbers up to 15 digits, a blank or omit in multipack.','限 15 位以内的正整数。未知留空，组合属性省略可填 omit。'):
+  t('Blank means unknown. Type omit only for an intentionally absent multipack field.','空白表示未知。确定省略组合属性时才写 omit。');
+ for(const id of ['save','inputs','sku','next','prev'])$(id).disabled=busy||invalidEntry;
+ $('prev').disabled||=active===0;
+ $('next').disabled||=active===data.length-1;
+}
+function rowView(){
+ $('sku').selectedIndex=active;
+ const r=data[active];
+ for(const f of listing)$(f).value=r[f]??'';
+ draw(r,checkRow(r));
+ refresh();
+}
+function translate(){
+ document.documentElement.lang=zh?'zh-CN':'en';
+ document.title=t('One litre. Who packed it?','同样一升，谁装的？')+' · Claim Match';
+ const labels={
+  title:sample?t('One litre. Who packed it?','同样一升，谁装的？'):t('Check the listing','核对商品资料'),
+  lead:sample?t('A factory twin-pack and two singles grouped by a shop both hold one litre. Switch from TWIN to PAIR to see what changes.','厂家双瓶装和店家组合的两瓶都是一升。从 TWIN 切到 PAIR，看哪一项变了。'):
+    t('Review one row at a time. Edits affect this page only.','逐行核对，修改只在本站当前页面生效。'),
+  lang:t('中文','English'),draft:t('Listing draft','上架草稿'),field:t('Field','字段'),entered:t('Draft','填报值'),expected:t('Expected','应填值'),
+  apply:t('Use checked values','采用核对值'),undo:t('Reset row','还原此行'),
+  inputs:t('Save worksheet','保存工作表'),save:t('Save review CSV','保存核对 CSV'),
+  uploadName:t('Open CSV','打开 CSV'),restart:t('Reload sample','重载样例'),
+  private:t('Files stay in this tab. Edits disappear on reload. Review IDs before sharing.','文件仅在此页面处理。刷新后编辑会消失。分享前请检查编号。'),
+  about:t('Which numbers count? How do I use my CSV?','怎么算？怎样检查自己的 CSV？'),
+  scope:t('The drawing groups bottles by manufacturer sale unit. Multipack counts identical units a retailer combines. A single factory pack uses omit in this worksheet. Never submit the word omit to a shop.','虚线圈出厂家的一个销售单元。组合数只计算店家合售的相同单元。单独出售一件原装商品时表里用 omit 表示省略，不能把这个词上传给商店。'),
+  limits:t('Save the sample worksheet as a template. Keep its header and use whole millilitres. Open up to 5,000 rows in a UTF-8 CSV under 2 MiB. Use one SKU per row. Review CSV shows one line per field. Only worksheet CSV can be opened here.','先保存样例工作表作为模板。保留表头，容量用整数毫升。每行一个 SKU，最多 5,000 行，使用不超过 2 MiB 的 UTF-8 CSV。核对表逐项列出结果，只有工作表可再次导入。'),
+  explain:t('Check source approval and any channel rules separately. For the Python version, unzip claim-match.zip and run this command beside the worksheet.','资料是否可信、渠道是否要求该字段仍需另行核实。使用 Python 时，解压 claim-match.zip，把工作表放在解压目录，再运行下方命令。'),
+  policy:t('Read Google Merchant Center’s multipack guidance ↗','查看 Google Merchant Center 组合属性说明 ↗'),
+  kit:t('Get the Python checker ↗','下载 Python 核对工具 ↗'),guide:t('CSV field guide ↗','CSV 字段说明 ↗'),feedback:t('Tell us about a mismatch ↗','反馈核对情况 ↗')
+ };
+ for(const [id,text] of Object.entries(labels))$(id).textContent=text;
+ $('feedback').href='https://shizhen-yi.github.io/shizhen-yi/feedback/?project=agent-field-checks&task=claim-match&lang='+t('en','zh');
+ for(const [key,en,cn] of [['prev','Previous listing','上一行'],['next','Next listing','下一行'],['sku','Select SKU','选择规格']])$(key).setAttribute('aria-label',t(en,cn));
+ $('sku').replaceChildren();
+ for(const [i,r] of data.entries()){
+  const opt=document.createElement('option');
+  opt.textContent=(i+1)+' / '+data.length+'   '+r.sku+(sample?' · '+t(...names[r.sku]):'');
+  opt.value=String(i);
+  $('sku').append(opt);
+ }
+ $('sku').selectedIndex=active;
+ for(const key of listing)$('label-'+key).textContent=label(key);
+ $('notice').textContent='';
+}
+function changed(){
+ dirty=true;
+ $('notice').textContent='';
+ refresh();
+}
+for(const key of listing){
+ const tr=document.createElement('tr');
+ const th=document.createElement('th');th.scope='row';
+ const caption=document.createElement('label');caption.htmlFor=key;caption.id='label-'+key;
+ const td=document.createElement('td'),out=document.createElement('td');
+ out.id='out-'+key;
+ const input=document.createElement('input');
+ input.id=key;input.type='text';input.autocomplete='off';input.spellcheck=false;
+ input.setAttribute('aria-describedby','out-'+key+' hint');
+ if(key!=='multipack')input.inputMode='numeric';
+ input.oninput=changed;
+ th.append(caption);td.append(input);tr.append(th,td,out);$('rows').append(tr);
+}
+$('lang').onclick=()=>{zh=!zh;translate();draw(data[active],checkRow(data[active]));refresh()};
+$('sku').onchange=e=>{active=Number(e.target.value);rowView()};
+$('prev').onclick=()=>{active--;rowView()};
+$('next').onclick=()=>{active++;rowView()};
+$('apply').onclick=()=>{
+ const r=checkRow(data[active]);
+ if(r.reason!=='compared')return;
+ for(const c of r.checks)$(c.field).value=c.expected;
+ changed();
+};
+$('undo').onclick=()=>{
+ data[active]={...baseline[active]};
+ $('notice').textContent='';
+ rowView();
+};
+function reset(rows,isSample) {
+ if(dirty&&!confirm(t('Replace the current worksheet and lose unsaved edits?','替换当前工作表并放弃未保存的修改？')))return;
+ baseline=rows;sample=isSample;active=isSample?1:0;dirty=false;
+ data=baseline.map(r=>({...r}));
+ translate();rowView();
+}
+$('restart').onclick=()=>reset(parse(originalCSV),true);
+$('load').onchange=async e=>{
+ const file=e.target.files[0];
+ if(!file||busy)return;
+ busy=true;$('load').disabled=$('restart').disabled=true;refresh();
+ try{
+  if(file.size>2*1024*1024)invalid();
+  const text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer());
+  reset(parse(text),false);
+ }catch{
+  $('notice').textContent=t('Could not open the file. Your current worksheet is unchanged. Check the template, IDs and counts.','打开失败，当前工作表未变。请核对模板、编号和数量。');
+ }finally{
+  busy=false;$('load').disabled=$('restart').disabled=false;$('load').value='';refresh();
+ }
+};
+function download(name,content) {
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([content],{type:'text/csv;charset=utf-8'}));
+ a.download=name;
+ document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ $('notice').textContent=t('Requested download of ','已请求下载 ')+name;
+}
+$('inputs').onclick=()=>download('worksheet.csv',worksheet(data));
+$('save').onclick=()=>download('review.csv',reviewCSV(report(data)));
+translate();rowView();
+
+</script>
+</body></html>
