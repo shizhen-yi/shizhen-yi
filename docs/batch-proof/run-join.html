@@ -6,13 +6,21 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
-<title>50,000 matches, 5,000 wrong answers · Zack Shi</title>
-<meta name="description" content="How an evaluation join can silently pair two different runs. Inspect row 10 and replay six cases with Python and SQLite.">
+<title>50,000 matches, 5,000 wrong answers · A SQL join experiment</title>
+<meta name="description" content="Join two synthetic evaluation runs on item ID. All 50,000 keys match, yet 5,000 answers are stale. Try six joins with Python and SQLite.">
 <link rel="canonical" href="https://shizhen-yi.github.io/shizhen-yi/batch-proof/run-join.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="50,000 matches, 5,000 wrong answers">
-<meta property="og:description" content="A batch can pass uniqueness, coverage and row-count checks while using yesterday’s answers. A reproducible SQLite experiment.">
+<meta property="og:description" content="Join two synthetic evaluation runs on item ID. All 50,000 keys match, yet 5,000 answers are stale. Try six joins with Python and SQLite.">
 <meta property="og:url" content="https://shizhen-yi.github.io/shizhen-yi/batch-proof/run-join.html">
+<meta property="og:image" content="https://shizhen-yi.github.io/shizhen-yi/previews/batch-run-join.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synthetic SQL replay with 50,000 matches and 5,000 wrong answers. Item 10 changed from double 10 to double 11. The join kept 20 where 22 was expected.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://shizhen-yi.github.io/shizhen-yi/previews/batch-run-join.png">
+<meta name="twitter:image:alt" content="Synthetic SQL replay with 50,000 matches and 5,000 wrong answers. Item 10 changed from double 10 to double 11. The join kept 20 where 22 was expected.">
 <style>
 *{box-sizing:border-box}
 :root{--page:#faf8f2;--blue:#154772;--text:#252c32;--muted:#4e5b62;--line:#bec7c7;--rust:#933316;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}

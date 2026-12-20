@@ -31,6 +31,17 @@ class PreviewTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Missing previews: .*receipts/retry/"):
                 previews.main()
 
+    def test_batch_proof_sql_replay_has_its_own_preview(self):
+        url = previews.SITE + "batch-proof/run-join.html"
+        self.assertTrue(previews.check(url))
+        head = previews.Head()
+        head.feed(previews.local(url).read_text(encoding="utf-8"))
+        self.assertEqual(head.fields["og:type"], "article")
+        self.assertEqual(head.fields["og:image"], previews.SITE + "previews/batch-run-join.png")
+        self.assertEqual(head.fields["twitter:image"], head.fields["og:image"])
+        self.assertEqual(head.fields["twitter:image:alt"], head.fields["og:image:alt"])
+        self.assertIn("synthetic", head.fields["og:description"].lower())
+
     def test_article_card_is_not_an_app_card(self):
         url = previews.SITE + "manual-studio/retro.html"
         markup = previews.local(url).read_text(encoding="utf-8")

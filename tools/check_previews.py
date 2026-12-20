@@ -66,6 +66,7 @@ def check(url):
     articles = {
         SITE + "manual-studio/retro.html", SITE + "manual-studio/retro-en.html",
         SITE + "receipts/retry/", SITE + "receipts/retry/en.html",
+        SITE + "batch-proof/run-join.html",
     }
     expected_type = "article" if url in articles else "website"
     if fields["og:type"] != expected_type or fields["twitter:card"] != "summary_large_image":
@@ -102,7 +103,7 @@ def main():
             "", "en/", "lab/", "ai-pm/", "ai-pm/workflow.html", "ai-pm/en.html", "ai-pm/field-test.html",
             "agent-handoff-check/", "before-you-act/", "before-you-act/pairs.html", "before-you-act/compare.html",
             "evidence-skills/", "field-checks/", "skillpack/",
-            "scope-memory/", "batch-proof/", "batch-proof/receipts.html",
+            "scope-memory/", "batch-proof/", "batch-proof/receipts.html", "batch-proof/run-join.html",
             "signal-cube/", "signal-cube/en.html", "creator/en.html", "zhiji/en.html",
             "creator/", "zhiji/", "framelog/", "framelog/en.html",
             "manual-studio/", "manual-studio/zh.html", "manual-studio/retro.html",
