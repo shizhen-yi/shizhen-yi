@@ -37,6 +37,7 @@
       ["Write a decision memo", "写决策备忘"],
       ["Check the review budget", "核对复校费用上限"],
       ["Compare two product decisions", "对照产品决策案例"],
+      ["Review a release draft", "核对发布稿"],
     ],
     P03: [
       ["Check a quote", "核对原话"],
@@ -63,7 +64,7 @@
   };
   const trialTasks = {
     P07: ["year", "retry", "receipts", "prepare"],
-    P02: ["pilot", "memo", "budget", "field-test"],
+    P02: ["pilot", "memo", "budget", "field-test", "sign-off"],
     "agent-handoff-check": ["handoff", "trace"],
     "skillpack": ["install", "upgrade", "rollback"],
     "evidence-skills": ["report", "interview", "edit", "total", "quote", "may", "amount", "decimal", "currency"],
