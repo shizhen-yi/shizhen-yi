@@ -28,8 +28,13 @@ function normalize(s) {
   return fold.checked ? s.replace(/\s+/gu, " ") : s;
 }
 // Use the same literal and context checks as the full editor.
-function matchesIn(text, phrase) {
-  return typeof inspectQuote === "function" ? inspectQuote(text, phrase) : null;
+function matchesIn(text, phrase, raw = text) {
+  // Keep offsets aligned with normalize(). A single grouping space still
+  // matters at a quote boundary, even when spaces inside the quote are folded.
+  const boundaries = fold.checked && /[\u00a0\u2009\u202f]/u.test(raw)
+    ? raw.replace(/\s+/gu, run => /^[\u00a0\u2009\u202f]$/u.test(run) ? run : " ")
+    : text;
+  return typeof inspectQuote === "function" ? inspectQuote(text, phrase, boundaries) : null;
 }
 function quoteMatch(hit) {
   if (!hit) return "unavailable";
@@ -190,7 +195,7 @@ function check() {
   const a = normalize(s),
     b = normalize(d),
     q = normalize(quote.value);
-  const hit = q.trim() ? matchesIn(b, q) : null;
+  const hit = q.trim() ? matchesIn(b, q, d) : null;
   const match = q.trim() ? quoteMatch(hit) : null;
   const showContext = () => {
     if (!hit) return;

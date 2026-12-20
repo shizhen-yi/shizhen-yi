@@ -2,7 +2,7 @@
 
 这里保存公开版本的静态副本。演示与原仓库分别更新。各项目沿用原仓库的许可条件。
 
-- [公众号 Creator · ab7e6827](https://github.com/shizhen-yi/wechat-official-account-creator/tree/ab7e682761da77ca0588c9f3074d0c836fed7f5c)。[MIT](docs/creator/LICENSE.txt) · [样例与素材说明](docs/creator/ASSETS.md)。完整编辑器复用该版本的脚本，保留本站样式。英文练习与离线版复用该编辑器的原话定位与上下文检查代码，由 `tools/offline.py` 同步生成。
+- [公众号 Creator · 06c6ef11](https://github.com/shizhen-yi/wechat-official-account-creator/tree/06c6ef11f90451fef1861a1f7cd27f50f3c65535)。[MIT](docs/creator/LICENSE.txt) · [样例与素材说明](docs/creator/ASSETS.md)。完整编辑器复用该版本的脚本，保留本站样式。英文练习与离线版复用该编辑器的原话定位与上下文检查代码，由 `tools/offline.py` 同步生成。
 - [帧笺 FrameLog · 63fdfdce](https://github.com/shizhen-yi/framelog/tree/63fdfdcea11694218bb08a030d6a5a4655c5c91c)。仅作作品展示。
 - [AI PM 产品总监 · f668468d](https://github.com/shizhen-yi/ai-pm-skill/tree/f668468db9458cfc3f675e48630fcca7eb826fe9)。仅作作品展示。
 - [智记 Zhiji · e97e50f0](https://github.com/shizhen-yi/zhiji-public/tree/e97e50f08002d69dc3bf5a394a04c06a364b71b5)。[MIT](docs/zhiji/LICENSE.txt)。此副本固定为演示模式，关闭外部连接，隐藏模型配置。
