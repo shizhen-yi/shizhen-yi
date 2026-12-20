@@ -45,6 +45,15 @@ h2{font-size:32px;letter-spacing:-.035em;margin:16px 0 6px}
 #answer{font-size:20px;line-height:1.45}
 #why,.foot p,details p{color:var(--fog);font-size:15px}
 #why{margin:14px 0 25px}
+#deadlineCheck{margin-top:24px}
+#duePrompt{font-size:16px;font-weight:600;color:var(--light)}
+#dueFlag{margin-top:12px;color:var(--blue);font:14px/1.5 var(--mono)}
+#dueFlag.warn{color:var(--amber)}
+#dueReason{font-size:15px;margin-top:5px}
+#deadlineCheck details{margin-top:12px;padding-top:9px;color:var(--fog)}
+#deadlineCheck pre{margin-bottom:0}
+#dueChoices button{padding-inline:1px;font-size:14px}
+@media(max-width:350px){#dueChoices button{font-size:13px}}
 .evidence{margin-top:auto;padding-top:15px;border-top:1px dashed #435162}
 #refs{font:14px/1.55 var(--mono);overflow-wrap:anywhere;margin-top:5px}
 #refs p{font:15px/1.45 system-ui;margin:6px 0 0}

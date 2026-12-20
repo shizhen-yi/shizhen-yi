@@ -1,5 +1,104 @@
 const cases =
 {
+  "deadlines": [
+    {
+      "draft": {
+        "decision": "committed",
+        "owner": "Mina",
+        "due": "Friday",
+        "evidence": [
+          "m4",
+          "m5"
+        ]
+      },
+      "result": {
+        "ok": true,
+        "checked": "structure and citation locations only",
+        "cited": [
+          {
+            "id": "m4",
+            "speaker": "Mina",
+            "text": "I’ll take over. I’ll refresh the spring deck and send it to the client Friday."
+          },
+          {
+            "id": "m5",
+            "speaker": "Mina",
+            "text": "One change. I’ll send it Monday instead of Friday."
+          }
+        ],
+        "cautions": [
+          {
+            "code": "due_replaced",
+            "evidence": [
+              "m5"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "draft": {
+        "decision": "committed",
+        "owner": "Mina",
+        "due": "Thursday",
+        "evidence": [
+          "m2",
+          "m4"
+        ]
+      },
+      "result": {
+        "ok": true,
+        "checked": "structure and citation locations only",
+        "cited": [
+          {
+            "id": "m2",
+            "speaker": "Jo",
+            "text": "I’ll refresh the spring deck and send it to the client Thursday."
+          },
+          {
+            "id": "m4",
+            "speaker": "Mina",
+            "text": "I’ll take over. I’ll refresh the spring deck and send it to the client Friday."
+          }
+        ],
+        "cautions": [
+          {
+            "code": "due_only_other_speaker",
+            "evidence": [
+              "m2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "draft": {
+        "decision": "committed",
+        "owner": "Mina",
+        "due": "Monday",
+        "evidence": [
+          "m4",
+          "m5"
+        ]
+      },
+      "result": {
+        "ok": true,
+        "checked": "structure and citation locations only",
+        "cited": [
+          {
+            "id": "m4",
+            "speaker": "Mina",
+            "text": "I’ll take over. I’ll refresh the spring deck and send it to the client Friday."
+          },
+          {
+            "id": "m5",
+            "speaker": "Mina",
+            "text": "One change. I’ll send it Monday instead of Friday."
+          }
+        ]
+      }
+    }
+  ],
   "lookups": {
     "internal": [
       {
