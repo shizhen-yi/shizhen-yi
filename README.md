@@ -4,8 +4,8 @@ I build tools for the moment someone has to sign off on AI work. Pick a case, ch
 
 [English portfolio](https://shizhen-yi.github.io/shizhen-yi/en/) · [中文作品集](https://shizhen-yi.github.io/shizhen-yi/) · [Agent Skills](#agent-skills) · [Install one Skill](SKILLS.md)
 
-**01　[AI PM Skill](https://github.com/shizhen-yi/ai-pm-skill)**　One more manual review takes monthly savings from 959 to 949.50. The target is 950.<br>
-[Try 159 reviews →](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#lab) · [多复核一件，还能达标吗？](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=zh#lab)
+**01　[AI PM Skill](https://github.com/shizhen-yi/ai-pm-skill)**　159 manual reviews leave the AI pilot 0.50 short of its savings target. Change the cost, find your limit and check the release draft.<br>
+[Try 159 reviews →](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#lab) · [Download the offline exercise](https://github.com/shizhen-yi/ai-pm-skill/releases/tag/review-lab-v1) · [多复核一件，还能达标吗？](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=zh#lab)
 
 **02　[Evidence Skills](https://github.com/shizhen-yi/evidence-skills)**　The report got net sales right. Growth is off by 28.1 percentage points.<br>
 [Find the wrong baseline →](https://shizhen-yi.github.io/shizhen-yi/evidence-skills/) · [净额对了，增幅错在哪？](https://shizhen-yi.github.io/shizhen-yi/evidence-skills/?lang=zh)

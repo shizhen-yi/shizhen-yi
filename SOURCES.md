@@ -85,3 +85,5 @@ The gallery adds an optional [feedback draft](docs/feedback/index.html) to [Batc
 ### Two runs, one name
 
 [Receipt replay](docs/batch-proof/same-name.html) compares Pinbench [465d770](https://github.com/ocarlsen/pinbench/commit/465d7705eda3ff5af5e9f87eaff27ad512d43180) with the [merged fix](https://github.com/ocarlsen/pinbench/commit/450512b5732005ff7ca17a9d406b7741b855ab4c). The recorded outputs come from local Python processes with a mock batch handler. The harness adds writer labels and pauses the second writer during planning. No provider requests or private run data are included. [Tests and review](https://github.com/ocarlsen/pinbench/pull/50).
+
+[Review budget](docs/ai-pm/workflow.html?lang=en#lab) uses the [AI PM reader and local calculation](https://github.com/shizhen-yi/ai-pm-skill/tree/877ab7b677e7f43054e9f42eebb2408c6f39741c/tools). The hosted and offline exercises share the same study records. Saving a file adds five local numbers to three fictional excerpts. No calculation inputs are sent to the feedback page.
