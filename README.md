@@ -5,7 +5,7 @@ I build tools for the moment someone has to sign off on AI work. Pick a case, ch
 [English portfolio](https://shizhen-yi.github.io/shizhen-yi/en/) · [中文作品集](https://shizhen-yi.github.io/shizhen-yi/) · [Agent Skills](#agent-skills) · [Install one Skill](SKILLS.md)
 
 **01　[AI PM Skill](https://github.com/shizhen-yi/ai-pm-skill)**　The pilot saves 959 a month against a target of 950. Would you sign the release draft?<br>
-[Review the draft →](https://shizhen-yi.github.io/shizhen-yi/ai-pm/sign-off.html?lang=en) · [Try 159 reviews →](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#lab) · [Download the offline exercise](https://github.com/shizhen-yi/ai-pm-skill/releases/tag/review-lab-v1)<br>
+[Review the draft →](https://shizhen-yi.github.io/shizhen-yi/ai-pm/sign-off.html?lang=en) · [Try 159 reviews →](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#lab) · [Get both exercises offline](https://github.com/shizhen-yi/ai-pm-skill/releases/tag/review-lab-v2)<br>
 [这份发布稿，你签吗？](https://shizhen-yi.github.io/shizhen-yi/ai-pm/sign-off.html?lang=zh) · [多复核一件，还能达标吗？](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=zh#lab)
 
 **02　[Evidence Skills](https://github.com/shizhen-yi/evidence-skills)**　The report got net sales right. Growth is off by 28.1 percentage points.<br>

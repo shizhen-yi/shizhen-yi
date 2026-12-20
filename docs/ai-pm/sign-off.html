@@ -148,7 +148,8 @@
     <p id="next"></p>
     <div class="end">
       <button id="download" data-copy="save"></button>
-      <a data-copy="kit" href="https://github.com/shizhen-yi/ai-pm-skill/releases/tag/review-lab-v1" target="_blank" rel="noopener noreferrer"></a>
+      <a id="resume" data-copy="resume" target="_blank" rel="noopener noreferrer"></a>
+      <a data-copy="kit" href="https://github.com/shizhen-yi/ai-pm-skill/releases/tag/review-lab-v2" target="_blank" rel="noopener noreferrer"></a>
     </div>
     <p class="muted" data-copy="how"></p>
   </section>
@@ -186,7 +187,8 @@ const copy = {
   reset: ["Reset the draft", "恢复原稿"],
   save: ["Save review input · JSON", "保存复核输入 JSON"],
   kit: ["Get the offline review kit ↗", "获取离线复核工具 ↗"],
-  how: ["To verify locally, open START.md in the kit and use your saved file as review-input.json.", "要在本地复算，请按工具包的 START.md 操作，把保存的文件命名为 review-input.json。"],
+  resume: ["Reopen in the calculator ↗", "去试算页复核 ↗"],
+  how: ["Save the JSON, then choose Open review JSON in the calculator. Nothing is sent between pages.", "保存后在试算页点「打开复核 JSON」。页面之间不会传送文件或数字。"],
   foot: ["Fictional case. Your choices stay on this page. No model runs and no release is triggered.", "本题使用虚构案例，选择仅在本页处理。不会调用模型或触发真实发布。"],
   original: ["Try your own budget ↗", "用自己的预算试算 ↗"],
   feedback: ["Tell me where you hesitated ↗", "告诉我哪一步最难判断 ↗"]
@@ -214,6 +216,9 @@ function render() {
   $("lang").lang = tr("zh-CN", "en");
   const language = tr("en", "zh");
   $("original").href = page + "ai-pm/workflow.html?lang=" + language + "#lab";
+  $("resume").href = location.protocol === "file:"
+    ? "AI-PM-Review.html?lang=" + language + "#lab"
+    : $("original").href;
   $("feedback").href = page + "feedback/?project=P02&task=sign-off&lang=" + language;
   const { count, rate, saving, staff, deadline } = scenario();
   $("math").textContent = "3,690 − 1,230 − (" + count + " × " + rate + ")";
