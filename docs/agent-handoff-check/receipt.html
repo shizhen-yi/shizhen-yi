@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fzOc6TZtF5zPobrQhl9rfNdj2+Dd2Xv0ZJ5Fr62QvkQ='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KMJhgikICeMGXsqTLzgv4VFNAdWEMANGtPjPANeABd4='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Who saw the receipt? · Agent Handoff Check</title>
@@ -108,7 +108,7 @@ footer a{padding:7px 0}
 </section>
 </main>
 <footer>
-<a id="cases"></a><a id="feedback"></a>
+<a id="copies"></a><a id="cases"></a><a id="feedback"></a>
 </footer>
 <p id="note"></p>
 <script>
@@ -164,6 +164,8 @@ function render(){
   $('repo').textContent=tr('Get the repository ↗','下载仓库 ↗');
   $('exit').textContent=tr('Expected exit '+Number(scan.review)+'. Replace --all with --row 1 to follow the numbered path. Exit 2 means invalid input.','预期退出码为 '+Number(scan.review)+'。把 --all 换成 --row 1，可查看交接单上的路径。退出码 2 表示输入有误。');
   $('cases').textContent=tr('Try an interrupted transfer →','传完最后一个字节就断线了，能重发吗？ →');
+  $('copies').textContent=tr('Which proof.txt? Compare two exports →','同名的 proof.txt，哪份才对？ →');
+  $('copies').href=base+'agent-handoff-check/copies.html'+tr('','?lang=zh');
   $('cases').href=base+'agent-handoff-check/?lang='+tr('en','zh')+'#T02';
   $('feedback').textContent=tr('Which row changed your call?','哪一行改变了你的判断？');
   $('feedback').href=base+'feedback/?project=agent-handoff-check&task=trace&lang='+tr('en','zh');

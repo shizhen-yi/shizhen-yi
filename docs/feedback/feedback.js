@@ -18,7 +18,7 @@
   };
   // Shortcuts describe tasks only. The visitor supplies the outcome.
   const examples = {
-    "agent-handoff-check": [["Review an interrupted task", "复核中断的任务"], ["Trace a circular reference", "追踪循环引用"]],
+    "agent-handoff-check": [["Review an interrupted task", "复核中断的任务"], ["Trace a circular reference", "追踪循环引用"], ["Compare two exports", "核对两次导出"]],
     "skillpack": [["Verify a fresh install", "核对首次安装"], ["Check the upgraded label", "检查升级后的展签"], ["Restore the previous label", "回退到原展签"]],
     "evidence-skills": [["Check the growth baseline", "核对增长基数"], ["Check an interview claim", "核对面试陈述"], ["Check a qualification in an edit", "核对改稿中的限定条件"], ["Check currency labels before adding rows", "汇总前核对币种"], ["Read the full turn behind a quote", "回读引语所在的完整发言"], ["Distinguish a plan from a release", "区分上线计划和实际成果"], ["Check a damaged sales amount", "核对格式异常的销售额"], ["Spot a tenfold change in an edited fee", "核对改稿中相差十倍的费率"], ["Check for swapped currencies", "核对订金和尾款的币种"]],
     "before-you-act": [["Check source visibility", "核对来源可见范围"], ["Identify the meeting owner", "核对会议责任人"], ["Compare two sets of meeting owners", "对比两次会议责任人预测"]],
@@ -71,7 +71,7 @@
     P07: ["year", "retry", "receipts", "prepare"],
     P08: ["pair", "replay"],
     P02: ["pilot", "memo", "budget", "field-test", "sign-off"],
-    "agent-handoff-check": ["handoff", "trace"],
+    "agent-handoff-check": ["handoff", "trace", "copy"],
     "skillpack": ["install", "upgrade", "rollback"],
     "evidence-skills": ["report", "interview", "edit", "total", "quote", "may", "amount", "decimal", "currency"],
     "before-you-act": ["scope", "meeting", "compare"],
