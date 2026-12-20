@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Two runs, one name. Whose receipt survives? · Pinbench</title>
+<meta name="description" content="Replay a two-process race in Pinbench. See how a fresh run could overwrite a receipt after a lost reply. Inspect the original and patched traces.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-yI2jJC1jf68EeZynzUhgPU22NkCdyPpeV6u8QLFBIbA='; script-src 'sha256-5XTfZtrW9LJcmBTbZjtQlykDr6hIjWMLJw4XpOZJt7U='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://shizhen-yi.github.io/shizhen-yi/batch-proof/same-name.html">
+<meta property="og:title" content="Two runs, one name. Whose receipt survives?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shizhen-yi.github.io/shizhen-yi/batch-proof/same-name.html">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f5ec;color:#202e31;font:16px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--accent:#ac371e;--ok:#125e52;--line:#c9c8ba;--dim:#57605d}
+main{max-width:810px;margin:auto;padding:32px 36px}header,nav,.foot,.top,.controls{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+header{border-top:3px solid;padding:10px 0 18px}label,.mono,.label,code,small{font:600 13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.035em}header b{color:var(--accent)}
+button,a{font:inherit;cursor:pointer;color:inherit}button{background:none;border:0;border-radius:0;padding:9px 12px;font-weight:600;min-height:44px}button:hover{background:#e6e4d9}a{text-underline-offset:4px;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #185e91;outline-offset:3px}button:disabled{opacity:.4;cursor:default}button[aria-pressed=true],#forward{color:#fff;background:#203335}
+h1{margin:8px 0 10px;font:650 clamp(32px,5.3vw,50px)/1.16 Georgia,"Songti SC",serif;text-wrap:balance}
+p{margin:0}#intro{max-width:40em;font-size:17px;color:var(--dim);margin:10px 0 22px}
+nav{justify-content:flex-start;gap:0;border-bottom:1px solid}nav button{flex:1}nav button[aria-pressed=false]{box-shadow:inset 0 0 0 1px var(--line)}
+.top{margin-top:22px}.top span{color:var(--accent)}.top code{font-size:15px}
+ol{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;margin:9px 0 10px;padding:0;gap:5px}
+li button{width:100%;border-top:3px solid var(--line);padding:8px 0;text-align:left;line-height:1.25;color:var(--dim);font-size:14px}
+li button.past{border-color:#758582}li button[aria-current=step]{color:var(--accent);border-color:var(--accent)}li b{display:block;font:italic 24px Georgia,serif;margin-bottom:3px}
+#moment{min-height:3.3em;margin:0 0 15px}
+.comparison{display:grid;grid-template-columns:1fr 1fr;background:#fffcf4;border:1px solid var(--line);border-left:0;border-right:0;padding:17px 0}
+section{padding:0 20px;min-width:0}section+section{border-left:1px dashed #beb9ae}section small{display:block;color:var(--dim)}section strong{display:block;font:650 26px/1.3 Georgia,"Songti SC",serif;margin:6px 0}
+section p{font-size:15px}section code{display:block;line-height:1.9;margin-top:6px}#compare.end #old,#compare.end #was{color:var(--accent)}#compare.end #new,#compare.end #now{color:var(--ok)}
+.controls{justify-content:flex-end;margin:12px 0 20px}.controls span{margin-right:auto;color:var(--dim)}
+aside{margin:10px 0 22px;padding-left:16px;border-left:3px solid var(--accent)}aside b{display:block;margin-bottom:6px}
+details{border-block:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}pre{white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,monospace}#basis,footer{font-size:14px;color:var(--dim)}#basis{margin-top:12px}footer{margin:18px 0 0}footer a{display:inline-block;margin:10px 18px 10px 0;color:#203335}
+@media(max-width:560px){main{padding:15px}header{padding:2px 0 9px}header span{font-size:12px!important}nav button,button{padding:7px 8px;font-size:14px}li button{font-size:13px}#intro{font-size:15px}#moment{font-size:15px;min-height:4.8em}.comparison{grid-template-columns:1fr;padding:0 12px}section{padding:12px 0}section+section{border-left:0;border-top:1px dashed #beb9ae}section strong{font-size:22px}section p{font-size:14px}section code{margin:0;font-size:12px}aside{font-size:15px}.top{margin-top:14px}.controls{gap:6px}h1{font-size:30px}}
+</style>
+<main>
+<header><span class="mono"><b>PINBENCH</b>　/　#50</span><button id="lang" type="button">English</button></header>
+<h1 id="title"></h1><p id="intro"></p>
+<nav id="pick"><button id="lost"></button><button id="done"></button></nav>
+<div class="top"><span class="label" id="file"></span><code id="path"></code></div>
+<ol id="track"><li><button data-step="0"></button></li><li><button data-step="1"></button></li><li><button data-step="2"></button></li><li><button data-step="3"></button></li></ol>
+<div aria-live="polite" aria-atomic="true">
+<p id="moment"></p>
+<div class="comparison end" id="compare">
+<section><small id="left"></small><strong id="old"></strong><p id="before"></p><code id="was"></code></section>
+<section><small id="right"></small><strong id="new"></strong><p id="after"></p><code id="now"></code></section>
+</div></div>
+<div class="controls"><span class="mono" id="count"></span><button id="back"></button><button id="forward"></button></div>
+<aside><b id="question"></b><p id="rule"></p></aside>
+<details><summary id="open"></summary><p id="basis"></p><pre id="raw"></pre></details>
+<footer><p id="source"></p><a id="diff" href="https://github.com/ocarlsen/pinbench/pull/50/files" target="_blank" rel="noopener"></a><a id="note" href="https://github.com/ocarlsen/pinbench/pull/48#issuecomment-7881266849" target="_blank" rel="noopener"></a></footer>
+</main>
+<script type="application/json" id="evidence">{"batch.json": {"original": {"A": {"role": "A", "status": "error", "error": "TimeoutError: mock lost create response"}, "B": {"role": "B", "status": "success", "record": {"run_name": "shared", "status": "submitted", "writer": "B", "effective_config": null}}, "receipt_writer": "B", "a_exit": 0, "b_exit": 0}, "candidate": {"A": {"role": "A", "status": "error", "error": "TimeoutError: mock lost create response"}, "B": {"role": "B", "status": "refused", "error": "PlanRefused: run 'shared' already has batch.json; check the batch before choosing another --name"}, "receipt_writer": "A", "a_exit": 0, "b_exit": 0}}, "run.json": {"original": {"A": {"role": "A", "status": "success", "record": {"run_name": "shared", "status": "submitted", "writer": "A", "effective_config": null}}, "B": {"role": "B", "status": "success", "record": {"run_name": "shared", "status": "submitted", "writer": "B", "effective_config": null}}, "receipt_writer": "B", "a_exit": 0, "b_exit": 0}, "candidate": {"A": {"role": "A", "status": "success", "record": {"run_name": "shared", "status": "submitted", "writer": "A", "effective_config": null}}, "B": {"role": "B", "status": "refused", "error": "PlanRefused: run 'shared' already exists; pass --resume shared to continue it, or choose another --name"}, "receipt_writer": "A", "a_exit": 0, "b_exit": 0}}}</script>
+<script>
+const el=id=>document.getElementById(id), set=(k,s)=>el(k).textContent=s;
+const records=JSON.parse(el("evidence").textContent);
+let en=new URLSearchParams(location.search).get('lang')!=='zh', phase=3, finished=false;
+const t=(zh,eng)=>en?eng:zh;
+function draw(){
+ const filename=finished?'run.json':'batch.json', data=records[filename], end=phase===3;
+ document.documentElement.lang=t('zh-CN','en');set('lang',t('English','中文'));
+ set('title',t('同名的两次运行，谁的回执留下了？','Two runs, one name. Whose receipt survives?'));document.title=el('title').textContent+' · Pinbench';
+ set('intro',t('进程 B 先查了名字，进程 A 却先写完。沿着同一条时间线，看两版程序如何处理这份文件。','B checked the name first. A wrote first. Follow the same four events in the original and patched runners.'));
+ set('lost',t('提交后没收到回复','Lost reply'));set('done',t('运行已完成','Finished run'));
+ el('pick').setAttribute('aria-label',t('选择过程','Choose a trace'));
+ for(const id of ['lost','done'])el(id).setAttribute('aria-pressed',String((id==='done')===finished));
+ set('file',t('同一目录','ONE DIRECTORY'));set('path','shared/'+filename);
+ document.querySelectorAll('[data-step]').forEach((item,i)=>{
+   item.innerHTML='<b>0'+(i+1)+'</b>'+t(['B 查名','A 写入','B 拿锁','看结果'],['B checks','A writes','B locks','Result'])[i];
+   item.setAttribute('aria-current',i===phase?'step':'false');item.classList.toggle('past',i<phase);
+ });
+ const events=[t('B 检查 shared 目录，没有看到回执。它开始估算这次运行的用量。','B finds no receipt in shared and starts estimating the run.'),
+ finished?t('A 用同一个名字完成运行，保存 run.json，随后释放锁。','A finishes under that name, saves run.json and releases the lock.'):t('A 先保存 batch.json，再尝试提交。回复丢失，A 退出并释放锁。这份文件是唯一的记录。','A writes batch.json before submitting. The reply is lost. A exits and releases the lock, leaving only the receipt.'),
+ t('B 估算完毕，拿到了锁。此刻目录已经变了，第一次查名的结论过期了。','B finishes planning and acquires the lock. The directory has changed since its first check.'),
+ finished?t('A 的结果已经写好。只有在拿锁之后再查一次，B 才会看到它。','A has already finished. B needs a second check under the lock to see the result.'):t('A 没收到回复，任务仍可能已被接收。保留回执，才能继续核对。','A lost the reply. The service may still have accepted the work. Keeping the receipt lets the operator investigate.')];
+ set('moment',events[phase]);el('compare').classList.toggle('end',end);
+ set('left',t('修复前','ORIGINAL')+'   465d770');set('right',t('补丁','PATCH')+'   e08f012');
+ const state=[t('名字可用','Name available'),t('A 已写入','A has written'),t('B 已拿锁','B holds the lock')];
+ const action=[t('还没有回执。','No receipt yet.'),t('A 已经释放锁。','A has released the lock.'),t('轮到 B 决定是否写入。','B must decide whether to write.')];
+ for(const [key,label,phrase,code] of [['original','old','before','was'],['candidate','new','after','now']]){
+    const owner=end?data[key].receipt_writer:phase?'A':null;
+    set(label,end?(owner==='A'?t('保留 A 的回执','A’s record survives'):t('B 覆盖了 A','B replaces A')):state[phase]);
+    set(phrase,end?(owner==='A'?t('复查发现已有文件，拒绝同名运行。','The second check finds the file and refuses the name.'):t('沿用第一次查名的结果，继续写入。','B relies on its first check and writes.')):action[phase]);
+    set(code,owner?'"writer": "'+owner+'"':'—');
+ }
+ set('count','0'+(phase+1)+' / 04');set('back',t('← 上一步','← Back'));el('back').disabled=phase===0;
+ set('forward',end?t('从头回放 ↺','Replay ↺'):t('下一步 →','Next →'));
+ set('question',t('什么情况下可以重新用这个名字？','When can the name be reused?'));
+ set('rule',t('首次创建收到明确的 401 拒绝，补丁会移除本次未被改动的临时回执。修正凭据后可手动重试。若回复丢失，先查服务方记录。缺少编号无法证明提交失败。','An explicit 401 on the first create clears its unchanged provisional receipt. Fix the credentials before trying again. If the reply was lost, check the service first. A missing ID cannot prove the request failed.'));
+ set('open',t('查看这组进程的原始记录','Inspect the process records'));
+ set('basis',t('A 和 B 是两个本地进程，写入者字段由测试脚本添加。四步用于解释复现顺序。下方是实测输出。','A and B are separate local processes. The test harness labels each writer. The four steps illustrate the sequence. The output below is recorded.'));
+ set('raw',JSON.stringify(data,null,2));
+ set('source',t('本地双进程复现，模拟服务端。无真实模型调用。外部链接需联网。','Local two-process reproduction with a mock service. No live model calls. Links require a connection.'));
+ set('diff',t('查看补丁 ↗','Inspect the patch ↗'));set('note',t('查看维护者反馈 ↗','Maintainer feedback ↗'));
+}
+el('lost').onclick=()=>{finished=false;draw()};el('done').onclick=()=>{finished=true;draw()};el('lang').onclick=()=>{en=!en;draw()};
+el('back').onclick=()=>{phase=Math.max(0,phase-1);draw()};el('forward').onclick=()=>{phase=(phase+1)%4;draw()};
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{phase=Number(b.dataset.step);draw()});draw();
+</script></html>

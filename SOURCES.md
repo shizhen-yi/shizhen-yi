@@ -81,3 +81,7 @@ The [preview images](docs/previews/) are 1200 × 630 captures of the public exam
 ### Feedback on two hosted tools
 
 The gallery adds an optional [feedback draft](docs/feedback/index.html) to [Batch receipts](docs/batch-proof/receipts.html) and [Meeting Owner Pairs comparison](docs/before-you-act/compare.html). The links carry only a fixed project and task plus the display language. Neither tool attaches files, scores or predictions. The new tab starts with a blank outcome. A visitor can review a note locally, then choose whether to open a public GitHub issue draft. The standalone release and the Hugging Face Space keep their own footers.
+
+### Two runs, one name
+
+[Receipt replay](docs/batch-proof/same-name.html) compares Pinbench [465d770](https://github.com/ocarlsen/pinbench/commit/465d7705eda3ff5af5e9f87eaff27ad512d43180) with the [proposed fix](https://github.com/shizhen-yi/pinbench/commit/e08f0126725880d2c149f9963c8aa3e701955db2). The recorded outputs come from local Python processes with a mock batch handler. The harness adds writer labels and pauses the second writer during planning. No provider requests or private run data are included. [Tests and review](https://github.com/ocarlsen/pinbench/pull/50).
