@@ -72,7 +72,7 @@ The [copy editing exercise](https://shizhen-yi.github.io/shizhen-yi/field-checks
 ## Local tools
 
 - [Agent Handoff Check · 0baa91ae](https://github.com/shizhen-yi/agent-handoff-check/tree/0baa91ae91c865ace96eb3fe1f626d2f9c29f961) · [Trace the receipt](docs/agent-handoff-check/receipt.html) or [review an interrupted transfer](docs/agent-handoff-check/index.html#T02). Run `python3 build_receipt.py receipt.html` for a byte-identical copy of the three fictional handoffs and their Python results. Neon advised on the numbered records and source switch. Run `python3 eval/replay.py --html reader.html` to check the 24 original cases. The gallery uses the same `DATA` block, with site navigation and a fallback for browsers without scripting.
-- [Skillpack · d37f5583](https://github.com/shizhen-yi/skillpack/tree/d37f558392c77bb0bdf055093226a548bbf994d4) · [Try the rollback](docs/skillpack/index.html#upgrade). Run `python3 tools/build.py --out demo-kit` in the linked checkout with an empty output directory. The [download](docs/skillpack/skillpack-kit.zip) matches the generated demo ZIP byte for byte. The repository contains the source and tests.
+- [Skillpack · 65966ba5](https://github.com/shizhen-yi/skillpack/tree/65966ba5480d8419e1ebd247faafe51f6d920c48) · [Preview file changes and roll back](docs/skillpack/index.html#upgrade). Run `python3 tools/build.py --out demo-kit` in the linked checkout with an empty output directory. The [download](docs/skillpack/skillpack-kit.zip) matches the generated demo ZIP byte for byte. The repository contains the source and tests.
 
 Neither pinned checkout includes a top-level LICENSE file. Check the project terms before reusing its contents.
 
