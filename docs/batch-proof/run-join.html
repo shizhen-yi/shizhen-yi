@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>50,000 matches, 5,000 wrong answers · Zack Shi</title>
+<meta name="description" content="How an evaluation join can silently pair two different runs. Inspect row 10 and replay six cases with Python and SQLite.">
+<link rel="canonical" href="https://shizhen-yi.github.io/shizhen-yi/batch-proof/run-join.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="50,000 matches, 5,000 wrong answers">
+<meta property="og:description" content="A batch can pass uniqueness, coverage and row-count checks while using yesterday’s answers. A reproducible SQLite experiment.">
+<meta property="og:url" content="https://shizhen-yi.github.io/shizhen-yi/batch-proof/run-join.html">
+<style>
+*{box-sizing:border-box}
+:root{--page:#faf8f2;--blue:#154772;--text:#252c32;--muted:#4e5b62;--line:#bec7c7;--rust:#933316;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
+body{margin:0;background:var(--page);color:var(--text);font:normal 20px/1.6 Georgia,"Iowan Old Style","Times New Roman",serif}
+main{width:min(730px,90%);margin:0 auto;padding:32px 0 62px}
+header,footer,figure,table,.tools,.byline,.note{font:16px/1.55 system-ui,sans-serif}
+header,.byline,.tools,footer{display:flex;gap:6px 24px;flex-wrap:wrap;align-items:baseline}
+header,footer{justify-content:space-between;border-top:3px solid var(--blue);padding-top:10px;color:var(--blue)}
+header,.kicker{font:600 13px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.byline{font-size:15px;color:var(--muted)}
+a{color:var(--blue);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+h1,h2{font-weight:normal;line-height:1.07;text-wrap:balance;letter-spacing:-.035em}
+h1{font-size:clamp(40px,7.4vw,77px);margin:44px 0 19px;color:var(--blue)}
+h1 em{color:var(--rust)}
+h2{font-size:clamp(29px,5vw,42px);margin:50px 0 14px}
+p{margin:18px 0}
+.lede{font-size:1.14em;line-height:1.46;margin:25px 0}
+.tools{padding:8px 0;border-block:1px solid var(--line);font-weight:600}
+.tools a{display:inline-flex;align-items:center;min-height:40px}
+figure{border-block:2px solid var(--blue);padding:14px 0 16px;margin:28px 0}
+.kicker{color:var(--blue);margin:0 0 12px}
+.duo{display:grid;grid-template-columns:1fr 1fr}
+.duo>div{padding:10px 0 18px}
+.duo>div+div{border-left:1px solid var(--line);padding-left:7%}
+.duo small,.duo strong,.duo span{display:block}
+.duo small{font:600 13px/1.5 var(--mono);color:var(--muted)}
+.duo strong{font:normal clamp(22px,5.5vw,44px)/1.25 Georgia,serif;color:var(--blue);margin:6px 0}
+.duo span{font:16px/1.5 var(--mono)}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+legend{padding:12px 0 8px;font-weight:600;font-size:15px}
+.options{display:flex;flex-wrap:wrap;gap:4px}
+label{display:flex;gap:8px;align-items:center;cursor:pointer;min-height:44px;padding:6px 12px;background:#e8eced;color:var(--blue);font-size:15px}
+input{accent-color:var(--blue);margin:0;width:16px;height:16px}
+label:has(:checked){background:var(--blue);color:white}
+label:focus-within{outline:2px solid var(--rust);outline-offset:2px}
+output{display:block;margin:14px 0 4px;line-height:1.55;font-weight:600;color:var(--rust)}
+output[data-result="ok"]{color:var(--blue)}
+.note{color:var(--muted);font-size:15px;margin:10px 0 16px}
+code,pre,td{font: .86em/1.55 var(--mono)}
+code{overflow-wrap:anywhere}
+pre{background:#eaece9;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid var(--blue)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:26px 0 8px}
+caption{font-weight:600;text-align:left;color:var(--blue);padding-bottom:10px}
+th,td{border-bottom:1px solid var(--line);padding:10px 6px;vertical-align:top;text-align:right}
+thead th{border-block:1px solid var(--blue);font-size:14px}
+tbody th{font-weight:500}
+th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+td{font-size:15px}
+.warn{color:var(--rust);font-weight:bold}
+footer{margin-top:46px;font-size:14px}
+@media(max-width:560px){
+ main{padding-top:18px}
+ h1{margin:30px 0 14px}
+ h2{margin-top:38px}
+ body{font-size:18px}
+ header{font-size:12px}
+ .tools{gap:4px 18px}
+ .tools a{font-size:14px}
+ .byline{gap:6px 14px;font-size:14px}
+ label{flex:1 1 100%;font-size:14px}
+ pre{font-size:13px;padding:12px 8px}
+ table,tbody th,thead th,td{font-size:13px}
+ th,td{padding:9px 3px}
+ .duo span{font-size:14px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span>Zack Shi</span><span>Data engineering</span></header>
+<article>
+<h1>50,000 matches,<br><em>5,000 wrong answers</em></h1>
+<div class="byline"><time datetime="2026-12-20">20 December 2026</time><span>Python + SQLite</span><span>Synthetic experiment</span></div>
+<p class="lede">Both files had 50,000 unique item IDs. Every question found exactly one answer. The score fell from 100% to 90% even though the function that produced the answers was still perfect.</p>
+<div class="tools"><a href="#replay">Run the experiment ↓</a><a href="#six">Compare six joins ↓</a></div>
+
+<p>Imagine grading a new version of an evaluation set. You have today’s questions and an export called <code>answers.jsonl</code>. The file looks complete. An anti-join finds no missing IDs. Before rerunning the evaluation, look at one particular answer.</p>
+
+<figure>
+<figcaption class="kicker">Item 10 &nbsp;/&nbsp; same ID in both runs</figcaption>
+<div class="duo">
+  <div><small>RUN A · OLD</small><strong>Double 10</strong><span>Answer 20</span></div>
+  <div><small>RUN B · NEW</small><strong>Double 11</strong><span>Answer 22</span></div>
+</div>
+<fieldset hidden id="controls">
+<legend>Grade run B. Which replies should the join see?</legend>
+<div class="options">
+  <label><input type="radio" name="pool" value="A" checked>A only</label>
+  <label><input type="radio" name="pool" value="both">A and B</label>
+  <label><input type="radio" name="pool" value="B">B only</label>
+</div>
+<div class="options" style="margin-top:4px">
+  <label><input type="checkbox" id="scope">Also match the run ID</label>
+</div>
+</fieldset>
+<output id="finding" aria-live="polite">Run B gets 20 from A. It expected 22. The join accepts the pair because both rows say “item 10”.</output>
+</figure>
+
+<p>Run A asks for twice the item number. Run B adds one to the input of every tenth question. The answer generator doubles whatever it receives. If we give B the whole file from A, all 50,000 answers come from the wrong run. Only 5,000 of them are numerically wrong. The other 45,000 happen to agree.</p>
+<p>That distinction matters during an incident. A spot check of item 9 would find the correct answer, 18, in either file. Even the ten-point drop is an artifact of this particular edit pattern. It tells us how many answers changed, not how many records have the wrong origin.</p>
+
+<h2>Two ways to get the join wrong</h2>
+<p>Start with two tables. Each question has a run, an item number and an input <code>n</code>. Each reply has a run, an item number and an answer. Both tables enforce uniqueness on the pair <code>(run, item)</code> within each file selection. In the experiment, <code>pool</code> names the selection of reply files on disk.</p>
+<pre aria-label="First join using the item alone">SELECT q.item, q.n, r.run, r.answer
+FROM questions AS q
+LEFT JOIN replies AS r
+  ON r.item = q.item
+ AND r.pool = 'A'
+WHERE q.run = 'B'</pre>
+<p>With only A’s file present, this join is one-to-one. A row-count assertion will pass. Even a constraint that rejects two replies for the same item will pass. Nothing in the predicate asks whether the two rows came from the same run.</p>
+<p>Change <code>'A'</code> to <code>'both'</code> to simulate a directory glob that picks up two exports. Every B question now gets two replies. The join emits 100,000 rows. Dividing the 95,000 correct pairs by all 100,000 pairs gives a plausible-looking 95%. The denominator has quietly changed from questions to pairs.</p>
+<p>Using <code>DISTINCT</code> on the item and answer hides much of the damage. The 45,000 identical pairs collapse, while 5,000 items retain two answers each. That leaves 55,000 rows and no rule for choosing the right answer. Picking the last file to arrive would make the result depend on delivery order.</p>
+
+<h2 id="six">Keep the missing rows visible</h2>
+<p>Add <code>AND r.run = q.run</code> to the join condition. Leave it out of the <code>WHERE</code> clause. When only A’s file is available, the left join should still return every B question so the missing replies can be counted.</p>
+<table>
+<caption>Grading 50,000 questions from B</caption>
+<thead><tr><th scope="col">Replies</th><th scope="col">Key</th><th scope="col">Pairs</th><th scope="col">Missing</th><th scope="col">Wrong</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td>item</td><td>50,000</td><td>0</td><td class="warn">5,000</td></tr>
+<tr><th scope="row">A + B</th><td>item</td><td class="warn">100,000</td><td>0</td><td>5,000</td></tr>
+<tr><th scope="row">A</th><td>run, item</td><td>0</td><td>50,000</td><td>n/a</td></tr>
+<tr><th scope="row">B</th><td>run, item</td><td>50,000</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">A + B</th><td>run, item</td><td>50,000</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">A labeled B</th><td>run, item</td><td>50,000</td><td>0</td><td class="warn">5,000</td></tr>
+</tbody>
+</table>
+<p class="note">Pairs count non-null replies. Missing counts unanswered questions. Wrong counts incorrect pairs. With no replies there is nothing to grade.</p>
+<p>Look at the third row. A left join still emits 50,000 rows, all with a null answer. A monitor that checks only <code>COUNT(*)</code> sees the same number as in the clean run. Counting <code>r.answer</code> works here because the replies table forbids null answers. In a real table where a null payload is legitimate, count a non-null key from the reply side.</p>
+
+<h2>Where did the run ID come from?</h2>
+<p>The last row is a deliberate failure. Take A’s original answer bodies and stamp them with B’s run ID during import. Both key columns now agree. The exact same 5,000 wrong answers get through.</p>
+<p>For a batch pipeline, I would record the submitted input snapshot and its job reference together. When downloading a result, look up the output and error references from that job record. Keep that association with the downloaded bytes. A loader that fills in the run from a command-line argument like <code>--today</code> has thrown away the independent evidence the join needs.</p>
+<p>Repeated questions are another reason to keep an item key. In B, items 10 and 11 both ask for double 11. The question text alone cannot distinguish those two occurrences. If a retry produces several valid attempts, retain the attempt IDs and decide which attempt counts before grading. The fixture deliberately allows just one answer per item per run.</p>
+
+<h2 id="replay">Try to break the check</h2>
+<p>Save <a href="run-join.py" download>run-join.py</a> and run it with Python 3.9 or later and its standard SQLite module. The script builds an in-memory database, checks all six outcomes and prints items 10 and 11. It uses no network, model or API key.</p>
+<pre aria-label="Two commands for a terminal">python3 run-join.py 27
+python3 run-join.py 50000</pre>
+<p>Start with 27 items. Only 10 and 20 change. Expect 27 matched pairs and two wrong answers when the export comes from A. Then try 29 and 30. Predict which count will change when one more item crosses a multiple of ten.</p>
+<p>For a second implementation, the <a href="https://github.com/shizhen-yi/batch-proof/blob/main/docs/run-mixup.md">Batch Proof JSONL experiment</a> reverses the output lines and gives each submission fresh IDs. It refuses to export a mixed batch when the IDs disagree. It also shows how relabeling the old answers defeats that safeguard.</p>
+<p>Which check in your pipeline would stop the single-file swap? If you try a variation, <a href="https://github.com/shizhen-yi/batch-proof/issues/new?title=SQL%20replay%20observation&amp;body=Fictional%20case%20and%20row%20count%0A%0AExpected%20result%0A%0AObserved%20result%0A%0A">share the row count and what changed</a>. Please use invented examples and leave out private files, prompts, IDs and credentials.</p>
+</article>
+<footer><span>Experiment by Zack Shi</span><a href="receipts.html?case=errors">Try four out-of-order JSONL requests ↗</a></footer>
+</main>
+<script>
+(() => {
+  const controls = document.getElementById('controls');
+  const scope = document.getElementById('scope');
+  const finding = document.getElementById('finding');
+  function show() {
+    const pool = controls.querySelector('input[name="pool"]:checked').value;
+    const replies = [{run:'A',answer:20},{run:'B',answer:22}].filter(row =>
+      (pool === 'both' || pool === row.run) && (!scope.checked || row.run === 'B')
+    );
+    finding.dataset.result = replies.length === 1 && replies[0].answer === 22 ? 'ok' : 'review';
+    finding.textContent = replies.length === 0
+      ? 'No reply matches run B. Item 10 stays in the left join with a null answer. There is nothing to grade.'
+      : replies.length === 2
+      ? 'Run B gets both 20 and 22. One question now contributes two rows to the score.'
+      : replies[0].answer === 20
+      ? 'Run B gets 20 from A. It expected 22. The join accepts the pair because both rows say “item 10”.'
+      : 'Run B gets 22 from B. One question, one correct answer.';
+  }
+  controls.hidden = false;
+  controls.addEventListener('change', show);
+  window.addEventListener('pageshow', show);
+  show();
+})();
+</script>
+</body>
+</html>
