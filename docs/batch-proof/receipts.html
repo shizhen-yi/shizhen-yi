@@ -164,6 +164,11 @@ footer{justify-content:space-between;margin-top:18px;font-size:12px}
 .walk .docket{padding-bottom:9px;margin-bottom:12px}
 .walk #explain{margin:9px 0}
 .walk #linePreview{margin-top:8px}
+#pairDemo{margin:12px 0;padding:10px 0;border-block:1px dashed var(--rule);font-size:15px;overflow-wrap:anywhere}
+#pairDemo strong{font:600 14px var(--mono)}
+#pairDemo button{margin:10px 0 4px;max-width:100%}
+#pairDemo a{display:inline-block;color:var(--dark);padding:8px 0;text-underline-offset:3px}
+#pairDemo p{margin:6px 0}
 #toTop,#useFiles{display:none}
 @media(max-width:820px){
   .walk #result{grid-row:1}
@@ -244,6 +249,12 @@ footer{justify-content:space-between;margin-top:18px;font-size:12px}
       </div>
       <h2 tabindex="-1" id="summaryTitle"></h2>
       <p role="status" id="explain"></p>
+      <section id="pairDemo" hidden aria-labelledby="filePair">
+        <strong id="filePair"></strong>
+        <p id="pairReason"></p>
+        <button id="changePair" type="button" class="primary"></button><br>
+        <a href="chat-or-scores.html" id="watchPair" data-text="watchPair"></a>
+      </section>
       <div id="linePreview" hidden>
         <table>
           <thead><tr><th scope="col" data-text="requestLine"></th><th scope="col" data-text="fileLine"></th><th scope="col" data-text="statusHeading"></th></tr></thead>
@@ -801,6 +812,13 @@ footer{justify-content:space-between;margin-top:18px;font-size:12px}
     required: ['Choose JSONL', '选择 JSONL 文件'], optional: ['Optional', '选填'],
     selected: ['Selected', '已选择'], run: ['Check receipts', '核对回执'], reset: ['Reset', '清空'],
     limit: ['8 MiB total · 20,000 lines per file · UTF-8. An empty output file is valid.', '合计不超过 8 MiB，每份最多 2 万行，使用 UTF-8。结果文件可以为空。'],
+    wrongTypeTag: ['Example / chat', '示例 / 聊天'],
+    scoreTypeTag: ['Example / score', '示例 / 评分'],
+    changeToScore: ['Use score.jsonl instead', '换成 score.jsonl'],
+    changeToChat: ['Switch back to chat.jsonl', '换回 chat.jsonl'],
+    whyChat: ['Both IDs match. Both replies contain scores, but the requests asked for chat completions.', '两个编号都对得上。请求是聊天，回执里却是分数。'],
+    whyScore: ['The same replies fit these scoring requests. Check the row numbers below. Matching types alone cannot identify the original job.', '保留原回执，改用评分请求。看下方行号，回执顺序是反的。类型一致仍需核实批次来源。'],
+    watchPair: ['Watch the replay and get the files', '看实录，获取示例文件'],
     finishTag: ['Example / HTTP 200', '示例 / HTTP 200'],
     finishNote: ['Both replies say “Paris” and have HTTP 200. Request 1 has finish_reason: stop. Request 2 has finish_reason: null. Check the saved reply before grading it.', '两条回执都是 HTTP 200，答案都是 Paris。第 1 条的 finish_reason 是 stop，第 2 条是 null。评分前请先核对第 2 条原始回执。'],
     partialTag: ['Example / four requests', '示例 / 四条请求'],
@@ -1003,7 +1021,16 @@ footer{justify-content:space-between;margin-top:18px;font-size:12px}
     id('issues').replaceChildren();
     put('omitted', '');
     const trial = example === 'gap' || example === 'both' || example === 'partial';
-    document.body.classList.toggle('walk', trial);
+    const scorePair = example === 'scoreType';
+    const pairDemo = scorePair || example === 'wrongType';
+    id('pairDemo').hidden = !pairDemo;
+    if (pairDemo) {
+      put('filePair', (scorePair ? 'score' : 'chat') + '.jsonl + results.jsonl');
+      put('pairReason', t(scorePair ? 'whyScore' : 'whyChat'));
+      put('changePair', t(scorePair ? 'changeToChat' : 'changeToScore'));
+      id('watchPair').href = 'chat-or-scores.html' + (zh ? '?lang=zh' : '');
+    }
+    document.body.classList.toggle('walk', trial || pairDemo);
     id('result').classList.toggle('exampleNav', Boolean(example));
     id('linePreview').hidden = !ready || lesson;
     id('receiptRows').replaceChildren();
@@ -1149,6 +1176,24 @@ footer{justify-content:space-between;margin-top:18px;font-size:12px}
     if (['gap', 'both', 'partial'].includes(example)) showCoverage(example === 'gap');
   };
   const jsonLines = rows => new TextEncoder().encode(rows.map(row => JSON.stringify(row)).join('\n'));
+  // Fictional files from Batch Proof v0.8.3 examples/receipts/operation.
+  function showFilePair(score) {
+    clear(true);
+    example = score ? 'scoreType' : 'wrongType';
+    const files = {
+      "chat": "{\"custom_id\":\"row-1\",\"method\":\"POST\",\"url\":\"/v1/chat/completions\",\"body\":{\"model\":\"example-chat\",\"messages\":[{\"role\":\"user\",\"content\":\"Which country is Lisbon in?\"}]}}\n{\"custom_id\":\"row-2\",\"method\":\"POST\",\"url\":\"/v1/chat/completions\",\"body\":{\"model\":\"example-chat\",\"messages\":[{\"role\":\"user\",\"content\":\"Which country is Seoul in?\"}]}}\n",
+      "score": "{\"custom_id\":\"row-1\",\"method\":\"POST\",\"url\":\"/v1/score\",\"body\":{\"model\":\"example-score\",\"queries\":\"Capital of Portugal\",\"documents\":[\"Lisbon\"]}}\n{\"custom_id\":\"row-2\",\"method\":\"POST\",\"url\":\"/v1/score\",\"body\":{\"model\":\"example-score\",\"queries\":\"Capital of Portugal\",\"documents\":[\"Seoul\"]}}\n",
+      "results": "{\"custom_id\":\"row-2\",\"response\":{\"status_code\":200,\"body\":{\"object\":\"list\",\"data\":[{\"index\":0,\"object\":\"score\",\"score\":0.03}]}}}\n{\"custom_id\":\"row-1\",\"response\":{\"status_code\":200,\"body\":{\"object\":\"list\",\"data\":[{\"index\":0,\"object\":\"score\",\"score\":0.95}]}}}\n"
+    };
+    const bytes = new TextEncoder();
+    finish(BatchReceipts.reconcile({
+      requests: bytes.encode(score ? files.score : files.chat),
+      output: bytes.encode(files.results)
+    }));
+  }
+  id('changePair').onclick = () => {
+    if (example === 'scoreType' || example === 'wrongType') showFilePair(example === 'wrongType');
+  };
   function showFinish() {
     clear(true);
     example = 'finish';
@@ -1216,6 +1261,7 @@ footer{justify-content:space-between;margin-top:18px;font-size:12px}
   if (new URLSearchParams(location.search).get('case') === 'prepared') tryPrepared(true);
   else if (new URLSearchParams(location.search).get('case') === 'errors') showCoverage(false);
   else if (new URLSearchParams(location.search).get('case') === 'finish') showFinish();
+  else if (new URLSearchParams(location.search).get('case') === 'scores') showFilePair(false);
   else clear(true);
 })();
 </script>

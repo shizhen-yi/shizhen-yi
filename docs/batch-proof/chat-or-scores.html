@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Why did chat return two scores? · Batch Proof</title>
+<meta name="description" content="Watch two JSONL batches reuse the same custom_id values. Switch the request file in Batch Proof to see which rows match. Try the example without an API key.">
+<link rel="canonical" href="https://shizhen-yi.github.io/shizhen-yi/batch-proof/chat-or-scores.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shizhen-yi.github.io/shizhen-yi/batch-proof/chat-or-scores.html">
+<meta property="og:title" content="Why did chat return two scores?">
+<meta property="og:description" content="Both IDs match. The file is still wrong. Watch the ten-second replay, then switch the JSONL files yourself.">
+<meta property="og:image" content="https://shizhen-yi.github.io/shizhen-yi/batch-proof/chat-or-scores.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Batch Proof blocks export when two chat requests receive scores.">
+<meta property="og:video" content="https://shizhen-yi.github.io/shizhen-yi/batch-proof/chat-or-scores.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1280">
+<meta property="og:video:height" content="720">
+<meta name="twitter:image:alt" content="Batch Proof blocks export when two chat requests receive scores.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Why did chat return two scores?",
+  "description": "Two JSONL batches reuse the same custom_id values. The Batch Proof checker blocks export for chat requests, then matches both score requests to the results in reverse order.",
+  "thumbnailUrl": "https://shizhen-yi.github.io/shizhen-yi/batch-proof/chat-or-scores.png",
+  "contentUrl": "https://shizhen-yi.github.io/shizhen-yi/batch-proof/chat-or-scores.mp4",
+  "uploadDate": "2026-12-21T04:42:06+08:00",
+  "duration": "PT10S",
+  "inLanguage": "en"
+}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f8f6ee;--ink:#1f2826;--green:#063f36;--rust:#9a3914;--rule:#b6bcb1;--mono:ui-monospace,"SFMono-Regular",monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(900px,92%);margin:0 auto 34px}
+header,footer{display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap}
+header{border-bottom:2px solid var(--green);padding:12px 0}
+a,button{color:var(--green);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid #126eac;outline-offset:3px}
+.brand{font-size:20px;display:flex;align-items:center;gap:11px;font-weight:720;letter-spacing:-.4px;margin-right:auto;text-decoration:none}
+.brand::before{content:"";height:22px;width:24px;transform:skew(-13deg);background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 6px)}
+header button{padding:6px;border:none;background:transparent;font:inherit;cursor:pointer}
+h1{font:500 clamp(33px,5vw,54px)/1.05 Georgia,"Songti SC",serif;letter-spacing:-.04em;margin:18px 0}
+video{display:block;width:100%;height:auto;background:var(--green);aspect-ratio:16/9;border:1px solid var(--green)}
+section{display:flex;align-items:center;justify-content:space-between;gap:12px 22px;margin:18px 0}
+p{margin:4px 0}
+.beat{display:flex;align-items:baseline;gap:12px}
+time{flex:none;font:600 14px/1.4 var(--mono);color:var(--rust)}
+#try{flex:none;background:var(--rust);text-decoration:none;padding:13px 20px;color:white;font-weight:650}
+#try:hover{background:#782808}
+footer{padding:14px 0;border-top:1px solid var(--rule);font-size:15px}
+footer a{display:flex;align-items:center;min-height:40px}
+.small{color:#525d54;font-size:14px}
+#playback{font:13px var(--mono);letter-spacing:.04em}
+@media(max-width:760px){
+ section{flex-direction:column;align-items:stretch}
+ #try{text-align:center}
+ header,footer{gap:4px 13px}
+ h1{letter-spacing:-.025em}
+ #playback{font-size:12px}
+ .beat{gap:9px}
+}
+@media(max-width:440px){#playback{order:3;width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a class="brand" href="https://github.com/shizhen-yi/batch-proof">Batch Proof</a>
+  <span id="playback" data-zh="0.8.3 版 · 10 秒 · 英文无声实录">v0.8.3 · 10 s · Silent replay</span>
+  <button id="lang" lang="zh-CN" hidden>中文</button>
+</header>
+<h1 data-zh="聊天请求为什么收到了两个分数？">Why did chat return two scores?</h1>
+<video controls muted playsinline preload="metadata" width="1280" height="720" src="chat-or-scores.mp4" poster="chat-or-scores.png" aria-labelledby="playback" aria-describedby="transcript"></video>
+<section>
+  <div id="transcript">
+    <p class="beat"><time datetime="PT0S">0:00</time><span data-zh="两个编号都匹配，但聊天请求收到的是分数。导出被拦截。">Both IDs match. The chat requests got scores, so export is blocked.</span></p>
+    <p class="beat"><time datetime="PT4S">0:04</time><span data-zh="保留结果，换成评分请求。导出索引显示第 1 行对应第 2 行，第 2 行对应第 1 行。">Switch to score requests. The saved index pairs rows 1 → 2 and 2 → 1.</span></p>
+  </div>
+  <a id="try" href="receipts.html?case=scores" data-zh="试试更换请求文件 →">Try the file swap →</a>
+</section>
+<footer>
+  <a id="files" href="https://github.com/shizhen-yi/batch-proof/tree/v0.8.3/examples/receipts/operation" data-zh="三份 JSONL 样例">Three JSONL files</a>
+  <a id="cli" href="https://github.com/shizhen-yi/batch-proof/blob/v0.8.3/examples/receipts/TRY.md#two-ids-match-but-both-replies-are-scores" data-zh="用 Python 复现">Repeat in Python</a>
+  <a href="chat-or-scores.mp4" data-zh="只看 MP4">MP4 only</a>
+  <a id="feedback" href="https://github.com/shizhen-yi/batch-proof/issues/new?title=Chat%20and%20score%20example" data-zh="反馈试用体验">Share feedback</a>
+</footer>
+<p class="small" data-zh="两批虚构数据重复使用了相同的 custom_id。类型相符也不能证明两个文件来自同一批。反馈公开可见，请只谈样例。">Two fictional batches reuse the same custom_id values. Matching types alone cannot prove the files came from the same job. Feedback is public. Stick to the sample.</p>
+<noscript>Enable JavaScript to try the swap, or follow the Python steps. 请启用脚本试用，也可用 Python 复现。</noscript>
+</main>
+<script>
+const toggle = document.getElementById('lang');
+const zh = new URLSearchParams(location.search).get('lang') === 'zh';
+if (zh) {
+  document.documentElement.lang = 'zh-CN';
+  document.querySelectorAll('[data-zh]').forEach(el => { el.textContent = el.dataset.zh; });
+  document.title = document.querySelector('h1').textContent + ' · Batch Proof';
+  document.getElementById('try').href += '&lang=zh';
+  document.getElementById('cli').hash = '两个编号都对为什么拿到了分数';
+  toggle.textContent = 'English';
+  toggle.lang = 'en';
+}
+const feedback = document.getElementById('feedback');
+const issue = new URL(feedback.href);
+const prompts = zh ? [
+  '公开反馈。请只谈虚构样例，不要提供自己的文件、提示词或编号。',
+  '你看了视频，还是也动手换了文件？',
+  '哪一步与预期不同？你实际看到了什么？'
+] : [
+  'Public feedback. Use the sample only. Leave out private files, prompts and IDs.',
+  'Did you watch the replay, try the file swap, or both?',
+  'What did you expect at that step? What did you see?'
+];
+issue.searchParams.set('body', prompts.join('\n\n'));
+feedback.href = issue.href;
+toggle.hidden = false;
+toggle.onclick = () => location.assign(zh ? 'chat-or-scores.html' : 'chat-or-scores.html?lang=zh');
+</script>
+</body>
+</html>
