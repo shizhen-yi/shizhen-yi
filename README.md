@@ -12,12 +12,12 @@ I build tools for the moment someone has to sign off on AI work. Pick a case, ch
 
 **Community contributions**
 
-- **Pinbench** · Three merged PRs cover [swapped judge inputs](https://github.com/ocarlsen/pinbench/pull/44), [missing budget reserves](https://github.com/ocarlsen/pinbench/pull/45) and [batch results from the wrong run](https://github.com/ocarlsen/pinbench/pull/48). The maintainer closed [#27](https://github.com/ocarlsen/pinbench/issues/27). [维护者确认三项修复已合入](https://github.com/ocarlsen/pinbench/pull/48#issuecomment-7881266849)
-  Follow-up [#50](https://github.com/ocarlsen/pinbench/pull/50) · [Replay the race between two runs with the same name](https://shizhen-yi.github.io/shizhen-yi/batch-proof/same-name.html) · [逐步看同名运行如何覆盖回执](https://shizhen-yi.github.io/shizhen-yi/batch-proof/same-name.html?lang=zh)
+- **Pinbench** · Four merged PRs cover [swapped judge inputs](https://github.com/ocarlsen/pinbench/pull/44), [missing budget reserves](https://github.com/ocarlsen/pinbench/pull/45), [batch results from the wrong run](https://github.com/ocarlsen/pinbench/pull/48) and [one run overwriting another’s receipt](https://github.com/ocarlsen/pinbench/pull/50). [维护者确认前三份贡献解决了 #27](https://github.com/ocarlsen/pinbench/pull/48#issuecomment-7881266849)
+  [Replay the race between two runs with the same name](https://shizhen-yi.github.io/shizhen-yi/batch-proof/same-name.html) · [逐步看同名运行如何覆盖回执](https://shizhen-yi.github.io/shizhen-yi/batch-proof/same-name.html?lang=zh)
 - **SnapKitLab** · [Merged fix and tests #1](https://github.com/snapkitlab/snapkitlab/pull/1). A missing batch ID could match a real ID like `(line-1)`. Rows without IDs now keep their display labels but never join on those labels. [维护者确认合入主分支](https://github.com/snapkitlab/snapkitlab/pull/1#issuecomment-7879329783)
 - [SKU Claim Review](https://github.com/sickn33/agentic-awesome-skills/blob/v22.8.0/skills/sku-claim-review/SKILL.md) — A straw appears in the photo. Does it ship with the cup? My listing review Skill is in [Agentic Awesome Skills v22.8.0](https://github.com/sickn33/agentic-awesome-skills/releases/tag/v22.8.0). [查看共同作者署名](https://github.com/sickn33/agentic-awesome-skills/commit/6a1a33247b4915ee3dee12beba648536c99e4ea4)
 
-**Try in your browser**　[Find a missing receipt](https://shizhen-yi.github.io/shizhen-yi/batch-proof/receipts.html) · [Who got assigned by mistake?](https://shizhen-yi.github.io/shizhen-yi/before-you-act/compare.html) · [哪条请求没回执？](https://shizhen-yi.github.io/shizhen-yi/batch-proof/receipts.html?lang=zh) · [谁被误列为负责人？](https://shizhen-yi.github.io/shizhen-yi/before-you-act/compare.html?lang=zh)
+**Try in your browser**　[How did a refund become an invoice?](https://shizhen-yi.github.io/shizhen-yi/batch-proof/receipts.html?case=prepared) · [Who got assigned by mistake?](https://shizhen-yi.github.io/shizhen-yi/before-you-act/compare.html) · [退款怎么成了发票？](https://shizhen-yi.github.io/shizhen-yi/batch-proof/receipts.html?case=prepared&lang=zh) · [谁被误列为负责人？](https://shizhen-yi.github.io/shizhen-yi/before-you-act/compare.html?lang=zh)
 
 ## More decisions to try
 
