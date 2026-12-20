@@ -145,6 +145,10 @@ function render(){
   challenge.hidden = key !== "claim-match";
   challenge.href = "copy-review/" + (zh ? "zh.html" : "");
   challenge.textContent = t("Edit three listings →", "试改三条商品标题 →");
+  const cueLink = $("cueLink");
+  cueLink.hidden = key !== "cut-credits";
+  cueLink.href = "cues.html?lang=" + t("en","zh");
+  cueLink.textContent = t("Cut the music. Cut the credit? →", "剪掉配乐，署名也删吗？ →");
   const replyLink = $("replyLink");
   replyLink.hidden = key !== "idea-gate";
   replyLink.href = "reply.html?lang=" + t("en","zh");
