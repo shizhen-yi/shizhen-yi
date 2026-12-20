@@ -69,6 +69,29 @@ const pages = [
         "可以写成“大概少了 12.5% 的返工，样本我还没跑完。”")],
   }
 ];
+const decimal = {
+  id:"decimal", name:"edit-with-voice", file:"one-dot.json",
+  label:t("Draft","改稿保真"),
+  title:t("Would you sign off on this fee?", "这笔服务费，你会签字吗？"),
+  statement:t("“The service fee was <mark>.5%</mark>.”","“服务费率为 <mark>.5%</mark>。”"),
+  source:t("Proposed edit · Fictional $1,000 invoice", "建议稿 · 虚构账单金额为 1,000 美元"),
+  ask:t("How much would you pay?", "这笔服务费是多少？"),
+  hint:t("Read the rate aloud. Now compare it with the original line.", "读一遍费率，再和原句对一对。"),
+  reveal:t("Compare drafts","对照原稿"),
+  result:t("“The service fee was <strong>5%</strong>.”", "“服务费率为 <strong>5%</strong>。”"),
+  detail:t("The original fee is $50. The edit adds one decimal point and drops it to $5.",
+    "原稿算出 50 美元。多了一个小数点，服务费就只剩 5 美元。"),
+  math:'<code class="warning">numbers-changed</code> '+t("Preview · sentence 2", "预检 · 第 1 句"),
+  keep:t("Accept .5%","采用 .5%"), change:t("Keep 5%","保留 5%"),
+  feedback:[
+    t("The edit cuts the fee by $45. The script warns you but still applies an approved change. Check the invoice first.",
+      "这样改会少收 45 美元。脚本会提醒你，确认后仍会执行。请先核对账单。"),
+    t("The original says 5%. Keep it until the author confirms a change. Writing .5% as 0.5% would keep the same value.",
+      "原稿写的是 5%，改动前先找作者确认。若只是把 .5% 写成 0.5%，数值才没变。")],
+};
+$("#edits").setAttribute("aria-label",t("Editing examples","改稿练习"));
+$("#qualifier").textContent=t("A · Wording","A · 限定词");
+$("#case-decimal").textContent=t("B · Decimal","B · 小数点");
 const total = {
   id:"total", name:pages[0].name, file:"mixed-currency.json", label:pages[0].label,
   title:t("Can we report USD 100?", "合计是 100 美元吗？"),
@@ -191,10 +214,14 @@ function display(open) {
   }
 }
 function select(){
-  const section=["#quote","#may"].includes(location.hash)?"#interview":
+  const section=location.hash==="#decimal"?"#edit":
+    ["#quote","#may"].includes(location.hash)?"#interview":
     ["#total","#amount"].includes(location.hash)?"#report":location.hash;
   const idx=Math.max(0,pages.findIndex(p=>"#"+p.id===section));
-  selected=location.hash==="#amount"?amount:location.hash==="#total"?total:location.hash==="#quote"?quote:location.hash==="#may"?may:pages[idx];
+  selected=location.hash==="#decimal"?decimal:location.hash==="#amount"?amount:location.hash==="#total"?total:location.hash==="#quote"?quote:location.hash==="#may"?may:pages[idx];
+  $("#edits").hidden=pages[idx].id!=="edit";
+  $("#qualifier").setAttribute("aria-pressed",String(selected.id==="edit"));
+  $("#case-decimal").setAttribute("aria-pressed",String(selected.id==="decimal"));
   $("#interviews").hidden=pages[idx].id!=="interview";
   $("#case-may").setAttribute("aria-pressed",String(selected.id==="may"));
   $("#owner").setAttribute("aria-pressed",String(selected.id==="interview"));
@@ -213,6 +240,7 @@ function select(){
   $("#locale").href=t("?lang=zh","?lang=en")+"#"+selected.id;
   document.querySelectorAll("nav button").forEach((b,i)=>b.setAttribute("aria-pressed", String(i===idx)));
   $("#slug").textContent="0"+(idx+1)+"  /  "+selected.label;
+  document.title=selected.title+" · Evidence Skills";
   $("h2").textContent=selected.title;
   $("#extract").innerHTML="<blockquote>"+selected.statement+"</blockquote><p>"+selected.source+"</p>";
   $("#example").href=root+"examples/"+selected.file;
@@ -232,6 +260,8 @@ function openCase(id){
   // Update copyable links before the deferred hashchange.
   select();
 }
+$("#qualifier").onclick=()=>openCase("edit");
+$("#case-decimal").onclick=()=>openCase("decimal");
 $("#owner").onclick=()=>openCase("interview");
 $("#case-may").onclick=()=>openCase("may");
 $("#case-quote").onclick=()=>openCase("quote");
