@@ -42,7 +42,11 @@ set('dueInspect','Inspect this draft and the Python result','查看这份草稿�
 const dates={Thursday:'周四',Friday:'周五',Monday:'周一'}
 const choices=cases.deadlines.map(({draft})=>t(draft.due,dates[draft.due]))
 control('dueChoices',choices,i=>draftIndex=i)
-function dateCheck(show){
+set('editText','Leave Friday out of the last line','最后一句不再提周五')
+$('shortEdit').onchange=()=>{location.hash=$('shortEdit').checked?'revision':'deadline'}
+function dateCheck(show,short){
+  $('wording').hidden=!show
+  $('shortEdit').checked=short
   $('deadlineCheck').hidden=!show
   if(!show){
     draftIndex=0
@@ -50,25 +54,29 @@ function dateCheck(show){
     return
   }
   select('dueChoices',draftIndex)
-  const current=cases.deadlines[draftIndex]
+  const current=(short?cases.revision:cases).deadlines[draftIndex]
   const flag=current.result.cautions?.[0]
   const reasons={
-    due_replaced:t('Mina used Friday to explain the change. The new date is Monday.',
+    due_replaced:short
+      ?t('Friday appears only in m4. Mina moves the deadline to Monday in m5.',
+        '只有 m4 提到了周五。Mina 在 m5 把期限改到了周一。')
+      :t('Mina used Friday to explain the change. The new date is Monday.',
       'Mina 提到周五，是为了说明日期改到了周一。'),
     due_only_other_speaker:t('Only Jo mentions Thursday in these citations. Jo later steps back.',
       '草稿引用的两句里，只有 Jo 说过周四。Jo 后来撤回了承诺。')
   }
   $('dueFlag').classList.toggle('warn',!!flag)
   $('dueFlag').textContent=flag
-    ?flag.evidence.join(', ') + t(' · Review this date',' · 请复核日期')
+    ?flag.evidence.join(', ') + t(' · Review date',' · 请复核日期')
     :current.draft.evidence.join(' + ') + t(' · No warning',' · 未触发提醒')
   $('dueReason').textContent=flag?reasons[flag.code]
     :t('Read both lines. Mina accepts the work in m4 and gives the new date in m5.',
       '两句要一起看。Mina 在 m4 接手，在 m5 给出新日期。')
+  $('dueFlag').textContent+=t(' · Strict exit ',' · 严格模式退出码 ')+(flag?'3':'0')
   $('dueJSON').textContent=JSON.stringify(current,null,2)
 }
 function route(){
-  if(location.hash==='#deadline') turn=4
+  if(['#deadline','#revision'].includes(location.hash)) turn=4
   render()
 }
 window.addEventListener('hashchange',route)
@@ -133,9 +141,11 @@ function render(){
     ?t('Passes the structural check. Still wrong. Mina suggests Jo and never volunteers in this line.','结构检查通过，结论却错了。Mina 在这句里提名了 Jo，自己没有承诺。')
     :probe===0?t('Rejected. Jo never spoke on line m1.','被拦下。第 m1 句的发言人并非 Jo。'):t('Rejected. The word Tuesday is absent from line m1.','被拦下。第 m1 句没有出现周二。')
   const caution=location.hash==='#caution'
-  const m=caution||location.hash==='#meeting'||location.hash==='#deadline'
+  const revision=location.hash==='#revision'
+  const m=caution||revision||location.hash==='#meeting'||location.hash==='#deadline'
   const checkDate=m&&!caution&&turn===4
-  dateCheck(checkDate)
+  const short=checkDate&&revision
+  dateCheck(checkDate,short)
   $('probe').hidden=caution||!m
   $('tryCaution').hidden=caution||!m
   $('returnMeeting').hidden=$('reviewDesk').hidden=!caution
@@ -156,7 +166,7 @@ function render(){
   const name=m?'meeting-ownership':'scope-before-search'
   $('guide').href=repo+'/blob/main/skills/'+name+'/SKILL.md'
   $('download').href=name+'.zip'
-  $('locale').href=t('?lang=zh','?lang=en')+'#'+(caution?'caution':checkDate?'deadline':mode)
+  $('locale').href=t('?lang=zh','?lang=en')+'#'+(caution?'caution':short?'revision':checkDate?'deadline':mode)
   $('lookup').hidden=m
   $('transcript').hidden=!m
   for(const id of ['scope','meeting']) $(id).setAttribute('aria-pressed',String(id===mode))
@@ -181,14 +191,15 @@ function render(){
     set('title','Who agreed to send it?','到底谁答应发给客户？')
     set('hint','Follow five turns. See when the owner changes and which date survives.','逐句回放五段发言，看谁接了手，最后定在哪天。')
     if(checkDate){
-      set('title','Friday appears twice. Is it still the deadline?','周五出现了两次，还算截止日吗？')
+      if(short)set('title','What if Mina never repeats Friday?','Mina 不再提周五，还能发现改期吗？')
+      else set('title','Friday appears twice. Is it still the deadline?','周五出现了两次，还算截止日吗？')
       set('hint','Try three drafts against the same five turns. The decision stays visible for comparison.',
         '用同一段会议试三种写法，和标注的结论对照。')
     }
     set('source','Meeting transcript','会议回放')
     $('meta').textContent='0'+(turn+1)+' / 05'
-    const line=cases.turns[turn]
-    $('quote').textContent=line.speaker+'  “'+t(line.text,quotes[turn])+'”'
+    const line=short?cases.revision.turn:cases.turns[turn]
+    $('quote').textContent=line.speaker+'  “'+t(line.text,short?'截止日改到周一。':quotes[turn])+'”'
     $('prev').disabled=turn===0
     $('next').textContent=turn===4?t('Replay ↺','重新播放 ↺'):t('Next turn →','下一句 →')
     $('state').textContent=out.owner||t('Unassigned','待认领')
@@ -196,12 +207,12 @@ function render(){
     $('why').textContent=explanations[turn]
     set('label','Supporting turns','依据 · 英文原话')
     for(const id of out.evidence){
-      const src=cases.turns.find(x=>x.id===id)
+      const src=short&&id===line.id?line:cases.turns.find(x=>x.id===id)
       const p=document.createElement('p'),b=document.createElement('b')
       b.textContent=id+' / '+src.speaker+'  '
       p.append(b,src.text);refs.append(p)
     }
-    set('limit','Fictional transcript. The decision is annotated by hand. Drafts replay saved Python checks. No task is created.','虚构会议，中文为译文。各步结论预先标注，草稿回放 Python 对英文原话的检查。不会创建任务。')
+    set('limit','Fictional transcript. The decision is annotated by hand. Drafts replay Python checks with --fail-on-caution. No task is created.','虚构会议，中文为译文。各步结论预先标注，草稿回放 Python 对英文原话的检查，启用 --fail-on-caution。不会创建任务。')
     set('note','The checker can verify the cited speaker and date text. Read the words in context to establish consent.','脚本能核对引用的发言人和期限原文。判断本人是否承诺，仍要结合上下文。')
   } else {
     select('readers',reader);select('domains',domain)

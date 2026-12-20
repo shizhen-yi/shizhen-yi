@@ -33,6 +33,10 @@ section{padding:27px 32px 32px;min-width:0}
 blockquote{font:26px/1.32 Georgia,"Songti SC",serif;letter-spacing:-.015em;margin:22px 0 24px;text-wrap:pretty}
 #action{font-size:18px;margin:18px 0 16px}
 #quote{font-size:22px;min-height:88px}
+#wording{display:flex;align-items:center;gap:10px;font-size:15px;min-height:44px;color:var(--blue);margin:-16px 0 12px;cursor:pointer}
+#shortEdit{accent-color:var(--blue);width:18px;height:18px;margin:0;flex:none;cursor:pointer}
+#shortEdit:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+@media(max-width:730px){#wording{margin-top:-6px}}
 .advance button{padding:0 12px;border:1px solid var(--line);border-radius:4px}
 #next{color:var(--blue)}
 fieldset{padding:0;border:none;min-width:0;margin-top:17px}
