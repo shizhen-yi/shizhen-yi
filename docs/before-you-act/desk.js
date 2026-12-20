@@ -4,7 +4,13 @@ const zh = new URLSearchParams(location.search).get('lang') === 'zh'
 const t = (en,cn) => zh ? cn : en
 const set = (id,en,cn) => $(id).textContent = t(en,cn)
 const repo = 'https://github.com/shizhen-yi/before-you-act'
-let reader = 0, domain = 0, turn = 0
+// Only the fictional selectors can travel with the language link.
+const options = new URLSearchParams(location.search)
+const contexts = ['support','public','unspecified']
+let reader = options.get('reader')==='public' ? 1 : 0
+let domain = Math.max(0,contexts.indexOf(options.get('context')))
+let checking = options.get('check')==='1'
+let turn = 0
 document.documentElement.lang = t('en','zh-CN')
 $('home').href = t('../en/','../')
 set('locale','中文','English')
@@ -30,6 +36,25 @@ function control(id,labels,action) {
 control('readers',t(['Support team','Public'],['客服内部','对外公开']),i=>reader=i)
 control('domains',t(['Support','Public','Unspecified'],['客服流程','公开说明','未指明']),i=>domain=i)
 control('steps',['01','02','03','04','05'],i=>turn=i)
+set('recheck','Check saved Support reply','核对上次的客服回复')
+$('recheck').onclick=()=>{checking=!checking;render()}
+function showCheck(){
+  $('recheck').setAttribute('aria-pressed',String(checking))
+  $('verdict').hidden=!checking
+  if(!checking)return
+  const {reuse,decision}=cases.reuse[reader?'public':'internal'][domain]
+  const reason={
+    answer:t('Use the current answer. The saved text or source has changed.',
+      '请看本次答案。原文或来源已变，不能照搬旧回复。'),
+    handoff:t('Request a review before replying.','先请人复核，再回复。'),
+    clarify:t('Ask which workflow they mean, then check again.','先问清楚指的是哪个流程，再核对。')
+  }
+  $('verdict').classList.toggle('match',reuse)
+  $('reuseLabel').textContent=reuse?t('Reuse allowed','可以沿用'):t('Do not reuse','不要沿用')
+  $('exit').textContent=t('Exit ','退出码 ')+(reuse?'0':'1')
+  $('reuseWhy').textContent=reuse?t('The text and source ID still match.','原文和来源编号都相符。'):reason[decision]
+  $('reuseJSON').textContent=JSON.stringify({reuse,decision}).replace(',',', ')
+}
 function select(id,index) {
   Array.from($(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
 }
@@ -166,7 +191,14 @@ function render(){
   const name=m?'meeting-ownership':'scope-before-search'
   $('guide').href=repo+'/blob/main/skills/'+name+'/SKILL.md'
   $('download').href=name+'.zip'
-  $('locale').href=t('?lang=zh','?lang=en')+'#'+(caution?'caution':short?'revision':checkDate?'deadline':mode)
+  const language=t('?lang=zh','?lang=en')
+  const selection=reader||domain||checking
+    ?'&reader='+(reader?'public':'internal')+'&context='+contexts[domain]+(checking?'&check=1':'')
+    :''
+  $('locale').href=language+selection+'#'+(caution?'caution':short?'revision':checkDate?'deadline':mode)
+  if(checkDate)set('output','Meeting record','会议原结论')
+  else if(m)set('output','Decision','判断')
+  else set('output','Current lookup','本次检索')
   $('lookup').hidden=m
   $('transcript').hidden=!m
   for(const id of ['scope','meeting']) $(id).setAttribute('aria-pressed',String(id===mode))
@@ -203,7 +235,7 @@ function render(){
     $('prev').disabled=turn===0
     $('next').textContent=turn===4?t('Replay ↺','重新播放 ↺'):t('Next turn →','下一句 →')
     $('state').textContent=out.owner||t('Unassigned','待认领')
-    $('answer').textContent=out.due?t('Due '+out.due,'期限为'+['','周四','','周五','周一'][turn]):t('No confirmed deadline.','期限也未确认。')
+    $('answer').textContent=out.due?t('Due '+out.due,'期限为'+dates[out.due]):t('No confirmed deadline.','期限也未确认。')
     $('why').textContent=explanations[turn]
     set('label','Supporting turns','依据 · 英文原话')
     for(const id of out.evidence){
@@ -216,8 +248,9 @@ function render(){
     set('note','The checker can verify the cited speaker and date text. Read the words in context to establish consent.','脚本能核对引用的发言人和期限原文。判断本人是否承诺，仍要结合上下文。')
   } else {
     select('readers',reader);select('domains',domain)
+    showCheck()
     set('title','Can you share that answer?','这条答案能对外说吗？')
-    set('hint','Keep the question. Switch the reader, then change the context.','同一句问题，先换读者，再换提问场景。')
+    set('hint','Switch readers and contexts. Can you still use the saved reply?','换个读者和场景，之前的客服回复还能用吗？')
     set('source','Knowledge request','知识检索')
     $('meta').textContent='2026-12-18'
     set('label','Source ID','来源编号')
@@ -235,7 +268,7 @@ function render(){
       set('answer','“Could you verify what blue lantern means for this queue?”','“请帮忙核实队列里蓝灯笼的含义。”')
       set('why','Draft only. There is no answer to cite for this request. Nothing was sent.','这是复核草稿。本次请求没有可引用的答案，未发送消息。')
     }
-    set('limit','Fictional records. This replays local Python results. Real permissions must come from your host system.','虚构资料，页面回放 Python 运行结果。真实授权由接入系统提供。')
+    set('limit','Fictional example. This replays local Python results. The saved reply check returns no text or IDs. Your host supplies real permissions.','虚构示例，页面回放本地 Python 结果。旧答核对不输出正文或编号，实际授权由接入系统提供。')
     set('note','Filter by audience and grants first. Then match the term, scope and date. Only the permitted result should reach a model.','先核对受众和授权，再匹配术语、范围和日期。只有允许返回的结果可以交给模型。')
   }
 }

@@ -249,6 +249,36 @@ const cases =
       }
     ]
   },
+  "reuse": {
+    "internal": [
+      {
+        "reuse": true,
+        "decision": "answer"
+      },
+      {
+        "reuse": false,
+        "decision": "answer"
+      },
+      {
+        "reuse": false,
+        "decision": "clarify"
+      }
+    ],
+    "public": [
+      {
+        "reuse": false,
+        "decision": "handoff"
+      },
+      {
+        "reuse": false,
+        "decision": "answer"
+      },
+      {
+        "reuse": false,
+        "decision": "answer"
+      }
+    ]
+  },
   "turns": [
     {
       "id": "m1",

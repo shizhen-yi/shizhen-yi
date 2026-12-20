@@ -8,9 +8,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <title>Same question, different reader · Before You Act</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="desk.css?v=121">
-<script src="cases.js?v=121" defer></script>
-<script src="desk.js?v=121" defer></script>
+<link rel="stylesheet" href="desk.css?v=122">
+<script src="cases.js?v=122" defer></script>
+<script src="desk.js?v=122" defer></script>
 <meta name="description" content="Switch the audience for a knowledge lookup. Then check whether a meeting actually ended with someone agreeing to do the work.">
 <link rel="canonical" href="https://shizhen-yi.github.io/shizhen-yi/before-you-act/">
 <meta property="og:type" content="website">
@@ -59,6 +59,14 @@
 <blockquote id="question"></blockquote>
 <fieldset><legend id="reader"></legend><div class="switch" id="readers"><button></button><button></button></div></fieldset>
 <fieldset><legend id="domain"></legend><div class="switch" id="domains"><button></button><button></button><button></button></div></fieldset>
+<button id="recheck" aria-controls="verdict" aria-pressed="false"></button>
+<div role="status" aria-atomic="true">
+  <div id="verdict" hidden>
+    <div class="verdict-line"><strong id="reuseLabel"></strong><span id="exit"></span></div>
+    <p id="reuseWhy"></p>
+    <code id="reuseJSON"></code>
+  </div>
+</div>
 </div>
 <div id="transcript" hidden>
 <div id="action"></div>
