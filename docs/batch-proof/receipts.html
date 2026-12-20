@@ -964,6 +964,7 @@ footer{justify-content:space-between;margin-top:18px;font-size:12px}
     const task = {
       gap: 'errors', both: 'errors', partial: 'errors',
       swapped: 'prepared', restored: 'prepared',
+      wrongType: 'scores', scoreType: 'scores',
       finish: 'finish', conflict: 'duplicate'
     }[example] || 'receipts';
     id('feedbackLink').href = '../feedback/index.html?project=P07&task=' + task + '&lang=' + (zh ? 'zh' : 'en');

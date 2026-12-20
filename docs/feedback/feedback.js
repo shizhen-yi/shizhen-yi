@@ -53,6 +53,7 @@
       ["Duplicate receipt", "重复回执"],
       ["Find the wrong year", "查出错误年份"],
       ["Retry one label", "重试一张展签"],
+      ["Chat vs. scoring requests", "聊天与评分请求切换"],
     ],
     P08: [
       ["Compare two frames", "对比两帧"],
@@ -72,7 +73,7 @@
     "P04+P05": ["packing", "record", "subject"],
     P09: ["check", "resume", "race"],
     P16: ["shot", "credits"],
-    P07: ["receipts", "prepare", "errors", "prepared", "finish", "duplicate", "year", "retry"],
+    P07: ["receipts", "prepare", "errors", "prepared", "finish", "duplicate", "year", "retry", "scores"],
     P08: ["pair", "replay"],
     P02: ["pilot", "memo", "budget", "field-test", "sign-off"],
     "agent-handoff-check": ["handoff", "trace", "copy"],
