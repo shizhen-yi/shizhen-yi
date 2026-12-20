@@ -67,6 +67,9 @@ button.primary:hover:enabled,#save:hover:enabled{background:#083e35}
 .bench{display:grid;grid-template-columns:41% 1fr;gap:6%;padding:32px 0;align-items:start}
 .bench section{min-width:0}
 .summary,#explain{margin:12px 0 18px}
+#largeBatch{border-top:1px solid var(--rule);padding-top:12px;font-size:15px}
+#largeBatch a{color:var(--dark);display:inline-block;padding:10px 0;font-weight:650;overflow-wrap:anywhere;max-width:100%;text-underline-offset:3px}
+#largeBatch code{display:block;margin-top:10px;padding:10px 12px;background:var(--paper);font:14px/1.55 var(--mono);overflow-wrap:anywhere;user-select:all}
 #files{border-top:1px solid var(--rule)}
 label{display:flex;align-items:center;position:relative;gap:16px;min-height:82px;border-bottom:1px solid var(--rule);padding:10px 4px}
 label.misplaced{padding-left:12px;box-shadow:inset 3px 0 var(--red);background:#fff1e9}
@@ -249,6 +252,12 @@ footer{justify-content:space-between;margin-top:18px;font-size:12px}
       </div>
       <h2 tabindex="-1" id="summaryTitle"></h2>
       <p role="status" id="explain"></p>
+      <div id="largeBatch" hidden>
+        <p data-text="largeHint"></p>
+        <a href="https://github.com/shizhen-yi/batch-proof/releases/tag/v0.8.3" target="_blank" rel="noopener noreferrer" data-text="largeRelease"></a>
+        <p data-text="largeSteps"></p>
+        <code id="largeCommand" dir="ltr"></code>
+      </div>
       <section id="pairDemo" hidden aria-labelledby="filePair">
         <strong id="filePair"></strong>
         <p id="pairReason"></p>
@@ -857,6 +866,9 @@ footer{justify-content:space-between;margin-top:18px;font-size:12px}
     empty_errors: ['The error file is empty. Choose a nonempty error file or add the output file.', '错误文件为空。请选择有记录的错误文件，或补充结果文件。'],
     too_large: ['Files exceed 8 MiB in total.', '文件合计超过 8 MiB。'],
     too_many: ['File exceeds 20,000 lines.', '文件超过 2 万行。'],
+    largeHint: ['The offline HTML has the same limits. Check larger files locally with Python 3.9+.', '离线 HTML 也有相同限制。大文件可用 Python 3.9 或更高版本在本地核对。'],
+    largeRelease: ['Find Batch-Receipts-CLI.zip on GitHub ↗', '在 GitHub 发布页找 Batch-Receipts-CLI.zip ↗'],
+    largeSteps: ['Unzip it and open the folder containing tools. Replace the example filenames with your own paths. This command only reads your files.', '解压后，在包含 tools 的目录运行。请把示例文件名换成本地路径。下方命令只读文件。'],
     read_failed: ['Could not read the file. Select it again.', '无法读取，请重新选择。'],
     invalid_json: ['Invalid JSON, encoding, duplicate key or excessive nesting.', '请检查 JSON 格式、编码、重复键或嵌套深度。'],
     invalid_record: ['Expected a JSON object.', '这一行应为 JSON 对象。'],
@@ -1006,6 +1018,12 @@ footer{justify-content:space-between;margin-top:18px;font-size:12px}
     const state = !report ? 'idle' : current.code === 2 ? 'invalid' : report.status;
     const ready = state === 'review' || state === 'aligned';
     id('result').dataset.state = state;
+    const overLimit = state === 'invalid' && (report.error === 'too_large' || report.error === 'too_many');
+    id('largeBatch').hidden = !overLimit;
+    // Only fixed examples. Never interpolate a local filename into shell commands.
+    const receipts = only ? '--errors-only errors.jsonl'
+      : id('errors').files.length ? 'output.jsonl errors.jsonl' : 'output.jsonl';
+    put('largeCommand', overLimit ? 'python3 tools/reconcile.py requests.jsonl ' + receipts : '');
     id('run').disabled = busy;
     id('save').disabled = !ready;
     for (const name of fields) {
