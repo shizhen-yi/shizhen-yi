@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>编号都匹配，答案也对吗？ · Batch Proof</title>
+<meta name="description" content="从 29 题切到 30 题，查看四次换文件的实验结果。合成数据，附 Python 复现脚本。">
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://shizhen-yi.github.io/shizhen-yi/batch-proof/run-mixup.html">
+<meta property="og:url" content="https://shizhen-yi.github.io/shizhen-yi/batch-proof/run-mixup.html">
+<meta property="og:title" content="5 万个编号全匹配，为什么有 5 千处答案错误？">
+<meta property="og:description" content="一组故意拿错文件的算术实验。点开题号，查看实际核对结果。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://shizhen-yi.github.io/shizhen-yi/previews/batch-run-join.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An experiment with 50,000 matching IDs and 5,000 wrong answers.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://shizhen-yi.github.io/shizhen-yi/previews/batch-run-join.png">
+<meta name="twitter:image:alt" content="An experiment with 50,000 matching IDs and 5,000 wrong answers.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192d29;background:#f8f6ee;border-top:6px solid #095247;font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;--green:#074e43;--orange:#9c391f;--line:#c6cdc2}main{max-width:780px;padding:12px clamp(14px,4vw,32px) 40px;margin:auto}a{color:var(--green);text-underline-offset:4px}header,.row,.brand,.sections,footer{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{border-bottom:1px solid var(--line);padding-bottom:8px}.brand{font-size:19px;font-weight:770;letter-spacing:-.5px;text-decoration:none;gap:9px}.brand i{background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 6px);transform:skew(-14deg);display:block;width:27px;height:20px;margin-left:3px}header a{font-size:14px;padding:8px 1px}h1{font-size:clamp(24px,5.8vw,42px);letter-spacing:-.04em;line-height:1.2;text-wrap:balance;margin:22px 0 10px}h2{font-size:21px;margin:27px 0 8px;letter-spacing:-.03em}p{margin:8px 0 13px}.muted,small,footer{font-size:14px;color:#465b52}button{cursor:pointer;color:var(--green);font:inherit;font-weight:630;line-height:1.32;background:#fffef9;border:1px solid #a8b9ac;border-radius:5px;padding:8px;min-height:44px}button:hover{border-color:var(--green)}:focus-visible{outline:3px solid #b74d24;outline-offset:3px}button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}.choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.choices button{font-variant-numeric:tabular-nums;padding:7px 1px}
+#sizes button[aria-pressed=true]{color:#20372e;background:#ffdb65;border-color:#936d1a}.ticket{background:#fffef8;border:1px solid #b8c4b7;border-top:5px solid var(--green);box-shadow:3px 4px #e3e2d7;margin-top:13px;padding:14px 18px}
+#headline{font-size:15px;color:var(--green);font-weight:650}.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px}.summary>div+div{padding-left:18px;border-left:1px dashed #a5b8aa}.summary b{display:block;font-size:clamp(28px,6vw,42px);line-height:1.12;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--green);overflow-wrap:anywhere}.summary b.bad{color:var(--orange)}.summary span{display:block;font-size:14px;margin-bottom:4px}.part{border-top:1px dashed #a5b8aa;padding:12px 0 0;font-size:15px}
+#compare{display:flex;align-items:baseline;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-top:8px}#compare span{font-size:clamp(17px,4.5vw,22px);font-weight:700}#compare b{color:var(--orange)}#compare b.ok{color:var(--green)}#trace{font-size:14px;line-height:1.5;margin:4px 0 0;color:#45584e}
+#files{display:grid;gap:7px;grid-template-columns:1fr 1fr}#files button{display:flex;text-align:left;gap:7px;align-items:center;font-size:15px;padding:10px 8px}#files i{font:600 12px Menlo,monospace;opacity:.9}#files button span{flex:1}.focus{background:#e5ede4;border-left:4px solid var(--green);padding:11px 14px;font-size:15px}details{border-top:1px solid var(--line);margin:22px 0 0;padding:13px 0}summary{cursor:pointer;font-weight:650;color:var(--green)}code{font:14px/1.6 Menlo,monospace;overflow-wrap:anywhere}pre{background:#e6eae1;white-space:pre-wrap;padding:12px}.sections,footer{justify-content:flex-start;gap:12px 23px}footer{border-top:1px solid var(--line);margin-top:26px;padding:16px 0}footer a{padding:7px 0}#link{padding:8px 12px;font-size:14px}#fallback{padding:10px;width:100%;font-size:16px}
+@media(max-width:480px){main{padding-top:6px}h1{margin:15px 0 6px}.ticket{padding:12px}h2{font-size:18px;margin:20px 0 6px}#sizes{margin-top:8px}.choices button{font-size:15px}#files button{font-size:14px;gap:5px}#files i{font-size:11px}header{padding-bottom:5px}.summary>div+div{padding-left:12px}p{font-size:15px}.summary{margin:8px 0 10px}#headline{font-size:14px}.brand{font-size:17px}}
+</style></head>
+<body>
+<main>
+<header><a class="brand" href="https://github.com/shizhen-yi/batch-proof"><i aria-hidden="true"></i>Batch Proof</a><a href="?lang=en" id="language" lang="en">English</a></header>
+<h1 id="title">编号都匹配，答案也对吗？</h1>
+<p id="intro">每十题改一道，所有答案都倒序存放。先用旧答案批改新题，从 29 题切到 30 题，看最后一题。</p>
+<p id="origin" class="muted">Python 实跑记录 · 虚构算术题 · 未调用模型</p>
+<noscript>29 题有 2 处错误，30 题有 3 处。<a href="https://github.com/shizhen-yi/batch-proof/blob/88d682ab8ec9b9931335a749033ac3ab355cbfcc/docs/run-mixup.md">查看原始实验和 Python 复现说明 / Python instructions</a></noscript>
+<section id="interactive" hidden>
+<div id="sizes" class="choices" role="group" aria-label="题量"></div>
+<div class="ticket" aria-live="polite" aria-atomic="true">
+<div id="headline"></div>
+<div class="summary"><div><span id="matchedLabel"></span><b id="matched"></b></div><div><span id="wrongLabel"></span><b class="bad" id="wrong"></b></div></div>
+<div class="part"><strong id="rowTitle"></strong><div id="compare"><span id="problem"></span><b id="answer"></b></div><p id="trace"></p></div>
+</div>
+<h2 id="fileTitle"></h2>
+<div id="files" role="group"></div>
+<p class="focus" id="why"></p>
+<h2 id="inspect"></h2>
+<div id="items" class="choices" role="group"></div>
+<p class="muted" id="itemHint"></p>
+<div class="sections"><button id="link"></button><span id="notice" class="muted" role="status"></span></div>
+<input id="fallback" aria-label="链接 / Link" readonly hidden>
+<h2 id="question"></h2>
+<p id="reply"></p>
+<div class="sections"><a href="https://github.com/shizhen-yi/batch-proof/issues/new?title=Batch%20Proof%20sample%20feedback" target="_blank" rel="noopener noreferrer" id="issue"></a></div>
+<details id="details"><summary id="repeat"></summary>
+<p id="local"></p><pre><code id="command"></code></pre>
+<p id="explain"></p>
+<div class="sections"><a id="readme" href="https://github.com/shizhen-yi/batch-proof/blob/88d682ab8ec9b9931335a749033ac3ab355cbfcc/docs/run-mixup.md"></a><a id="script" href="https://github.com/shizhen-yi/batch-proof/blob/88d682ab8ec9b9931335a749033ac3ab355cbfcc/examples/receipts/run_mixup.py"></a></div></details>
+</section>
+<footer><span id="author">Zack Shi · AI 辅助制作</span><a id="four" href="receipts.html?case=errors&amp;lang=zh">四条请求小测 ↗</a><a id="sql" href="run-join.html">SQL 版 ↗</a></footer>
+</main>
+<script>
+'use strict';
+// Run logs and matched sample rows, extracted from run_mixup.py at 88d682ab8ec9b9931335a749033ac3ab355cbfcc.
+const runs={"27":[{"matched":27,"wrong":2,"rows":{"9":[9,9,19,18],"10":[10,11,18,20],"20":[20,21,8,40],"27":[27,27,1,54]}},{"matched":0,"wrong":null,"rows":{"9":[9,9,null,null],"10":[10,11,null,null],"20":[20,21,null,null],"27":[27,27,null,null]}},{"matched":27,"wrong":0,"rows":{"9":[9,9,19,18],"10":[10,11,18,22],"20":[20,21,8,42],"27":[27,27,1,54]}},{"matched":27,"wrong":2,"rows":{"9":[9,9,19,18],"10":[10,11,18,20],"20":[20,21,8,40],"27":[27,27,1,54]}}],"29":[{"matched":29,"wrong":2,"rows":{"9":[9,9,21,18],"10":[10,11,20,20],"20":[20,21,10,40],"29":[29,29,1,58]}},{"matched":0,"wrong":null,"rows":{"9":[9,9,null,null],"10":[10,11,null,null],"20":[20,21,null,null],"29":[29,29,null,null]}},{"matched":29,"wrong":0,"rows":{"9":[9,9,21,18],"10":[10,11,20,22],"20":[20,21,10,42],"29":[29,29,1,58]}},{"matched":29,"wrong":2,"rows":{"9":[9,9,21,18],"10":[10,11,20,20],"20":[20,21,10,40],"29":[29,29,1,58]}}],"30":[{"matched":30,"wrong":3,"rows":{"9":[9,9,22,18],"10":[10,11,21,20],"20":[20,21,11,40],"30":[30,31,1,60]}},{"matched":0,"wrong":null,"rows":{"9":[9,9,null,null],"10":[10,11,null,null],"20":[20,21,null,null],"30":[30,31,null,null]}},{"matched":30,"wrong":0,"rows":{"9":[9,9,22,18],"10":[10,11,21,22],"20":[20,21,11,42],"30":[30,31,1,62]}},{"matched":30,"wrong":3,"rows":{"9":[9,9,22,18],"10":[10,11,21,20],"20":[20,21,11,40],"30":[30,31,1,60]}}],"50000":[{"matched":50000,"wrong":5000,"rows":{"9":[9,9,49992,18],"10":[10,11,49991,20],"20":[20,21,49981,40],"50000":[50000,50001,1,100000]}},{"matched":0,"wrong":null,"rows":{"9":[9,9,null,null],"10":[10,11,null,null],"20":[20,21,null,null],"50000":[50000,50001,null,null]}},{"matched":50000,"wrong":0,"rows":{"9":[9,9,49992,18],"10":[10,11,49991,22],"20":[20,21,49981,42],"50000":[50000,50001,1,100002]}},{"matched":50000,"wrong":5000,"rows":{"9":[9,9,49992,18],"10":[10,11,49991,20],"20":[20,21,49981,40],"50000":[50000,50001,1,100000]}}]};
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search);
+const en=q.get('lang')==='en';
+const tr=(zh,us)=>en?us:zh;
+const fmt=n=>n.toLocaleString('en-US');
+const sizes=[27,29,30,50000];
+const pick=(key,options,initial)=>options.find(x=>String(x)===q.get(key))??initial;
+let n=pick('n',sizes,29);
+let mode=pick('case',[1,2,3,4],1);
+let focus=pick('row',[9,10,20,n],n);
+const labels=[
+ tr('沿用编号，旧答案','Same IDs, old replies'),
+ tr('分批编号，旧答案','Fresh IDs, old replies'),
+ tr('分批编号，新答案','Fresh IDs, new replies'),
+ tr('旧答案贴新编号','Old replies, new labels')
+];
+const hints=[
+ tr('两批都从 1 编起。旧答案可以全部配上，题目改过的地方却会配错。','Both runs start at item 1. Every old reply finds a match, including the ones for questions that changed.'),
+ tr('旧答案带的是上一批的编号。程序发现冲突，停止导出。这一组没有分数。','The IDs belong to different runs. Batch Proof stops the export. There is no score for this case.'),
+ tr('新题配上新答案。按编号恢复顺序后，再用乘法逐题验算。','The new questions have their own replies. A separate arithmetic check grades the answers after matching.'),
+ tr('故意把新编号贴到旧答案上。编号检查通过了，答案还停留在上一批。','Here the old answers have been deliberately relabeled. The IDs pass, but the answers still come from the previous run.')
+];
+function text(id,s){$(id).textContent=s}
+document.documentElement.lang=tr('zh-Hans','en');
+document.title=tr('编号都匹配，答案也对吗？','The IDs match. Do the answers?')+' · Batch Proof';
+text('language',tr('English','中文'));
+$('language').lang=tr('en','zh-Hans');
+text('title',tr('编号都匹配，答案也对吗？','The IDs match. Do the answers?'));
+text('intro',tr('每十题改一道，答案全部倒序保存。先拿旧答案批改新题，从 29 题切到 30 题，看看最后一题。','Every tenth question changes. Replies are stored in reverse. Try 29 rows, then 30. What happens to the last answer?'));
+text('origin',tr('Python 实跑记录 · 虚构算术题 · 未调用模型','Recorded Python runs · Synthetic arithmetic · No model'));
+text('matchedLabel',tr('编号匹配数','IDs matched'));
+text('wrongLabel',tr('验算错误数','Wrong answers'));
+text('fileTitle',tr('固定新题，换一份答案','Keep the questions. Swap the replies.'));
+text('inspect',tr('再抽一题看','Check another row'));
+text('itemHint',tr('可查第 9、10、20 题和最后一题。切换题量会跳到最后一题。','Inspect items 9, 10, 20 or the last item. Changing the row count selects the last item.'));
+text('link',tr('复制当前对照链接','Copy this comparison'));
+text('question',tr('哪一步和你的预想不同？','What surprised you?'));
+text('reply',tr('可以回原帖说说你选了哪一组、看到什么、哪里没看懂。只聊示例，别贴真实数据。也可登录 GitHub 公开反馈。','Reply where you found this with your selection, what happened and what seemed unclear. Use the sample only. You can also sign in to comment publicly on GitHub.'));
+text('issue',tr('在 GitHub 写反馈 ↗','Write feedback on GitHub ↗'));
+text('repeat',tr('自己跑一次，核对这些数字','Verify the numbers with Python'));
+text('local',tr('这里展示的是原脚本的输出和抽取的行，点击只在本页切换记录。下载下方仓库，用 Python 3 在项目根目录运行当前题量。','The page switches between saved outputs and sample rows. Download the repository below and run this from its root with Python 3.'));
+text('explain',tr('每道题求一个数的两倍。从第 10 题开始，每隔十题把输入加一。5 万题里换了 5 千题，这个比例由实验设定。先按编号匹配，再单独验算。','Each task doubles a number. Every tenth input goes up by one. That design sets the 5,000 changes in 50,000 items. Arithmetic is checked separately after matching.'));
+text('readme',tr('复现说明与仓库 ↗','Reproduction guide ↗'));
+$('readme').hash=tr('中文','reproduce-it');
+text('script',tr('原始脚本 ↗','Python source ↗'));
+text('author',tr('Zack Shi · AI 辅助制作','Zack Shi · Made with AI assistance'));
+text('four',tr('试试四条请求 ↗','Try four requests ↗'));
+$('four').href='receipts.html?case=errors&lang='+tr('zh','en');
+text('sql',tr('SQL 对照实验（英文）↗','SQL experiment ↗'));
+$('sizes').setAttribute('aria-label',tr('挑选题量','Number of questions'));
+$('files').setAttribute('aria-labelledby','fileTitle');
+$('items').setAttribute('aria-labelledby','inspect');
+function state(lang){
+ const u=new URL(location.href);
+ u.search=''; u.hash='';
+ u.searchParams.set('lang',lang);
+ u.searchParams.set('n',n);
+ u.searchParams.set('case',mode);
+ u.searchParams.set('row',focus);
+ return u.href;
+}
+function choices(id,values,fn,change){
+ values.forEach((v,i)=>{
+  const b=document.createElement('button');
+  b.type='button';
+  if(id==='files'){
+   const j=document.createElement('i');
+   j.textContent='0'+(i+1);
+   b.append(j);
+  }
+  const name=document.createElement('span');
+  name.textContent=fn(v);
+  b.append(name);
+  b.addEventListener('click',()=>{
+   change(v);
+   show();
+   const ticket=document.querySelector('.ticket');
+   if(ticket.getBoundingClientRect().top<0 && ticket.offsetHeight+80<innerHeight)ticket.scrollIntoView({block:'nearest'});
+  });
+  $(id).append(b);
+ });
+}
+choices('sizes',sizes,fmt,v=>{n=v;focus=n});
+choices('files',[1,2,3,4],v=>labels[v-1],v=>{mode=v});
+choices('items',[9,10,20,'last'],v=>v==='last'?tr('末题','Last'):String(v),v=>{focus=v==='last'?n:v});
+function activate(id,idx){
+ [...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===idx)));
+}
+function show(){
+ const r=runs[n][mode-1];
+ const [old,current,line,answer]=r.rows[focus];
+ activate('sizes',sizes.indexOf(n)); activate('files',mode-1); activate('items',[9,10,20,n].indexOf(focus));
+ text('headline',tr(fmt(n)+' 题','Run of '+fmt(n))+' · '+labels[mode-1]);
+ text('matched',fmt(r.matched));
+ text('wrong',r.wrong===null?tr('未评分','No score'):fmt(r.wrong));
+ $('wrong').classList.toggle('bad',r.wrong>0);
+ text('rowTitle',tr('第 '+fmt(focus)+' 题','Item '+fmt(focus))+'　'+(old===current?tr('题目没变','Unchanged'):tr('输入从 '+fmt(old)+' 改为 '+fmt(current),'Changed from '+fmt(old)+' to '+fmt(current))));
+ text('problem',fmt(current)+' × 2 = '+fmt(current*2));
+ text('answer',line===null?tr('编号冲突','ID conflict'):tr('配到的答案 ','Matched ')+fmt(answer));
+ $('answer').classList.toggle('ok',answer===current*2);
+ text('trace',line===null?tr('两批编号不同，这一题没有可匹配的记录。','Different run IDs. No matching reply.'):tr('回执在结果文件第 '+fmt(line)+' 行。','Reply on output line '+fmt(line)+'. ')+(answer===current*2?tr('这题答案对得上。','The number checks out.'):tr('这题的答案错了。','The value is wrong.')));
+ text('why',hints[mode-1]);
+ text('command','python3 examples/receipts/run_mixup.py --rows '+n);
+ $('language').href=state(tr('en','zh'));
+ text('notice','');$('fallback').hidden=true;
+}
+$('link').addEventListener('click',async()=>{
+ const url=document.querySelector('link[rel=canonical]').href+new URL(state(tr('zh','en'))).search;
+ try{await navigator.clipboard.writeText(url);text('notice',tr('已复制，仅包含示例选项。','Copied. Sample choices only.'))}
+ catch{const box=$('fallback');box.value=url;box.hidden=false;box.focus();box.select();text('notice',tr('请复制已选中的链接。','Copy the selected link.'))}
+});
+show();
+$('interactive').hidden=false;
+
+</script>
+</body></html>
