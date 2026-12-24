@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self'; style-src 'self'; script-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/; connect-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/; img-src data:; base-uri 'none'; form-action 'none'">
+<title>One space in an eval log · Batch Proof</title>
+<meta name="description" content="Run Batch Proof 0.9.0 in a browser worker. Compare two fictional lm-eval records by ID, with or without a single space.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="sample.css">
+</head>
+<body>
+<main>
+<header><a class="brand" href="https://github.com/shizhen-yi/batch-proof/releases/tag/v0.9.0"><span aria-hidden="true">≡</span> Batch Proof</a><small>0.9.0</small><button id="language" type="button">中文</button></header>
+<noscript>Enable JavaScript for the exercise. 请开启 JavaScript 后试跑。</noscript>
+<div id="lab" hidden>
+<section class="intro">
+<p class="eyebrow" data-t="eyebrow"></p>
+<h1 data-t="head"></h1>
+<p data-t="intro"></p>
+</section>
+<div class="grid">
+<section class="experiment">
+<h2 data-t="choose"></h2>
+<label><input id="reverse" type="checkbox" checked><span data-t="rows"></span></label>
+<label><input id="drop" type="checkbox" checked><span data-t="space"></span></label>
+<div class="samples">
+<div><h3 data-t="base"></h3><ol id="left"></ol></div>
+<div><h3 data-t="next"></h3><ol id="right"></ol></div>
+</div>
+<p class="small" data-t="notation"></p>
+<button id="run" type="button"></button>
+<p id="network" class="small" data-t="loading"></p>
+</section>
+<section class="readout" aria-labelledby="resultTitle">
+<h2 id="resultTitle" data-t="result"></h2>
+<div id="live" role="status" aria-live="polite" aria-atomic="true">
+<p id="state"></p>
+<p id="explain"></p>
+</div>
+<div id="summary" hidden>
+<p id="comparison"></p>
+<details><summary data-t="raw"></summary><pre id="raw"></pre></details>
+<p id="question" data-t="ask"></p>
+<p class="small" data-t="safety"></p>
+<div class="actions">
+<button id="copy" type="button" data-t="copy"></button>
+<a id="issue" target="_blank" rel="noopener noreferrer" data-t="issue"></a>
+</div>
+<p class="small" role="status" id="copied"></p>
+<textarea id="manual" readonly rows="4" hidden></textarea>
+</div>
+<div id="alt" hidden><a data-t="download" href="https://github.com/shizhen-yi/batch-proof/releases/tag/v0.9.0"></a> · <a id="lighter" data-t="light" href="../receipts.html?case=unexpected"></a></div>
+</section>
+</div>
+<section class="context">
+<h2 data-t="why"></h2>
+<p data-t="actual"></p>
+<nav><a id="replay" data-t="full" href="https://github.com/shizhen-yi/batch-proof/blob/v0.9.0/docs/replay-delimiter.md"></a> <a data-t="source" href="https://github.com/shizhen-yi/batch-proof/blob/v0.9.0/tools/compare_arguments.py"></a> <a data-t="original" href="https://github.com/EleutherAI/lm-evaluation-harness/discussions/4931#discussioncomment-20589986"></a></nav>
+</section>
+</div>
+<footer><a href="https://pyodide.org/">Pyodide</a> · <a href="LICENSE.txt">MIT</a> · <span data-t="local"></span></footer>
+</main><script src="sample.js"></script>
+</body>
+</html>
